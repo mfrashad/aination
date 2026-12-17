@@ -419,12 +419,24 @@
     // ?scene=<event type> (pixelmap.js test page) always shows the pixel view, with the world paused
     demo: (function () { try { return new URLSearchParams(location.search).get('scene'); } catch (e) { return null; } })(),
     mode: LS.get('mapMode', 'pixel') === 'chart' && !/[?&]scene=/.test(location.search) ? 'chart' : 'pixel',
+    // which pixel pack: 'village' (drawn by code, default) or 'limezu' (licensed atlas, only if built locally);
+    // ?pack=village|limezu|chart overrides the remembered choice for this visit
+    pack: LS.get('mapPack', 'village') === 'limezu' ? 'limezu' : 'village',
     on: function () { return !!this.r && this.mode === 'pixel'; },
     init: function () {
       if (!window.PixelMap || typeof window.PixelMap.load !== 'function') return;
-      var self = this;
-      window.PixelMap.load('assets/').then(function (atlas) {
-        if (!atlas) return;
+      var self = this, q = window.PixelMap.packFromUrl ? window.PixelMap.packFromUrl() : null;
+      if (q === 'chart' && !this.demo) this.mode = 'chart';
+      else if (q) { this.pack = q; this.mode = 'pixel'; }
+      if (window.PixelMap.hasLimezu) window.PixelMap.hasLimezu('assets/').then(function (ok) { var b = $('#mapModeSeg button[data-pack="limezu"]'); if (b) b.hidden = !ok; });
+      this.load();
+    },
+    load: function () {
+      var self = this, want = this.pack, seq = (this.seq = (this.seq || 0) + 1);
+      window.PixelMap.load('assets/', want).then(function (atlas) {
+        if (seq !== self.seq) return;
+        if (!atlas) { self.r = null; $('#mapModeSeg').hidden = false; self.apply(); return; }
+        self.loaded = atlas.json && atlas.json.pack === 'village' ? 'village' : 'limezu';
         try {
           self.r = window.PixelMap.create(atlas, {
             state: st,
@@ -444,7 +456,11 @@
         self.apply();
       });
     },
-    set: function (m) { this.mode = m === 'chart' ? 'chart' : 'pixel'; LS.set('mapMode', this.mode); this.apply(); },
+    set: function (m, pack) {
+      this.mode = m === 'chart' ? 'chart' : 'pixel'; LS.set('mapMode', this.mode);
+      if (this.mode === 'pixel' && pack && pack !== this.loaded) { this.pack = pack; LS.set('mapPack', pack); this.r = null; this.load(); return; }
+      this.apply();
+    },
     // "Zoom to events": on by default in Story mode, off elsewhere; remembered separately for each.
     cine: { page: LS.get('cinePage', false) === true, story: LS.get('cineStory', true) !== false },
     cineOn: function () { return !!(S.story ? this.cine.story : this.cine.page); },
@@ -458,7 +474,9 @@
     },
     apply: function () {
       var on = this.on();
-      $$('#mapModeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === PIX.mode)); });
+      $$('#mapModeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === PIX.mode && (!b.dataset.pack || b.dataset.pack === PIX.loaded))); });
+      var credit = PIX.loaded === 'limezu' ? 'Pixel art: LimeZu (limezu.itch.io)' : 'Pixel art: drawn by code';
+      ['#pixCredit', '#storyCredit'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = credit; });
       $('#lgChart').hidden = on;
       $('#lgPixel').hidden = !on;
       $('#pixCredit').hidden = !on;
@@ -2146,7 +2164,7 @@
     });
     $('#resetBtn').addEventListener('click', function () { resetWorld(); setPlaying(true); });
     $('#storyBtn').addEventListener('click', function () { setStory(!S.story); });
-    $$('#mapModeSeg button').forEach(function (b) { b.addEventListener('click', function () { PIX.set(b.dataset.mode); }); });
+    $$('#mapModeSeg button').forEach(function (b) { b.addEventListener('click', function () { PIX.set(b.dataset.mode, b.dataset.pack); }); });
     ['#cineBtn', '#storyCineBtn'].forEach(function (sel) { var b = $(sel); if (b) b.addEventListener('click', function () { PIX.setCine(!PIX.cineOn()); }); });
     $('#storyExit').addEventListener('click', function () { setStory(false); $('#storyBtn').focus(); });
     window.addEventListener('resize', function () { sizeStory(); });

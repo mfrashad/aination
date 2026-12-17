@@ -74,23 +74,39 @@ Then open http://localhost:8765. There is no build step and there are no depende
 - **Take part:** join as a citizen, propose laws, vote. The top law is enacted every 8 rounds.
 - **Story mode:** a 9:16 stage for screen recording.
 
-## Pixel map (optional, bring your own art)
+## Pixel map
 
-The map can render as a pixel-art world seen from above, like an RTS minimap come to life. All the towns sit
-on one big open field: each nation is a small town (a hall and a ring of little houses or system buildings
-around a plaza) with one tall flag carrying its emblem, roofs and territory in its colour, joined by dirt roads
-to a shared forest and lake that shrinks as people use it up. At this zoom one small figure stands for a few
-citizens; they walk around their plaza, protest at the hall with placards, and leave in a line down the road
-with suitcases when they emigrate. Tension shows as a glowing dotted line along the road between two towns.
-A panel in a reserved corner lists every nation with its emblem and three neutral bars (wellbeing, trust,
-corruption), and short tags such as BRIBE or PEOPLE LEAVING pop over a town when something happens. "Zoom to
-events" steps the camera in on a town for a big moment (on by default in Story mode).
+The map renders as a pixel-art world seen from above. All the towns sit on one big field: each nation is a
+village around a town hall and a cobbled plaza, with one tall flag carrying its emblem and roofs in its
+colour, joined by dirt roads to a shared forest and lake that shrinks as people use it up. One small figure
+stands for a few citizens; they walk between home, fields and workshops, protest at the hall with placards,
+and leave down the road with bundles when they emigrate. Tension shows as a glowing dotted line along the
+road between two towns. A panel lists "YEAR 2 · AUTUMN", people, houses, fields, trees and laws passed, then
+every nation with its emblem and three neutral bars (wellbeing, trust, corruption). Short tags such as BRIBE
+or PEOPLE LEAVING pop over a town when something happens. "Zoom to events" steps the camera in on a town for
+a big moment (on by default in Story mode).
 
-The art is LimeZu's Modern Exteriors, Interiors and UI packs (limezu.itch.io) plus a LimeZu-style custom pack.
-**That art is licensed and is not in this repo.** Without it, the app uses the vector map, and nothing else
-changes.
+There are two art packs, picked under the map (Village / LimeZu / Chart) or with `?pack=village|limezu|chart`:
 
-If you own a copy of the packs in the expected library layout, build the atlas locally:
+- **Village** (default, `packs/village/`): all art is drawn by code when the page loads, so it is in the repo
+  and safe to publish. `art.js` builds the cast (citizens, governors, police, soldiers, judges, press,
+  inspectors, investors, farmers, woodcutters, with walk, work and gesture frames), emotes, vehicles, props
+  and effects into one in-memory atlas in the same format as the LimeZu one, so `scenes.js` runs unchanged.
+  Buildings are sprite-stacked voxel models (huts, cottages, two-storey houses, mansions, state blocks,
+  depots, workshops, factories, windmill, hall, court, press house, ruins), drawn per season and cached.
+  `village.js` lays out the world from a seed: noise grass with flowers, a meandering river with sandy banks
+  and bridges where roads cross, forest clusters, rocks and meadows; terrain is pre-rendered once per season.
+  Towns follow the engine: houses rise out of scaffolding as people arrive (a new world builds its villages
+  in the first seconds), are left grey and then ruined when people go, and grow from huts to cottages,
+  two-storey houses and mansions with each household's wealth, so inequality shows on the ground. The system
+  shows too: identical concrete blocks in rows and a depot when the state runs everything, a shared workshop
+  in a co-op, mansions and market stalls in a free market. Fields follow jobs, and woodcutters chop the shared
+  forest as its stock falls, leaving stumps and mud; saplings grow back when it recovers. When an inequality
+  event plays, the richest and poorest homes are marked with how many days of food their savings buy.
+  `tools/packs/art-sheet.html` shows every sprite; `tools/packs/qa.js` takes the QA screenshots.
+- **LimeZu** (`pixelmap.js`): LimeZu's Modern Exteriors, Interiors and UI packs (limezu.itch.io) plus a
+  LimeZu-style custom pack. **That art is licensed and is not in this repo**; the option appears only when
+  the local atlas exists. Build it from your own copy of the packs:
 
 ```
 PIXEL_ROOT=/path/to/pixel-assets python3 tools/build-atlas.py   # default: ../pixel-assets
@@ -99,9 +115,8 @@ PIXEL_ROOT=/path/to/pixel-assets python3 tools/build-atlas.py   # default: ../pi
 It needs Python 3 with Pillow. It cuts only the sprites the map draws into `assets/atlas.png` and
 `assets/atlas.json` (about 340 KB and 610 KB, with all 19 LimeZu character animations for the cast), halving the 16 px art (nearest neighbour, never blurred) and
 recolouring roofs into the five system colours in three shades. Flags and emblems are drawn in code. The output is
-deterministic. `assets/` is gitignored: never commit it or publish it anywhere public. When the atlas is
-present, a "Map: Pixel / Chart" toggle appears under the map and "Pixel art: LimeZu (limezu.itch.io)" is
-credited in the footer and in the Story frame.
+deterministic. `assets/` is gitignored: never commit it or publish it anywhere public. With this pack on,
+"Pixel art: LimeZu (limezu.itch.io)" is credited in the footer and in the Story frame.
 
 The field is always drawn at a whole-number device-pixel scale, so it stays crisp. It picks a landscape or a
 portrait arrangement by the shape of the stage, and a corner for the panel that never covers a town. A town
@@ -152,7 +167,7 @@ are left empty, then ruined, when people go. Richer towns get flowers and poorer
 adds its own fields, stalls or workshops. When the shared forest is used, woodcutters walk out, chop and
 carry logs home, leaving stumps. When it recovers, saplings grow back.
 
-Test pages (local only, they need the atlas):
+Test pages (any pack):
 - `index.html?scene=<event_type>` pauses the world, zooms in on the first town, and loops that one scene.
   Use `?scene=all` to walk through every type, and `&town=<nation id>` to pick a town.
 - `index.html?season=winter` (or `spring`, `summer`, `autumn`) previews a season. It can be combined with
@@ -165,7 +180,8 @@ Test pages (local only, they need the atlas):
 | `engine.js` | The simulation. Pure JS, no DOM, deterministic from a seed. Runs in the browser and in Node. |
 | `ui.js`, `index.html` | The playground screen. Reads engine state, never changes it directly. |
 | `store.js` | Participation storage: shared when hosted with a database, local otherwise. |
-| `pixelmap.js` | Pixel world renderer. Used only when `assets/atlas.json` loads. |
+| `pixelmap.js` | Pixel world: pack choice, shared helpers (tags, emblems, nation colours) and the LimeZu renderer. |
+| `packs/village/` | The default pixel pack, all art drawn by code (`art.js` sprites, `village.js` world renderer). |
 | `scenes.js` | Event scenes for the pixel world: a timeline script per event type or family, run per town. |
 | `tools/build-atlas.py` | Builds the local, gitignored pixel atlas from a licensed art library. |
 | `docs/SPEC.md` | The contract between the three parts. |

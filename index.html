@@ -696,7 +696,8 @@ fieldset.q legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom
       </div>
       <div class="legend">
         <div class="seg seg-map" role="group" aria-label="Map style" id="mapModeSeg" hidden>
-          <button type="button" data-mode="pixel" aria-pressed="true">Pixel</button>
+          <button type="button" data-mode="pixel" data-pack="village" aria-pressed="true" title="Pixel village, drawn by code">Village</button>
+          <button type="button" data-mode="pixel" data-pack="limezu" aria-pressed="false" hidden title="LimeZu pixel art (needs the locally built assets/atlas.json)">LimeZu</button>
           <button type="button" data-mode="chart" aria-pressed="false">Chart</button>
         </div>
         <div class="lg-group" id="lgChart" aria-label="Map legend">
@@ -763,7 +764,7 @@ fieldset.q legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom
       </div>
       <div class="story-meters" id="storyMeters"></div>
       <div class="story-stamp" id="storyStamp"></div>
-      <div class="story-credit" id="storyCredit" hidden>Pixel art: LimeZu (limezu.itch.io)</div>
+      <div class="story-credit" id="storyCredit" hidden></div>
     </div>
   </section>
 
@@ -771,7 +772,7 @@ fieldset.q legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom
     <strong>Simulation, not prediction.</strong>
     <span>Rule-based agents. Fictional nations.</span>
     <span class="mono">Engine <span id="footVer">?</span> · seed <span id="footSeed">?</span></span>
-    <span id="pixCredit" hidden>Pixel art: LimeZu (limezu.itch.io)</span>
+    <span id="pixCredit" hidden></span>
   </footer>
   <div class="sr-only" aria-live="polite" aria-atomic="true" id="liveRegion"></div>
 </div>
@@ -780,5 +781,7 @@ fieldset.q legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom
 <script src="store.js"></script>
 <script src="events.js"></script>
 <script src="scenes.js"></script>
+<script src="packs/village/art.js"></script>
+<script src="packs/village/village.js"></script>
 <script src="pixelmap.js"></script>
 <script src="ui.js"></script>

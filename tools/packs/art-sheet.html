@@ -1,0 +1,54 @@
+<!-- Village pack art preview: every generated sprite, scaled up. Open via dev-server: /tools/packs/art-sheet.html -->
+<style>body{margin:0;background:#202630}canvas{image-rendering:pixelated;display:block}</style>
+<canvas id="c"></canvas>
+<script src="../../packs/village/art.js"></script>
+<script>
+(function () {
+  var A = VillageArt, at = A.build(), J = at.json, Z = 4;
+  var cv = document.getElementById('c'), W = 1400, H = 1700;
+  cv.width = W; cv.height = H;
+  var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  function bg(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+  function spr(name, x, y) { var f = J.frames[name]; if (!f) return; g.drawImage(at.img, f[0], f[1], f[2], f[3], x, y, f[2] * Z, f[3] * Z); }
+  function cvs(c, x, y, z) { z = z || Z; g.drawImage(c, 0, 0, c.width, c.height, x, y, c.width * z, c.height * z); }
+  // grass strip
+  bg(0, 0, W, H, '#6aa84f');
+  bg(0, 1180, W, 520, '#e8eef4');
+  var keys = Object.keys(A.CAST), anims = ['idle', 'walk', 'gift', 'hit', 'lift', 'punch', 'hurt', 'gunidle', 'phone', 'read', 'sit', 'throw', 'pickup'];
+  // row per key: walk down 4 frames, walk right 4, hit right 4, gift right, lift down
+  keys.forEach(function (k, i) {
+    var y = 8 + i * 56, x = 8;
+    [['walk', 'down', 4], ['walk', 'right', 4], ['walk', 'up', 4], ['hit', 'right', 4], ['hit', 'down', 4], ['gift', 'right', 3], ['lift', 'down', 2], ['punch', 'right', 2], ['gunidle', 'right', 1], ['hurt', 'down', 1], ['phone', 'right', 1], ['read', 'down', 1], ['sit', 'right', 1]].forEach(function (q) {
+      for (var f = 0; f < q[2]; f++) { spr('ch.' + k + '.' + q[0] + '.' + q[1] + '#' + f, x, y); x += 13 * Z - 4; }
+      x += 6;
+    });
+  });
+  // buildings
+  var roofs = ['#3d7fd8', '#e8c23a', '#f08a1c', '#d23a44', '#2fae6a'].map(A.C);
+  var kinds = ['hut', 'cottage', 'house2', 'mansion', 'block', 'depot', 'workshop', 'factory', 'hall', 'court', 'press', 'stall', 'windmill', 'ruin'];
+  var x = 8, y = 1290 - 120;
+  kinds.forEach(function (k, i) {
+    var c = A.building(k, { roof: roofs[i % 5], v: i });
+    cvs(c, x, y - c.height * 3, 3);
+    var s = A.building(k, { roof: roofs[i % 5], v: i, snow: true });
+    cvs(s, x, y + 420 - s.height * 3, 3);
+    x += c.width * 3 + 8;
+  });
+  // build stages
+  x = 8;
+  [0.1, 0.3, 0.5, 0.7, 0.9, 1].forEach(function (st) { var c = A.building('cottage', { roof: roofs[0], stage: st }); cvs(c, x, 1300 - c.height * 3, 3); x += c.width * 3 + 6; });
+  var c2 = A.building('cottage', { roof: roofs[0], grey: true }); cvs(c2, x + 10, 1300 - c2.height * 3, 3);
+  // trees per season
+  for (var sea = 0; sea < 4; sea++) {
+    x = 640; var yy = 1240 + sea * 40 - 160 + (sea === 3 ? 160 : 0);
+    ['pine', 'leafy', 'blossom', 'sapling', 'stump', 'log', 'bush', 'rock'].forEach(function (k) {
+      for (var v = 0; v < 3; v++) { var t = A.tree(k, v, sea); cvs(t, x, yy - t.height * 3 + 100, 3); x += t.width * 3 + 2; }
+    });
+    for (var gr = 0; gr < 3; gr++) { var fl = A.field(sea, [0.3, 0.7, 1][gr], gr); cvs(fl, x, yy + 40, 2); x += fl.width * 2 + 4; }
+  }
+  // emotes, vehicles, props, fx
+  x = 8; y = 1420;
+  Object.keys(J.frames).filter(function (n) { return /^(emo\.[a-z]+#1|veh\..*\.r|veh\.digger$|prop\.|fx\.(boom|flame)#)/.test(n); }).forEach(function (n) { spr(n, x, y); x += J.frames[n][2] * Z + 6; if (x > W - 80) { x = 8; y += 80; } });
+  window.__done = true;
+})();
+</script>

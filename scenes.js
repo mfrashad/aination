@@ -935,6 +935,11 @@
   // ------------------------------------------------------------------ runner
   function create(host) {
     var R = { q: {}, act: {}, P: {}, demoType: null };
+    // a pack with a smaller cast can move held props, emotes and placards (host.metrics) and paint its own scene
+    // props (host.paint: a painter returns true when it drew); the LimeZu numbers are the defaults
+    var MET = { emoteY: 16, handY: 7, handX: 1, headY: 18, boardY: 13, boardFs: 1, sirenY: 20 };
+    if (host.metrics) for (var mk in host.metrics) if (MET[mk] != null) MET[mk] = host.metrics[mk];
+    var PAINT = host.paint || {};
     function Pof(nid) { return R.P[nid] || (R.P[nid] = { gold: 0, cams: 0, statue: null, board: null, scorch: 0 }); }
     function applyAll(sc) { while (sc.done < sc.acts.length) { try { sc.acts[sc.done].fn(Pof(sc.nid)); } catch (e) { /* ignore */ } sc.done++; } }
     function targets(ev, d) {
@@ -1041,7 +1046,7 @@
           var who = key.on;
           if (t < who.t0 || t >= who.t1) return null;
           var st = actorState(who, t);
-          return { x: st.x + (st.dir === 'left' ? -3 : st.dir === 'right' ? 3 : 2), y: st.y - (p.hand === 'head' ? 18 : 7), held: true };
+          return { x: st.x + (st.dir === 'left' ? -3 : st.dir === 'right' ? 3 : 2) * MET.handX, y: st.y - (p.hand === 'head' ? MET.headY : MET.handY), held: true };
         }
         return { x: key.x, y: key.y };
       }
@@ -1099,7 +1104,7 @@
         S0.emotes.forEach(function (e) {
           if (t < e.t0 || t >= e.t1 || t < e.a.t0 || t >= e.a.t1) return;
           var st = actorState(e.a, t);
-          push(st.y, null, function () { host.emote(g, e.name, st.x, st.y - 16, (t - e.t0) * 1000); });
+          push(st.y, null, function () { host.emote(g, e.name, st.x, st.y - MET.emoteY, (t - e.t0) * 1000); });
         });
         S0.fxs.forEach(function (f) {
           var p = (t - f.t0) / f.dur;
@@ -1113,10 +1118,10 @@
       host.eachTown(function (nid) {
         var P = R.P[nid];
         if (!P || !P.board) return;
-        var b = P.board, bp = host.place(nid, 'board'), c = toCss(bp.x, bp.y - 13), fl = b.flip ? clamp((now - b.flip) / 500, 0, 1) : 1;
+        var b = P.board, bp = host.place(nid, 'board'), c = toCss(bp.x, bp.y - MET.boardY), fl = b.flip ? clamp((now - b.flip) / 500, 0, 1) : 1;
         var sq = Math.abs(Math.cos(fl * Math.PI)), val = b.state === 'true' || (b.state === 'fake' && fl < 0.5) ? b.truth : b.state === 'exposed' && fl >= 0.5 ? b.truth : b.fake;
         var col = b.state === 'fake' && fl >= 0.5 ? '#ffd84d' : b.state === 'exposed' && fl >= 0.5 ? '#ff6a5a' : '#8df08d';
-        var fs = clamp(zoom * 4.6, 10, 26);
+        var fs = clamp(zoom * 4.6 * MET.boardFs, 10, 26);
         ctx.save();
         ctx.translate(c[0], c[1]); ctx.scale(1, Math.max(0.08, sq));
         ctx.font = '700 ' + (fs * 0.62).toFixed(1) + 'px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1136,10 +1141,12 @@
     // ---------------------------------------------------------------- pixel drawing (art px)
     function px(g, c, x, y, w, h) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w || 1, h || 1); }
     function drawPlacard(g, x, y, ph, now) {
+      if (PAINT.placard && PAINT.placard(g, x, y, ph, now)) return;
       var bob = Math.sin(now / 180 + ph * 9) > 0 ? 1 : 0, sx = Math.round(x + (ph < 0.5 ? -4 : 1)), sy = Math.round(y - 22 - bob);
       px(g, '#5a3d26', sx + 2, sy + 4, 1, 6); px(g, '#2b2622', sx, sy, 6, 5); px(g, '#f3ead6', sx + 1, sy + 1, 4, 3); px(g, '#d24b45', sx + 1, sy + 2, 4, 1);
     }
     function drawGold(g, x, y, n, now, still) {
+      if (PAINT.gold && PAINT.gold(g, x, y, n, now, still)) return;
       // a heap of gold bars beside the hall door, one layer per bribe
       var bars = [[0, 0], [5, 0], [-5, 0], [2, -2], [-3, -2], [7, -1], [-7, -1], [0, -4], [4, -4]];
       for (var i = 0; i < Math.min(n, bars.length); i++) {
@@ -1149,6 +1156,7 @@
       if (!still && n > 0) { var tw = Math.floor(now / 260 + n) % 9; if (tw < Math.min(n, 9)) { px(g, '#ffffff', x + bars[tw][0], y + bars[tw][1] - 4, 1, 1); } }
     }
     function drawStatue(g, x, y, key, frac, now, still) {
+      if (PAINT.statue && PAINT.statue(g, x, y, key, frac, now, still)) return;
       // pedestal and a gold figure of the governor
       // a stepped stone plinth with a gold plate, and a gold figure of the governor on top
       px(g, '#45434a', x - 9, y - 3, 19, 4); px(g, '#8c8992', x - 9, y - 3, 19, 1);
@@ -1161,6 +1169,7 @@
       if (!still && frac >= 1 && Math.floor(now / 300) % 11 === 0) px(g, '#ffffff', x + 2, y - 30, 1, 1);
     }
     function drawCam(g, x, y, now, still, k) {
+      if (PAINT.cam && PAINT.cam(g, x, y, now, still, k)) return;
       // a camera on a tall pole, sweeping a pale view cone over the ground
       var sw = still ? 0 : Math.sin(now / 1400 + k * 1.7), dir = (k % 2 ? 1 : -1), tipX = x + dir * (14 + sw * 6), tipY = y + 6 + sw * 3;
       g.globalAlpha = 0.26; g.fillStyle = '#fff3a0';
@@ -1173,6 +1182,7 @@
       if (still || Math.floor(now / 450 + k) % 2) px(g, '#ff3b30', dir > 0 ? bx + 1 : bx + 4, y - 21, 1, 1);
     }
     function drawBoard(g, x, y, b, now, still) {
+      if (PAINT.board && PAINT.board(g, x, y, b, now, still)) return;
       // a scoreboard on two posts above the hall roof; the numbers are drawn over it in screen px
       var w = 26, h = 15, x0 = Math.round(x - w / 2), y0 = Math.round(y - 22);
       px(g, '#3a3f4a', x0 + 4, y0 + h, 1, 9); px(g, '#3a3f4a', x0 + w - 5, y0 + h, 1, 9);
@@ -1187,6 +1197,7 @@
     function drawProp(g, kind, x, y, age, pt, p, now, sc, t) {
       var rise = p.rise ? clamp(age / p.rise, 0, 1) : 1;
       x = Math.round(x); y = Math.round(y);
+      if (PAINT.prop && PAINT.prop(g, kind, x, y, rise, age, p, now, sc)) return;
       switch (kind) {
         case 'bag': px(g, '#5a3a1a', x - 3, y - 6, 7, 1); px(g, '#8a5a2b', x - 3, y - 5, 7, 5); px(g, '#a87038', x - 2, y - 5, 2, 2); px(g, '#ffd84d', x, y - 4, 1, 3); px(g, '#ffd84d', x - 1, y - 3, 3, 1); break;
         case 'box': px(g, '#8a6a3b', x - 4, y - 5, 8, 5); px(g, '#c79a5b', x - 4, y - 5, 8, 4); px(g, '#8a6a3b', x - 1, y - 5, 2, 4); break;
@@ -1216,7 +1227,7 @@
           }
           if (!host.A.frames[name] && p.lastDir) name = p.lastDir;
           if (rise < 1) host.sprRise(g, name, x, y, null, rise); else host.sprS(g, name, x, y);
-          if (p.siren && Math.floor(now / 160) % 2) { px(g, '#ff3b30', x - 3, y - 20, 2, 2); } else if (p.siren) { px(g, '#3b7bff', x + 1, y - 20, 2, 2); }
+          if (p.siren && Math.floor(now / 160) % 2) { px(g, '#ff3b30', x - 3, y - MET.sirenY, 2, 2); } else if (p.siren) { px(g, '#3b7bff', x + 1, y - MET.sirenY, 2, 2); }
       }
     }
     function propDirX(p, t) {

@@ -169,7 +169,24 @@
   PM.EMBLEMS = EMB;
   PM.drawEmblem = drawEmblemCss;
 
-  PM.load = function (base) {
+  // Map packs: 'village' (packs/village, drawn by code, the default), 'limezu' (the licensed atlas in assets/,
+  // only when it was built locally) or 'chart' (no pixel world). ?pack= wins over the remembered choice.
+  PM.packFromUrl = function () { try { var q = new URLSearchParams(window.location.search).get('pack'); return /^(village|limezu|chart)$/.test(q || '') ? q : null; } catch (e) { return null; } };
+  PM.hasLimezu = function (base) {
+    if (!window.fetch) return Promise.resolve(false);
+    return fetch((base || 'assets/') + 'atlas.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  };
+  function loadVillage() {
+    try { return window.VillagePack ? Promise.resolve(window.VillagePack.build()) : Promise.resolve(null); }
+    catch (e) { if (window.console) console.warn('[pixelmap] village pack failed', e); return Promise.resolve(null); }
+  }
+  PM.load = function (base, pack) {
+    pack = pack || 'village';
+    if (pack === 'chart') return Promise.resolve(null);
+    if (pack !== 'limezu') return loadVillage();
+    return PM.loadLimezu(base).then(function (a) { return a || loadVillage(); });
+  };
+  PM.loadLimezu = function (base) {
     base = base || 'assets/';
     if (!window.fetch) return Promise.resolve(null);
     return fetch(base + 'atlas.json', { cache: 'no-cache' }).then(function (r) {
@@ -235,6 +252,7 @@
   };
 
   PM.create = function (atlas, env) {
+    if (atlas && atlas.json && atlas.json.pack === 'village' && window.VillagePack) return window.VillagePack.create(atlas, env);
     var A = atlas.json, IMG = atlas.img;
     var GREY = null;
     function greyImg() {
