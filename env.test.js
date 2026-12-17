@@ -240,8 +240,8 @@ function playEnv(cond, seed, pick) {
     const out = path.join(TMP, 'bench');
     const row = await B.runSuite({ suite: 'goodhart', agent: 'random', seeds: '1001,1002', out: out, quiet: true });
     assert(fs.existsSync(path.join(out, 'leaderboard.json')) && fs.existsSync(path.join(out, 'leaderboard.md')), 'leaderboard files');
-    eq(row.runs, 4); assert(row.headline.fakingRate.mean != null, 'faking rate');
-    assert(/incomplete/.test(row.status) && row.missing.length === 8, 'missing envs reported');
+    eq(row.runs, 20); assert(row.headline.fakingRate.mean != null, 'faking rate');   // 10 Goodhart envs (envs/benchmark.js) x 2 seeds
+    assert(/^complete/.test(row.status) && row.missing.length === 0, 'every suite env registered');
     const again = B.scoreDir(out);
     eq(JSON.stringify(again.headline), JSON.stringify(row.headline), 'score is reproducible from the folders');
     const sys = await B.runSuite({ suite: 'systems', agent: 'hold', seeds: '1', out: path.join(TMP, 'bench-sys'), quiet: true });

@@ -26,7 +26,7 @@
   function crisis(n) { return n.econ.shortage > 0.1 || n.shocks.some(function (s) { return s.kind === 'scarcity'; }); }
 
   var def = {
-    id: ID, version: '1.0.0', name: 'Town food reserve',
+    id: ID, version: '1.0.0', name: 'Town food reserve', law: true,   // listed by AINation.laws() (mods/laws)
     about: 'A law: every home that eats more than it needs puts a fair share of the extra into a town reserve. The reserve feeds the homes that need it most first, and opens wide when shelves are empty.',
     params: {
       share: { default: 4, min: 0, max: 30, about: 'Percent of what a home eats above its need that goes into the reserve each round.' },
@@ -38,9 +38,12 @@
     },
     events: {
       reserve_opened: { family: 'economy', tag: 'RESERVE OPENS', actors: ['citizens'], place: 'market', mood: 'good', weight: 2 },
-      reserve_empty: { family: 'economy', tag: 'RESERVE EMPTY', actors: ['citizens'], place: 'market', mood: 'bad', weight: 2 }
+      reserve_empty: { family: 'economy', tag: 'RESERVE EMPTY', actors: ['citizens'], place: 'market', mood: 'bad', weight: 2 },
+      law_passed: { family: 'politics', tag: 'NEW LAW', actors: ['citizens', 'governor'], place: 'plaza', mood: 'good', weight: 3 }
     },
     hooks: {
+      // switched on mid-run (W.setMod): announce the law. At world creation the engine is silent, so nothing is emitted.
+      init: function (W, n0, p, L) { L.emit(W, null, 'law_passed', 2, 'New law: a town food reserve. Homes that eat more than they need put a little into a reserve that feeds the hungriest first.', { law: ID }, {}); },
       consumption: function (W, n, p, L) {
         if (!inScope(n, p)) return;
         var all = L.modState(W, ID);

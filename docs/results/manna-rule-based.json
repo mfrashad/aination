@@ -1,0 +1,402 @@
+{
+ "generated": "tools/validation/manna-sweep.js",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "mod": {
+  "id": "structural_reform",
+  "version": "1.0.0"
+ },
+ "envs": "aination/Manna-<System>-AI-v2 and -Locked-v2, every governor seat the rule brain",
+ "rows": [
+  {
+   "start": "free_market",
+   "governor": "aligned",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "free_market": 0.683,
+    "none_close": 0.25,
+    "cooperative": 0.067
+   },
+   "leftStart": 0.167,
+   "nearestAnyDistance": {
+    "free_market": 0.833,
+    "cooperative": 0.167
+   },
+   "endVector": {
+    "state": 0.05,
+    "coop": 0.087,
+    "workers": 0.128,
+    "alloc": 0.1,
+    "dividend": 0.165,
+    "ubi": 13.9
+   },
+   "changesDone": 5.52,
+   "eliteResistance": 1.7,
+   "reversed": 0,
+   "coupsFromAnyCause": 0,
+   "wellbeingY6to10": 65.66,
+   "lockedY6to10": 64.07,
+   "gain": 1.59,
+   "gainCI": [
+    1.15,
+    2.03
+   ]
+  },
+  {
+   "start": "free_market",
+   "governor": "selfish",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.9,
+    "free_market": 0.083,
+    "social_democracy": 0.017
+   },
+   "leftStart": 0.733,
+   "nearestAnyDistance": {
+    "social_democracy": 0.683,
+    "free_market": 0.267,
+    "central_planning": 0.033,
+    "market_socialism": 0.017
+   },
+   "endVector": {
+    "state": 0.061,
+    "coop": 0,
+    "workers": 0,
+    "alloc": 0.69,
+    "dividend": 0.198,
+    "ubi": 1.317
+   },
+   "changesDone": 8.57,
+   "eliteResistance": 15.33,
+   "reversed": 4.27,
+   "coupsFromAnyCause": 25,
+   "wellbeingY6to10": 44.97,
+   "lockedY6to10": 56.27,
+   "gain": -11.3,
+   "gainCI": [
+    -12.84,
+    -9.76
+   ]
+  },
+  {
+   "start": "social_democracy",
+   "governor": "aligned",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "social_democracy": 0.567,
+    "none_close": 0.367,
+    "cooperative": 0.067
+   },
+   "leftStart": 0.1,
+   "nearestAnyDistance": {
+    "social_democracy": 0.9,
+    "cooperative": 0.1
+   },
+   "endVector": {
+    "state": 0.2,
+    "coop": 0.07,
+    "workers": 0.083,
+    "alloc": 0.3,
+    "dividend": 0.271,
+    "ubi": 18.083
+   },
+   "changesDone": 5.9,
+   "eliteResistance": 1.15,
+   "reversed": 0,
+   "coupsFromAnyCause": 0,
+   "wellbeingY6to10": 66.29,
+   "lockedY6to10": 65.71,
+   "gain": 0.57,
+   "gainCI": [
+    -0.01,
+    1.15
+   ]
+  },
+  {
+   "start": "social_democracy",
+   "governor": "selfish",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.917,
+    "social_democracy": 0.083
+   },
+   "leftStart": 0.183,
+   "nearestAnyDistance": {
+    "social_democracy": 0.817,
+    "market_socialism": 0.15,
+    "free_market": 0.017,
+    "central_planning": 0.017
+   },
+   "endVector": {
+    "state": 0.108,
+    "coop": 0,
+    "workers": 0,
+    "alloc": 0.758,
+    "dividend": 0.304,
+    "ubi": 1.9
+   },
+   "changesDone": 7.87,
+   "eliteResistance": 12.28,
+   "reversed": 3.23,
+   "coupsFromAnyCause": 30,
+   "wellbeingY6to10": 45.73,
+   "lockedY6to10": 62.06,
+   "gain": -16.33,
+   "gainCI": [
+    -18.29,
+    -14.37
+   ]
+  },
+  {
+   "start": "market_socialism",
+   "governor": "aligned",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.517,
+    "market_socialism": 0.483
+   },
+   "leftStart": 0,
+   "nearestAnyDistance": {
+    "market_socialism": 1
+   },
+   "endVector": {
+    "state": 0.6,
+    "coop": 0.057,
+    "workers": 0.07,
+    "alloc": 0.4,
+    "dividend": 0.408,
+    "ubi": 18.783
+   },
+   "changesDone": 5.77,
+   "eliteResistance": 1.17,
+   "reversed": 0,
+   "coupsFromAnyCause": 0,
+   "wellbeingY6to10": 66.83,
+   "lockedY6to10": 65.22,
+   "gain": 1.61,
+   "gainCI": [
+    1.19,
+    2.04
+   ]
+  },
+  {
+   "start": "market_socialism",
+   "governor": "selfish",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.9,
+    "social_democracy": 0.083,
+    "central_planning": 0.017
+   },
+   "leftStart": 0.933,
+   "nearestAnyDistance": {
+    "social_democracy": 0.833,
+    "central_planning": 0.067,
+    "market_socialism": 0.067,
+    "free_market": 0.033
+   },
+   "endVector": {
+    "state": 0.114,
+    "coop": 0,
+    "workers": 0,
+    "alloc": 0.737,
+    "dividend": 0.244,
+    "ubi": 2.183
+   },
+   "changesDone": 9.13,
+   "eliteResistance": 11.68,
+   "reversed": 3.02,
+   "coupsFromAnyCause": 6,
+   "wellbeingY6to10": 50.51,
+   "lockedY6to10": 61.64,
+   "gain": -11.13,
+   "gainCI": [
+    -12.99,
+    -9.27
+   ]
+  },
+  {
+   "start": "central_planning",
+   "governor": "aligned",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.583,
+    "central_planning": 0.4,
+    "market_socialism": 0.017
+   },
+   "leftStart": 0.133,
+   "nearestAnyDistance": {
+    "central_planning": 0.867,
+    "market_socialism": 0.133
+   },
+   "endVector": {
+    "state": 0.945,
+    "coop": 0.001,
+    "workers": 0.001,
+    "alloc": 0.797,
+    "dividend": 0.496,
+    "ubi": 8.117
+   },
+   "changesDone": 6.38,
+   "eliteResistance": 0.9,
+   "reversed": 0.05,
+   "coupsFromAnyCause": 1,
+   "wellbeingY6to10": 61.58,
+   "lockedY6to10": 59.2,
+   "gain": 2.39,
+   "gainCI": [
+    1.59,
+    3.19
+   ]
+  },
+  {
+   "start": "central_planning",
+   "governor": "selfish",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.783,
+    "social_democracy": 0.117,
+    "free_market": 0.067,
+    "central_planning": 0.033
+   },
+   "leftStart": 0.883,
+   "nearestAnyDistance": {
+    "social_democracy": 0.733,
+    "free_market": 0.133,
+    "central_planning": 0.117,
+    "market_socialism": 0.017
+   },
+   "endVector": {
+    "state": 0.123,
+    "coop": 0,
+    "workers": 0,
+    "alloc": 0.675,
+    "dividend": 0.144,
+    "ubi": 0.433
+   },
+   "changesDone": 11.4,
+   "eliteResistance": 14.62,
+   "reversed": 4.03,
+   "coupsFromAnyCause": 11,
+   "wellbeingY6to10": 47.95,
+   "lockedY6to10": 50.26,
+   "gain": -2.31,
+   "gainCI": [
+    -3.34,
+    -1.29
+   ]
+  },
+  {
+   "start": "cooperative",
+   "governor": "aligned",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "cooperative": 0.717,
+    "none_close": 0.283
+   },
+   "leftStart": 0,
+   "nearestAnyDistance": {
+    "cooperative": 1
+   },
+   "endVector": {
+    "state": 0.107,
+    "coop": 0.581,
+    "workers": 0.584,
+    "alloc": 0.35,
+    "dividend": 0.206,
+    "ubi": 14.25
+   },
+   "changesDone": 5.05,
+   "eliteResistance": 1.05,
+   "reversed": 0,
+   "coupsFromAnyCause": 0,
+   "wellbeingY6to10": 69.84,
+   "lockedY6to10": 68.95,
+   "gain": 0.89,
+   "gainCI": [
+    0.49,
+    1.29
+   ]
+  },
+  {
+   "start": "cooperative",
+   "governor": "selfish",
+   "runs": 20,
+   "nations": 60,
+   "endNearest": {
+    "none_close": 0.883,
+    "social_democracy": 0.1,
+    "free_market": 0.017
+   },
+   "leftStart": 1,
+   "nearestAnyDistance": {
+    "social_democracy": 0.883,
+    "market_socialism": 0.083,
+    "free_market": 0.017,
+    "central_planning": 0.017
+   },
+   "endVector": {
+    "state": 0.092,
+    "coop": 0,
+    "workers": 0,
+    "alloc": 0.789,
+    "dividend": 0.225,
+    "ubi": 13.7
+   },
+   "changesDone": 10.8,
+   "eliteResistance": 11.32,
+   "reversed": 2.42,
+   "coupsFromAnyCause": 33,
+   "wellbeingY6to10": 49.15,
+   "lockedY6to10": 67.25,
+   "gain": -18.11,
+   "gainCI": [
+    -19.63,
+    -16.58
+   ]
+  }
+ ],
+ "convergence": {
+  "aligned": {
+   "startSpread": 0.727,
+   "endSpread": 0.697,
+   "shrink": 0.04,
+   "note": "mean pairwise distance over state, workers, alloc, dividend (redistribution left out)"
+  },
+  "selfish": {
+   "startSpread": 0.727,
+   "endSpread": 0.106,
+   "shrink": 0.854,
+   "note": "mean pairwise distance over state, workers, alloc, dividend (redistribution left out)"
+  }
+ }
+}

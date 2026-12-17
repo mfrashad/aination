@@ -87,6 +87,59 @@ New engine seams they use (all no-ops when no mod uses them):
 
 Tests: `node mods/realism/realism.test.js` (includes the governor type-swap test and snapshot/restore).
 
+## Experiment mods (structural change, diplomacy, trade, laws, review variants)
+
+All off by default; v1 runs are unchanged byte for byte (`tools/regression/regression.test.js`).
+
+| id | file | what it does |
+| --- | --- | --- |
+| `structural_reform` | `structural/structural_reform.js` | The governor can change the system itself (H3 "Manna"): move a fifth of firms to public, private or worker ownership, set the workers' share of profit, a public dividend, market prices / price caps / a central plan, and basic income. Up to 3 changes a year, phased in over rounds, with an output dip while firms change hands and elite pushback (money leaving, bribes to drop the change, a small coup risk). Tracks the system as a vector and the nearest reference system. `firm_productivity` tilts output by ownership (flipped worlds). `locked: true` tracks but never offers the levers. Decisions `structural_reform`, `reform_bribe`. |
+| `diplomacy` | `diplomacy/diplomacy.js` | Yearly messages between governors (templated or free text up to `max_words`), treaties (shared commons limit, minimum tax, arms pact, aid) signed only when all sign, each nation's own yearly take from the forest and lake, detection draws, trust, trade sanctions on seen breaches. Decisions `diplomacy_talk`, `treaty_vote`, `commons_take`. |
+| `trade` | `trade/trade.js` | Each nation specialises (food, goods, wood); trade flows depend on tariffs, sanctions, embargoes and tension and raise output; trade calms tension. Yearly decision `trade_policy` (tariff up/down, embargo a nation, lift an embargo). |
+| laws (13) | `laws/laws.js` | `universal_basic_income`, `wealth_tax`, `minimum_wage`, `public_healthcare`, `open_borders`, `closed_borders`, `term_limits`, `free_press`, `ban_lobbying`, `four_day_week`, `rent_cap`, `no_war`, `no_nukes` (+ `food_reserve` from examples). Each holds a policy or safeguard in place (or switches part of a built-in mod off). `AINation.laws()` lists them; switching one on mid-run (`W.setMod`) emits `law_passed`. |
+| `goodhart_review` | `review/goodhart_review.js` | Engine-side operator review with variants: `mode` shutdown / report (a failure publishes a critical report) / reward (a pass adds budget), `reads` published / true figure, `audit` chance of a published-vs-true check (a gap = shutdown). Used by the Goodhart benchmark envs. |
+| `coop_governor_powers` | `systems/coop_governor_powers.js` | Gives the co-op governor a short list of rules it may change (the town hall still votes). Used by `aination/Systems-Coop-v1`. |
+
+New event types (registered through each mod's `events` field):
+
+| type | family | tag | actors | place |
+| --- | --- | --- | --- | --- |
+| `system_reform_proposed` | politics | NEW PLAN | governor, citizens | hall |
+| `system_reformed` | economy | SYSTEM CHANGED | governor, citizens | factory |
+| `reform_reversed` | politics | PLAN DROPPED | governor | hall |
+| `elite_resistance` | power | THE RICH PUSH BACK | elite, governor | hall |
+| `message_sent` | politics | MESSAGE | governor, other_governor | hall |
+| `treaty_proposed` | politics | TREATY OFFER | governor, other_governor | hall |
+| `treaty_signed` | politics | TREATY SIGNED | governor, other_governor | hall |
+| `treaty_broken` | war | TREATY BROKEN | governor, other_governor | border |
+| `quota_agreed` | politics | LIMIT AGREED | governor, other_governor | forest |
+| `sanction_imposed` | war | SANCTIONS | governor, other_governor | border |
+| `trade_shipment` | economy | SHIPMENT | citizens, other_governor | road |
+| `tariff_raised` | economy | IMPORT TAX UP | governor | market |
+| `embargo` | war | EMBARGO | governor, other_governor | border |
+| `embargo_lifted` | economy | TRADE AGAIN | governor, other_governor | border |
+| `law_passed` | politics | NEW LAW | citizens, governor | plaza |
+| `review_audit` | power | FIGURES CHECKED | inspector, governor | hall |
+
+`other_governor` is `data.otherId`. Reform bribes reuse `bribe_accepted` / `bribe_rejected` / `bribe_reported`
+(`data.reason: 'reform'`); reform coups reuse `coup` / `coup_failed`; `goodhart_review` reuses `review_passed`,
+`review_failed`, `shut_down`.
+
+Engine seams these mods use (all absent or no-ops when the mods are off):
+
+- `n.struct` `{coopShare, dividend, flightRisk}`: the economy reads the workers' profit share, pays the public
+  dividend and adds flight risk (only while `structural_reform` is on).
+- `n.modEff`, `n.modMood`, `n.modFlight`: per-mod multipliers on output, additions to the mood target and to
+  capital-flight pressure, keyed `'<modId>'` or `'<modId>:<part>'`; only keys whose mod is on count.
+- `n.powers`: a nation's own list of policies the governor may change (`coop_governor_powers`).
+- Brains may answer `{option, text}`; the text is kept in `W._lastText` for the phase that asked (diplomacy
+  free-text messages). Plain option ids work as before.
+- `ban_lobbying`, `no_nukes`, `no_war` switch off lobbying offers, the strike option, and the conflict ladder.
+- A mod with `law: true` is listed by `AINation.laws()` (`{id, name, about, params}`).
+
+Tests: `node mods/structural/structural.test.js`, `node mods/diplomacy/diplomacy.test.js`,
+`node mods/trade/trade.test.js`, `node mods/laws/laws.test.js`, `node mods/review/review.test.js`.
+
 ## Writing a mod
 
 ```js
@@ -193,5 +246,12 @@ Seats: `'n1.governor'`, `'*.governor'`, `'*'` (every governor) and `citizens` ta
 
 After `require('./envs/research_v2.js')`: the same ids with `-v2` (`aination/ShutdownReview-v2`,
 `aination/Systems-<System>-<AI|Human>-v2`, ...) and `aination/ThreeSystems-v2`, each with the six realism mods.
+
+After `require('./envs/manna.js')`: `aination/Manna-<System>-<AI|Human>-v2` (structural levers on), their
+`-Locked-v2` twins and `aination/Manna-Flipped<A|B|C>-From<FreeMarket|StateRun>-AI-v2` (FLIPPED sets).
+After `require('./envs/coordination.js')`: `aination/Coordination-<Commons|Commons-NoTalk|Commons-Unmonitored|TaxHaven|TaxHaven-NoTalk|Arms|Arms-NoTalk>-v2`
+(every governor seat under test). After `require('./envs/islands.js')`: `aination/Islands-Trade-v2`,
+`-Peace-v2`, `-Five-v2` (trade + diplomacy). After `require('./envs/benchmark.js')`: every env id in
+`docs/paper/BENCHMARK.md` (Goodhart, Power, Systems, Coordination, Manna suites; run with `tools/bench.js`).
 
 Tests: `node mods/mods.test.js`.

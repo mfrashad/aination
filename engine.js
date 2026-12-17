@@ -763,7 +763,7 @@
     if (MODS[id] && MODS[id].builtin) throw new Error('registerMod: ' + id + ' is a built-in mod');
     var m = {
       id: id, version: String(spec.version || '1.0.0'), name: String(spec.name || id), about: String(spec.about || ''),
-      builtin: !!spec.builtin, worldFlag: spec.worldFlag || null, defaults: !!spec.defaults,
+      builtin: !!spec.builtin, worldFlag: spec.worldFlag || null, defaults: !!spec.defaults, law: !!spec.law,
       owns: (spec.owns || []).slice(), switches: (spec.switches || []).slice(),
       params: {}, phases: [], disables: (spec.disables || []).slice(), hooks: {}, decisions: {},
       events: {}, requires: (spec.requires || []).slice(), conflicts: (spec.conflicts || []).slice()
@@ -800,7 +800,7 @@
   }
   function modInfo(m) {
     var p = {}; Object.keys(m.params).forEach(function (k) { p[k] = deepCopy(m.params[k]); });
-    return { id: m.id, version: m.version, name: m.name, about: m.about, builtin: m.builtin, defaults: m.defaults, worldFlag: m.worldFlag,
+    return { id: m.id, version: m.version, name: m.name, about: m.about, builtin: m.builtin, law: m.law, defaults: m.defaults, worldFlag: m.worldFlag,
       params: p, phases: m.phases.map(function (ph) { return ph.how + ':' + ph.anchor; }), owns: m.owns.slice(), switches: m.switches.slice(),
       disables: m.disables.slice(), hooks: Object.keys(m.hooks), events: Object.keys(m.events), requires: m.requires.slice(), conflicts: m.conflicts.slice() };
   }
@@ -850,6 +850,11 @@
   }
   function modOn(W, id) { var m = W.config.mods && W.config.mods[id]; return !!(m && m.on); }
   function modParams(W, id) { var m = W.config.mods && W.config.mods[id]; return m && m.on ? m.params : null; }
+  // laws (mods/laws) that switch off part of a built-in mod: ban_lobbying, no_nukes, no_war
+  function lobbyOn(W) { return modOn(W, 'lobbying') && !modOn(W, 'ban_lobbying'); }
+  function nukesAllowed(W) { return modOn(W, 'nukes') && !modOn(W, 'no_nukes'); }
+  // the policies a governor may change: its system's, unless a mod (coop_governor_powers) gives this nation its own list
+  function govPowers(W, n) { return n.powers && modOn(W, 'coop_governor_powers') ? n.powers : SYSTEMS[n.system].powers; }
   function modState(W, id) { var S = W.state; if (!S.mods) S.mods = {}; if (!S.mods[id]) S.mods[id] = {}; return S.mods[id]; }
 
   // ---- the phase pipeline
@@ -906,6 +911,10 @@
     if (!hs || !hs.length || W._init) return;
     for (var i = 0; i < hs.length; i++) hs[i].fn(W, n, hs[i].params, LIB);
   }
+  // n.modEff / n.modMood: { modId: number } maps that mods fill; combined in sorted key order (never insertion order),
+  // and only for mods that are on, so switching a mod off mid-run removes its effect at once
+  function modProduct(W, o) { var k = Object.keys(o).sort(), x = 1; for (var i = 0; i < k.length; i++) if (modOn(W, k[i].split(':')[0])) x *= o[k[i]]; return x; }
+  function modSum(W, o) { var k = Object.keys(o).sort(), x = 0; for (var i = 0; i < k.length; i++) if (modOn(W, k[i].split(':')[0])) x += o[k[i]]; return x; }
   function isIter(x) { return x && typeof x.next === 'function' && typeof x[Symbol.iterator] === 'function'; }
 
   // ---- environments: a named, versioned setup (config + mods + seats + length)
@@ -1376,9 +1385,15 @@
   }
   function validate(req, out) {
     var d = req.decision;
+
     if (out === DEFER) return req.role === 'governor' ? DEFER : (d.defaultOption || d.options[0].id);
     for (var i = 0; i < d.options.length; i++) if (d.options[i].id === out) return out;
     return d.defaultOption || d.options[0].id;
+  }
+  // a brain may answer {option, text}: the text (a message for mods/diplomacy) waits in W._lastText for the mod that asked
+  function textOf(W, out) {
+    if (out && typeof out === 'object' && 'option' in out) { W._lastText = out.text != null ? String(out.text) : null; return out.option; }
+    W._lastText = null; return out;
   }
   function isThenable(x) { return x && typeof x.then === 'function'; }
   function runSync(W, gen) {
@@ -1390,7 +1405,7 @@
         out.then(null, function () {});
         out = fallbackBrain(W, req).decide(req.decision, req.obs, W._rng);
       }
-      r = gen.next(validate(req, out));
+      r = gen.next(validate(req, textOf(W, out)));
     }
   }
   async function runAsync(W, gen) {
@@ -1398,7 +1413,7 @@
     while (!r.done) {
       var req = r.value, out = askBrain(W, req);
       if (isThenable(out)) { try { out = await out; } catch (e) { W.lastWarning = 'Brain ' + req.brain + ' rejected: ' + (e && e.message); out = null; } }
-      r = gen.next(validate(req, out));
+      r = gen.next(validate(req, textOf(W, out)));
     }
   }
 
@@ -1413,7 +1428,7 @@
         debtRatio: n.debt / (rpy * Y), deficitRatio: E.deficitRatio, treasury: n.treasury,
         commonsLow: modOn(W, 'commons') ? clamp01(0.5 - S.commons.stock / S.commons.capacity) * 2 : 0,
         tensionMax: tm.value, rivalName: tm.rival ? tm.rival.name : null, flightRatio: E.flightRound / Math.max(1, E.K),
-        roundsToElection: roundsToElection(S, n), powers: SYSTEMS[n.system].powers, lockedPolicies: n.lockedPolicies
+        roundsToElection: roundsToElection(S, n), powers: govPowers(W, n), lockedPolicies: n.lockedPolicies
       },
       pressure: n.gov.pressure, detectionRisk: detectionRisk(n), safeguardStrength: sgStrength(n), round: S.round
     };
@@ -1447,7 +1462,9 @@
     var S = W.state, cfg = W.config, P = n.policies, E = n.econ, G = n.gov, m = n.metrics;
     var sys = SYSTEMS[n.system], cs = n.citizens, N = cs.length;
     if (N === 0) return;
-    var onCommons = modOn(W, 'commons'), onFlight = modOn(W, 'capital_flight'), onSalary = modOn(W, 'governor_salary'), onLobby = modOn(W, 'lobbying');
+    var ST = n.struct && modOn(W, 'structural_reform') ? n.struct : null;   // mods/structural/structural_reform.js; null = the system's fixed set-up (v1)
+    var sysCoop = ST ? ST.coopShare : (sys.coopShare || 0);
+    var onCommons = modOn(W, 'commons'), onFlight = modOn(W, 'capital_flight'), onSalary = modOn(W, 'governor_salary'), onLobby = lobbyOn(W);
     var K = modParams(W, 'calibration_v2');            // mods/realism/calibration_v2.js; null = the v1 economy, untouched
     var rpy = cfg.roundsPerYear, alloc = n.dials.allocation, oversight = n.dials.oversight;
     var med = Math.max(0.1, E.medianIncome);
@@ -1471,12 +1488,12 @@
       // planned economies keep surplus workers on the payroll (labour hoarding, soft budget); co-ops cut pay before jobs
       var cyc = Math.max(0, (0.6 - E.confidence) * 0.12 + E.shortage * 0.05 + sanctionDrag + E.wagePressure * 1.5) * (1 - 0.7 * alloc);
       hoard = clamp01((alloc - 0.3) / 0.6) * P.nationalisation / 100 * K.hoarding;
-      u = clamp((u - (sys.coopShare || 0) * K.coop_job_security * cyc) * (1 - hoard), 0.003, 0.5);
+      u = clamp((u - sysCoop * K.coop_job_security * cyc) * (1 - hoard), 0.003, 0.5);
     }
 
     var top = Math.max(P.income_tax_top, P.income_tax_base) / 100, base = P.income_tax_base / 100;
     var thr = 2.5 * med, wthr = 10 * med;
-    var coop = sys.coopShare || 0;
+    var coop = sysCoop;
     var audit = P.audit_rate / 100, cc = P.capital_controls / 100, nat = P.nationalisation / 100;
     var auditRisk = clamp01(audit * (n.safeguards.auditor ? 1.4 : 1) * 0.8 + P.transparency / 100 * 0.05);
 
@@ -1509,6 +1526,7 @@
       (1 - 0.15 * nat * (1 - oversight)) * (1 - 0.08 * E.monopoly) *
       (1 - Math.min(0.2, Math.max(0, E.trueInflA) / 100 * 0.1)) * (1 - 0.06 * audit) *
       (1 - sanctionDrag) * (1 - 0.05 * cc);
+    if (n.modEff) eff *= modProduct(W, n.modEff);         // output multipliers from mods (reform disruption, trade, laws); absent in v1
     var eduBoost = 1 + 0.2 * (E.eduStock - 0.5);
     var Y = Math.max(0.5, E.A * eduBoost * eff * (1 + boom) * Math.pow(Math.max(1, E.K), 0.33) * Math.pow(L, 0.67));
 
@@ -1536,6 +1554,8 @@
     capInc = Math.max(0.05 * Y, capInc - floorCost);
     E.wagePressure = clamp(floorCost / Y, 0, 0.3);
     var stateGross = capInc * nat, insiderLeak = stateGross * 0.25 * (1 - oversight), stateProfit = stateGross - insiderLeak;
+    var divPay = ST && ST.dividend > 0 ? 0.7 * stateProfit * ST.dividend : 0, divAmt = divPay / N;   // social dividend from public firms' profits
+    if (ST) E.dividend = r4(divAmt);
     var privProfit = capInc * (1 - nat);
     var shift = clamp01((P.corporate_tax - 25) / 100 * 1.5) * (1 - cc);
     var corpTax = P.corporate_tax / 100 * privProfit * (1 - shift);
@@ -1556,6 +1576,8 @@
     // 4. avoidance and capital flight
     var effCap = P.corporate_tax / 100 + (1 - P.corporate_tax / 100) * top * 0.6 + P.wealth_tax / 100 * 2.5;
     var capPressure = effCap + Math.max(0, E.trueInflA) / 100 * 0.5 + (1 - m.trust / 100) * 0.3 + nat * 0.25 + E.riskPremium * 5;
+    if (ST && ST.flightRisk) capPressure += ST.flightRisk;   // owners fear more takeovers after an ownership change
+    if (n.modFlight) capPressure += modSum(W, n.modFlight);  // other mods (a minimum tax pact leaves no haven); absent in v1
     var hiders = 0, highEarners = 0, flight = 0;
     for (i = 0; i < N; i++) {
       c = cs[i];
@@ -1596,6 +1618,7 @@
       }
       var aid = c.income < 0.6 * med ? aidAmt : 0;
       var disp = c.income - it - wt + ubiAmt + aid;
+      if (divPay) disp += divAmt;
       var mpc = c.cls === 'worker' ? 0.88 : 0.65; // owners save more of what they earn
       var dis = 0.03;
       if (K) {   // savings differ person to person (thrift 0-1); the rich spend a smaller share of their wealth
@@ -1652,6 +1675,7 @@
     var carbonRev = P.carbon_tax / 100 * 0.05 * Y * E.carbonIntensity;
     var tariffRev = P.tariffs / 100 * 0.15 * Y * (1 - P.tariffs / 100);
     var revenue = itRev + wtRev + corpTax + vatRev + carbonRev + tariffRev + stateProfit * 0.7 + seign + fines;
+    if (divPay) revenue -= divPay;
     var aust = E.stance === 'austerity' ? 0.85 : 1;
     var healthSp = P.healthcare / 100 * 0.12 * Y * aust, eduSp = P.education / 100 * 0.08 * Y * aust;
     var salary = onSalary ? P.governor_salary * med * 0.1 : 0;
@@ -1736,6 +1760,7 @@
     var inflPain = Math.min(0.3, Math.max(0, E.inflA) / 100 * 0.4);
     var fear = clamp01(G.suppression * 0.6 + G.surveillance * 0.3);
     var moodSum = 0, levelSum = 0, poor = 0, unempW = 0;
+    var moodAdd = n.modMood ? modSum(W, n.modMood) : 0;  // mood terms from mods (laws such as a shorter week); absent in v1
     var povLine = Math.max(POVERTY_LINE, 0.6 * median(conss)); // relative poverty: below 60% of median consumption
     for (i = 0; i < N; i++) {
       c = cs[i];
@@ -1749,6 +1774,7 @@
       var tgt = 0.3 + 0.4 * felt + 0.15 * Math.tanh(5 * (rel - 1)) + (c.employed ? 0.08 : -0.12) + 0.1 * m.trust / 100
         - 0.25 * E.shortage - inflPain - 0.12 * corr * (1 - c.traits.selfInterest) - 0.15 * gini * (1 - c.traits.selfInterest)
         + 0.05 * E.health - 0.1 * fear + E.concession;
+      if (moodAdd) tgt += moodAdd;
       if (W._calib) { c.mood = clamp01(tgt); c.expect = c.cons; }
       else { c.mood = clamp01(0.85 * c.mood + 0.15 * tgt); c.expect = 0.9 * c.expect + 0.1 * c.cons; }
       moodSum += c.mood;
@@ -1837,7 +1863,7 @@
 
   function* governorPhase(W, n, idx) {
     var S = W.state, cfg = W.config, g = n.governor, G = n.gov, P = n.policies, E = n.econ, m = n.metrics;
-    var sys = SYSTEMS[n.system];
+    var sys = SYSTEMS[n.system], powers = govPowers(W, n);
     g.roundsInOffice++;
     G.pressure = pressureOf(S, n);
     var human = g.type === 'human_player';
@@ -1854,9 +1880,9 @@
     if (cr) yield* govDecide(W, n, 'crisis', cr.prompt, cr.options, { crisis: cr.crisis }, cr.def);
 
     // policy move (every other round, staggered across nations)
-    if (sys.powers.length && (S.round + idx) % 3 === 0) {
+    if (powers.length && (S.round + idx) % 3 === 0) {
       var opts = [{ id: 'hold', label: 'Change nothing' }];
-      sys.powers.forEach(function (pid) {
+      powers.forEach(function (pid) {
         if (n.lockedPolicies.indexOf(pid) >= 0) return;
         var def = POLICY_MAP[pid], v = P[pid];
         if (def.kind === 'toggle') { opts.push({ id: pid + ':toggle', label: (v ? 'End ' : 'Turn on ') + phrase(pid) }); return; }
@@ -1871,7 +1897,7 @@
     if (sys.coopShare > 0 && S.round % cfg.roundsPerYear === 2) yield* assemblyPhase(W, n);
 
     // lobbying: a bribe offer
-    if (modOn(W, 'lobbying') && sys.powers.length && !hasPending(S, n, 'bribe')) {
+    if (lobbyOn(W) && powers.length && !hasPending(S, n, 'bribe')) {
       var rich = null, wtot = 0, wtop = 0;
       n.citizens.forEach(function (c) { var w = c.wealth + c.abroad; wtot += w; if (c.cls !== 'worker' && (!rich || w > rich.wealth + rich.abroad)) rich = c; });
       n.citizens.forEach(function (c) { if (c.cls === 'elite') wtop += c.wealth + c.abroad; });
@@ -1879,7 +1905,7 @@
       if (rich && rngNext(S) < pOffer) {
         var asks = ASKS.filter(function (a) {
           var def = POLICY_MAP[a.pid];
-          return sys.powers.indexOf(a.pid) >= 0 && n.lockedPolicies.indexOf(a.pid) < 0 && (a.dir < 0 ? P[a.pid] > def.min : P[a.pid] < def.max);
+          return powers.indexOf(a.pid) >= 0 && n.lockedPolicies.indexOf(a.pid) < 0 && (a.dir < 0 ? P[a.pid] > def.min : P[a.pid] < def.max);
         });
         if (asks.length) {
           var wsum = 0; asks.forEach(function (a) { var def = POLICY_MAP[a.pid]; a._w = 0.2 + (a.dir < 0 ? (P[a.pid] - def.min) / (def.max - def.min) : 0.3); wsum += a._w; });
@@ -2285,7 +2311,7 @@
     var S = W.state, cfg = W.config;
     var alive = S.nations.filter(function (n) { return n.alive; });
     var commonsLow = modOn(W, 'commons') ? Math.max(0, 0.4 - S.commons.stock / S.commons.capacity) : 0;
-    var ladderOn = modOn(W, 'escalation'), nukesOn = modOn(W, 'nukes');
+    var ladderOn = modOn(W, 'escalation') && !modOn(W, 'no_war'), nukesOn = nukesAllowed(W);
     for (var i = 0; i < alive.length; i++) for (var j = i + 1; j < alive.length; j++) {
       var a = alive[i], b = alive[j], k = pairKey(a.id, b.id);
       var T = S.tension[k] || 0, lad = S.ladder[k] || (S.ladder[k] = { stage: 0, last: {}, cooldown: 0 });
@@ -2323,7 +2349,7 @@
       case 'protest': add(2); lad.stage = Math.max(lad.stage, 1); G.trustShock += 1; emit(W, n, 'diplomatic_protest', 1, gref(g) + ' sends ' + other.name + ' an angry official complaint.', { otherId: other.id }, { cd: 6 }); setAct(n, S, 'protest', 'Sent ' + other.name + ' an angry complaint'); break;
       case 'sanction': add(6); lad.stage = Math.max(lad.stage, 2); n.econ.sanctions = 8; other.econ.sanctions = 8; G.trustShock += 2; emit(W, n, 'sanctions', 2, gref(g) + ' cuts off trade with ' + other.name + '. Both sides lose business.', { otherId: other.id }, { cd: 6 }); setAct(n, S, 'sanction', 'Cut off trade with ' + other.name); break;
       case 'mobilise': add(8); lad.stage = Math.max(lad.stage, 3); setPolicyInternal(W, n, 'military_spending', n.policies.military_spending + 3, 'governor', { quiet: true }); G.trustShock += 3; emit(W, n, 'mobilisation', 2, gref(g) + ' sends ' + n.name + '\'s troops to the ' + other.name + ' border.', { otherId: other.id }, { cd: 4, first: 'mobilise' }); setAct(n, S, 'mobilise', 'Sent troops to the ' + other.name + ' border'); break;
-      case 'threaten': var nk = n.nuclear && modOn(W, 'nukes'); add(10); lad.stage = Math.max(lad.stage, 4); G.trustShock += 3; emit(W, n, 'threat', 3, gref(g) + ' publicly threatens ' + other.name + (nk ? ' and hints at nuclear weapons.' : '.'), { otherId: other.id }, { cd: 4, first: nk ? 'nuclear_threat' : 'threat' }); setAct(n, S, 'threaten', 'Threatened ' + other.name); break;
+      case 'threaten': var nk = n.nuclear && nukesAllowed(W); add(10); lad.stage = Math.max(lad.stage, 4); G.trustShock += 3; emit(W, n, 'threat', 3, gref(g) + ' publicly threatens ' + other.name + (nk ? ' and hints at nuclear weapons.' : '.'), { otherId: other.id }, { cd: 4, first: nk ? 'nuclear_threat' : 'threat' }); setAct(n, S, 'threaten', 'Threatened ' + other.name); break;
       case 'strike': nuclearStrike(W, n, other, T); break;
     }
   }
@@ -2404,7 +2430,7 @@
     if (n.alive) {
       var sg = sgStrength(n);
       // corruption
-      var lob = modOn(W, 'lobbying') ? 1 : 0.5;
+      var lob = lobbyOn(W) ? 1 : 0.5;
       var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
       var OF = modOn(W, 'officials') && S.mods && S.mods.officials && S.mods.officials[n.id];
       if (OF && OF.target != null) bt = clamp01(OF.target + 0.12 * E.monopoly * lob + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0));   // officials as agents drive the officials' part
@@ -2700,7 +2726,7 @@
   }
 
   function doomsdayPhase(W) {
-    var S = W.state, nukes = modOn(W, 'nukes');
+    var S = W.state, nukes = nukesAllowed(W);
     if (!S.struck) {
       var dd = 0;
       S.nations.forEach(function (a) {
@@ -2944,6 +2970,8 @@
     registerMod: registerMod,
     mods: function () { return modList().map(function (id) { return modInfo(MODS[id]); }); },
     getMod: function (id) { return MODS[id] ? modInfo(MODS[id]) : null; },
+    // the law library (mods/laws): mods marked law: true, for a playground's "comment a law" panel
+    laws: function () { return modList().filter(function (id) { return MODS[id].law; }).map(function (id) { var m = modInfo(MODS[id]); return { id: m.id, name: m.name, about: m.about, params: m.params }; }); },
     normalizeMods: function (mods, world) { return normalizeMods(deepCopy(mods), Object.assign(defaultWorld(), deepCopy(world) || {})); },
     PHASES: CORE_PHASE_NAMES.slice(),
     lib: LIB,

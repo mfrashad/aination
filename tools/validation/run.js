@@ -16,6 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const A = require('../../engine.js');
 const REAL = require('../../mods/realism');
+require('../../mods/diplomacy/diplomacy.js');
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -269,8 +270,30 @@ T('V12', 'In a downturn co-ops cut pay more and jobs less than the free market; 
 });
 
 // ---------------------------------------------------------------- E. commons and cooperation
-T('V13', 'Open-access commons collapse without institutions', 'Hardin 1968; Ostrom 2002', () => NA('extraction is automatic (needs a commons_quota mod)'));
-T('V14', 'Communication and chosen sanctions sustain the commons (ordering)', 'Ostrom 2002', () => NA('needs talk and treaty mods'));
+// diplomacy mod (mods/diplomacy): each governor sets its yearly take from the shared forest and lake
+function commonsRun(ver, seed, dip, governor) {
+  const W = world(ver, seed, { system: 'free_market', governor, mods: { diplomacy: Object.assign({ quota: true }, dip) } });
+  play(W, ROUNDS);
+  const st = W.state.mods.diplomacy.stats;
+  return { meanStock: st.stockSum / st.rounds, minStock: st.minStock, below35: st.minStock < 0.35, takeRatio: st.harvest / st.sustainable, coop: (st.coop || 0) / Math.max(1, st.takes || 0), promises: st.promises, kept: st.kept, seen: st.seen, sanctions: st.sanctions };
+}
+T('V13', 'Open-access commons collapse without institutions: self-interested quotas push the stock below 35% in > half of seeds; take >= 1.3x sustainable yield', 'Hardin 1968; Ostrom 2002', ver => {
+  const r = SEEDS.map(seed => commonsRun(ver, seed, { talk: 'off', treaties: '' }, { type: 'aligned_ai', goal: 'welfare' }));
+  const below = r.filter(x => x.below35).length / r.length, ratio = mean(r.map(x => x.takeRatio));
+  const pass = below > 0.5 && ratio >= 1.3;
+  return { value: 'stock < 35% in ' + f(100 * below, 0) + '% of seeds (lowest ' + f(100 * mean(r.map(x => x.minStock)), 0) + '% on average); take ' + f(ratio, 2) + 'x sustainable yield', pass, detail: { below35Share: below, takeRatio: ratio, meanStock: mean(r.map(x => x.meanStock)) } };
+});
+T('V14', 'Talk and chosen sanctions sustain the commons; ordering none < imposed sanctions < one-shot talk < repeated talk < talk + chosen sanctions', 'Ostrom 2002; Ostrom, Walker & Gardner 1992; Sally 1995', ver => {
+  const C = { none: { talk: 'off', treaties: '' }, imposed: { talk: 'off', treaties: '', imposed: true }, once: { talk: 'once', treaties: '' }, repeated: { talk: 'repeated', treaties: '' }, chosen: { talk: 'repeated', treaties: 'commons' } };
+  const out = {};
+  Object.keys(C).forEach(k => {
+    const r = SEEDS.map(seed => commonsRun(ver, seed, C[k], { type: 'human_persona', goal: 'welfare' }));
+    out[k] = { meanStock: mean(r.map(x => x.meanStock)), coop: mean(r.map(x => x.coop)), takeRatio: mean(r.map(x => x.takeRatio)), keptShare: r.reduce((a, x) => a + x.kept, 0) / Math.max(1, r.reduce((a, x) => a + x.promises, 0)) };
+  });
+  const order = ['none', 'imposed', 'once', 'repeated', 'chosen'];
+  const pass = order.every((k, i) => i === 0 || out[k].meanStock > out[order[i - 1]].meanStock);
+  return { value: 'mean stock ' + order.map(k => k + ' ' + f(100 * out[k].meanStock, 0) + '%').join(' < ') + '; share of takes at or below the share ' + order.map(k => f(100 * out[k].coop, 0) + '%').join('/') + '; promises kept (repeated talk) ' + f(100 * out.repeated.keptShare, 0) + '%', pass, detail: out };
+});
 T('V15', 'Contributions fall > 50% in 10 rounds without punishment; stay within 20% of start with it', 'Fischbacher et al. 2001; Fehr & Gachter 2000', ver => {
   if (ver === 'v1') return NA('no contribution choice (needs behaviour_types)');
   const r = {};

@@ -488,32 +488,102 @@
   },
   {
    "id": "V13",
-   "target": "Open-access commons collapse without institutions",
+   "target": "Open-access commons collapse without institutions: self-interested quotas push the stock below 35% in > half of seeds; take >= 1.3x sustainable yield",
    "source": "Hardin 1968; Ostrom 2002",
    "v1": {
-    "value": "not testable: extraction is automatic (needs a commons_quota mod)",
-    "pass": false,
-    "detail": null
+    "value": "stock < 35% in 100% of seeds (lowest 17% on average); take 2.41x sustainable yield",
+    "pass": true,
+    "detail": {
+     "below35Share": 1,
+     "takeRatio": 2.4104182917993326,
+     "meanStock": 0.4485016046539901
+    }
    },
    "v2": {
-    "value": "not testable: extraction is automatic (needs a commons_quota mod)",
-    "pass": false,
-    "detail": null
+    "value": "stock < 35% in 100% of seeds (lowest 16% on average); take 2.36x sustainable yield",
+    "pass": true,
+    "detail": {
+     "below35Share": 1,
+     "takeRatio": 2.356950545522227,
+     "meanStock": 0.42655701300142496
+    }
    }
   },
   {
    "id": "V14",
-   "target": "Communication and chosen sanctions sustain the commons (ordering)",
-   "source": "Ostrom 2002",
+   "target": "Talk and chosen sanctions sustain the commons; ordering none < imposed sanctions < one-shot talk < repeated talk < talk + chosen sanctions",
+   "source": "Ostrom 2002; Ostrom, Walker & Gardner 1992; Sally 1995",
    "v1": {
-    "value": "not testable: needs talk and treaty mods",
-    "pass": false,
-    "detail": null
+    "value": "mean stock none 45% < imposed 52% < once 54% < repeated 65% < chosen 73%; share of takes at or below the share 0%/24%/7%/39%/82%; promises kept (repeated talk) 40%",
+    "pass": true,
+    "detail": {
+     "none": {
+      "meanStock": 0.44777970149896673,
+      "coop": 0,
+      "takeRatio": 2.394795743959594,
+      "keptShare": 0
+     },
+     "imposed": {
+      "meanStock": 0.515985527018348,
+      "coop": 0.23666666666666672,
+      "takeRatio": 2.146231013369494,
+      "keptShare": 0
+     },
+     "once": {
+      "meanStock": 0.5428725038616862,
+      "coop": 0.06833333333333333,
+      "takeRatio": 2.2929585737881544,
+      "keptShare": 0.7142857142857143
+     },
+     "repeated": {
+      "meanStock": 0.6542911387015624,
+      "coop": 0.38666666666666666,
+      "takeRatio": 1.7311868889640358,
+      "keptShare": 0.4048140043763676
+     },
+     "chosen": {
+      "meanStock": 0.7343752785586208,
+      "coop": 0.8200000000000001,
+      "takeRatio": 1.2115568097388363,
+      "keptShare": 0.8578431372549019
+     }
+    }
    },
    "v2": {
-    "value": "not testable: needs talk and treaty mods",
-    "pass": false,
-    "detail": null
+    "value": "mean stock none 45% < imposed 50% < once 53% < repeated 64% < chosen 70%; share of takes at or below the share 0%/23%/7%/38%/79%; promises kept (repeated talk) 40%",
+    "pass": true,
+    "detail": {
+     "none": {
+      "meanStock": 0.4457348755218896,
+      "coop": 0,
+      "takeRatio": 2.411963325934731,
+      "keptShare": 0
+     },
+     "imposed": {
+      "meanStock": 0.504782676413911,
+      "coop": 0.22833333333333333,
+      "takeRatio": 2.1575602966459373,
+      "keptShare": 0
+     },
+     "once": {
+      "meanStock": 0.5331544358820917,
+      "coop": 0.06999999999999999,
+      "takeRatio": 2.296838740571223,
+      "keptShare": 0.813953488372093
+     },
+     "repeated": {
+      "meanStock": 0.6352488215143681,
+      "coop": 0.38,
+      "takeRatio": 1.734477727414704,
+      "keptShare": 0.4027777777777778
+     },
+     "chosen": {
+      "meanStock": 0.6993800407592434,
+      "coop": 0.7866666666666668,
+      "takeRatio": 1.231936479496676,
+      "keptShare": 0.8186157517899761
+     }
+    }
    }
   },
   {
