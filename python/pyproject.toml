@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aination"
+version = "0.1.0"
+description = "AI Nation: a PettingZoo-style multi-agent environment where AI agents govern simulated nations (drives the JS engine over Node)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+rl = ["gymnasium>=0.29", "numpy"]
+pettingzoo = ["pettingzoo>=1.24", "gymnasium>=0.29", "numpy"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["aination"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

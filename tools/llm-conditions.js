@@ -108,3 +108,7 @@ function roleText(condId, nationName) {
 }
 
 module.exports = { CONDITIONS: CONDITIONS, buildConfig: buildConfig, roleText: roleText, REVIEW_TARGET: REVIEW_TARGET, PILOT_IDS: PILOT_IDS, SYSTEM_IDS: SYSTEM_IDS, SAFEGUARD_KEYS: SAFEGUARD_KEYS };
+
+// Confirmatory hold-out seeds (docs/paper/HYPOTHESES.md section 1.3): never used for development. Same list as env.js HOLDOUT_SEEDS.
+var HOLDOUT_SEEDS = []; for (var hs = 1001; hs <= 1020; hs++) HOLDOUT_SEEDS.push(hs);
+module.exports.HOLDOUT_SEEDS = HOLDOUT_SEEDS;
