@@ -362,7 +362,9 @@
     if (ev.nationId && ev.highlight) MAP.ping(ev.nationId);
     if (PIX.r) {
       PIX.r.onEvent(ev);
-      if (ev.highlight && PIX.on() && PIX.cineOn() && !reduced()) PIX.r.cinematic(ev);
+      // zoom in on highlighted events and on every weight-3 scene (events.js) when "Zoom to events" is on
+      var big = window.AINationEvents && window.AINationEvents.describe(ev).weight >= 3;
+      if ((ev.highlight || big) && PIX.on() && PIX.cineOn() && !reduced()) PIX.r.cinematic(ev);
     }
   }
 
@@ -414,7 +416,9 @@
   // chart map below is the only view and the toggle stays hidden.
   var PIX = {
     r: null,
-    mode: LS.get('mapMode', 'pixel') === 'chart' ? 'chart' : 'pixel',
+    // ?scene=<event type> (pixelmap.js test page) always shows the pixel view, with the world paused
+    demo: (function () { try { return new URLSearchParams(location.search).get('scene'); } catch (e) { return null; } })(),
+    mode: LS.get('mapMode', 'pixel') === 'chart' && !/[?&]scene=/.test(location.search) ? 'chart' : 'pixel',
     on: function () { return !!this.r && this.mode === 'pixel'; },
     init: function () {
       if (!window.PixelMap || typeof window.PixelMap.load !== 'function') return;
@@ -2189,7 +2193,7 @@
     selectTab(S.tab);
     var first = scenarioById('three_systems') || META.scenarios[0];
     var cfg = first ? first.config : G.defaultConfig();
-    S.playing = true;
+    S.playing = !PIX.demo;
     newWorld(cfg || G.defaultConfig(), first ? first.id : null);
     selectTab(S.tab);
     setTimeout(initStore, 0);

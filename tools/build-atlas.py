@@ -228,6 +228,27 @@ def gov_hall():
         out = im.copy()
         out.paste(top, (0, 0))
         return out
+    # the court (white stone, arched door) and the press house (blue-grey, window bay): the two checks on a
+    # governor that scenes can tear down. Slate roofs, so they never read as a nation colour.
+    def stone(im, hue, sat, gain, lift):
+        import colorsys
+        out = im.copy()
+        px = out.load()
+        for y in range(out.height):
+            for x in range(out.width):
+                r, g, b, a = px[x, y]
+                if not a:
+                    continue
+                h, s_, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+                if not is_brick(h * 360, s_, v):
+                    continue
+                rr, gg, bb = colorsys.hsv_to_rgb(hue / 360, sat, min(1, v * gain + lift))
+                px[x, y] = (round(rr * 255), round(gg * 255), round(bb * 255), a)
+        return out
+    add('bld.court', half(roof(stone(hall, 40, 0.05, 1.05, 0.38), 'grey')), [20, 48], {'door': [20, 47]})
+    add('bld.press', half(roof(stone(compose(208, 48), 205, 0.32, 0.95, 0.12), 'grey')), [20, 48], {'door': [20, 47]})
+    SOURCES.append('bld.court <- ext/generic-building modular pieces (composed civic hall, brick turned to white stone)')
+    SOURCES.append('bld.press <- ext/generic-building modular pieces (composed window bay, brick turned blue-grey)')
     for key in ROOF_KEYS:
         add('bld.hall.' + key, half(roof(hall, key)), [20, 48], {'door': [20, 47]})
         add('bld.block.' + key, half(roof(block, key)), [20, 48], {'door': [20, 47]})
@@ -295,6 +316,26 @@ def props():
     lib('prop.barrier', 'ext/city-props/1-16')
     lib('prop.railing', 'ext/beach/1-72')
     lib('prop.sandbag', 'ext/military-base/military-base-sandbag-horizontal')
+    # scene props (scenes.js) and living-town pieces
+    for name, cid in (
+            ('prop.lectern', 'int/conference-hall/28'), ('prop.tvcam', 'int/television-and-film-studio/3'),
+            ('prop.cctv', 'int/jail/79'), ('prop.grave', 'ext/graveyard/1-3'), ('prop.rubble', 'ext/city-props/5-5'),
+            ('prop.rubbleS', 'ext/city-props/1-7'), ('prop.logs', 'ext/city-props/1-57'), ('prop.firewood', 'ext/camping/1-12'),
+            ('prop.logstack', 'ext/camping/1-15'), ('prop.statue', 'ext/city-props/1-17'), ('prop.papers', 'int/jail/51'),
+            ('prop.files', 'int/hospital/36'), ('prop.safe', 'int/halloween/156'),
+            ('prop.coins', 'ext/subway-and-train-station/me-subway-and-train-station-homeless-ground-money'),
+            ('prop.cone', 'ext/worksite/1-3'), ('prop.wgate', 'ext/worksite/1-4'), ('prop.canopy', 'ext/camping/4-27'),
+            ('bld.shed', 'ext/villas/1-12'), ('prop.antenna', 'ext/city-props/me-city-props-antenna'),
+            ('prop.fountain', 'ext/city-props/1-26'), ('prop.bush', 'ext/camping/1-28'), ('prop.sprout', 'ext/graveyard/1-9'),
+            ('prop.treeAut', 'ext/camping/150'), ('prop.bare1', 'ext/camping/2-50'), ('prop.bare2', 'ext/camping/3-39'),
+            ('prop.dirt', 'ext/graveyard/me-graveyard-pile-of-dirt'), ('prop.tent', 'ext/camping/1-48'),
+            ('prop.column', 'ext/garden/5-12'), ('veh.digger', 'ext/worksite/1-6')):
+        lib(name, cid)
+    # vehicles face left in the library; '.r' is the mirror image
+    for name, cid in (('veh.police', 'ext/police-station/1-9'), ('veh.ambulance', 'ext/vehicles/1-2'), ('veh.tank', 'ext/military-base/1-13')):
+        lib(name + '.l', cid)
+        im = SPRITES[name + '.l'].transpose(Image.FLIP_LEFT_RIGHT)
+        add(name + '.r', im, [im.width // 2, im.height], src=cid + ' (mirrored)')
 
 
 def animated():
@@ -304,6 +345,19 @@ def animated():
         for i in range(n):
             nm = '%s#%d' % (name, i)
             add(nm, half(crop(rel, i * fw, 0, fw, fh)), anc)
+            names.append(nm)
+        ANIMS[name] = {'frames': names, 'fps': fps}
+        SOURCES.append('%s <- %s (halved)' % (name, rel))
+    # building fires, a crow taking off, the surveillance drone (its hover loop only)
+    for name, rel, fw, fh, n, fps, anc, first in (
+            ('fx.flame', ANIM + 'Flame_5_16x16.png', 32, 32, 5, 10, [8, 15], 0),
+            ('fx.flameS', ANIM + 'Flame_3_16x16.png', 32, 16, 5, 10, [8, 7], 0),
+            ('fx.crow', ANIM + 'Crow_Flap_Left_16x16.png', 32, 32, 6, 10, [8, 12], 0),
+            ('fx.drone', ANIM + 'Drone_1_Flying_16x16.png', 16, 32, 3, 10, [4, 15], 11)):
+        names = []
+        for i in range(n):
+            nm = '%s#%d' % (name, i)
+            add(nm, half(crop(rel, (first + i) * fw, 0, fw, fh)), anc)
             names.append(nm)
         ANIMS[name] = {'frames': names, 'fps': fps}
         SOURCES.append('%s <- %s (halved)' % (name, rel))
@@ -327,17 +381,52 @@ def emotes():
         SOURCES.append('emo.%s <- int/animated-spritesheets %s' % (k, f))
 
 
-# Character sheets: LimeZu premades (16 px) and built cast sheets (32 px, halved: LimeZu draws its 32 px
-# art on a 2 px grid). Rows: idle (y 32) and walk (y 64) at 16 px; each row holds right, up, left, down x 6.
+# Character sheets: LimeZu premades (16 px), built cast sheets (32 px, halved: LimeZu draws its 32 px art on
+# a 2 px grid) and a few role characters composed here from the Character Generator layers (16 px). Every sheet
+# has the same layout: one row per animation, 32 px tall at 16 px; inside a row the direction blocks run right,
+# up, left, down. All 19 animations are cut, so scenes can gift, lift, throw, hit, punch, shoot or get hurt.
 CHARS = [
-    # key, source, class
+    # key, source
     ('w1', ('premade', 3)), ('w2', ('premade', 4)), ('w3', ('premade', 11)), ('w4', ('premade', 13)),
     ('w5', ('premade', 15)), ('w6', ('cast', 'mak')), ('w7', ('cast', 'worker')),
     ('o1', ('premade', 8)), ('o2', ('premade', 10)), ('o3', ('premade', 14)),
     ('e1', ('cast', 'lay-manager')), ('e2', ('premade', 19)),
     ('gai', ('cast', 'helperbot')), ('gper', ('cast', 'lay-daniel')), ('gyou', ('premade', 12)),
+    # roles for scenes: soldiers (camo), inspector (white shirt, epaulettes), investors (navy blazer)
+    ('sol', ('cast', 'guard-2')), ('ins', ('cast', 'immigration')), ('inv', ('cast', 'hr')),
+    # police (navy uniform, police cap), judges (dark robe, grey hair), press (orange top, cap)
+    ('pol', ('compose', {'body': 5, 'eyes': 1, 'outfit': '20_01', 'hair': '02_04', 'acc': ['06_Policeman_Hat_02']})),
+    ('jud', ('compose', {'body': 2, 'eyes': 2, 'outfit': '08_03', 'hair': '05_05', 'acc': []})),
+    ('prs', ('compose', {'body': 3, 'eyes': 1, 'outfit': '16_02', 'hair': '10_02', 'acc': ['04_Snapback_03']})),
 ]
 DIRS = ['right', 'up', 'left', 'down']
+# name, sheet row, frames per direction, directions present (LimeZu Spritesheet_animations_GUIDE.png)
+CHAR_ROWS = [
+    ('idle', 1, 6, DIRS), ('walk', 2, 6, DIRS), ('sleep', 3, 6, ['down']), ('sit', 4, 6, ['right', 'left']),
+    ('sit2', 5, 6, ['right', 'left']), ('phone', 6, 12, ['down']), ('read', 7, 12, ['down']), ('push', 8, 6, DIRS),
+    ('pickup', 9, 12, DIRS), ('gift', 10, 10, DIRS), ('lift', 11, 14, DIRS), ('throw', 12, 14, DIRS),
+    ('hit', 13, 6, DIRS), ('punch', 14, 6, DIRS), ('stab', 15, 6, DIRS), ('grabgun', 16, 4, DIRS),
+    ('gunidle', 17, 6, DIRS), ('shoot', 18, 3, DIRS), ('hurt', 19, 3, DIRS),
+]
+CHAR_FPS = {'walk': 8, 'idle': 6, 'hurt': 6}
+GEN = 'limezu/interiors/2_Characters/Character_Generator/'
+
+
+def compose_char(spec):
+    """A 16 px character sheet from the Character Generator layers, in LimeZu's order: body, eyes, outfit, hair,
+    accessories."""
+    layers = [GEN + 'Bodies/16x16/Body_%02d.png' % spec['body'], GEN + 'Eyes/16x16/Eyes_%02d.png' % spec['eyes'],
+              GEN + 'Outfits/16x16/Outfit_%s.png' % spec['outfit']]
+    if spec.get('hair'):
+        layers.append(GEN + 'Hairstyles/16x16/Hairstyle_%s.png' % spec['hair'])
+    layers += [GEN + 'Accessories/16x16/Accessory_%s.png' % a for a in spec.get('acc', [])]
+    out = None
+    for rel in layers:
+        im = img(rel)
+        if out is None:
+            out = Image.new('RGBA', im.size)
+        out.alpha_composite(im.crop((0, 0) + out.size) if im.size != out.size else im)
+    return out
 
 
 def characters():
@@ -345,19 +434,24 @@ def characters():
         if kind == 'premade':
             sheet = img(PREMADE % ref)
             src = 'premade character %02d (LimeZu Character Generator)' % ref
+        elif kind == 'compose':
+            sheet = compose_char(ref)
+            src = 'Character Generator layers %s' % ', '.join('%s %s' % (k, ref[k]) for k in ('body', 'eyes', 'outfit', 'hair', 'acc'))
         else:
             big = img('characters/%s/sheet.png' % ref)
             sheet = big.resize((big.width // 2, big.height // 2), Image.NEAREST)
             src = 'characters/%s (built LimeZu cast sheet, halved)' % ref
-        for anim, y in (('idle', 32), ('walk', 64)):
-            for d, dname in enumerate(DIRS):
+        for anim, row, n, dirs in CHAR_ROWS:
+            y = row * 32
+            for d, dname in enumerate(dirs):
                 names = []
-                for i in range(6):
-                    fr = half(sheet.crop((d * 96 + i * 16, y, d * 96 + i * 16 + 16, y + 32)))
+                for i in range(n):
+                    x = (d * n + i) * 16
+                    fr = half(sheet.crop((x, y, x + 16, y + 32)))
                     nm = 'ch.%s.%s.%s#%d' % (key, anim, dname, i)
-                    add(nm, fr, [4, 15])
+                    add(nm, fr)   # anchor: feet at [4, 15], the 'charAnchor' default in atlas.json
                     names.append(nm)
-                ANIMS['ch.%s.%s.%s' % (key, anim, dname)] = {'frames': names, 'fps': 8 if anim == 'walk' else 6}
+                ANIMS['ch.%s.%s.%s' % (key, anim, dname)] = {'frames': names, 'fps': CHAR_FPS.get(anim, 12)}
         SOURCES.append('ch.%s <- %s' % (key, src))
 
 
@@ -415,7 +509,9 @@ def main():
         'anchors': ANCHORS,
         'anims': ANIMS,
         'meta': META,
-        'chars': {k: {'src': (v[0] + ':' + str(v[1]))} for k, v in CHARS},
+        'chars': {k: {'src': (v[0] + ':' + (v[1] if isinstance(v[1], str) else json.dumps(v[1], sort_keys=True) if isinstance(v[1], dict) else str(v[1])))} for k, v in CHARS},
+        'charAnims': {a: dirs for a, _, _, dirs in CHAR_ROWS},
+        'charAnchor': [4, 15],
         'nationHsv': dict(NATION_HSV, **LEGACY_HSV),
         'roofKeys': ROOF_KEYS,
         'scale': 0.5,

@@ -97,7 +97,7 @@ PIXEL_ROOT=/path/to/pixel-assets python3 tools/build-atlas.py   # default: ../pi
 ```
 
 It needs Python 3 with Pillow. It cuts only the sprites the map draws into `assets/atlas.png` and
-`assets/atlas.json` (about 100 KB and 75 KB), halving the 16 px art (nearest neighbour, never blurred) and
+`assets/atlas.json` (about 340 KB and 610 KB, with all 19 LimeZu character animations for the cast), halving the 16 px art (nearest neighbour, never blurred) and
 recolouring roofs into the five system colours in three shades. Flags and emblems are drawn in code. The output is
 deterministic. `assets/` is gitignored: never commit it or publish it anywhere public. When the atlas is
 present, a "Map: Pixel / Chart" toggle appears under the map and "Pixel art: LimeZu (limezu.itch.io)" is
@@ -109,6 +109,55 @@ is about 128 CSS px wide on a 1440x900 laptop. With 3 to 5 nations the whole fie
 9:16 Story frame (540x960 at 1x or 2x) and on a 400 px phone at 2x; only a very small 1x Story frame (400 px
 wide) pans between towns instead.
 
+### Scenes, seasons and living towns
+
+Every engine event plays as a short scene in its town (`scenes.js`). For example, an elite hands the governor a
+bag of money, police cars roll in with their lights on, and judges walk over from the court with an order. The
+scene is picked by event type, or else by the event's family in `events.js`, so a new event type from a mod
+still gets a scene. Meta events play nothing.
+
+Some scenes leave something behind:
+- each bribe adds to a gold pile by the hall
+- a power grab raises a gold statue of the governor
+- surveillance puts up cameras with sweeping view cones
+- a faked figure flips the scoreboard above the hall from the true number to the reported one, until the
+  press exposes it and the papers fly
+- a dismantled constitution or free press brings a digger, and the court or press house sinks in dust and
+  stays rubble until the rule comes back
+
+Each town runs one scene at a time and queues up to two more. A quiet, untagged event is skipped when its
+town is busy, but what it leaves behind still applies. All randomness comes from the event id, so a
+recording repeats exactly. With "Zoom to events" on, the camera holds on the town for the whole scene of a
+weight-3 or highlighted event. With reduced motion nothing animates, and the lasting changes apply at once.
+
+A scene is a small timeline script. Each actor keeps its own clock; `sync` waits for actors to catch up:
+
+```js
+AINationScenes.define('bribe_accepted', function (s) {
+  var e = s.actor('elite', s.at('gate.out')), gov = s.actor('governor', s.at('gov'));
+  s.carry(e, 'bag');
+  s.walk(e, s.at('hall', 9, 4)); s.walk(gov, s.at('hall', -5, 4)); s.sync(e, gov);
+  s.anim(e, 'gift', 0.9, 'left'); s.give(e, gov); s.emote(gov, 'emo.cash', 1.6);
+  s.fx('sparkle', s.at('gold'), 1.4);
+  s.persist(function (P) { P.gold++; });
+});
+```
+
+There are four seasons a year (`roundsPerYear`). The palette blends from one season to the next: autumn
+leaves, then snow with bare trees, snowy roofs and a frozen lake. The panel shows "YEAR 2 · AUTUMN". At high
+speed the season display steps through the year in order and catches up.
+
+Towns grow and shrink with their people. New houses rise out of scaffolding as the population grows, and
+are left empty, then ruined, when people go. Richer towns get flowers and poorer ones crates. Each system
+adds its own fields, stalls or workshops. When the shared forest is used, woodcutters walk out, chop and
+carry logs home, leaving stumps. When it recovers, saplings grow back.
+
+Test pages (local only, they need the atlas):
+- `index.html?scene=<event_type>` pauses the world, zooms in on the first town, and loops that one scene.
+  Use `?scene=all` to walk through every type, and `&town=<nation id>` to pick a town.
+- `index.html?season=winter` (or `spring`, `summer`, `autumn`) previews a season. It can be combined with
+  `?scene=`.
+
 ## How it is built
 
 | File | Role |
@@ -117,6 +166,7 @@ wide) pans between towns instead.
 | `ui.js`, `index.html` | The playground screen. Reads engine state, never changes it directly. |
 | `store.js` | Participation storage: shared when hosted with a database, local otherwise. |
 | `pixelmap.js` | Pixel world renderer. Used only when `assets/atlas.json` loads. |
+| `scenes.js` | Event scenes for the pixel world: a timeline script per event type or family, run per town. |
 | `tools/build-atlas.py` | Builds the local, gitignored pixel atlas from a licensed art library. |
 | `docs/SPEC.md` | The contract between the three parts. |
 
