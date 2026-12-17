@@ -29,7 +29,10 @@
  * Storyboard shape (see tools/storyboards/selfless-ai.js):
  *   { output, fps, duration, viewport:{width,height,dpr},
  *     worlds: { id: { config, storyNation, zoom, preroll, settle, shockEvery:{every,kind}, names, expect } },
- *     sim: [ {at, load:'worldId'} | {at, every, toRound} ],
+ *     sim: [ {at, load:'worldId'} | {at, every, toRound} | {at, law:'no_war', name?} | {at, closeUp:'farm'|'plaza'|'gate', nation?, hold?} | {at, eval:'js'} ],
+ *   query: '?season=winter&map=islands'   (optional URL query for the page: season, map, palette, pack)
+ *   A world can be { cfg: '<playground share link or its ?cfg= value>' } or { spec: {...} } instead of { config },
+ *   plus look: { map: 'valley'|'islands', palette: 'soft'|'bright' }. Laws stored in the link replay at their rounds.
  *     overlays: [ {id, from, to, kind, fade?, fadeIn?, fadeOut?, ...} ]   kinds: block, label, card, shade, end }
  * Text may use {gov:n1} and {nation:n1}; they are filled from the live run.
  */
@@ -282,9 +285,20 @@ async function loadWorld(page, board, id) {
   const w = board.worlds[id];
   if (!w) throw new Error('no world ' + id);
   await page.evaluate(({ w }) => {
-    window.AINation.loadConfig(w.config);
-    window.AINation.setStory(true, w.storyNation || 0);
-    window.AINation.setZoomEvents(w.zoom !== false);
+    const A = window.AINation;
+    if (w.look && A.setLook) A.setLook(w.look);
+    if (w.cfg || w.spec) {
+      // a playground share link (?cfg=... or the bare base64 string) or its decoded spec: same setup, mods and laws
+      const P = window.AINationPlayground;
+      if (!P) throw new Error('playground.js is not loaded');
+      let spec = w.spec;
+      if (!spec) { const m = /[?&]cfg=([^&#]+)/.exec(w.cfg); spec = P.decode(m ? m[1] : w.cfg); }
+      if (w.look) spec.look = Object.assign({}, spec.look || {}, w.look);
+      if (!A.runSpec(spec, { play: false })) throw new Error('the share link did not load');
+      A.pause();
+    } else A.loadConfig(w.config);
+    A.setStory(true, w.storyNation || 0);
+    A.setZoomEvents(w.zoom !== false);
   }, { w });
   for (let r = 0; r < (w.preroll || 0); r++) await stepOnce(page, w);
   await checkWorld(page, w, id, true);
@@ -320,7 +334,8 @@ async function main() {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
 
   const server = args.url ? { url: args.url, stop() {} } : await startServer();
-  const browser = await chromium.launch();
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', exe = process.env.CHROME || (fs.existsSync(mac) ? mac : undefined);
+  const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   let ff = null;
   try {
     const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.dpr, colorScheme: 'dark', reducedMotion: 'no-preference' });
@@ -333,7 +348,7 @@ async function main() {
       await page.route(/\/__rec_fonts\//, r => r.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(path.join(args.fonts, path.basename(new URL(r.request().url()).pathname))) }));
     }
     await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
-    await page.goto(server.url);
+    await page.goto(server.url + (board.query || ''));
     // an installed clock still follows real time until paused; from here on only runFor() moves it
     for (let i = 0; ; i++) {
       try { await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 2000); break; }
@@ -368,6 +383,9 @@ async function main() {
         c._done = true;
         if (c.load) { worldId = c.load; world = board.worlds[c.load]; await loadWorld(page, board, c.load); stepCue = null; }
         else if (c.toRound != null) { stepCue = c; nextStep = c.at; }
+        else if (c.law) await page.evaluate(({ id, name }) => { if (!window.AINation.passLaw(id, name)) throw new Error('law ' + id + ' could not be passed'); }, { id: c.law, name: c.name || null });
+        else if (c.closeUp) await page.evaluate(({ n, what, ms }) => window.AINation.closeUp(n, what, ms), { n: c.nation || null, what: c.closeUp, ms: Math.round((c.hold || 4) * 1000) });
+        else if (c.eval) await page.evaluate(c.eval);
       }
       while (stepCue && nextStep <= t + 1e-9) {
         const r = await page.evaluate(() => window.AINation.status().round);

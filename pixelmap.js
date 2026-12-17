@@ -1848,6 +1848,7 @@
       if (R.scenes) R.scenes.overlay(ctx, toCss, now, W, z / dpr);
       var hudBox = drawHud(ctx, s, L, tok, W, H, dpr, zoomed);
       R.lastBoxes.hud = hudBox;
+      if (R.scenes && R.scenes.drawBanner) R.scenes.drawBanner(ctx, now, W, H, !!(env.focus && env.focus()));   // LAW #n card above the HUD
       if (cfgW.escalation) {
         var D = dialSpot(L, W, H, dpr, hudBox, zoomed);
         if (D) {

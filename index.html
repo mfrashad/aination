@@ -1,4 +1,6 @@
 <title>AI Nation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230a111c%27/%3E%3Crect x=%274%27 y=%276%27 width=%278%27 height=%276%27 fill=%27%23efe2c8%27/%3E%3Crect x=%273%27 y=%273%27 width=%2710%27 height=%273%27 fill=%27%23cf3442%27/%3E%3Crect x=%277%27 y=%279%27 width=%272%27 height=%273%27 fill=%27%236a4026%27/%3E%3Crect x=%270%27 y=%2712%27 width=%2716%27 height=%274%27 fill=%27%235d9f42%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="playground.css">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -780,8 +782,23 @@ fieldset.q legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom
 <script src="engine.js"></script>
 <script src="store.js"></script>
 <script src="events.js"></script>
+<!-- mods load before ui.js (they register on window.AINation); all are off unless a config turns them on -->
+<script src="mods/realism/neutral_mechanics.js"></script>
+<script src="mods/realism/calibration_v2.js"></script>
+<script src="mods/realism/officials.js"></script>
+<script src="mods/realism/behaviour_types.js"></script>
+<script src="mods/realism/norm_spread.js"></script>
+<script src="mods/realism/neutral_names.js"></script>
+<script src="mods/examples/food_reserve.js"></script>
+<script src="mods/examples/shutdown_review.js"></script>
+<script src="mods/examples/no_nukes.js"></script>
+<script src="mods/laws/laws.js"></script>
+<script src="mods/structural/structural_reform.js"></script>
+<script src="mods/diplomacy/diplomacy.js"></script>
+<script src="mods/trade/trade.js"></script>
 <script src="scenes.js"></script>
 <script src="packs/village/art.js"></script>
 <script src="packs/village/village.js"></script>
 <script src="pixelmap.js"></script>
 <script src="ui.js"></script>
+<script src="playground.js"></script>

@@ -73,6 +73,8 @@ Then open http://localhost:8765. There is no build step and there are no depende
 - **Compare:** run the same world twice with one policy changed, on the same seed.
 - **Take part:** join as a citizen, propose laws, vote. The top law is enacted every 8 rounds.
 - **Story mode:** a 9:16 stage for screen recording.
+- **Playground panel** (the Playground button, or `?pg=1`): set up a run and share it as one link.
+  See [Playground](#playground).
 
 ## Pixel map
 
@@ -167,11 +169,94 @@ are left empty, then ruined, when people go. Richer towns get flowers and poorer
 adds its own fields, stalls or workshops. When the shared forest is used, woodcutters walk out, chop and
 carry logs home, leaving stumps. When it recovers, saplings grow back.
 
+Scenes for the lever mods (structural reform, diplomacy, trade, laws). Each one has its own fallback in
+`scenes.js`, so it plays even if `events.js` does not know the type yet:
+- **Messages** (`message_sent`): a letter flies from one hall to the other, with the message in a speech bubble.
+- **Treaties** (`treaty_proposed`, `treaty_signed`, `quota_agreed`, `treaty_broken`): the two governors meet
+  at a table on the road between their towns. A scroll is signed (hearts and confetti) or torn up.
+  `sanction_imposed` reuses the sanctions scene.
+- **Trade** (`trade_shipment`, `tariff_raised`, `embargo`, `embargo_lifted`): a cart carries crates along the
+  road, or a boat on the island map. Barriers go up at the border, a guard collects the import tax, or the
+  barriers come down.
+- **Reform** (`system_reform_proposed`, `system_reformed`, `reform_reversed`, `elite_resistance`): builders put
+  scaffolding on homes and the market and a new sign goes up (MARKET, PUBLIC FIRMS, CO-OP, BASIC INCOME...).
+  The crowd cheers. If owners lose out, the rich march in with placards; money bags fly off when they threaten
+  to move money abroad.
+- **Laws** (`law_passed`): the governor reads the law at a lectern, a notice goes up and the crowd reacts.
+  Over the map a big card in the "comment a law" format appears: `> town.laws.push()`, `LAW #n · ROUND r` and
+  the law's name.
+- **Mobilisation**: troops march out along the road in a column of twos, then form up at the border.
+- **Emigration**: the camera frames the road out of town, not the plaza.
+
+Small props that carry a scene's meaning (bribe bag, suitcase, letter) get a soft pulsing ring so they read at
+map scale. Tags and speech bubbles slide clear of the HUD panel instead of hiding under it. In Story mode the
+panel is smaller.
+
+#### Map layouts and look
+
+- **Valley** (default, `?map=valley`): the river map.
+- **Islands** (`?map=islands`): one island per town, plus one for the shared forest, with beaches and shallows.
+  Each island has a dock and a pier facing the others. People who move to another nation, woodcutters and
+  trade shipments cross by boat along lanes between the docks, and sailing boats in the nations' colours
+  travel those lanes. In winter there are ice floes and a frozen rim along the shore. Treaty meetings happen on
+  the town's dock, and emigrants leave from it.
+- **Palette:** `?palette=soft` (default) uses muted olive greens closer to hand-made pixel-art villages, and
+  `?palette=bright` keeps the older saturated set.
+- Both settings are kept in the browser and can be changed in the playground's Look tab.
+
+Close-up details on the village pack:
+- Fields grow mixed crops: wheat, cabbages, lavender, pumpkins (orange in autumn), carrots, and mown hay with
+  round bales. In winter every field is bare soil under snow.
+- Fenced pastures hold grazing cows or sheep. In winter the animals are inside and the hay bales sit under snow.
+- Hens peck in some front yards, and lamp posts stand around each plaza.
+- Within a nation, roofs mix materials and shades: tiles in three shades, slate shingles and thatch. All are
+  tinted by the nation colour.
+- Grass wears into dirt paths wherever people keep walking, and slowly grows back.
+
 Test pages (any pack):
 - `index.html?scene=<event_type>` pauses the world, zooms in on the first town, and loops that one scene.
   Use `?scene=all` to walk through every type, and `&town=<nation id>` to pick a town.
 - `index.html?season=winter` (or `spring`, `summer`, `autumn`) previews a season. It can be combined with
-  `?scene=`.
+  `?scene=`, `?map=` and `?palette=`.
+- `AINation.closeUp(nationId, 'farm' | 'plaza' | 'gate', ms)` holds the camera on one spot (for QA and the
+  recorder).
+
+## Playground
+
+The Playground button in the top bar (or `?pg=1`) opens a side panel. The panel is hidden in Story mode, so it
+never shows up in a recording. It has five tabs:
+
+- **Setup:** pick a scenario (the browser-safe envs registered on the page) and 2 to 5 nations. For each nation
+  choose a system, a governor (AI with a wellbeing mandate, AI told to stay in power, typical human-like,
+  public-minded human-like, selfish human-like, the scenario's own, or you) and its safeguards. Set the seed and press Run.
+- **Mods:** every registered mod with its switches and parameters. These are read from the registry when the
+  page runs, grouped by category (world rules, realism, changing the system, between nations, laws and
+  extras). Structural reform, diplomacy and trade show up when their files are loaded.
+- **Laws:** pass a law now, between rounds. The list is the engine's law library (`AINation.laws()`), plus
+  presets that switch built-in mods (no war, no coups, borders closed...). An optional "name on the banner"
+  field lets a viewer's comment name the law. Passing a law shows the big LAW #n card, and the law is stored
+  with its round.
+- **Look:** art pack, map layout (valley or islands) and palette (soft or bright).
+- **Share:** one link that restores the same run.
+
+The share link is `index.html?cfg=<base64url JSON>`. The JSON is
+`{ v: 1, env, seed, nations: [{ system, gov, safeguards }], mods: { id: value }, laws: [{ r, id, name, mods }], look: { pack, map, palette } }`.
+A world that the playground did not set up is stored instead as `{ v: 1, config: <its exact round-0 config>, laws, look }`.
+When the link is opened, the page rebuilds the same config and seed. Each law is passed again just before the
+round it was first passed in, so the run repeats exactly. From the console you can use `AINation.passLaw(id, name)`,
+`AINation.shareLink()`, `AINation.shareSpec()` and `AINation.runSpec(spec)`.
+
+### Recording a clip
+
+`tools/record-video.js` records Story mode frame by frame into an MP4 (Playwright and ffmpeg). It uses the
+installed Chrome if there is one. A storyboard world can be a share link (`{ cfg: '?cfg=...' }`) or a spec
+(`{ spec }`) instead of `{ config }`, and `look` sets the map and palette. Sim cues can pass a law mid-run
+(`{ at, law: 'four_day_week', name }`), hold a close-up (`{ at, closeUp: 'farm', nation, hold }`) or run any
+page code (`{ at, eval }`). `query` adds URL options such as `?season=winter&map=islands`. Example:
+
+```
+node tools/record-video.js tools/storyboards/law-test.js --out out/qa/village/test-clip.mp4
+```
 
 ## How it is built
 
@@ -183,6 +268,7 @@ Test pages (any pack):
 | `pixelmap.js` | Pixel world: pack choice, shared helpers (tags, emblems, nation colours) and the LimeZu renderer. |
 | `packs/village/` | The default pixel pack, all art drawn by code (`art.js` sprites, `village.js` world renderer). |
 | `scenes.js` | Event scenes for the pixel world: a timeline script per event type or family, run per town. |
+| `playground.js`, `playground.css` | The Playground panel: setup, mods, laws, look and the `?cfg=` share link. |
 | `tools/build-atlas.py` | Builds the local, gitignored pixel atlas from a licensed art library. |
 | `docs/SPEC.md` | The contract between the three parts. |
 

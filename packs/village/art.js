@@ -875,36 +875,72 @@
     TCACHE[key] = cv;
     return cv;
   }
-  // a field: furrow strips, crops by season and growth
+  // a field: furrow strips, crops by season and growth. v picks the crop (FIELD_KIND): wheat, cabbages, a fenced
+  // pasture (grass only: the renderer adds the fence and animals), lavender, pumpkins, hay with round bales, carrots.
+  // Winter: bare soil under snow for every crop.
+  var FIELD_KIND = ['wheat', 'cabbage', 'pasture', 'lavender', 'pumpkin', 'wheat', 'hay', 'pasture', 'carrot'];
+  function fieldKind(v) { return FIELD_KIND[((v % 9) + 9) % 9]; }
   function field(sea, grow, v, w, h) {
     w = w || 18; h = h || 12;
-    var key = 'field:' + sea + ':' + Math.round(grow * 4) + ':' + (v % 3) + ':' + w + 'x' + h;
+    var kind = fieldKind(v), key = 'field:' + sea + ':' + Math.round(grow * 4) + ':' + kind + ':' + (v % 2) + ':' + w + 'x' + h;
     if (TCACHE[key]) return TCACHE[key];
     var b = new Buf(w + 2, h + 2), soil = sea === 3 ? C('#e4eaf2') : C('#7a5638'), furrow = sea === 3 ? C('#c4d0de') : C('#5e402a'), edge = sea === 3 ? C('#d0dae6') : C('#6a4a30');
-    var crops = [[C('#8ccf5a'), C('#b6e47a')], [C('#5ea83e'), C('#e0cf5a')], [C('#e0b53a'), C('#f6d86a')], [C('#f4f7fb'), C('#ffffff')]][sea];
-    var kind = v % 3;   // 0 grain, 1 vegetables, 2 hay
+    function rnd(x, y) { return (hash(key + x + ':' + y) % 100) / 100; }
+    if (kind === 'pasture') {
+      // grass shows through; a few darker tufts and, in autumn, a trough
+      for (var py = 2; py < h; py++) for (var px = 2; px < w; px++) { var r0 = rnd(px, py); if (r0 < 0.05) b.set(px, py, sea === 3 ? C('#d4dee8') : sea === 2 ? C('#8a8040') : C('#4f7a3a')); }
+      if (sea !== 3) { b.rect(w - 5, h - 3, 4, 2, C('#6a4a30')); b.rect(w - 4, h - 3, 2, 1, C('#5a8acb')); }
+      var cvp = b.canvas(); cvp.ax = 1; cvp.ay = 1; TCACHE[key] = cvp; return cvp;
+    }
     b.rect(1, 1, w, h, edge);
     b.rect(2, 2, w - 2, h - 2, soil);
-    for (var y = 0; y < h - 2; y++) {
-      var row = 2 + y;
+    var y, x, row, g;
+    if (sea === 3) {
+      for (y = 0; y < h - 2; y++) { row = 2 + y; if (y % 2 === 1) { b.rect(2, row, w - 2, 1, furrow); continue; } for (x = 2; x < w; x++) if ((x + y) % 5 === 0) b.set(x, row, C('#b0bccb')); }
+      var cvw = b.canvas(); cvw.ax = 1; cvw.ay = 1; TCACHE[key] = cvw; return cvw;
+    }
+    var young = sea === 0;
+    for (y = 0; y < h - 2; y++) {
+      row = 2 + y;
       if (y % 2 === 1) { b.rect(2, row, w - 2, 1, furrow); continue; }
-      if (sea === 3) { for (var xs = 2; xs < w; xs++) if ((xs + y) % 5 === 0) b.set(xs, row, C('#b0bccb')); continue; }
-      for (var x = 2; x < w; x++) {
-        var g = (hash(key + x + ':' + y) % 100) / 100;
+      for (x = 2; x < w; x++) {
+        g = rnd(x, y);
         if (g > grow + 0.15) continue;
-        if (kind === 1 && x % 2) continue;
-        if (sea === 2 && kind === 2 && x % 4 === 0) { b.set(x, row, C('#f2d27a')); b.set(x, row - 1, C('#c9962b')); continue; }
-        b.set(x, row, g < 0.4 ? crops[0] : crops[1]);
-        if (grow > 0.6 && sea === 1 && kind === 0) b.set(x, row - 1, crops[1]);
+        if (kind === 'wheat' || kind === 'hay') {
+          var wc = young ? [C('#8cc85a'), C('#a8d878')] : sea === 1 ? (v % 2 ? [C('#c9b85a'), C('#e2d278')] : [C('#9ab84e'), C('#c8c86a')]) : [C('#d8b050'), C('#ecd080')];
+          if (kind === 'hay' && sea >= 1) wc = [C('#c8ac5a'), C('#d8c078')];
+          b.set(x, row, g < 0.45 ? wc[0] : wc[1]);
+          if (!young && kind === 'wheat' && grow > 0.6) b.set(x, row - 1, wc[1]);
+        } else if (kind === 'lavender') {
+          if (x % 2) continue;
+          var lc = young ? [C('#7e9a70'), C('#90aa80')] : sea === 1 ? [C('#8a6ab8'), C('#b096d8')] : [C('#7a6a8a'), C('#948aa0')];
+          b.set(x, row, lc[0]); if (grow > 0.6) b.set(x, row - 1, lc[1]);
+        } else if (kind === 'cabbage') {
+          if (x % 3 !== 0) continue;
+          var cc = young ? [C('#86b860'), C('#a8d07a')] : [C('#6e9e50'), C('#a6cc80')];
+          b.set(x, row, cc[0]); if (grow > 0.5 && !young) { b.set(x + 1, row, cc[0]); b.set(x, row - 1, cc[1]); b.set(x + 1, row - 1, cc[0]); }
+        } else if (kind === 'pumpkin') {
+          b.set(x, row, (x + y) % 3 ? C('#5e8a3e') : C('#7aa84e'));
+          if (!young && (hash(key + 'p' + x + y) % 7 === 0) && x < w - 1) { var pc = sea === 2 ? C('#e08a2a') : C('#e6c84a'); var pd = sea === 2 ? C('#b8641c') : C('#c8a83a'); b.set(x, row, pc); b.set(x + 1, row, pd); if (sea === 2) { b.set(x, row - 1, pc); b.set(x + 1, row - 1, pc); } }
+        } else {   // carrots: feathery tops in rows
+          if (x % 2) continue;
+          b.set(x, row, young ? C('#8cc85a') : C('#6aa848')); if (grow > 0.6 && !young) b.set(x, row - 1, C('#94cc6a'));
+          if (sea === 2 && x % 4 === 0) b.set(x, row, C('#e8823a'));
+        }
       }
     }
+    // round hay bales on a mown field in summer and autumn
+    if (kind === 'hay' && sea >= 1) [[4, 4], [11, 7], [w - 5, 3]].forEach(function (q) {
+      var bx = q[0], by = q[1], hb = C('#d8b860'), hd = C('#a88a40'), hl = C('#ecd48a');
+      b.rect(bx, by, 4, 3, hb); b.rect(bx, by + 3, 4, 1, hd); b.set(bx + 1, by, hl); b.set(bx + 2, by, hl); b.set(bx + 3, by + 1, hd); b.set(bx, by + 1, hl);
+    });
     var cv = b.canvas(); cv.ax = 1; cv.ay = 1;
     TCACHE[key] = cv;
     return cv;
   }
 
   window.VillageArt = {
-    build: build, building: building, tree: tree, field: field, hash: hash, mulberry: mulberry,
+    build: build, building: building, tree: tree, field: field, fieldKind: fieldKind, hash: hash, mulberry: mulberry,
     C: C, mix: mix, mul: mul, hex: hex, PAL: PAL, CAST: CAST, CHAR: { w: CW, h: CH, ax: CX, ay: CY }
   };
 })();

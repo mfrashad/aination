@@ -213,7 +213,33 @@
 
     // river, roads, lots, forests: everything fixed for a layout
     function buildWorld(L, ns) {
-      var FW = L.w, FH = L.h, rnd = mulberry(L.seed), port = L.orient === 'port';
+      var FW = L.w, FH = L.h, rnd = mulberry(L.seed), port = L.orient === 'port', islands = look().map === 'islands';
+      L.sea = islands;
+      // ---- islands (?map=islands): one island per town and one for the shared forest, sea between; riverD below
+      // becomes the signed distance to the coast (negative at sea) so every "keep off the water" check still holds
+      if (islands) {
+        var isl = L.order.map(function (id) { var T = L.towns[id]; return { x: T.cx, y: T.cy + 10 }; });
+        isl.push({ x: L.commons.x, y: L.commons.y, r: L.commons.r + 16 });
+        isl.forEach(function (I, i) {
+          var dn = 1e9; isl.forEach(function (J, j) { if (i !== j) dn = Math.min(dn, Math.hypot(I.x - J.x, I.y - J.y)); });
+          var r = I.r || clamp(dn * 0.5, 64, 124);
+          I.rx = r * 1.12; I.ry = r * 0.95; I.ph = rnd() * 6.283; I.ph2 = rnd() * 6.283;
+        });
+        L.isles = isl;
+        var nzc = noise2((L.seed >> 2) % 5003), coast = new Float32Array(FW * FH);
+        for (var cy0 = 0; cy0 < FH; cy0++) for (var cx0 = 0; cx0 < FW; cx0++) {
+          var bestC = -1e9, nn = (nzc(cx0 / 22, cy0 / 22, 2) - 0.5) * 0.26;
+          for (var ii = 0; ii < isl.length; ii++) {
+            var I2 = isl[ii], ddx = (cx0 - I2.x) / I2.rx, ddy = (cy0 - I2.y) / I2.ry, e2 = Math.hypot(ddx, ddy);
+            if (e2 > 1.6) continue;
+            var aa = Math.atan2(ddy, ddx), wob = 1 + 0.07 * Math.sin(3 * aa + I2.ph) + 0.05 * Math.sin(5 * aa + I2.ph2) + nn;
+            var sd = (wob - e2) * Math.min(I2.rx, I2.ry);
+            if (sd > bestC) bestC = sd;
+          }
+          coast[cy0 * FW + cx0] = bestC < -60 ? -60 : bestC;
+        }
+        L.coast = coast;
+      }
       // ---- river: a meander along the long axis, placed where it clears the towns and the commons best
       var along = port ? FH : FW, across = port ? FW : FH, best = null;
       var obs = L.order.map(function (id) { var t = L.towns[id]; return { a: port ? t.cx : t.cy, b: port ? t.cy : t.cx, r: port ? 64 : 54 }; });
@@ -227,10 +253,11 @@
         var sc = Math.min(score, 30) + Math.min(fn(0), across - fn(0), 60) * 0.15 + amp * 0.05;
         if (!best || sc > best.sc) best = { sc: sc, fn: fn, ok: score > 0 };
       }
-      L.river = best && best.ok ? { port: port, c: [], hw: [] } : null;
+      L.river = best && best.ok && !islands ? { port: port, c: [], hw: [] } : null;
       if (L.river) for (var t = 0; t < along; t++) { L.river.c.push(best.fn(t)); L.river.hw.push(6.5 + 1.6 * Math.sin(t / 37 + 1.3) + 0.8 * Math.sin(t / 11)); }
       function riverD(x, y) {
         // signed distance (px, across the axis) from the river bank; negative inside the water
+        if (L.coast) { var X = Math.round(x), Y = Math.round(y); if (X < 0 || Y < 0 || X >= FW || Y >= FH) return -60; return L.coast[Y * FW + X]; }
         if (!L.river) return 999;
         var t = Math.round(port ? y : x), q = clamp(t, 0, L.river.c.length - 1);
         return Math.abs((port ? x : y) - L.river.c[q]) - L.river.hw[q];
@@ -238,10 +265,10 @@
       L.riverD = riverD;
 
       // ---- roads: A* over a coarse grid around towns, the lake and (expensively) across the river
-      var G = 3, GW = Math.ceil(FW / G), GH = Math.ceil(FH / G), cost = new Float32Array(GW * GH);
+      var G = 3, GW = Math.ceil(FW / G), GH = Math.ceil(FH / G), cost = new Float32Array(GW * GH), landCost = cost;
       for (var gy = 0; gy < GH; gy++) for (var gx = 0; gx < GW; gx++) {
         var x = gx * G + 1, y = gy * G + 1, c = 1, rd = riverD(x, y);
-        if (rd < 3) c += 7;
+        if (rd < 3) c += islands ? 900 : 7;
         var dc = Math.hypot(x - L.commons.x, y - L.commons.y);
         if (dc < L.commons.r - 4) c += 40; else if (dc < L.commons.r + 4) c += 3;
         if (x < 6 || y < 6 || x > FW - 6 || y > FH - 6) c += 4;
@@ -251,7 +278,8 @@
         });
         cost[gy * GW + gx] = c;
       }
-      function astar(a, b) {
+      function astar(a, b, cost) {
+        cost = cost || landCost;
         var sx = clamp(Math.round(a.x / G), 0, GW - 1), sy = clamp(Math.round(a.y / G), 0, GH - 1), tx = clamp(Math.round(b.x / G), 0, GW - 1), ty = clamp(Math.round(b.y / G), 0, GH - 1);
         var dist = new Float32Array(GW * GH).fill(1e9), prev = new Int32Array(GW * GH).fill(-1), h = new Heap(), s0 = sy * GW + sx, goal = ty * GW + tx;
         dist[s0] = 0; h.push([0, s0]);
@@ -295,9 +323,60 @@
       // the road graph: each town to the commons, a tree of town-to-town roads, and one road off the map
       L.roads = []; L.edges = {};
       function addEdge(a, b, pa, pb) { var pts = astar(pa, pb); var e = { a: a, b: b, pts: pts }; L.roads.push(e); (L.edges[a] = L.edges[a] || []).push(e); (L.edges[b] = L.edges[b] || []).push(e); return e; }
-      L.order.forEach(function (id) { addEdge(id, '__commons', gateOut(id), L.commons.door); });
+      if (islands) buildSea();
+      else L.order.forEach(function (id) { addEdge(id, '__commons', gateOut(id), L.commons.door); });
+      // islands: a dock on each island's shore facing the others, a road from the gate to it, boat lanes between docks
+      function buildSea() {
+        var seaCost = new Float32Array(GW * GH);
+        for (var sy = 0; sy < GH; sy++) for (var sx = 0; sx < GW; sx++) { var rdq = riverD(sx * G + 1, sy * G + 1); seaCost[sy * GW + sx] = rdq > -2 ? 4000 : rdq > -6 ? 4 : 1; }
+        var mx0 = 0, my0 = 0; L.isles.forEach(function (I) { mx0 += I.x; my0 += I.y; }); mx0 /= L.isles.length; my0 /= L.isles.length;
+        function dockFrom(x0, y0) {
+          var a0 = Math.atan2(my0 - y0, mx0 - x0);
+          for (var tries = 0; tries < 9; tries++) {
+            var a = a0 + (tries % 2 ? 1 : -1) * Math.ceil(tries / 2) * 0.35, dx = Math.cos(a), dy = Math.sin(a);
+            for (var t2 = 0; t2 < 320; t2++) {
+              var x = x0 + dx * t2, y = y0 + dy * t2;
+              if (riverD(x, y) < 3) {
+                var land = { x: Math.round(x - dx * 3), y: Math.round(y - dy * 3) }, k2 = 9;
+                while (k2 < 30 && riverD(x + dx * k2, y + dy * k2) > -4) k2++;
+                var pier = { x: Math.round(x + dx * k2), y: Math.round(y + dy * k2) };
+                if (riverD(pier.x, pier.y) < -3) return { land: land, pier: pier, ang: a };
+                break;
+              }
+            }
+          }
+          return null;
+        }
+        L.docks = {}; L.seaEdges = [];
+        function addSea(a, b, A0, B0) {
+          var mid = astar(A0.pier, B0.pier, seaCost), pts = [A0.land, A0.pier].concat(mid.slice(1, -1)).concat([B0.pier, B0.land]);
+          var e = { a: a, b: b, pts: pts, sea: true }; L.seaEdges.push(e); (L.edges[a] = L.edges[a] || []).push(e); (L.edges[b] = L.edges[b] || []).push(e); return e;
+        }
+        L.order.forEach(function (id) { var g0 = gateOut(id), d = dockFrom(g0.x, g0.y); if (!d) return; L.docks[id] = d; addEdge(id, '__dock:' + id, g0, d.land); });
+        var dc = dockFrom(L.commons.door.x, L.commons.door.y);
+        if (dc) { L.docks.__commons = dc; addEdge('__commons', '__dock:__commons', L.commons.door, dc.land); }
+        // piers: plank decks from the shore out to deep water
+        L.piers = Object.keys(L.docks).map(function (k) { var d = L.docks[k], mx1 = (d.land.x + d.pier.x) / 2, my1 = (d.land.y + d.pier.y) / 2; return { x: mx1, y: my1, ang: d.ang, len: Math.hypot(d.pier.x - d.land.x, d.pier.y - d.land.y) + 2 }; });
+        // lanes: every town to the forest island, and a tree of town-to-town lanes
+        L.order.forEach(function (id) { if (L.docks[id] && dc) addSea('__dock:' + id, '__dock:__commons', L.docks[id], dc); });
+        var tree = [L.order[0]];
+        while (tree.length < L.order.length) {
+          var bb = null;
+          tree.forEach(function (a) { L.order.forEach(function (b2) { if (tree.indexOf(b2) >= 0) return; var d2 = Math.hypot(L.towns[a].cx - L.towns[b2].cx, L.towns[a].cy - L.towns[b2].cy); if (!bb || d2 < bb.d) bb = { a: a, b: b2, d: d2 }; }); });
+          if (L.docks[bb.a] && L.docks[bb.b]) addSea('__dock:' + bb.a, '__dock:' + bb.b, L.docks[bb.a], L.docks[bb.b]);
+          tree.push(bb.b);
+        }
+        // the way off the map: a lane from the dock nearest an edge out to sea
+        var exI = L.order.filter(function (id) { return L.docks[id]; }).sort(function (a, b) { var A1 = L.docks[a].pier, B1 = L.docks[b].pier; return Math.min(A1.x, FW - A1.x, A1.y, FH - A1.y) - Math.min(B1.x, FW - B1.x, B1.y, FH - B1.y); })[0];
+        if (exI) {
+          var P1 = L.docks[exI].pier, edges = [{ x: 2, y: P1.y, d: P1.x }, { x: FW - 3, y: P1.y, d: FW - P1.x }, { x: P1.x, y: 2, d: P1.y }, { x: P1.x, y: FH - 3, d: FH - P1.y }].sort(function (a, b) { return a.d - b.d; })[0];
+          var off = { x: edges.x < 3 ? -8 : edges.x > FW - 4 ? FW + 8 : edges.x, y: edges.y < 3 ? -8 : edges.y > FH - 4 ? FH + 8 : edges.y };
+          var lane = astar(P1, { x: edges.x, y: edges.y }, seaCost), pts2 = [L.docks[exI].land, P1].concat(lane.slice(1)).concat([off]);
+          var e2 = { a: '__dock:' + exI, b: '__exit', pts: pts2, sea: true }; L.seaEdges.push(e2); (L.edges[e2.a] = L.edges[e2.a] || []).push(e2); (L.edges.__exit = L.edges.__exit || []).push(e2);
+        }
+      }
       var inTree = [L.order[0]];
-      while (inTree.length < L.order.length) {
+      while (!islands && inTree.length < L.order.length) {
         var bb = null;
         inTree.forEach(function (a) { L.order.forEach(function (b2) { if (inTree.indexOf(b2) >= 0) return; var d = Math.hypot(L.towns[a].cx - L.towns[b2].cx, L.towns[a].cy - L.towns[b2].cy); if (!bb || d < bb.d) bb = { a: a, b: b2, d: d }; }); });
         addEdge(bb.a, bb.b, gateOut(bb.a), gateOut(bb.b)); inTree.push(bb.b);
@@ -305,12 +384,13 @@
       // exit road: from the town nearest the bottom (portrait) or right edge (landscape) off the field
       // with a river, the road out of the map crosses it on a bridge from the town nearest the water
       var ex;
-      if (L.river) {
+      if (islands) { /* the exit is a sea lane (buildSea) */ }
+      else if (L.river) {
         ex = L.order.slice().sort(function (a, b) { return Math.abs(riverD(L.towns[a].cx, L.towns[a].cy)) - Math.abs(riverD(L.towns[b].cx, L.towns[b].cy)); })[0];
         var Te = L.towns[ex], go0 = gateOut(ex), al = port ? Te.cy : Te.cx, rc = L.river.c[clamp(Math.round(al), 0, L.river.c.length - 1)], ac = port ? Te.cx : Te.cy;
         var far = ac < rc ? (port ? FW + 6 : FH + 6) : -6, along2 = clamp(al + 30, 12, (port ? FH : FW) - 12);
         addEdge(ex, '__exit', go0, port ? { x: far, y: along2 } : { x: along2, y: far });
-      } else {
+      } else if (!islands) {
         ex = L.order.slice().sort(function (a, b) { return port ? L.towns[b].cy - L.towns[a].cy : L.towns[b].cx - L.towns[a].cx; })[0];
         if (ex) { var go = gateOut(ex); addEdge(ex, '__exit', go, port ? { x: clamp(go.x + 30, 8, FW - 8), y: FH + 6 } : { x: FW + 6, y: clamp(go.y + 20, 8, FH - 8) }); }
       }
@@ -327,6 +407,7 @@
           inW = w;
         }
       });
+      if (islands && L.piers) L.piers.forEach(function (p) { L.bridges.push(p); });
       // a road distance field for lots and decor
       var roadMask = new Uint8Array(FW * FH);
       L.roads.forEach(function (e) { var len = polyLen(e.pts); for (var d1 = 0; d1 <= len; d1 += 1) { var p1 = polyPt(e.pts, d1); for (var yy = -5; yy <= 5; yy++) for (var xx = -5; xx <= 5; xx++) { var X = Math.round(p1.x + xx), Y = Math.round(p1.y + yy); if (X < 0 || Y < 0 || X >= FW || Y >= FH) continue; var dd = Math.hypot(xx, yy); var v = dd < 2.2 ? 3 : dd < 4 ? 2 : 1; if (v > roadMask[Y * FW + X]) roadMask[Y * FW + X] = v; } } });
@@ -411,7 +492,8 @@
       // ---- static forests and decor: noise clusters away from towns, roads, the river and fields
       var nz = noise2(L.seed % 100000), decor = [], rd2 = mulberry(hash('decor:' + L.seed));
       function nearTown(x, y, pad) { for (var i = 0; i < L.order.length; i++) { var T = L.towns[L.order[i]]; if (Math.hypot((x - T.cx) * 0.85, (y - T.cy - 8) * 1.05) < pad) return true; } return false; }
-      function nearTaken(x, y, pad) { for (var i = 0; i < taken.length; i++) { var q = taken[i]; if (Math.abs(q.x - x) < q.w / 2 + pad && Math.abs(q.y - y) < q.h / 2 + pad + 4) return true; } return false; }
+      // a tree stands at its base and its crown rises ~16 px: keep bases out of the band just below a lot or field too
+      function nearTaken(x, y, pad) { for (var i = 0; i < taken.length; i++) { var q = taken[i]; if (Math.abs(q.x - x) < q.w / 2 + pad && y > q.y - q.h / 2 - pad - 4 && y < q.y + q.h / 2 + pad + 16) return true; } return false; }
       for (var y3 = 6; y3 < FH + 6; y3 += 4) for (var x3 = 2; x3 < FW + 2; x3 += 4) {
         var X3 = x3 + Math.round((rd2() - 0.5) * 3), Y3 = y3 + Math.round((rd2() - 0.5) * 3);
         var dens = nz(X3 / 70, Y3 / 70, 3), edgeBoost = Math.max(0, 1 - Math.min(X3, FW - X3, Y3, FH - Y3) / 60) * 0.18;
@@ -452,12 +534,21 @@
       { base: C('#a39a4e'), light: C('#b4aa5a'), dark: C('#8e8642'), deep: C('#7c7638'), flowers: [C('#e0862a'), C('#c8452c'), C('#e8c040')] },
       { base: C('#eaf0f6'), light: C('#f8fbfd'), dark: C('#d4e0ec'), deep: C('#c2d2e4'), flowers: [] }
     ];
+    // soft palette (default): muted olive greens closer to Ori / Banners & Thrones; ?palette=bright keeps the old set
+    var GRASS_SOFT = [
+      { base: C('#86a660'), light: C('#93b16b'), dark: C('#789856'), deep: C('#6b8a4c'), flowers: [C('#f4f0e4'), C('#e8cf62'), C('#e2a8bc'), C('#b8a2d8'), C('#f4f0e4')] },
+      { base: C('#6f9150'), light: C('#7c9d5a'), dark: C('#638547'), deep: C('#57773e'), flowers: [C('#e8cf62'), C('#f4f0e4'), C('#b8a2d8')] },
+      { base: C('#a0975c'), light: C('#ada466'), dark: C('#8d8550'), deep: C('#7b7446'), flowers: [C('#d0843a'), C('#b8543a'), C('#d8b850')] },
+      { base: C('#e6ecf2'), light: C('#f4f7fa'), dark: C('#d2dce6'), deep: C('#c0cddc'), flowers: [] }
+    ];
+    function look() { try { return (env.look && env.look()) || {}; } catch (e) { return {}; } }
+    function softPal() { return look().palette !== 'bright'; }
     var DIRT = [C('#b88e5e'), C('#c9a070'), C('#9a7448')], DIRT_W = [C('#c4ccd8'), C('#d6dde6'), C('#a8b4c4')];
     var WATER = [C('#3f7fc6'), C('#5a9ad8'), C('#2f68a8'), C('#9ccaf0')], ICE = [C('#8db6de'), C('#a9c9e8'), C('#7aa4d0'), C('#e8f2fc')];
     var SAND = C('#d8c48e'), SAND_W = C('#e4ecf4');
     function renderGround(L, sea) {
       var FW = L.w, FH = L.h, cv = canvas(FW, FH), g = cv.getContext('2d'), img = g.createImageData(FW, FH), d = img.data;
-      var P = GRASS[sea], nz = noise2(L.seed % 9973), nz2 = noise2((L.seed >> 3) % 7919), rnd = mulberry(hash('ground:' + L.seed));
+      var P = (softPal() ? GRASS_SOFT : GRASS)[sea], nz = noise2(L.seed % 9973), nz2 = noise2((L.seed >> 3) % 7919), rnd = mulberry(hash('ground:' + L.seed));
       var dirt = sea === 3 ? DIRT_W : DIRT, water = sea === 3 ? ICE : WATER, sand = sea === 3 ? SAND_W : SAND;
       // town ground: worn earth around the core
       var townD = L.order.map(function (id) { return L.towns[id]; });
@@ -482,6 +573,29 @@
       // grass tufts
       if (sea !== 3) for (var t = 0; t < FW * FH / 90; t++) { var tx = rnd() * FW, ty = rnd() * FH; put(tx, ty, P.deep, 0.5); put(tx, ty - 1, P.dark, 0.4); }
       // river: water with ripples, sandy banks; ice in winter
+      if (L.coast) {
+        // the sea: beaches, shallows over sand, deep water; in winter, ice floes and a frozen rim
+        var nzi = noise2((L.seed >> 4) % 6007), seaW = sea === 3 ? [C('#3a6e9e'), C('#4a80b0'), C('#2e5e8c'), C('#8fb2d0')] : WATER;
+        for (var yy3 = 0; yy3 < FH; yy3++) for (var xx3 = 0; xx3 < FW; xx3++) {
+          var rd3 = L.coast[yy3 * FW + xx3];
+          if (rd3 > 5) continue;
+          var h3 = hash(xx3 * 31 + yy3 * 17) % 100;
+          if (rd3 > 0.5) { put(xx3, yy3, h3 < 12 ? mix(sand, C('#ffffff'), 0.25) : sand, rd3 > 3.5 ? 0.5 : 1); continue; }
+          var dep = -rd3, wc3;
+          if (dep < 1.5) wc3 = sea === 3 ? ICE[3] : C('#f2f4ee');   // surf line / shore ice
+          else if (dep < 7) wc3 = mix(seaW[1], sand, dep < 4 ? 0.42 : 0.22);
+          else if (dep < 18) wc3 = seaW[1];
+          else wc3 = seaW[0];
+          if (sea !== 3 && dep >= 3 && (xx3 * 3 + yy3 * 7) % 23 === 0 && h3 < 40) wc3 = seaW[3];
+          else if (h3 < 5 && dep >= 7) wc3 = seaW[2];
+          if (sea === 3 && dep > 3) {
+            // ice floes: sparse, small plates with a darker rim; a frozen fringe near the shore
+            var fl = nzi(xx3 / 7, yy3 / 7, 1), rim = dep < 6 ? 0.08 : 0;
+            if (fl > 0.8 - rim) wc3 = fl > 0.83 - rim ? (h3 < 25 ? ICE[1] : ICE[3]) : ICE[2];
+          }
+          put(xx3, yy3, wc3);
+        }
+      }
       if (L.river) {
         for (var yy = 0; yy < FH; yy++) for (var xx = 0; xx < FW; xx++) {
           var rd = L.riverD(xx, yy);
@@ -626,9 +740,21 @@
       T.built = 0; for (var k2 in T.lot) if (T.lot[k2].s === 'built' || T.lot[k2].s === 'up') T.built++;
       T.fieldsOn = 0; for (var k3 in T.field) if (T.field[k3].s === 'built' || T.field[k3].s === 'build') T.fieldsOn++;
     }
-    function roofOf(n, i, dead) { return dead ? C('#7a7c84') : C(natColor(n, i)); }
+    function roofOf(n, i, dead) { if (dead) return C('#7a7c84'); var c = C(natColor(n, i)); return softPal() ? mix(c, C('#8c7c68'), 0.2) : c; }
+    // homes mix roof materials and shades, all tinted by the nation colour so a town still reads as one nation:
+    // tiles in three shades, slate shingles, thatch
+    var SLATE = C('#6a6466'), THATCH = C('#c9a25a');
+    function homeRoof(roof, nid, k, kind) {
+      if (kind === 'block' || kind === 'mansion' || kind === 'hut') return roof;
+      var h = hash(nid + ':roof:' + k) % 10;
+      if (h < 3) return roof;
+      if (h < 5) return mul(roof, 0.86);
+      if (h < 6) return mix(roof, C('#ffffff'), 0.16);
+      if (h < 8) return mix(roof, SLATE, 0.5);
+      return mix(THATCH, roof, 0.3);
+    }
     function drawTown(push, g, n, i, now, still) {
-      var L = R.L, P = L.towns[n.id], T = townState(n.id), dead = n.alive === false, roof = roofOf(n, i, dead), snow = seaNow() === 3, sf = n.safeguards || {};
+      var L = R.L, P = L.towns[n.id], T = townState(n.id), dead = n.alive === false, roof = roofOf(n, i, dead), roof0 = roof, snow = seaNow() === 3, sf = n.safeguards || {};
       var sea = seaNow();
       // fields (flat: drawn under everything near them)
       (L.fields[n.id] || []).forEach(function (q, k) {
@@ -639,13 +765,17 @@
           var f = VA.field(sea, st.s === 'build' ? fr * grow : grow, q.v, 18, 12), a = st.s === 'left' || st.s === 'ruin' || dead ? 0.45 : 1;
           if (st.s === 'build') { g.save(); g.beginPath(); g.rect(q.x - 2, q.y - 2, 24 * fr, 18); g.clip(); cvs(g, f, q.x, q.y, a); g.restore(); }
           else cvs(g, f, q.x, q.y, a);
+          if (st.s === 'built' && fenced(q)) fence(g, q.x - 2, q.y - 2, q.x + 19, q.y + 13, snow, 'top');
         });
+        if (st.s !== 'built') return;
+        if (fenced(q)) push(q.y + 13, function () { fence(g, q.x - 2, q.y - 2, q.x + 19, q.y + 13, snow, 'bottom', VA.fieldKind(q.v) === 'pasture'); });
+        if (VA.fieldKind(q.v) === 'pasture' && !dead) herd(push, g, n.id, q, k, sea, now, still);
       });
       // houses
       (L.lots[n.id] || []).forEach(function (q, k) {
         var st = T.lot[k];
         if (!st || st.s === 'empty' || (st.s === 'build' && now < st.t0)) return;
-        var kind = st.kind || 'cottage', x = q.x, y = q.y;
+        var kind = st.kind || 'cottage', x = q.x, y = q.y, roof = homeRoof(roof0, n.id, k, kind);
         if (dead && st.s !== 'empty') { push(y, function () { cvs(g, VA.building('ruin', { v: k, snow: snow }), x, y); }); return; }
         if (st.s === 'ruin') { push(y, function () { cvs(g, VA.building('ruin', { v: k, snow: snow }), x, y); }); return; }
         if (st.s === 'left') { push(y, function () { cvs(g, VA.building(kind, { roof: roof, snow: snow, grey: true, v: k }), x, y); }); return; }
@@ -672,6 +802,16 @@
           g.globalAlpha = 1;
         } : null);
       });
+      // hens scratching in some front yards
+      if (sea !== 3 && !dead) (L.lots[n.id] || []).forEach(function (q, k) {
+        var st = T.lot[k]; if (!st || st.s !== 'built' || hash(n.id + ':hen:' + k) % 4) return;
+        for (var j = 0; j < 2; j++) (function (j) {
+          var ph = (hash(n.id + k + 'h' + j) % 628) / 100, t = still ? 0 : now / 1000, hx = q.x - 9 + j * 5 + Math.round(Math.sin(t * 0.5 + ph) * 3), hy = q.y + 4 + j;
+          push(hy, function () { animal(g, 'hen', hx, hy, Math.cos(t * 0.5 + ph) >= 0 ? 1 : -1, Math.sin(t * 2.2 + ph) > 0.3, j === 1 && hash(n.id + k) % 2); });
+        })(j);
+      });
+      // lamp posts at the plaza edges
+      [[-37, -2], [37, -2], [-24, 16], [24, 16]].forEach(function (o) { var lx = P.x + PLACES.plaza[0] + o[0], ly = P.y + PLACES.plaza[1] + o[1]; push(ly, function () { lamp(g, lx, ly, snow); }); });
       // the core: hall, court, press, extras, stalls
       var core = [['hall', PLACES.hall]];
       var courtOn = (R.scenes && R.scenes.keep(n.id, 'court')) || (sf.constitution && !(R.scenes && R.scenes.razed(n.id, 'court')));
@@ -714,6 +854,90 @@
       }
     }
     function c0chimney(kind) { return kind === 'cottage' || kind === 'house2' || kind === 'mansion'; }
+    // a small boat: wooden hull, a sail in the owner's colour, a wake; passengers or crates aboard
+    function boatAt(g, x, y, dir, sail, now, people, crates) {
+      x = Math.round(x); y = Math.round(y);
+      var bob = Math.floor(now / 300) % 2, w = sea0() === 3;
+      function P(dx, dy, ww, hh, c) { g.fillStyle = c; g.fillRect(dir > 0 ? x + dx : x - dx - ww + 1, y + dy, ww, hh); }
+      g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(dir > 0 ? x - 12 : x + 8, y, 5, 1); g.fillRect(dir > 0 ? x - 9 : x + 6, y + 1, 3, 1);
+      P(-7, -3 + bob, 15, 1, '#3a2614'); P(-6, -2 + bob, 13, 2, '#8a5a34'); P(-5, 0 + bob, 11, 1, '#5e3c24'); P(7, -4 + bob, 2, 2, '#8a5a34');
+      if (crates) { P(-4, -5 + bob, 3, 2, '#c99a5a'); P(-1, -5 + bob, 3, 2, '#a8783e'); }
+      if (people) { P(-3, -6 + bob, 2, 3, '#4f7fbf'); P(-3, -7 + bob, 2, 1, '#f2c9a0'); P(2, -6 + bob, 2, 3, '#b0583e'); P(2, -7 + bob, 2, 1, '#e0aa7c'); }
+      P(0, -14 + bob, 1, 11, '#4a3220');
+      g.fillStyle = sail; g.fillRect(dir > 0 ? x + 1 : x - 6, y - 13 + bob, 6, 7); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(dir > 0 ? x + 1 : x - 6, y - 7 + bob, 6, 1);
+      if (w) { g.fillStyle = '#f4f7fb'; g.fillRect(dir > 0 ? x + 1 : x - 6, y - 14 + bob, 6, 1); }
+    }
+    function sea0() { return seaNow(); }
+    // ---- farm charm: fences, animals, hay, lamps (art px, drawn straight into the frame)
+    function fenced(q) { return VA.fieldKind(q.v) === 'pasture' || q.v % 2 === 0; }
+    function fence(g, x0, y0, x1, y1, snow, part, gate) {
+      var post = '#5a4230', rail = snow ? '#8a6a48' : '#a47c4c', cap = snow ? '#f4f7fb' : '#c8a070';
+      g.fillStyle = rail;
+      if (part === 'top') {
+        g.fillRect(x0, y0, x1 - x0 + 1, 1); g.fillRect(x0, y0, 1, y1 - y0); g.fillRect(x1, y0, 1, y1 - y0);
+        g.fillStyle = post;
+        for (var x = x0; x <= x1; x += 4) g.fillRect(x, y0 - 1, 1, 3);
+        for (var y = y0 + 3; y < y1; y += 3) { g.fillRect(x0, y - 1, 1, 2); g.fillRect(x1, y - 1, 1, 2); }
+        g.fillStyle = cap; for (var x2 = x0; x2 <= x1; x2 += 4) g.fillRect(x2, y0 - 2, 1, 1);
+        return;
+      }
+      var gx0 = gate ? x0 + 8 : 1e9, gx1 = gate ? x0 + 12 : -1e9;
+      for (var xb = x0; xb <= x1; xb++) if (xb < gx0 || xb > gx1) g.fillRect(xb, y1 - 1, 1, 1);
+      g.fillStyle = post;
+      for (var xp = x0; xp <= x1; xp += 4) if (xp < gx0 || xp > gx1) g.fillRect(xp, y1 - 2, 1, 3);
+      if (gate) { g.fillRect(gx0 - 1, y1 - 3, 1, 4); g.fillRect(gx1 + 1, y1 - 3, 1, 4); }
+      g.fillStyle = cap; for (var xc = x0; xc <= x1; xc += 4) if (xc < gx0 || xc > gx1) g.fillRect(xc, y1 - 3, 1, 1);
+    }
+    // two or three cows or sheep wander a pasture and graze; in winter they are in the barn and hay bales sit under snow
+    function herd(push, g, nid, q, k, sea, now, still) {
+      if (sea === 3) { [[5, 6], [12, 4]].forEach(function (o) { push(q.y + o[1], function () { bale(g, q.x + o[0], q.y + o[1], true); }); }); return; }
+      if (sea === 2) push(q.y + 9, function () { bale(g, q.x + 14, q.y + 9, false); });
+      var kind = hash(nid + ':herd:' + k) % 3 === 0 ? 'sheep' : 'cow', N = kind === 'sheep' ? 3 : 2;
+      for (var j = 0; j < N; j++) (function (j) {
+        var h = hash(nid + ':a:' + k + ':' + j), ph = (h % 628) / 100, t = still ? 0 : now / 1000;
+        var hx = q.x + 4 + (h % 9) + j * 3, hy = q.y + 4 + ((h >> 4) % 6);
+        var ax = clamp(Math.round(hx + Math.sin(t * 0.22 + ph) * 3), q.x + 5, q.x + 13), ay = clamp(Math.round(hy + Math.sin(t * 0.15 + ph * 1.3) * 2), q.y + 4, q.y + 10);
+        var dir = Math.cos(t * 0.22 + ph) >= 0 ? 1 : -1, graze = Math.sin(t * 0.5 + ph) > -0.2;
+        push(ay, function () { animal(g, kind, ax, ay, dir, graze, (h >> 8) % 3 === 0); });
+      })(j);
+    }
+    function animal(g, kind, x, y, dir, down, alt) {
+      function P(dx, dy, w, h, c) { g.fillStyle = c; g.fillRect(dir > 0 ? x + dx : x - dx - w + 1, y + dy, w, h); }
+      if (kind === 'cow') {
+        var o = '#3a2e2a', body = alt ? '#a8703e' : '#f2ece0', spot = alt ? '#f2ece0' : '#3e322e';
+        g.fillStyle = 'rgba(30,34,20,0.22)'; g.fillRect(x - 5, y - 1, 11, 2);
+        P(-4, -2, 1, 2, o); P(-2, -2, 1, 2, o); P(2, -2, 1, 2, o); P(4, -2, 1, 2, o);
+        P(-5, -6, 10, 4, o); P(-4, -5, 8, 2, body); P(-3, -5, 2, 1, spot); P(1, -4, 2, 1, spot);
+        P(-6, -5, 1, 3, o);
+        if (down) { P(4, -4, 3, 3, o); P(5, -3, 2, 1, body); P(6, -2, 1, 1, '#d89a8a'); }
+        else { P(4, -8, 3, 3, o); P(5, -7, 2, 1, body); P(6, -6, 1, 1, '#d89a8a'); P(4, -9, 1, 1, '#e8e0c8'); }
+      } else if (kind === 'sheep') {
+        var d = '#2e2a2a';
+        g.fillStyle = 'rgba(30,34,20,0.2)'; g.fillRect(x - 4, y - 1, 8, 2);
+        P(-3, -2, 1, 2, d); P(2, -2, 1, 2, d);
+        P(-4, -5, 8, 3, '#eeeae0'); P(-3, -6, 2, 1, '#f8f6f0'); P(0, -6, 3, 1, '#f8f6f0'); P(-4, -3, 8, 1, '#c8c2b4');
+        if (down) P(4, -4, 2, 2, d); else { P(4, -6, 2, 2, d); P(3, -6, 1, 1, d); }
+      } else {
+        var bc = alt ? '#b07440' : '#f6f2ea';
+        g.fillStyle = 'rgba(30,34,20,0.2)'; g.fillRect(x - 1, y, 3, 1);
+        P(0, -1, 1, 1, '#d89a3a'); P(-1, -3, 3, 2, bc); P(-2, -4, 1, 1, bc);
+        if (down) { P(2, -3, 2, 2, bc); P(4, -2, 1, 1, '#e8a83a'); P(2, -4, 1, 1, '#d83a3a'); }
+        else { P(1, -5, 2, 2, bc); P(1, -6, 1, 1, '#d83a3a'); P(3, -4, 1, 1, '#e8a83a'); }
+      }
+    }
+    function bale(g, x, y, snow) {
+      g.fillStyle = 'rgba(30,34,20,0.2)'; g.fillRect(x - 1, y, 6, 1);
+      g.fillStyle = '#d8b860'; g.fillRect(x, y - 4, 5, 4); g.fillStyle = '#a88a40'; g.fillRect(x, y - 1, 5, 1); g.fillRect(x + 4, y - 3, 1, 2);
+      g.fillStyle = '#ecd48a'; g.fillRect(x + 1, y - 4, 2, 1);
+      if (snow) { g.fillStyle = '#f4f7fb'; g.fillRect(x, y - 5, 5, 2); }
+    }
+    function lamp(g, x, y, snow) {
+      g.fillStyle = 'rgba(30,34,20,0.22)'; g.fillRect(x - 1, y, 4, 1);
+      g.fillStyle = '#2e2a2e'; g.fillRect(x, y - 10, 1, 10); g.fillRect(x - 1, y - 1, 3, 1); g.fillRect(x - 1, y - 12, 3, 2);
+      g.fillStyle = '#ffd97a'; g.fillRect(x, y - 11, 1, 1);
+      g.fillStyle = 'rgba(255,217,122,0.25)'; g.fillRect(x - 2, y - 13, 5, 4);
+      if (snow) { g.fillStyle = '#f4f7fb'; g.fillRect(x - 1, y - 13, 3, 1); }
+    }
     function workKind(sys, slot) {
       switch (sys) {
         case 'free_market': return slot === 'work' ? 'factory' : 'workshop';
@@ -838,6 +1062,7 @@
         else { pos = polyPt(j.path, j.len - (t - walk - CHOP_MS - LIFT_MS) / 1000 * CUTTER_SPEED); pos.dx = -pos.dx; pos.dy = -pos.dy; anim = 'walk'; carry = true; }
         if (!dir) dir = Math.abs(pos.dx) > Math.abs(pos.dy) ? (pos.dx > 0 ? 'right' : 'left') : (pos.dy > 0 ? 'down' : 'up');
         var nm = 'ch.cut.' + anim + '.' + dir;
+        if (L.coast && L.riverD(pos.x, pos.y) < -3) { push(pos.y, function () { boatAt(g, pos.x, pos.y, pos.dx < 0 ? -1 : 1, '#e8dcc0', now, false, carry); }); return; }
         push(pos.y, function () {
           spr(g, animFrame(nm, anim === 'pickup' ? (t - walk - CHOP_MS) * 3.4 : now, (j.rank % 7) / 7), pos.x, pos.y);
           if (carry) { var lx = Math.round(pos.x) - 3, ly = Math.round(pos.y) - 11; g.fillStyle = '#4a2c18'; g.fillRect(lx, ly, 7, 2); g.fillStyle = '#a8784a'; g.fillRect(lx, ly, 7, 1); g.fillStyle = '#e0c08a'; g.fillRect(lx + 6, ly, 1, 2); }
@@ -938,6 +1163,40 @@
       ag.moving = true; ag.act = null;
       ag.x += dx / d * sp * dt; ag.y += dy / d * sp * dt;
       face(ag, dx, dy);
+      wearAt(ag.x, ag.y, dt);
+    }
+    // ---- worn paths: grass wears to dirt where people keep walking (2 px cells), and slowly grows back
+    var WEAR_CELL = 2;
+    function wearGrid() {
+      var L = R.L; if (!L) return null;
+      if (!R.wear || R.wear.L !== L) { var gw = Math.ceil(L.w / WEAR_CELL), gh = Math.ceil(L.h / WEAR_CELL); R.wear = { L: L, w: gw, h: gh, a: new Float32Array(gw * gh), cv: null, t: 0, dirty: true }; }
+      return R.wear;
+    }
+    function wearAt(x, y, dt) {
+      var Wg = wearGrid(); if (!Wg) return;
+      var cx = (x / WEAR_CELL) | 0, cy = ((y + 1) / WEAR_CELL) | 0;
+      if (cx < 0 || cy < 0 || cx >= Wg.w || cy >= Wg.h) return;
+      var i = cy * Wg.w + cx; Wg.a[i] = Math.min(60, Wg.a[i] + dt * R.sampleN); Wg.dirty = true;
+    }
+    function wearCanvas(now, sea) {
+      var Wg = wearGrid(); if (!Wg) return null;
+      if (Wg.cv && (!Wg.dirty || now - Wg.t < 1500) && Wg.sea === sea) return Wg.cv;
+      var L = Wg.L, cv = Wg.cv || canvas(L.w, L.h), g = cv.getContext('2d'), img = g.createImageData(L.w, L.h), d = img.data;
+      var dt = Wg.t ? Math.min(5, (now - Wg.t) / 1000) : 0, col = sea === 3 ? [196, 204, 214] : [170, 134, 92], col2 = sea === 3 ? [214, 220, 228] : [142, 108, 72];
+      for (var i = 0; i < Wg.a.length; i++) {
+        if (dt) Wg.a[i] = Math.max(0, Wg.a[i] - dt * 0.004 * Wg.a[i]);
+        var v = Wg.a[i]; if (v < 4) continue;
+        var k = clamp((v - 4) / 26, 0, 1), cx = (i % Wg.w) * WEAR_CELL, cy = ((i / Wg.w) | 0) * WEAR_CELL;
+        for (var yy = 0; yy < WEAR_CELL; yy++) for (var xx = 0; xx < WEAR_CELL; xx++) {
+          var X = cx + xx, Y = cy + yy; if (X >= L.w || Y >= L.h) continue;
+          if (L.roadMask && L.roadMask[Y * L.w + X]) continue;
+          var h = hash(X * 7919 + Y * 104729) % 100; if (h > k * 92) continue;
+          var j = (Y * L.w + X) * 4, c = h % 5 ? col : col2; d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; d[j + 3] = Math.round(120 + 100 * k);
+        }
+      }
+      g.putImageData(img, 0, 0);
+      Wg.cv = cv; Wg.t = now; Wg.dirty = false; Wg.sea = sea;
+      return cv;
     }
     function syncAgents() {
       var seen = {}, now = performance.now();
@@ -1006,7 +1265,7 @@
     R.onEvent = function (ev) {
       if (!ev || !R.L) return;
       var now = performance.now();
-      if (ev.type === 'law_enacted' || (ev.type === 'policy_changed' && ev.nationId)) R.laws++;
+      if (ev.type === 'law_enacted' || ev.type === 'law_passed' || (ev.type === 'policy_changed' && ev.nationId)) R.laws++;
       if (/^(debt_crisis|default|hyperinflation|recession|shortage|general_strike|coup)$/.test(ev.type) && ev.nationId) R.crisis[ev.nationId] = now;
       // inequality moments put "days of food" labels over the richest and the poorest home in that town
       if (/^(tax_avoidance|capital_flight|monopoly|shortage|skim|pay_rise|recession|hyperinflation|inflation_spike|price_jump|unemployment_spike|emigration)$/.test(ev.type) && ev.nationId) R.labels.push({ nid: ev.nationId, t0: now, dur: 7000 });
@@ -1029,6 +1288,19 @@
       if (R.scenes) R.scenes.reset();
     };
     R.invalidate = function () { R.layoutKey = ''; };
+    // hold the camera on a spot of a town: 'farm' (a pasture, else the first field), 'plaza', 'gate' or {x, y} in art px.
+    // For QA shots and the recorder; ms defaults to 8 s.
+    R.closeUp = function (nid, what, ms) {
+      var L = R.L; if (!L) return false;
+      nid = nid || L.order[0]; var P = L.towns[nid]; if (!P) return false;
+      var f = null;
+      if (what && typeof what === 'object') f = { x: what.x, y: what.y };
+      else if (what === 'farm') { var fl = L.fields[nid] || [], q = fl.filter(function (q) { return VA.fieldKind(q.v) === 'pasture'; })[0] || fl[0]; if (q) f = { x: q.x + 9, y: q.y + 2 }; }
+      else if (what === 'gate') f = { x: P.x + PLACES['gate.out'][0], y: P.y + PLACES['gate.out'][1] };
+      R.cine = { nid: nid, t0: performance.now() - CINE_IN, hold: ms || 8000, focus: f };
+      R.closeReq = { nid: nid, what: what, until: performance.now() + (ms || 8000) };   // re-applied if the layout is rebuilt
+      return true;
+    };
 
     // ---------------------------------------------------------------- scenes.js host
     var CAM_SPOTS = [[30, 58], [84, 56], [22, 78], [92, 78], [42, 40], [72, 40]];
@@ -1041,7 +1313,8 @@
       return best;
     }
     function roadOut(nid) {
-      var L = R.L, o = otherTown(nid), pts = o ? routeBetween(L, nid, o) : routeBetween(L, nid, '__commons');
+      var L = R.L, o = otherTown(nid), pts = L.sea ? routeBetween(L, nid, '__dock:' + nid) : o ? routeBetween(L, nid, o) : routeBetween(L, nid, '__commons');
+      if (L.sea && pts && pts.length > 1) { var d = L.docks[nid]; pts = pts.concat([d.pier]); }
       return pts && pts.length > 1 ? pts : [L.gateW[nid], { x: L.gateW[nid].x, y: L.gateW[nid].y + 60 }];
     }
     function scenePlace(nid, name) {
@@ -1058,9 +1331,29 @@
     }
     function borderPt(nid, other, back) {
       var L = R.L, pts = other && L.towns[other] ? routeBetween(L, nid, other) : null;
+      if (L.sea && L.docks && L.docks[nid]) {
+        // no land border between islands: meetings happen on this town's dock
+        var dk = L.docks[nid], ux = Math.cos(dk.ang), uy = Math.sin(dk.ang), bk = clamp(back || 0, -6, 40);
+        return { x: Math.round(dk.land.x - ux * (6 + bk)), y: Math.round(dk.land.y - uy * (6 + bk)) };
+      }
       if (!pts || pts.length < 2) { var gp = L.gateW[nid]; return { x: gp.x - (back || 0), y: gp.y + 26 }; }
       var len = polyLen(pts), mid = Math.min(len / 2, 56), q = polyPt(pts, Math.max(6, mid - (back || 0)));
       return { x: Math.round(q.x), y: Math.round(q.y) };
+    }
+    // islands: the boat lane between two towns' docks (pier to pier), via the forest island if there is no direct lane
+    function seaRoute(L, a, b) {
+      if (!L.docks || !L.docks[a] || !L.docks[b]) return null;
+      var p = routeBetween(L, '__dock:' + a, '__dock:' + b);
+      return p && p.length > 3 ? p.slice(1, -1) : null;
+    }
+    function routeFor(nid, other) {
+      var L = R.L; if (!L || !L.towns[nid]) return null;
+      if (L.sea && other && L.towns[other]) { var sp = seaRoute(L, nid, other); if (sp) return { pts: sp, sea: true }; }
+      if (L.sea && !other && L.docks && L.docks[nid]) { var po = routeBetween(L, '__dock:' + nid, '__exit'); if (po && po.length > 2) return { pts: po.slice(1), sea: true }; }
+      var pts = other && L.towns[other] ? routeBetween(L, nid, other) : roadOut(nid);
+      if (!pts || pts.length < 2) return null;
+      var out = [{ x: L.gateW[nid].x, y: L.gateW[nid].y }].concat(pts.slice(1, -1)).concat(other && L.towns[other] ? [L.gateW[other]] : [pts[pts.length - 1]]);
+      return { pts: out, sea: false };
     }
     function forestTown() {
       var L = R.L, best = null, bd = 1e9;
@@ -1082,9 +1375,16 @@
       else if (type === 'governor_changed') data = { reason: n % 2 ? 'election' : 'coup', type: 'aligned_ai' };
       else if (type === 'emigration') data = { count: 4, rich: 1 };
       else if (type === 'policy_changed') data = { policyId: 'income_tax', from: 20, to: n % 2 ? 30 : 12 };
+      else if (/^(system_reformed|reform_reversed|system_reform_proposed)$/.test(type)) { var sysL = ['cooperative', 'central_planning', 'free_market', 'market_socialism']; data = { from: nat.system, to: sysL[(n - 1) % 4] === nat.system ? 'cooperative' : sysL[(n - 1) % 4] }; }
+      else if (type === 'message_sent') data = { text: ['Lower your tariffs and we lower ours.', 'Stop cutting our forest.', 'Will you sign a fish quota?'][(n - 1) % 3] };
+      else if (type === 'treaty_signed' || type === 'treaty_proposed' || type === 'treaty_broken') data = { name: ['Forest pact', 'Open borders', 'No-war pact'][(n - 1) % 3] };
+      else if (type === 'quota_agreed') data = { name: 'Wood quota: 6 a year each' };
+      else if (type === 'trade_shipment') data = { goods: 'Grain for timber' };
+      else if (type === 'tariff_raised') data = { rate: 25 };
+      else if (type === 'law_passed') data = { n: n, name: ['No nuclear weapons', 'Everyone gets free bread', 'Ban private jets'][(n - 1) % 3] };
       if (o && !data.otherId) data.otherId = o;
       var D = window.AINationEvents ? window.AINationEvents.describe({ type: type, data: data }) : { weight: 2 };
-      return { id: 'demo' + n + ':' + type, round: num((env.state() || {}).round, 0), nationId: /^commons_/.test(type) ? null : nid, type: type, severity: D.weight || 2, highlight: true, text: type, data: data };
+      return { id: 'demo' + n + ':' + type, round: num((env.state() || {}).round, 0), nationId: /^commons_/.test(type) ? null : (type === 'law_passed' ? nid : nid), type: type, severity: D.weight || 2, highlight: true, text: type, data: data };
     }
     function tagFor(ev) { return PM.tagFor ? PM.tagFor(ev) : null; }
     function makeScenes() {
@@ -1101,13 +1401,15 @@
         isPlayer: function (nid) { var n = nationOf(nid); return !!(n && n.governor && n.governor.type === 'human_player'); },
         place: function (nid, name) { return scenePlace(nid, name); },
         border: borderPt,
+        // the way goods travel from one town to another: the road, or on the island map a sea lane between docks
+        route: function (nid, other) { return routeFor(nid, other); },
         camSpot: function (nid, k) { var P = R.L.towns[nid], c = CAM_SPOTS[k % CAM_SPOTS.length]; return { x: P.x + c[0], y: P.y + c[1] }; },
         eachTown: function (fn) { natList().forEach(function (n) { if (n.alive !== false && R.L && R.L.towns[n.id]) fn(n.id, R.towns[n.id]); }); },
         roleKey: function (role, c, rnd) {
           var nid = c.nid, ev = c.ev;
           if (role === 'governor') { var cur = govKeyOf(nid); if (ev.type === 'governor_changed' || ev.type === 'term_limit' || ev.type === 'coup') return cur === 'gper' ? 'e1' : 'gper'; return cur; }
           if (role === 'new_governor') return GOV_SPRITE[(ev.data && ev.data.type)] || govKeyOf(nid);
-          if (role === 'other_governor') { var o = (ev.data && (ev.data.otherId || ev.data.targetId)) || otherTown(nid); return o ? govKeyOf(o) : 'gper'; }
+          if (role === 'other_governor') { var o = (ev.data && (ev.data.otherId || ev.data.targetId || ev.data.partnerId || ev.data.toId)) || otherTown(nid); return o ? govKeyOf(o) : 'gper'; }
           var pool = ROLE_KEY[role] || (rnd() < 0.8 ? CLASS_POOL.worker : CLASS_POOL.owner);
           return pool[Math.floor(rnd() * pool.length) % pool.length];
         },
@@ -1260,7 +1562,7 @@
     // ---------------------------------------------------------------- drawing
     function ensureLayout(W, H, dpr) {
       var ns = natList(), focus = (env.focus && env.focus()) || '';
-      var key = [W, H, dpr, ns.map(function (n, i) { return n.id + ':' + n.system + ':' + natColor(n, i); }).join(','), focus ? 'story' : ''].join('|');
+      var lk = look(), key = [W, H, dpr, ns.map(function (n, i) { return n.id + ':' + n.system + ':' + natColor(n, i); }).join(','), focus ? 'story' : '', lk.map || 'valley', lk.palette || 'soft'].join('|');
       if (key === R.layoutKey && R.L) return R.L;
       R.layoutKey = key;
       R.L = computeLayout(W, H, dpr, ns, focus);
@@ -1273,6 +1575,8 @@
       for (var tid in R.towns) { R.towns[tid].lotInit = false; R.towns[tid].lot = {}; R.towns[tid].field = {}; }
       for (var id in R.agents) { var ag = R.agents[id]; delete ag.travel; ag.placed = false; ag.path = []; }
       syncAgents();
+      var cr = R.closeReq, tn = performance.now();
+      if (cr && cr.until > tn) R.closeUp(cr.nid, cr.what, cr.until - tn); else R.closeReq = null;
       return R.L;
     }
     R.draw = function (ctx, W, H, dpr, now) {
@@ -1310,6 +1614,7 @@
         g.drawImage(cv2, Math.round(Cm.x - cv2.width / 2), Math.round(Cm.y - cv2.height / 2));
         g.globalAlpha = 1;
       });
+      var wcv = wearCanvas(now, seaNow()); if (wcv) g.drawImage(wcv, 0, 0);
       if (!still) drawShimmer(g, L, now);
       var tensions = drawTension(g, L, s, now, still);
 
@@ -1317,6 +1622,16 @@
       function push(y, f, top) { list.push({ y: y, f: f, top: top }); }
       drawForest(push, g, L, F, now, still);
       s.nations.forEach(function (n, i) { if (L.towns[n.id]) drawTown(push, g, n, i, now, still); });
+      // islands: fishing and trading boats ply the lanes between the docks
+      if (L.seaEdges && !still) L.seaEdges.forEach(function (e, k) {
+        if (e.b === '__exit') return;
+        var len = e.len || (e.len = polyLen(e.pts)), per = len / 9 + 4, tt = (now / 1000 + k * 7.3) % (per * 2), fwd = tt < per, d = (fwd ? tt : per * 2 - tt) / per;
+        var sd = clamp(d, 0.08, 0.92) * len, q = polyPt(e.pts, sd);
+        if (L.riverD(q.x, q.y) > -3) return;
+        var from = (e.a || '').replace('__dock:', ''), nn = nById[from];
+        push(q.y, function () { boatAt(g, q.x, q.y, (fwd ? q.dx : -q.dx) >= 0 ? 1 : -1, nn ? natColor(nn, idxOf(nn.id)) : '#f2ead6', now, false, k % 2 === 0); });
+      });
+      if (L.docks) Object.keys(L.docks).forEach(function (id) { if (!L.towns[id]) return; var d = L.docks[id], px0 = Math.round(d.land.x - Math.sin(d.ang) * 7), py0 = Math.round(d.land.y + Math.cos(d.ang) * 7); push(py0, function () { spr(g, 'prop.crates', px0, py0); }); });
       // the governor stands in the plaza when no scene is using them
       s.nations.forEach(function (n) {
         var P = L.towns[n.id], gov = n.governor || {};
@@ -1351,6 +1666,7 @@
           var nm = 'ch.' + key + '.' + an + '.' + ag.dir;
           if (!A.anims[nm]) nm = 'ch.w1.idle.down';
           var fr = still ? A.anims[nm].frames[0] : animFrame(nm, an === 'hit' ? now * 0.55 : now * ((num(c.mood, 0.6) < 0.3) ? 0.7 : 1), ph);
+          if (L.coast && ag.travel && L.riverD(x, y) < -3) { var nAg = nById[ag.travel.from] || n; list.push({ y: y, f: function () { boatAt(g, x, y, ag.dir === 'left' ? -1 : 1, nAg ? natColor(nAg, idxOf(nAg.id)) : '#f2ead6', now, true); } }); return; }
           var item = { y: y, f: function () {
             if (c.isFollower) { var mine = me && c.ownerId === me; g.fillStyle = mine ? tok.signal : tok.text; g.globalAlpha = 0.9; g.fillRect(Math.round(x) - 3, Math.round(y) + 1, 7, 1); g.globalAlpha = 1; }
             spr(g, fr, x, y);
@@ -1442,12 +1758,13 @@
         if (!aw) continue;
         var tp = toCss(aw[0], aw[1]);
         if (zoomed && (tp[0] < 0 || tp[0] > W || tp[1] < 0 || tp[1] > H)) continue;
-        drawTag(ctx, tg, tp, age, still, tok, W);
+        drawTag(ctx, tg, tp, age, still, tok, W, R.hudBox0);
       }
-      if (R.scenes) R.scenes.overlay(ctx, toCss, now, W, z / dpr);
+      if (R.scenes) R.scenes.overlay(ctx, toCss, now, W, z / dpr, R.hudBox0);
       var hudBox = drawHud(ctx, s, L, tok, W, H, dpr, toCss);
+      if (R.scenes && R.scenes.drawBanner) R.scenes.drawBanner(ctx, now, W, H, !!L.story);   // the LAW #n card sits above the HUD
       R.hudH = hudBox ? hudBox[3] : 0;
-      R.lastBoxes.hud = hudBox;
+      R.lastBoxes.hud = hudBox; R.hudBox0 = hudBox;
       if (cfgW.escalation) {
         var r0 = W < 480 ? 19 : 23, D = { x: W - r0 - 14, y: H - 52 - (L.story ? 18 : 0), r: r0 };
         ctx.globalAlpha = 0.85; ctx.fillStyle = 'rgba(14,18,24,0.82)'; rr(ctx, D.x - D.r - 7, D.y - D.r - 7, D.r * 2 + 14, D.r + 40, 8); ctx.fill(); ctx.globalAlpha = 1;
@@ -1505,16 +1822,21 @@
       return [x, y, x + w, y + h];
     }
     function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
-    function drawTag(ctx, tg, p, age, still, tok, W) {
+    // avoid: a box [x0, y0, x1, y1] the tag must not sit under (the HUD panel); the tag slides right of it, or below
+    function drawTag(ctx, tg, p, age, still, tok, W, avoid) {
       var a = still ? 1 : age < 180 ? age / 180 : age > TAG_MS - 400 ? 1 - (age - TAG_MS + 400) / 400 : 1, rise = still ? 0 : Math.min(1, age / 220) * 6;
       var col = tg.sev >= 3 ? tok.crit : tg.sev === 2 ? tok.warn : '#e8ecf2';
       ctx.save(); ctx.globalAlpha = clamp(a, 0, 1);
       var fs = W < 520 ? 10.5 : 11.5;
       ctx.font = '700 ' + fs + 'px "IBM Plex Mono", monospace';
-      var w = ctx.measureText(tg.text).width + 14, h = fs + 9, x = clamp(p[0] - w / 2, 2, W - w - 2), y = p[1] - h - rise;
+      var w = ctx.measureText(tg.text).width + 14, h = fs + 9, x = clamp(p[0] - w / 2, 2, W - w - 2), y = p[1] - h - rise, px = p[0], py = y + h;
+      if (avoid && x < avoid[2] + 3 && x + w > avoid[0] - 3 && y < avoid[3] + 3 && y + h > avoid[1] - 3) {
+        if (avoid[2] + 8 + w <= W - 2) x = avoid[2] + 8; else y = avoid[3] + 8;
+      }
       ctx.fillStyle = 'rgba(16,14,14,0.9)'; rr(ctx, x, y, w, h, 4); ctx.fill();
       ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(p[0] - 4, y + h); ctx.lineTo(p[0] + 4, y + h); ctx.lineTo(p[0], y + h + 5); ctx.closePath(); ctx.fill();
+      if (px > x + 5 && px < x + w - 5 && py === y + h) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(px - 4, y + h); ctx.lineTo(px + 4, y + h); ctx.lineTo(px, y + h + 5); ctx.closePath(); ctx.fill(); }
+      else { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x + 6, y + h); ctx.lineTo(x + 14, y + h); ctx.lineTo(x + 8, y + h + 5); ctx.closePath(); ctx.fill(); }
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tg.text, x + w / 2, y + h / 2 + 0.5);
       ctx.restore();
     }
@@ -1571,8 +1893,8 @@
       var F = R.forest, standing = 0;
       if (F) for (var r0 = 0; r0 < F.shown; r0++) if (!F.cut[r0]) standing++;
       var trees = (L.treeCount || 0) + standing, sk = shownSeason(s);
-      var small = W < 420, compact = H < 400 && !L.story, pad = 9, rowH = small ? 13 : 14, fs = small ? 10 : 11;
-      var w = small ? 186 : 214, natRows = compact ? 0 : ns.length, h = pad * 2 + 18 + rowH * 3 + 8 + natRows * (rowH + 1);
+      var small = W < 420 || !!L.story, compact = H < 400 && !L.story, pad = L.story ? 7 : 9, rowH = L.story ? 11.5 : small ? 13 : 14, fs = L.story ? 9 : small ? 10 : 11;
+      var w = L.story ? 162 : small ? 186 : 214, natRows = compact ? 0 : ns.length, h = pad * 2 + 18 + rowH * 3 + 8 + natRows * (rowH + 1);
       // the corner that covers the least of the towns
       var best = null;
       [[8, 8], [W - w - 8, 8], [8, H - h - 30], [W - w - 8, H - h - 30]].forEach(function (c) {
@@ -1596,7 +1918,7 @@
       kv('LAWS', R.laws, x + pad, y0 + rowH * 2, '#f0a840');
       var ny = y0 + rowH * 3 + 2;
       ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x + pad, ny - rowH / 2 + 1, w - pad * 2, 1);
-      var barW = small ? 12 : 15, gap = 3, bx0 = x + w - pad - 3 * barW - 2 * gap;
+      var barW = L.story ? 10 : small ? 12 : 15, gap = 3, bx0 = x + w - pad - 3 * barW - 2 * gap;
       if (!compact) ns.forEach(function (n, i) {
         var dead = n.alive === false, cy = ny + 4 + i * (rowH + 1) + rowH / 2 - 2, col = dead ? '#7a7c84' : natColor(n, i), cs = rowH - 3;
         if (L.focus && n.id === L.focus) { ctx.globalAlpha = 0.22; ctx.fillStyle = col; rr(ctx, x + 4, cy - rowH / 2, w - 8, rowH, 3); ctx.fill(); ctx.globalAlpha = 1; }

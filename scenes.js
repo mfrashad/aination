@@ -56,13 +56,46 @@
     market: [36, 92], factory: [94, 92], court: [16, 73], press: [112, 73],
     home0: [25, 44], home1: [103, 44], home2: [20, 72], home3: [108, 72]
   };
+  // Event types from the levers mods (system reform, diplomacy, trade) and the playground's law_passed. When
+  // events.js (or the mod that emits them) registers a type, that description wins; this table only makes sure
+  // the scene still plays on a page where the vocabulary does not know the type yet.
+  function E(f, tag, actors, place, mood, w) { return { family: f, tag: tag, actors: actors, place: place, mood: mood, weight: w }; }
+  var EXTRA = {
+    system_reform_proposed: E('politics', 'REFORM PLAN', ['governor', 'citizens'], 'hall', 'neutral', 2),
+    system_reformed: E('politics', 'NEW SYSTEM', ['governor', 'citizens', 'elite'], 'homes', 'neutral', 3),
+    reform_reversed: E('politics', 'REFORM UNDONE', ['governor', 'citizens'], 'homes', 'neutral', 3),
+    elite_resistance: E('unrest', 'THE RICH PUSH BACK', ['elite', 'governor'], 'hall', 'bad', 2),
+    message_sent: E('politics', null, ['governor', 'other_governor'], 'hall', 'neutral', 1),
+    treaty_proposed: E('politics', 'TREATY OFFERED', ['governor', 'other_governor'], 'border', 'neutral', 2),
+    treaty_signed: E('politics', 'TREATY SIGNED', ['governor', 'other_governor'], 'border', 'good', 3),
+    treaty_broken: E('war', 'TREATY BROKEN', ['governor', 'other_governor'], 'border', 'bad', 3),
+    quota_agreed: E('politics', 'QUOTA AGREED', ['governor', 'other_governor'], 'border', 'good', 2),
+    sanction_imposed: E('war', 'SANCTIONS', ['governor', 'other_governor'], 'border', 'bad', 2),
+    trade_shipment: E('economy', 'TRADE', ['citizens'], 'road', 'good', 1),
+    tariff_raised: E('economy', 'TARIFF UP', ['police', 'citizens'], 'border', 'bad', 1),
+    embargo: E('war', 'EMBARGO', ['governor', 'other_governor'], 'border', 'bad', 2),
+    embargo_lifted: E('economy', 'TRADE AGAIN', ['governor', 'other_governor'], 'border', 'good', 1),
+    law_passed: E('politics', 'NEW LAW', ['governor', 'citizens'], 'world', 'good', 3)
+  };
+  // a law's display name from the engine's registry (law mods carry their id in data.law)
+  function lawName(id) {
+    if (!id) return null;
+    try { var G = window.GovSim || window.AINation, m = G && G.getMod && G.getMod(id); if (m && m.name) return m.name; } catch (e) { /* ignore */ }
+    return String(id).replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  function describeEv(ev) {
+    var V = window.AINationEvents, d = V ? V.describe(ev) : { family: 'meta', known: false };
+    var x = EXTRA[ev && ev.type];
+    if ((!d || !d.known) && x) d = { family: x.family, tag: x.tag, actors: x.actors.slice(), place: x.place, mood: x.mood, weight: x.weight, known: true, extra: true };
+    return d;
+  }
   var WORKERS = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'o1', 'o2', 'o3'];
   var ONE_SHOT = { gift: 1, pickup: 1, lift: 1, throw: 1, grabgun: 1, hurt: 0, shoot: 0, phone: 1, read: 0 };
 
   // ------------------------------------------------------------------ script (compile time)
   function Script(c) {
     this.c = c; this.t = 0; this.actors = []; this.props = []; this.fxs = []; this.acts = []; this.emotes = [];
-    this.usesGov = false; this.keeps = {}; this.R = mulberry(hash('scene:' + c.ev.id + ':' + c.ev.type + ':' + c.nid));
+    this.usesGov = false; this.keeps = {}; this.bubbles = []; this.R = mulberry(hash('scene:' + c.ev.id + ':' + c.ev.type + ':' + c.nid));
   }
   var S = Script.prototype;
   S.rnd = function () { return this.R(); };
@@ -121,7 +154,7 @@
     this.props.push(p);
     return p;
   };
-  S.carry = function (a, kind, o) { var p = this.prop(kind, { x: a.x, y: a.y }, { t: a.t }); p.keys[0].on = a; p.hand = (o && o.hand) || 'hand'; a.carrying = p; return p; };
+  S.carry = function (a, kind, o) { var p = this.prop(kind, { x: a.x, y: a.y }, { t: a.t }); p.keys[0].on = a; p.hand = (o && o.hand) || 'hand'; p.ring = !!(o && o.ring); a.carrying = p; return p; };
   S.give = function (a, b, o) {
     var p = a.carrying, t = Math.max(a.t, b.t);
     if (!p) return this;
@@ -154,6 +187,13 @@
   };
   S.fx = function (kind, at, dur, o) { this.fxs.push({ kind: kind, x: at.x, y: at.y, t0: (o && o.t != null) ? o.t : this.t, dur: dur || 1, o: o || {}, seed: hash(this.c.ev.id + ':' + kind + ':' + this.fxs.length) }); return this; };
   S.emote = function (a, name, dur, o) { this.emotes.push({ a: a, name: name, t0: (o && o.t != null) ? o.t : a.t, t1: ((o && o.t != null) ? o.t : a.t) + (dur || 1.6) }); return this; };
+  // a bubble with short text: a letter flying from one hall to another (fly > 0) or a speech bubble that stays
+  S.say = function (text, from, to, o) {
+    o = o || {};
+    var t0 = o.t != null ? o.t : this.t;
+    this.bubbles.push({ text: String(text || '').slice(0, 64), x0: from.x, y0: from.y, x1: (to || from).x, y1: (to || from).y, t0: t0, fly: o.fly || 0, hold: o.hold || 2.2, kind: o.kind || (to ? 'letter' : 'speech'), col: o.col || null });
+    return this;
+  };
   S.persist = function (fn, o) { this.acts.push({ t: (o && o.t != null) ? o.t : this.t, fn: fn }); return this; };
   S.keep = function (what, until) { this.keeps[what] = until != null ? until : this.t; return this; };
   // groups
@@ -670,11 +710,31 @@
     s.sync(trader);
     s.wait(0.6);
   });
+  // the road from this town toward the border with o, thinned to waypoints ~step px apart, ending near b
+  function marchRoute(s, o, b, step) {
+    var rt = s.c.host.route ? s.c.host.route(s.c.nid, o) : null, pts = rt && !rt.sea && rt.pts && rt.pts.length > 1 ? rt.pts : null;
+    if (!pts) return [s.at('gate.out'), { x: b.x, y: b.y }];
+    var out = [pts[0]], acc = 0, bi = 0, bd = 1e9;
+    pts.forEach(function (p, i) { var d = Math.hypot(p.x - b.x, p.y - b.y); if (d < bd) { bd = d; bi = i; } });
+    for (var i = 1; i <= bi; i++) { acc += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); if (acc >= step || i === bi) { out.push(pts[i]); acc = 0; } }
+    return out;
+  }
+  // troops march out in a column of twos along the road, then form up at the border
   define('mobilisation', function (s) {
-    var o = otherOf(s), b = s.c.host.border(s.c.nid, o), sol = [];
+    var o = otherOf(s), b = s.c.host.border(s.c.nid, o), sol = [], way = marchRoute(s, o, b, 10);
     focusOn(s, b);
-    for (var i = 0; i < 5; i++) { var so = s.actor('soldiers', s.at('gate', 0, 2), { delay: i * 0.35 }); s.walk(so, s.at('gate.out')); s.walk(so, { x: b.x + (i % 3 - 1) * 7 - 4, y: b.y + Math.floor(i / 3) * 6 }, { speed: 24 }); sol.push(so); }
-    s.drive('veh.tank', [s.at('gate.out', 20, 6), { x: b.x - 22, y: b.y + 6 }], { speed: 20, t: s.t + 1.2 });
+    var N = 8;
+    for (var i = 0; i < N; i++) {
+      var file = i % 2 ? 1 : -1, so = s.actor('soldiers', s.at('gate', file * 3, 2), { delay: Math.floor(i / 2) * 0.55 });
+      way.forEach(function (p, k) {
+        var q = way[Math.min(way.length - 1, k + 1)], r = way[Math.max(0, k - 1)], dx = q.x - r.x, dy = q.y - r.y, d = Math.hypot(dx, dy) || 1;
+        s.walk(so, { x: p.x - dy / d * 3 * file, y: p.y + dx / d * 3 * file }, { speed: 24 });
+      });
+      var row = Math.floor(i / 2), last = way[way.length - 1], back = way[Math.max(0, way.length - 3)], ux = last.x - back.x, uy = last.y - back.y, ul = Math.hypot(ux, uy) || 1;
+      s.walk(so, { x: Math.round(last.x - ux / ul * row * 7 + (i % 2 ? 4 : -4)), y: Math.round(last.y - uy / ul * row * 7 + (i % 2 ? 2 : -2)) }, { speed: 20 });
+      sol.push(so);
+    }
+    s.drive('veh.tank', way.slice(0, Math.max(2, way.length - 2)), { speed: 18, t: s.t + 3.2 });
     s.sync.apply(s, sol);
     s.each(sol, function (so) { s.anim(so, 'gunidle', 2.4, b.x > so.x ? 'right' : 'left'); });
     s.sync.apply(s, sol);
@@ -718,6 +778,218 @@
     for (var i = 0; i < 4; i++) { var a = s.actor('citizens', s.at('plaza', (i - 1.5) * 10, 6), { delay: 0.6 }); s.anim(a, 'hurt', 0.6, 'down', { loop: true }); s.leave(a, s.at('road.far', (i - 1.5) * 6, 0), { speed: 46 }); c.push(a); }
     s.sync.apply(s, c);
     s.wait(1);
+  });
+
+
+  // ------------------------------------------------------------------ levers: system reform, diplomacy, trade, laws
+  var SYS_SIGN = { free_market: 'MARKET', social_democracy: 'SAFETY NET', market_socialism: 'PUBLIC FIRMS', central_planning: 'STATE DEPOT', cooperative: 'CO-OP' };
+  function evData(s) { return s.c.ev.data || {}; }
+  // the structural_reform mod's options -> the system they move toward (sign text, and whether owners lose out)
+  var OPT_SYS = { own_public_up: 'market_socialism', own_public_down: 'free_market', own_coop_up: 'cooperative', own_coop_down: 'free_market',
+    profit_up: 'cooperative', profit_down: 'free_market', dividend_up: 'market_socialism', dividend_down: 'free_market', alloc_market: 'free_market',
+    alloc_caps: 'central_planning', alloc_plan: 'central_planning', ubi_up: 'social_democracy', ubi_down: 'free_market' };
+  var OPT_SIGN = { profit_up: 'PROFIT SHARE', dividend_up: 'DIVIDEND', alloc_caps: 'PRICE CAPS', ubi_up: 'BASIC INCOME', ubi_down: 'LESS AID', profit_down: 'MARKET', dividend_down: 'MARKET' };
+  var OPT_HURTS = { own_public_up: 1, own_coop_up: 1, profit_up: 1, alloc_caps: 1, alloc_plan: 1, dividend_up: 1 };
+  function sysOf(d, k) {
+    if (k === 'to' && d.nearest) return d.nearest;
+    if (k === 'from' && d.nearest && typeof d.from === 'string') return d.from;
+    if (d.option && k === 'to') return OPT_SYS[d.option] || null;
+    var v = d[k] || d[k + 'System'] || d[k === 'to' ? 'system' : 'oldSystem'] || null;
+    return typeof v === 'string' ? v : null;
+  }
+  function signOf(d, to) { return (d.option && OPT_SIGN[d.option]) || SYS_SIGN[to] || null; }
+  function ownersLose(d, to) { return d.option ? !!OPT_HURTS[d.option] : (to === 'central_planning' || to === 'cooperative' || to === 'market_socialism'); }
+  var TREATY_NAME = { commons: 'Forest and lake limit', tax: 'Minimum tax pact', arms: 'Arms pact', aid: 'Aid pact' };
+  function treatyName(d, fb) { return d.name || TREATY_NAME[d.treaty] || (d.treaty ? String(d.treaty) : fb); }
+  function shortText(d, fallback) { return d.text || d.message || d.msg || d.summary || fallback || ''; }
+  function partnerOf(s) { var d = evData(s); return d.otherId || d.targetId || d.partnerId || d.toId || d.to_nation || s.c.host.otherTown(s.c.nid); }
+  function table(s, b) { return s.prop('table', { x: b.x, y: b.y + 3 }, { rise: 0.25 }); }
+  // two governors walk to a table on the road between their towns
+  function meet(s) {
+    var o = partnerOf(s), b = s.c.host.border(s.c.nid, o), gov = s.actor('governor', s.at('gate')), og = o ? s.actor('other_governor', s.c.host.border(s.c.nid, o, -22), { nid: o }) : null;
+    focusOn(s, b);
+    var tb = table(s, b);
+    s.walk(gov, { x: b.x - 8, y: b.y + 3 }, { speed: 30 }); s.face(gov, 'right');
+    if (og) { s.walk(og, { x: b.x + 8, y: b.y + 3 }, { speed: 26 }); s.face(og, 'left'); }
+    s.sync(gov, og);
+    return { o: o, b: b, gov: gov, og: og, table: tb };
+  }
+  function part(s, m) {
+    s.leave(m.gov, s.at('gate'));
+    if (m.og) s.leave(m.og, s.c.host.border(s.c.nid, m.o, -30));
+    s.sync(m.gov, m.og);
+  }
+  define('message_sent', function (s) {
+    var d = evData(s), o = partnerOf(s), gov = govStart(s), text = shortText(d, 'A message');
+    s.walk(gov, s.at('hall', 6, 6)); s.anim(gov, 'phone', 0.8, 'down');
+    var from = s.at('hall', 0, -14), to = o ? s.at('hall', 0, -14, o) : s.at('road.far', 0, -14);
+    if (o) { var c = s.at('plaza'), c2 = s.at('plaza', 0, 0, o); s.focus = { x: Math.round((c.x + c2.x) / 2), y: Math.round((c.y + c2.y) / 2) - 10 }; }
+    var env = s.prop('letter', from, { t: gov.t });
+    s.fly(env, to, 2.2, { arc: 22, t: gov.t });
+    s.vanish(env, gov.t + 2.3);
+    s.say(text, from, to, { fly: 2.2, hold: 2.4, t: gov.t });
+    if (o) { var og = s.actor('other_governor', s.at('gov', 0, 0, o), { nid: o, delay: gov.t + 2.0 - s.t }); s.anim(og, 'read', 1.6, 'down'); s.emote(og, d.tone === 'angry' ? 'emo.angry' : 'emo.quest', 1.4); }
+    s.wait(gov, 2.6); s.sync(gov); govBack(s, gov);
+  });
+  define('treaty_proposed', function (s) {
+    var d = evData(s), m = meet(s);
+    s.carry(m.gov, 'scroll'); s.anim(m.gov, 'gift', 0.9, 'right');
+    if (m.og) { s.give(m.gov, m.og); s.anim(m.og, 'read', 1.4, 'left'); s.emote(m.og, 'emo.quest', 1.4); }
+    s.say(d.text || treatyName(d, 'A treaty?') + '?', { x: m.b.x - 8, y: m.b.y - 12 }, null, { hold: 2.6, t: m.gov.t - 0.8 });
+    s.idle(m.gov, 1.2); s.sync(m.gov, m.og);
+    if (m.og && m.og.carrying) s.vanish(m.og.carrying, m.og.t);
+    part(s, m);
+  });
+  function signScene(s, kind) {
+    var d = evData(s), m = meet(s);
+    var sc = s.prop('scroll', { x: m.b.x, y: m.b.y - 2 }, { z: 6 });
+    s.anim(m.gov, 'read', 1.0, 'right'); if (m.og) s.anim(m.og, 'read', 1.0, 'left');
+    s.sync(m.gov, m.og);
+    s.anim(m.gov, 'gift', 0.7, 'right'); if (m.og) s.anim(m.og, 'gift', 0.7, 'left');
+    s.fx('sparkle', { x: m.b.x, y: m.b.y - 6 }, 1.4);
+    s.sync(m.gov, m.og);
+    var label = kind === 'quota' ? (d.name || d.what || (d.imposed ? 'Limit set' : 'Fair shares agreed')) : treatyName(d, 'Treaty signed');
+    s.say(label, { x: m.b.x, y: m.b.y - 16 }, null, { hold: 2.6 });
+    s.fx('confetti', { x: m.b.x, y: m.b.y - 26 }, 2.0, { n: 30 });
+    s.emote(m.gov, 'emo.heart', 1.6); if (m.og) s.emote(m.og, 'emo.heart', 1.6);
+    s.idle(m.gov, 1.6); if (m.og) s.idle(m.og, 1.6);
+    s.sync(m.gov, m.og); s.vanish(sc, s.t + 0.2);
+    part(s, m);
+  }
+  define('treaty_signed', function (s) { signScene(s, 'treaty'); });
+  define('quota_agreed', function (s) { signScene(s, 'quota'); });
+  define('treaty_broken', function (s) {
+    var d = evData(s), m = meet(s), b = m.b;
+    var sc = s.prop('scroll', { x: b.x, y: b.y - 2 }, { z: 6 });
+    s.anim(m.gov, 'punch', 0.9, 'right');
+    s.fx('papers', { x: b.x, y: b.y - 6 }, 1.2, { n: 12 }); s.vanish(sc, s.t + 0.3);
+    s.emote(m.gov, 'emo.angry', 1.6, { t: m.gov.t - 0.6 });
+    if (m.og) { s.emote(m.og, 'emo.bang', 1.6, { t: m.gov.t - 0.4 }); s.anim(m.og, 'hurt', 0.6, 'left'); }
+    s.say(d.text || (treatyName(d, '') ? treatyName(d, '') + ' is off' : 'The treaty is off'), { x: b.x, y: b.y - 16 }, null, { hold: 2.2, t: m.gov.t - 0.5 });
+    s.fx('ring', b, 1.2, { col: '#ff5a4a' });
+    s.sync(m.gov, m.og);
+    part(s, m);
+  });
+  define('sanction_imposed', function (s) { DEFS.sanctions(s); });
+  // a cart (or, on the islands, a boat) carries crates along the road between the towns
+  define('trade_shipment', function (s) {
+    var d = evData(s), o = partnerOf(s), rt = s.c.host.route ? s.c.host.route(s.c.nid, o) : null;
+    var pts = rt && rt.pts && rt.pts.length > 1 ? rt.pts : [s.at('gate.out'), s.at('road.far')];
+    var mid = pts[Math.floor(pts.length / 2)]; s.focus = { x: Math.round(mid.x), y: Math.round(mid.y) - 6 };
+    var loader = s.actor('citizens', s.at('gate', -6, 0));
+    s.carry(loader, 'box'); s.walk(loader, s.at('gate.out', -6, -2)); s.anim(loader, 'gift', 0.5, 'down'); s.vanish(loader.carrying, loader.t); loader.carrying = null;
+    s.leave(loader, s.at('gate'));
+    var v = s.drive(rt && rt.sea ? 'boat' : 'cart', pts, { speed: rt && rt.sea ? 26 : 22, t: loader.t - 0.2 });
+    s.t = Math.max(s.t, v.tEnd);
+    if (o) { var c = s.actor('citizens', s.at('gate', 6, 0, o), { nid: o }); c.t = Math.max(c.t, v.tEnd - 0.6); s.walk(c, { x: pts[pts.length - 1].x + 4, y: pts[pts.length - 1].y }); s.emote(c, 'emo.cash', 1.4); s.idle(c, 0.6); s.leave(c, s.at('gate', 0, 0, o)); }
+    if (d.goods || d.what) s.say(String(d.goods || d.what), { x: pts[0].x, y: pts[0].y - 14 }, null, { hold: 2.0, t: loader.t });
+    s.wait(0.6);
+  });
+  function borderGate(s, o, b) {
+    s.prop('prop.barrier', { x: b.x - 5, y: b.y + 4 }, { rise: 0.3 });
+    s.prop('prop.barrier', { x: b.x + 5, y: b.y + 4 }, { rise: 0.3, t: s.t + 0.2 });
+  }
+  define('tariff_raised', function (s) {
+    var d = evData(s), o = partnerOf(s), b = s.c.host.border(s.c.nid, o);
+    focusOn(s, b); borderGate(s, o, b);
+    var guard = s.actor('police', s.at('gate'));
+    s.walk(guard, { x: b.x + 9, y: b.y + 1 }, { speed: 30 }); s.face(guard, 'left');
+    var cart = s.drive('cart', [s.c.host.border(s.c.nid, o, -40), { x: b.x - 12, y: b.y + 4 }], { speed: 20 });
+    s.t = Math.max(s.t, cart.tEnd); s.sync(guard);
+    s.anim(guard, 'gift', 0.8, 'left'); s.fx('coins', { x: b.x, y: b.y - 6 }, 1.2);
+    var rate = d.rate != null ? d.rate : typeof d.to === 'number' ? d.to : null;
+    s.say((rate != null ? 'Import tax ' + rate + '%' : 'Import tax up'), { x: b.x, y: b.y - 16 }, null, { hold: 2.0 });
+    s.fx('arrow', { x: b.x + 14, y: b.y - 18 }, 1.8, { up: true });
+    s.sync(guard); s.fly(cart, { x: b.x + 40, y: b.y + 6 }, 2.0); s.leave(guard, s.at('gate'));
+  });
+  define('embargo', function (s) {
+    var d = evData(s), o = partnerOf(s), b = s.c.host.border(s.c.nid, o);
+    focusOn(s, b); borderGate(s, o, b);
+    var cart = s.drive('cart', [s.c.host.border(s.c.nid, o, -44), { x: b.x - 12, y: b.y + 4 }], { speed: 22 });
+    s.t = Math.max(s.t, cart.tEnd);
+    s.fx('ring', { x: b.x, y: b.y }, 1.4, { col: '#ff5a4a' });
+    s.say(shortText(d, 'Nothing crosses'), { x: b.x, y: b.y - 16 }, null, { hold: 2.0 });
+    var dr = s.actor('citizens', { x: b.x - 16, y: b.y + 2 }); s.emote(dr, 'emo.tear', 1.6); s.idle(dr, 1.6); s.leave(dr, s.c.host.border(s.c.nid, o, -44));
+    s.fly(cart, s.c.host.border(s.c.nid, o, -48), 2.2, { t: s.t + 1.6 });
+    s.sync(dr);
+  });
+  // trade again: the barriers come down and a cart (or boat) gets through, people cheer
+  define('embargo_lifted', function (s) {
+    var o = partnerOf(s), b = s.c.host.border(s.c.nid, o);
+    focusOn(s, b);
+    var b1 = s.prop('prop.barrier', { x: b.x - 5, y: b.y + 4 }, { until: s.t + 1.4 }), b2 = s.prop('prop.barrier', { x: b.x + 5, y: b.y + 4 }, { until: s.t + 1.6 });
+    var guard = s.actor('police', { x: b.x + 9, y: b.y + 1 }); s.anim(guard, 'gift', 0.8, 'left'); s.fx('dust', b, 1.0, { t: s.t + 1.3 });
+    s.say('Open again', { x: b.x, y: b.y - 16 }, null, { hold: 2.0, t: s.t + 1.2 });
+    var cart = s.drive('cart', [s.c.host.border(s.c.nid, o, -40), s.c.host.border(s.c.nid, o, 40)], { speed: 22, t: s.t + 1.6 });
+    var c = s.actor('citizens', { x: b.x - 14, y: b.y + 8 }, { delay: 1.6 }); s.emote(c, 'emo.heart', 1.4); s.idle(c, 1.4);
+    s.t = Math.max(s.t, cart.tEnd); s.leave(guard, s.at('gate')); s.leave(c, s.at('gate'));
+    s.sync(guard, c);
+  });
+  // system reform: builders put scaffolding on homes and the market, a new sign goes up in the plaza, people
+  // celebrate or the rich protest (the buildings themselves convert as the town redraws for its new system)
+  function reformScene(s, undo) {
+    var d = evData(s), to = sysOf(d, 'to'), from = sysOf(d, 'from'), gov = govStart(s);
+    var lec = s.prop('prop.lectern', s.at('hall', 0, 12), { rise: 0.25 });
+    s.walk(gov, s.at('hall', 0, 11)); s.face(gov, 'down'); s.carry(gov, 'scroll'); s.anim(gov, 'lift', 1.0, 'down');
+    var spots = ['home0', 'home1', 'market', 'home2'], bs = [];
+    spots.forEach(function (sp, i) {
+      var at = s.at(sp, 0, 2), b0 = s.actor('builder', s.at('gate', (i - 1.5) * 6, 0), { delay: 0.3 + i * 0.25 });
+      s.walk(b0, { x: at.x - 8, y: at.y + 2 }, { speed: 34 });
+      s.prop('scaffold', { x: at.x, y: at.y }, { t: b0.t, until: b0.t + 3.4 });
+      s.anim(b0, 'hit', 2.6, 'right'); s.fx('dust', at, 2.4, { t: b0.t - 2.6 });
+      s.leave(b0, s.at('gate')); bs.push(b0);
+    });
+    var sign = signOf(d, to) || (undo ? 'OLD WAYS' : 'NEW RULES');
+    s.prop('sign', s.at('plaza', -16, 4), { rise: 0.4, tag: sign, t: s.t + 1.0, until: s.t + 9 });
+    var crowd = s.crowd(5, s.at('plaza', 4, 8), { stagger: 0.12, spread: 16 });
+    var elitesAngry = undo ? false : ownersLose(d, to);
+    var e1 = elitesAngry ? s.actor('elite', s.at('home1', 0, 6), { placard: true }) : null, e2 = elitesAngry ? s.actor('elite', s.at('home0', 0, 6), { placard: true, delay: 0.3 }) : null;
+    if (e1) { s.walk(e1, s.at('hall', 18, 14)); s.walk(e2, s.at('hall', 24, 10)); }
+    s.sync.apply(s, crowd.concat([gov]));
+    s.say(undo ? 'Plan dropped' : 'Now: ' + sign.toLowerCase(), s.at('hall', 0, -6), null, { hold: 2.6 });
+    s.fx('confetti', s.at('plaza', 0, -20), 2.2, { n: undo ? 16 : 34 });
+    s.each(crowd, function (a, i) { s.face(a, 'up'); s.emote(a, i % 3 === 2 ? 'emo.quest' : 'emo.heart', 1.4, { t: a.t + 0.3 + i * 0.12 }); s.anim(a, i % 2 ? 'lift' : 'idle', 1.6, 'up'); s.leave(a, s.at(['home0', 'home1', 'home2', 'home3'][i % 4])); });
+    if (e1) [e1, e2].forEach(function (e, i) { s.face(e, 'left'); s.emote(e, i ? 'emo.angry' : 'emo.cash', 1.6, { t: e.t + 0.2 }); s.anim(e, 'punch', 1.2, 'left'); s.leave(e, s.at(i ? 'home1' : 'home0', 0, 6)); });
+    s.sync.apply(s, bs.concat([gov]));
+    s.vanish(lec, s.t + 0.6);
+    govBack(s, gov);
+  }
+  define('system_reformed', function (s) { reformScene(s, false); });
+  define('reform_reversed', function (s) { reformScene(s, true); });
+  define('system_reform_proposed', function (s) {
+    var d = evData(s), to = sysOf(d, 'to'), gov = govStart(s);
+    s.walk(gov, s.at('hall', 0, 11)); s.face(gov, 'down');
+    var crowd = s.crowd(5, s.at('plaza', 0, 8), { stagger: 0.12, spread: 14 });
+    s.sync.apply(s, crowd.concat([gov]));
+    s.carry(gov, 'scroll'); s.anim(gov, 'read', 1.6, 'down');
+    s.say(d.message || d.msg || 'Plan: ' + (signOf(d, to) || 'a new system').toLowerCase(), s.at('hall', 0, -6), null, { hold: 2.4, t: gov.t - 1.4 });
+    s.each(crowd, function (a, i) { s.face(a, 'up'); s.emote(a, ['emo.quest', 'emo.note', 'emo.heart', 'emo.angry', 'emo.quest'][i % 5], 1.4, { t: a.t + 0.4 + i * 0.15 }); s.idle(a, 1.8); s.leave(a, s.at(['home0', 'home1', 'home2', 'home3'][i % 4])); });
+    s.sync(gov); govBack(s, gov);
+  });
+  define('elite_resistance', function (s) {
+    var d = evData(s), gov = govStart(s), es = [];
+    s.walk(gov, s.at('hall', 0, 6)); s.face(gov, 'down');
+    for (var i = 0; i < 3; i++) { var e = s.actor('elite', s.at(['home0', 'home1', 'gate.out'][i], 0, 6), { delay: i * 0.3, placard: i !== 1 }); if (i === 1) s.carry(e, 'bag', { ring: true }); s.walk(e, s.at('hall', (i - 1) * 12, 16)); es.push(e); }
+    s.sync.apply(s, es.concat([gov]));
+    s.each(es, function (e, i) { s.face(e, 'up'); s.emote(e, i === 1 ? 'emo.cash' : 'emo.angry', 1.6, { t: e.t + i * 0.2 }); s.anim(e, i === 1 ? 'gift' : 'punch', 1.4, 'up'); });
+    s.say(d.message || d.msg || (d.kind === 'capital_flight' ? 'We will move our money' : d.kind === 'coup_plot' ? 'The army agrees with us' : 'Not with our money'), s.at('hall', 0, 4), null, { hold: 2.2 });
+    if (d.kind === 'capital_flight') { var bag = s.prop('bag', s.at('hall', 12, 14), { ring: true }); s.fly(bag, s.at('road.far', 0, -10), 2.0, { arc: 18 }); s.vanish(bag, s.t + 2.1); }
+    s.emote(gov, 'emo.drop', 1.6, { t: s.t + 0.4 });
+    s.each(es, function (e, i) { s.leave(e, s.at(['home0', 'home1', 'gate.out'][i], 0, 6)); });
+    s.sync.apply(s, es); govBack(s, gov);
+  });
+  // a law passed (the playground's comment-a-law, or the engine's law library): the governor reads it out at
+  // a lectern, a notice goes up on the board, people react. The big LAW #n banner is drawn once by the runner.
+  define('law_passed', function (s) {
+    var gov = govStart(s), lec = s.prop('prop.lectern', s.at('hall', 0, 12), { rise: 0.25 });
+    s.prop('notice', s.at('plaza', 18, 2), { rise: 0.4 });
+    s.walk(gov, s.at('hall', 0, 11)); s.face(gov, 'down');
+    var crowd = s.crowd(5, s.at('plaza', 0, 8), { stagger: 0.1, spread: 14 });
+    s.sync.apply(s, crowd.concat([gov]));
+    s.carry(gov, 'scroll'); s.anim(gov, 'lift', 1.2, 'down');
+    s.fx('sparkle', s.at('plaza', 18, -8), 1.4);
+    s.each(crowd, function (a, i) { s.face(a, 'up'); s.emote(a, i % 3 === 1 ? 'emo.quest' : 'emo.heart', 1.4, { t: a.t + 0.4 + i * 0.12 }); s.idle(a, 1.8); s.leave(a, s.at(['home0', 'home1', 'home2', 'home3'][i % 4])); });
+    s.sync(gov); s.vanish(lec, s.t + 1.6); s.idle(gov, 1.0); govBack(s, gov);
   });
 
   // ------------------------------------------------------------------ family scenes (every other type)
@@ -767,7 +1039,8 @@
   define('family:people', function (s) {
     var type = s.c.ev.type;
     if (type === 'emigration') {
-      var n = clamp(Math.round(num((s.c.ev.data || {}).count, 3)), 2, 5), out = [];
+      var n = clamp(Math.round(num((s.c.ev.data || {}).count, 3)), 2, 5), out = [], g0 = s.at('gate.out'), g1 = s.at('road.far');
+      s.focus = { x: Math.round(g0.x * 0.6 + g1.x * 0.4), y: Math.round(g0.y * 0.6 + g1.y * 0.4) - 8 };   // frame the road out, not the plaza
       for (var i = 0; i < n; i++) { var a = s.actor('citizens', s.at(['home0', 'home1', 'home2', 'home3'][i % 4]), { delay: i * 0.5 }); s.carry(a, 'case'); s.walk(a, s.at('gate')); s.leave(a, s.at('road.far', (i % 3 - 1) * 4, 0), { speed: 28 }); s.emote(a, 'emo.tear', 1.4, { t: a.t - 3 }); out.push(a); }
       s.sync.apply(s, out);
       return;
@@ -934,7 +1207,7 @@
 
   // ------------------------------------------------------------------ runner
   function create(host) {
-    var R = { q: {}, act: {}, P: {}, demoType: null };
+    var R = { q: {}, act: {}, P: {}, demoType: null, bannerSeen: {}, lawN: 0, banner: null };
     // a pack with a smaller cast can move held props, emotes and placards (host.metrics) and paint its own scene
     // props (host.paint: a painter returns true when it drew); the LimeZu numbers are the defaults
     var MET = { emoteY: 16, handY: 7, handX: 1, headY: 18, boardY: 13, boardFs: 1, sirenY: 20 };
@@ -952,8 +1225,13 @@
     }
     R.onEvent = function (ev, now) {
       if (!ev || !ev.type || !window.AINationEvents) return;
-      var d = window.AINationEvents.describe(ev);
+      var d = describeEv(ev);
       if (d.family === 'meta') return;
+      if (ev.type === 'law_passed' && !R.bannerSeen[ev.id]) {
+        R.bannerSeen[ev.id] = 1; R.lawN++;
+        var ld = ev.data || {};
+        R.banner = { n: ld.n || R.lawN, name: String(ld.name || ld.title || lawName(ld.law) || ev.text || 'New law'), t0: now || performance.now(), round: ev.round };
+      }
       targets(ev, d).forEach(function (nid) {
         var key = /^commons_/.test(ev.type) ? '__forest' : nid;
         var sc = compile(host, ev, d, nid, Pof(nid), now);
@@ -999,7 +1277,7 @@
       for (var i = 0; i < q.length; i++) if (q[i].keeps[what] != null) return true;
       return false;
     };
-    R.reset = function () { R.q = {}; R.act = {}; R.P = {}; };
+    R.reset = function () { R.q = {}; R.act = {}; R.P = {}; R.banner = null; R.bannerSeen = {}; R.lawN = 0; };
     R.persist = Pof;
     R.active = function (key) { return R.act[key] || null; };
     // ?scene=<type>: loop one scene on a town (or 'all' to walk through every type)
@@ -1007,7 +1285,8 @@
       R.demoType = type; R.demoNid = nid; R.demoKey = nid;
       R.demoN = (R.demoN || 0) + 1;
       var types = Object.keys((window.AINationEvents || {}).TYPES || {}), t = type;
-      if (type === 'all') { types = types.filter(function (x) { return window.AINationEvents.TYPES[x].family !== 'meta'; }); t = types[(R.demoN - 1) % types.length]; }
+      Object.keys(EXTRA).forEach(function (x) { if (types.indexOf(x) < 0) types.push(x); });
+      if (type === 'all') { types = types.filter(function (x) { return describeEv({ type: x }).family !== 'meta'; }); t = types[(R.demoN - 1) % types.length]; }
       R.demoNow = t;
       var ev = host.demoEvent(t, nid, R.demoN);
       R.demoKey = /^commons_/.test(t) ? '__forest' : nid;
@@ -1099,7 +1378,10 @@
           if (t < p.t0 || t >= p.t1) return;
           var pos = propPos(p, t, sc), age = t - p.t0, kind = p.kind;
           if (!pos) return;
-          push(pos.held ? pos.y + 7.5 : pos.y + p.z, function () { drawProp(g, kind, pos.x, pos.y, age, t - p.t0, p, now, sc, t); });
+          push(pos.held ? pos.y + 7.5 : pos.y + p.z, function () {
+            if (p.ring || RING[kind]) halo(g, pos.x, pos.y - 2, now);
+            drawProp(g, kind, pos.x, pos.y, age, t - p.t0, p, now, sc, t);
+          });
         });
         S0.emotes.forEach(function (e) {
           if (t < e.t0 || t >= e.t1 || t < e.a.t0 || t >= e.a.t1) return;
@@ -1114,7 +1396,7 @@
       });
     };
     // scoreboard numbers in screen px, over the pixel board (crisp text at any zoom)
-    R.overlay = function (ctx, toCss, now, W, zoom) {
+    R.overlay = function (ctx, toCss, now, W, zoom, avoid) {
       host.eachTown(function (nid) {
         var P = R.P[nid];
         if (!P || !P.board) return;
@@ -1131,6 +1413,25 @@
         if (b.state === 'exposed' && fl >= 0.5) { ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-fs * 1.3, -fs * 0.9); ctx.lineTo(fs * 1.3, fs * 0.7); ctx.stroke(); }
         ctx.restore();
       });
+      // scene text: letters and speech bubbles, signs
+      Object.keys(R.act).forEach(function (key) {
+        var sc = R.act[key], t = (now - sc.t0) / 1000 * sc.rate;
+        (sc.s.bubbles || []).forEach(function (b) {
+          var age = t - b.t0, life = b.fly + b.hold;
+          if (age < 0 || age > life) return;
+          var f = b.fly ? clamp(age / b.fly, 0, 1) : 1, e = ease(f), x = b.x0 + (b.x1 - b.x0) * e, y = b.y0 + (b.y1 - b.y0) * e - Math.sin(f * Math.PI) * (b.fly ? 26 : 0);
+          var c = toCss(x, y), a = clamp(Math.min(age / 0.2, (life - age) / 0.3), 0, 1);
+          bubble(ctx, b.text, c[0], c[1], a, b.kind, W, zoom, avoid);
+        });
+        sc.s.props.forEach(function (p) {
+          if (p.kind !== 'sign' || !p.tag || t < p.t0 + (p.rise || 0) || t >= p.t1) return;
+          var k0 = p.keys[0], c = toCss(k0.x, k0.y - 15);
+          ctx.save(); var fs = clamp(zoom * 2.6, 9, 15); ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          var w = ctx.measureText(p.tag).width + 10;
+          ctx.fillStyle = '#f0e2b8'; ctx.fillRect(c[0] - w / 2, c[1] - fs * 0.75, w, fs * 1.5); ctx.strokeStyle = '#2a1e16'; ctx.lineWidth = 1.5; ctx.strokeRect(c[0] - w / 2, c[1] - fs * 0.75, w, fs * 1.5);
+          ctx.fillStyle = '#2a1e16'; ctx.fillText(p.tag, c[0], c[1] + 0.5); ctx.restore();
+        });
+      });
       if (R.demoType) {
         ctx.save(); ctx.font = '600 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         var lbl = 'scene: ' + (R.demoNow || R.demoType), w = ctx.measureText(lbl).width + 12;
@@ -1138,7 +1439,73 @@
       }
     };
 
+    function wrap(ctx, text, maxW) {
+      var words = String(text).split(/\s+/), lines = [], cur = '';
+      words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+      if (cur) lines.push(cur);
+      return lines.slice(0, 3);
+    }
+    function bubble(ctx, text, x, y, a, kind, W, zoom, avoid) {
+      if (!text) return;
+      ctx.save(); ctx.globalAlpha = a;
+      var fs = clamp(zoom * 2.4, 10, 14);
+      ctx.font = '600 ' + fs.toFixed(1) + 'px "IBM Plex Sans", system-ui, sans-serif';
+      var lines = wrap(ctx, text, Math.min(170, W * 0.42)), lw = 0;
+      lines.forEach(function (l) { lw = Math.max(lw, ctx.measureText(l).width); });
+      var w = lw + 14, h = lines.length * (fs + 3) + 9, bx = clamp(x - w / 2, 4, W - w - 4), by = y - h - 8;
+      // never under the HUD panel: slide right of it (the tail still points at the speaker)
+      if (avoid && bx < avoid[2] + 3 && bx + w > avoid[0] - 3 && by < avoid[3] + 3 && by + h > avoid[1] - 3) {
+        if (avoid[2] + 8 + w <= W - 4) bx = avoid[2] + 8; else by = avoid[3] + 8;
+      }
+      ctx.fillStyle = kind === 'letter' ? '#fbf4e2' : '#ffffff'; ctx.strokeStyle = '#2a2226'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); var r = 5;
+      ctx.moveTo(bx + r, by); ctx.lineTo(bx + w - r, by); ctx.quadraticCurveTo(bx + w, by, bx + w, by + r); ctx.lineTo(bx + w, by + h - r); ctx.quadraticCurveTo(bx + w, by + h, bx + w - r, by + h);
+      var tx = clamp(x, bx + 8, bx + w - 8);
+      ctx.lineTo(tx + 5, by + h); ctx.lineTo(tx, by + h + 7); ctx.lineTo(tx - 5, by + h);
+      ctx.lineTo(bx + r, by + h); ctx.quadraticCurveTo(bx, by + h, bx, by + h - r); ctx.lineTo(bx, by + r); ctx.quadraticCurveTo(bx, by, bx + r, by); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1c1a20'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      lines.forEach(function (l, i) { ctx.fillText(l, bx + 7, by + 5 + i * (fs + 3)); });
+      ctx.restore();
+    }
+    // the big LAW #n card (Ori's comment-a-law format): pops in over the map, holds, fades. Drawn by the host
+    // after its HUD. On the page (not Story) the event caption covers the top of the map, so the card sits lower.
+    var BANNER_MS = 4600;
+    R.drawBanner = function (ctx, now, W, H, story) { if (R.banner) drawLawBanner(ctx, R.banner, now, W, H, story); };
+    function drawLawBanner(ctx, b, now, W, H, story) {
+      var age = now - b.t0;
+      if (age > BANNER_MS) { R.banner = null; return; }
+      H = H || ctx.canvas.height / (ctx.getTransform ? ctx.getTransform().d || 1 : 1);
+      var pop = clamp(age / 260, 0, 1), a = clamp(Math.min(age / 200, (BANNER_MS - age) / 450), 0, 1), sc = 0.86 + 0.14 * ease(pop);
+      var w = Math.min(W - 32, 420), big = clamp(W * 0.062, 20, 34), small = clamp(W * 0.028, 11, 14);
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.font = '800 ' + big.toFixed(1) + 'px "Bricolage Grotesque", "IBM Plex Sans", sans-serif';
+      var lines = wrap(ctx, b.name.toUpperCase(), w - 36), h = 22 + small * 2.6 + lines.length * big * 1.05 + 14;
+      var cx = W / 2, cy = Math.round(H * (story ? 0.42 : 0.6));
+      ctx.translate(cx, cy); ctx.scale(sc, sc);
+      ctx.fillStyle = 'rgba(14,16,22,0.9)'; ctx.strokeStyle = '#f0a840'; ctx.lineWidth = 2;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, 10); else ctx.rect(-w / 2, -h / 2, w, h); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      var y = -h / 2 + 14;
+      ctx.font = '600 ' + small.toFixed(1) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = '#9aa3b2';
+      ctx.fillText('> town.laws.push()', -w / 2 + 18, y);
+      y += small * 1.5;
+      ctx.font = '700 ' + (small * 1.25).toFixed(1) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = '#f0a840';
+      ctx.fillText('LAW #' + b.n + (b.round != null ? '  ·  ROUND ' + b.round : ''), -w / 2 + 18, y);
+      y += small * 1.6 + 4;
+      ctx.font = '800 ' + big.toFixed(1) + 'px "Bricolage Grotesque", "IBM Plex Sans", sans-serif'; ctx.fillStyle = '#f6f4ee';
+      lines.forEach(function (l, i) { ctx.fillText(l, -w / 2 + 18, y + i * big * 1.05); });
+      ctx.restore();
+    }
     // ---------------------------------------------------------------- pixel drawing (art px)
+    // small props that carry a scene's meaning get a soft pulsing ring, so they read at map scale
+    var RING = { bag: 1, case: 1, letter: 1 };
+    function halo(g, x, y, now) {
+      var k = (now % 900) / 900, r = 5 + k * 3;
+      g.globalAlpha = 0.55 * (1 - k); g.fillStyle = '#fff3a0';
+      for (var i = 0; i < 20; i++) { var a = i / 20 * Math.PI * 2; g.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * 0.7), 1, 1); }
+      g.globalAlpha = 0.18; g.fillRect(Math.round(x - 3), Math.round(y - 2), 7, 4); g.globalAlpha = 1;
+    }
     function px(g, c, x, y, w, h) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w || 1, h || 1); }
     function drawPlacard(g, x, y, ph, now) {
       if (PAINT.placard && PAINT.placard(g, x, y, ph, now)) return;
@@ -1209,6 +1576,39 @@
         case 'ballot':
           px(g, '#1e3866', x - 5, y - 9, 11, 9); px(g, '#3d6bb8', x - 4, y - 8, 9, 7); px(g, '#f4f1e8', x - 2, y - 9, 5, 1); px(g, '#f4f1e8', x - 2, y - 5, 5, 3); px(g, '#3d6bb8', x - 1, y - 4, 3, 1); break;
         case 'flag.white': px(g, '#6b4a2a', x, y - 16 * rise, 1, 16 * rise); if (rise >= 1) { var wv = Math.floor(now / 200) % 2; px(g, '#ffffff', x + 1, y - 16 + wv, 7, 5); px(g, '#d9dde3', x + 1, y - 12 + wv, 7, 1); } break;
+        case 'letter':
+          px(g, '#3a2c20', x - 3, y - 5, 7, 5); px(g, '#f6efdc', x - 2, y - 4, 5, 3); px(g, '#c9b98e', x - 2, y - 4, 1, 1); px(g, '#c9b98e', x + 2, y - 4, 1, 1); px(g, '#c9b98e', x - 1, y - 3, 3, 1); px(g, '#c0392b', x, y - 2, 1, 1); break;
+        case 'table':
+          // a small table with a cloth, two stools
+          px(g, '#3a2614', x - 9, y - 7, 19, 1); px(g, '#e9e0c8', x - 8, y - 7, 17, 3); px(g, '#c8b88e', x - 8, y - 5, 17, 1);
+          px(g, '#6b4526', x - 7, y - 4, 1, 4); px(g, '#6b4526', x + 7, y - 4, 1, 4); px(g, '#5a3a20', x - 13, y - 2, 3, 2); px(g, '#5a3a20', x + 11, y - 2, 3, 2);
+          if (rise < 1) g.globalAlpha = 1; break;
+        case 'notice':
+          // a notice board on two posts with a fresh sheet nailed on
+          px(g, '#4a3220', x - 6, y - 12, 1, 12); px(g, '#4a3220', x + 6, y - 12, 1, 12);
+          px(g, '#2a1e16', x - 7, y - 14 * rise, 15, 9); px(g, '#8a5a34', x - 6, y - 13 * rise, 13, 7);
+          if (rise >= 1) { px(g, '#f6efdc', x - 2, y - 13, 5, 6); px(g, '#9aa0aa', x - 1, y - 11, 3, 1); px(g, '#9aa0aa', x - 1, y - 9, 3, 1); px(g, '#c0392b', x, y - 13, 1, 1); }
+          break;
+        case 'sign':
+          px(g, '#4a3220', x, y - 16 * rise, 1, 16 * rise);
+          if (rise >= 1) { px(g, '#2a1e16', x - 9, y - 19, 19, 8); px(g, '#f0e2b8', x - 8, y - 18, 17, 6); px(g, '#b0964e', x - 8, y - 13, 17, 1); }
+          break;
+        case 'cart': case 'boat':
+          var dxc = propDirX(p, t), right = dxc > 0 || (dxc === 0 && p.dirx === 'r'), bob = Math.floor(now / 220) % 2;
+          if (kind === 'cart') {
+            var hx = right ? x + 7 : x - 7;
+            px(g, '#6a4a2e', hx - 3, y - 6 - bob, 6, 4); px(g, '#8a6a46', hx - 3, y - 6 - bob, 6, 1); px(g, '#3a2614', right ? hx + 2 : hx - 4, y - 8 - bob, 2, 3); px(g, '#3a2614', hx - 2, y - 2, 1, 2); px(g, '#3a2614', hx + 2, y - 2, 1, 2);
+            px(g, '#3a2614', x - 7, y - 7, 13, 1); px(g, '#a8784a', x - 6, y - 6, 11, 3); px(g, '#7a5428', x - 6, y - 4, 11, 1);
+            px(g, '#c99a5a', x - 5, y - 10, 4, 4); px(g, '#8a6a3b', x - 5, y - 10, 4, 1); px(g, '#c99a5a', x, y - 9, 4, 3); px(g, '#8a6a3b', x, y - 9, 4, 1);
+            px(g, '#2a1e16', x - 5, y - 3, 3, 3); px(g, '#2a1e16', x + 2, y - 3, 3, 3); px(g, '#8a8a90', x - 4, y - 2, 1, 1); px(g, '#8a8a90', x + 3, y - 2, 1, 1);
+          } else {
+            var dir = right ? 1 : -1;
+            px(g, 'rgba(255,255,255,0.55)', x - 10 * dir - 2, y - 1, 5, 1);
+            px(g, '#3a2614', x - 8, y - 4, 17, 1); px(g, '#7a4e2a', x - 8, y - 3, 17, 2); px(g, '#5a3a20', x - 6, y - 1, 13, 1); px(g, '#7a4e2a', right ? x + 8 : x - 9, y - 5, 2, 2);
+            px(g, '#c99a5a', x - 5, y - 7, 4, 3); px(g, '#c99a5a', x + 1, y - 6, 3, 2);
+            px(g, '#4a3220', x, y - 17, 1, 13); px(g, '#f2ead6', x + (right ? -6 : 1), y - 16 + bob, 6, 8); px(g, '#d8ccb2', x + (right ? -6 : 1), y - 9 + bob, 6, 1);
+          }
+          break;
         case 'statueRise': drawStatue(g, x, y, host.govKey(sc.nid), clamp(age / 2.4, 0, 1), now, false); break;
         case 'scaffold': host.scaffold(g, x, y, 24, 30, clamp(age / 2.5, 0, 1)); break;
         case 'fell':

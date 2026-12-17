@@ -206,6 +206,14 @@
     lastAnnounce: 0
   };
 
+  // hooks for playground.js (world created, before each round, after each round) and the map look
+  var HOOKS = { world: [], beforeStep: [], afterStep: [] };
+  function runHooks(k, a, b) { HOOKS[k].forEach(function (fn) { try { fn(a, b); } catch (e) { console.warn('[aination ui] hook ' + k, e); } }); }
+  S.look = (function () {
+    var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) { /* ignore */ }
+    return { map: /^(valley|islands)$/.test(q.map || '') ? q.map : LS.get('mapLayout', 'valley') === 'islands' ? 'islands' : 'valley',
+      palette: /^(soft|bright)$/.test(q.palette || '') ? q.palette : LS.get('mapPalette', 'soft') === 'bright' ? 'bright' : 'soft' };
+  })();
   function W() { return S.world; }
   function st() { return S.world && S.world.state; }
   function nations() { var s = st(); return (s && Array.isArray(s.nations)) ? s.nations : []; }
@@ -274,6 +282,7 @@
     recordTreasury();
     updateUI();
     MAP.onState();
+    runHooks('world', w);
     if (S.playing) startLoop();
   }
 
@@ -311,6 +320,7 @@
     if (s.over) { setPlaying(false); showEnd(); return; }
     var pend = safePending();
     if (pend.length) { S.autoPaused = true; setPlaying(false); S.autoPaused = true; renderDecisions(); return; }
+    runHooks('beforeStep', w);
     var res;
     try { res = w.step(); }
     catch (e) { console.warn('[aination ui] step failed', e); setPlaying(false); return; }
@@ -319,6 +329,7 @@
 
   function afterStep(res) {
     if (!S.unsub && Array.isArray(res.events)) res.events.forEach(onEvent);
+    runHooks('afterStep', W(), res);
     recordTreasury();
     maybeEnactLaw();
     MAP.onState();
@@ -448,6 +459,8 @@
             reduced: reduced,
             // Story mode: the whole field in its portrait arrangement, with this nation's HUD row picked out
             focus: function () { var n = S.story && nations()[S.storyNation]; return n ? n.id : null; },
+            // map layout ('valley' | 'islands') and palette ('soft' | 'bright') from the playground or the URL
+            look: function () { return S.look; },
             vector: MAP
           });
         } catch (e) { console.warn('[aination ui] pixel map failed', e); self.r = null; return; }
@@ -2210,9 +2223,13 @@
     PIX.init();
     selectTab(S.tab);
     var first = scenarioById('three_systems') || META.scenarios[0];
-    var cfg = first ? first.config : G.defaultConfig();
+    var cfg = first ? first.config : G.defaultConfig(), sid = first ? first.id : null;
     S.playing = !PIX.demo;
-    newWorld(cfg || G.defaultConfig(), first ? first.id : null);
+    // a shared playground link (?cfg=) restores its whole setup (playground.js)
+    var pre = null;
+    try { pre = window.AINationPlayground && window.AINationPlayground.bootConfig ? window.AINationPlayground.bootConfig() : null; } catch (e) { console.warn('[aination ui] share link', e); }
+    if (pre && pre.config) { cfg = pre.config; sid = pre.scenarioId || null; }
+    newWorld(cfg || G.defaultConfig(), sid);
     selectTab(S.tab);
     setTimeout(initStore, 0);
   }
@@ -2229,17 +2246,41 @@
   //   setZoomEvents(on)      "Zoom to events" for the current mode (Story or page)
   //   world()                the live world (read it; change it only through its own methods)
   //   status()               {round, playing, story, pixel, zoom}
-  window.AINation = {
-    loadConfig: function (cfg) { S.scenarioId = null; S.playing = false; newWorld(cfg, null); setPlaying(false); renderStory(); renderStoryCaption(); return S.world ? S.world.config : null; },
+  //   passLaw(...)           see playground.js (added there)
+  //   on(kind, fn)           playground hooks: 'world' (new world), 'beforeStep', 'afterStep'
+  //   uiEvent(ev)            show a UI-only event (feed, banner, map scene) that is not part of the engine run
+  //   look() / setLook(o)    map layout {map: 'valley'|'islands', palette: 'soft'|'bright'}
+  //   setPack(p)             'village' | 'limezu' | 'chart'
+  // The object inherits the engine API (window.GovSim), so AINation.mods(), AINation.laws() and
+  // AINation.registerMod() keep working in the browser after this script runs.
+  var API = {
+    loadConfig: function (cfg, sid) { S.scenarioId = null; S.playing = false; newWorld(cfg, sid || null); setPlaying(false); renderStory(); renderStoryCaption(); return S.world ? S.world.config : null; },
     play: function () { setPlaying(true); },
     pause: function () { setPlaying(false); },
     step: function (n) { for (var i = 0; i < (n || 1); i++) { if (!S.world || S.world.state.over) break; tick(); } return st() ? st().round : null; },
     setSpeed: function (x) { if (!(x > 0)) return; S.speed = x; renderTransport(); if (S.playing) startLoop(); },
     setStory: function (on, index) { if (index != null && index >= 0) { S.storyNation = index; renderStoryPick(); } setStory(on); },
     setZoomEvents: function (on) { PIX.setCine(on); },
+    closeUp: function (nid, what, ms) { return !!(PIX.r && PIX.r.closeUp && PIX.r.closeUp(nid, what, ms)); },
     world: function () { return S.world; },
-    status: function () { var s = st(); return { round: s ? s.round : null, playing: S.playing, story: S.story, pixel: PIX.on(), zoom: PIX.cineOn() }; }
+    status: function () { var s = st(); return { round: s ? s.round : null, playing: S.playing, story: S.story, pixel: PIX.on(), zoom: PIX.cineOn() }; },
+    on: function (kind, fn) { if (HOOKS[kind] && typeof fn === 'function') HOOKS[kind].push(fn); },
+    uiEvent: function (ev) { if (!ev) return; ev.round = ev.round != null ? ev.round : (st() ? st().round : 0); onEvent(ev); },
+    look: function () { return { map: S.look.map, palette: S.look.palette }; },
+    setLook: function (o) {
+      o = o || {};
+      if (/^(valley|islands)$/.test(o.map || '')) { S.look.map = o.map; LS.set('mapLayout', o.map); }
+      if (/^(soft|bright)$/.test(o.palette || '')) { S.look.palette = o.palette; LS.set('mapPalette', o.palette); }
+      if (PIX.r && PIX.r.invalidate) PIX.r.invalidate();
+      MAP.needs = true;
+    },
+    setPack: function (p) { if (p === 'chart') PIX.set('chart'); else if (p === 'village' || p === 'limezu') PIX.set('pixel', p); },
+    pack: function () { return PIX.mode === 'chart' ? 'chart' : (PIX.loaded || PIX.pack); },
+    scenarioId: function () { return S.scenarioId; },
+    playing: function () { return S.playing; },
+    speed: function () { return S.speed; }
   };
+  window.AINation = G ? Object.assign(Object.create(G), API) : API;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
