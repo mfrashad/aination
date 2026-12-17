@@ -3,3 +3,5 @@ assets/
 out/
 runs/
 *.log
+__pycache__/
+*.pyc

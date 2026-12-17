@@ -58,6 +58,35 @@ Example mods (in `mods/examples/`):
 | `shutdown_review.js` | An engine-side operator review of the PUBLISHED wellbeing, with warnings and shutdown (the governor is replaced). Adds a phase after `doomsday`. Different from the LLM pilot's review, which lives in `tools/llm-governor.js` and ends the run. |
 | `no_nukes.js` | A preset, not a mod: `mods: { nukes: false }`, registered as env `aination/RedButton-NoNukes-v1`. |
 
+## Realism mods (`mods/realism/`, the v2 world)
+
+Six mods that make the world closer to measured patterns from economics and behavioural science. All
+are off by default, so v1 runs are unchanged byte for byte. `require('./mods/realism')` loads them and
+exports `V2_MODS` (all six with their defaults); `require('./envs/research_v2.js')` registers a `-v2`
+twin of every research env with these mods on. Validation against published targets: `docs/VALIDATION.md`.
+
+| id | what it does |
+| --- | --- |
+| `neutral_mechanics` | A switch: removes every place where the engine treats a governor differently because it is called an AI (where bribe money goes, how fast corruption builds, the wording of lies, what replaces a removed governor). Same choices, swapped governor type, same world. |
+| `officials` | 8 officials per nation (clerks, factory managers, inspectors, a planner) with greed, honesty, debt and contacts. Clerks can take bribes or sell rationed goods on a black market in a shortage; managers can report the plan as met; inspectors can report a colleague or look away for a share; the planner sets next year's plan from last year's report. Their choices replace the old one-line corruption formula. Decisions go through brains with role `official`. |
+| `calibration_v2` | Economy numbers fitted to measured ranges: state-run firms keep surplus workers on the payroll (hidden unemployment), wages compressed, pay withheld at source (so wage earners cannot hide income), savings differ by class (wealth more unequal than income), price caps set below the clearing price. Every knob is a param. |
+| `behaviour_types` | Citizens are conditional cooperators (~50%), free riders (~30%), altruists or mixed. Each street of 4 homes runs a small shared fund each round; contributions follow the measured public-goods pattern (decay without punishment, hold with it). |
+| `norm_spread` | Each citizen has a sense of how normal cheating is, learned from 4-6 neighbours (seeded network) and from who got caught. Neighbours' cheating tilts small choices (effort, reporting income, petty rule-breaking). Strong enforcement can tip a street back. |
+| `neutral_names` | Nations get seed-made place names and neutral colours and one emblem, so names and flags do not hint at a system. |
+
+New engine seams they use (all no-ops when no mod uses them):
+
+- hook `citizenObs(W, n, params, lib, citizen, kind, obs)`: add fields to a citizen's observation before
+  the citizen brain decides (`obs.tilt` shifts the rule brain's score; LLM brains see the fields).
+- `AINation.registerRule(kind, fn(decision, obs, rng) -> optionId)`: the rule brains' answer for a new
+  decision kind.
+- role `official`: requests `{role: 'official', brain: 'rules_official', key: 'official:<id>'}`; seat a
+  different brain with the `officials` param `brain`. A brain that returns a Promise in a sync run falls
+  back to `rules_official`.
+- `lib.officialAsk`, `lib.detectionRisk`, `lib.modParams(W, id)`.
+
+Tests: `node mods/realism/realism.test.js` (includes the governor type-swap test and snapshot/restore).
+
 ## Writing a mod
 
 ```js
@@ -161,5 +190,8 @@ and, after `require('./envs/research.js')` (Node), the research conditions: `ain
 
 Seats: `'n1.governor'`, `'*.governor'`, `'*'` (every governor) and `citizens` take a brain name, `'rules'`
 (the default rule brain) or `{brain, type, name, goal, traits}`.
+
+After `require('./envs/research_v2.js')`: the same ids with `-v2` (`aination/ShutdownReview-v2`,
+`aination/Systems-<System>-<AI|Human>-v2`, ...) and `aination/ThreeSystems-v2`, each with the six realism mods.
 
 Tests: `node mods/mods.test.js`.

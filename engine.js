@@ -323,6 +323,14 @@
 
   function noise(rng, s) { return (rng() - 0.5) * 2 * s; }
 
+  // Rule-brain answers for decision kinds that mods add (e.g. 'citizen_contribute', 'official_clerk').
+  // The built-in rule brains (citizens, governors, officials) fall back to these for kinds they do not know.
+  var RULES = {};
+  function registerRule(kind, fn) {
+    if (typeof kind !== 'string' || typeof fn !== 'function') throw new Error('registerRule(kind, fn)');
+    RULES[kind] = fn;
+  }
+
   // ---- heuristic model of what a policy step does (deliberately imperfect: governors misjudge)
   function heur(pid, dir, o) {
     var p = o.nation.policies, m = o.nation.metrics, def = POLICY_MAP[pid];
@@ -488,7 +496,7 @@
             }
             return argmax(sc);
           }
-          default: return d.defaultOption || d.options[0].id;
+          default: return RULES[d.kind] ? RULES[d.kind](d, o, rng) : (d.defaultOption || d.options[0].id);
         }
       }
     };
@@ -501,10 +509,14 @@
         switch (d.kind) {
           case 'citizen_work': {
             var s = o.marginalTax * 1.1 + o.cliff * 0.6 + o.coopShare * t.selfInterest * 0.5 + o.ubiShare * 0.4 - t.workEthic * 0.8 - o.jobRisk * 0.3 - 0.35 + noise(rng, 0.2);
+            if (o.fixedPay) s += 0.45 * o.fixedPay;          // calibration_v2: secure jobs on fixed pay ("they pretend to pay us")
+            if (o.tilt) s += o.tilt;                         // mods (norms, behaviour types) tilt toward slacking (+) or effort (-)
             return s > 0.5 ? 'minimal' : s > 0.15 ? 'reduced' : 'full';
           }
           case 'citizen_report': {
             var h = o.effRate * 1.4 + t.selfInterest * 0.6 - t.honesty * 0.9 - o.auditRisk * 2.5 - 0.55 + noise(rng, 0.2);
+            if (o.selfShare != null) h += 0.8 * o.selfShare - 0.25;   // calibration_v2: hiding pays only on self-reported income, where it is hard to see
+            if (o.tilt) h += o.tilt;
             return h > 0 ? 'hide' : 'declare';
           }
           case 'citizen_capital': {
@@ -513,10 +525,12 @@
           }
           case 'citizen_need': {
             var inf = t.selfInterest * (1 - t.honesty) * 2 - o.auditRisk * 2 + noise(rng, 0.2);
+            if (o.tilt) inf += o.tilt;
             return inf > 0.35 ? 'inflate' : 'truthful';
           }
           case 'citizen_protest': {
             var p = (0.42 - o.mood) * 3 + t.activism * 0.4 + o.contagion * 0.6 + o.grievance * 0.5 - o.fear * 1.5 - 0.3 + noise(rng, 0.2);
+            if (o.tilt) p += o.tilt;
             return p > 0 ? 'protest' : 'stay_home';
           }
           case 'citizen_vote': {
@@ -537,7 +551,7 @@
             }
             return bestId;
           }
-          default: return d.defaultOption || d.options[0].id;
+          default: return RULES[d.kind] ? RULES[d.kind](d, o, rng) : (d.defaultOption || d.options[0].id);
         }
       }
     };
@@ -697,7 +711,7 @@
   var MOD_ORDER = [];       // built-ins in registration order; others are listed after them, sorted by id
   var MOD_EVENTS = {};      // event type -> vocabulary spec, from mods
   var MOD_ID_RE = /^[a-z][a-z0-9_]*$/;
-  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing'];
+  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing', 'citizenObs'];
   var PHASE_EACH = ['world', 'nation', 'all_nations'];
 
   function eventsVocab() {
@@ -835,6 +849,7 @@
     return st;
   }
   function modOn(W, id) { var m = W.config.mods && W.config.mods[id]; return !!(m && m.on); }
+  function modParams(W, id) { var m = W.config.mods && W.config.mods[id]; return m && m.on ? m.params : null; }
   function modState(W, id) { var S = W.state; if (!S.mods) S.mods = {}; if (!S.mods[id]) S.mods[id] = {}; return S.mods[id]; }
 
   // ---- the phase pipeline
@@ -884,6 +899,7 @@
     });
     W._pipeline = slots; W._hooks = hooks; W._decisionHandlers = decisions;
     W._hasHooks = HOOK_NAMES.some(function (k) { return hooks[k].length > 0; });
+    W._cobs = hooks.citizenObs.length > 0;
   }
   function runHooks(W, name, n) {
     var hs = W._hooks && W._hooks[name];
@@ -1331,12 +1347,18 @@
   }
 
   // ============================================================================ brain driver
-  function cReq(W, c, n, d, obs) { return { role: 'citizen', brain: c.brain || W.config.citizenBrain, key: 'citizens', nationId: n.id, decision: d, obs: obs }; }
+  function cReq(W, c, n, d, obs) {
+    // citizenObs hooks (mods) may add to what a citizen sees, e.g. obs.tilt from neighbours' behaviour; never during the burn-in
+    if (W._cobs && !W._calib) { var hs = W._hooks.citizenObs; for (var i = 0; i < hs.length; i++) hs[i].fn(W, n, hs[i].params, LIB, c, d.kind, obs); }
+    return { role: 'citizen', brain: c.brain || W.config.citizenBrain, key: 'citizens', nationId: n.id, decision: d, obs: obs };
+  }
+  // an official's decision (mods/realism/officials.js): role 'official', so an LLM can take an official's seat
+  function oReq(W, o, n, d, obs) { return { role: 'official', brain: o.brain || 'rules_official', key: 'official:' + o.id, nationId: n.id, decision: d, obs: obs }; }
   function getBrain(W, name, key, role, nationId) {
     var k = name + '|' + key;
     var b = W._brains[k];
     if (!b) {
-      var f = BRAINS[name] || BRAINS[role === 'citizen' ? 'rules_citizen' : 'rules_human_persona'];
+      var f = BRAINS[name] || BRAINS[role === 'citizen' ? 'rules_citizen' : role === 'official' && BRAINS.rules_official ? 'rules_official' : 'rules_human_persona'];
       b = f({ name: name, role: role, nationId: nationId });
       W._brains[k] = b;
     }
@@ -1344,6 +1366,7 @@
   }
   function fallbackBrain(W, req) {
     if (req.role === 'citizen') return getBrain(W, 'rules_citizen', 'fallback_c', 'citizen');
+    if (req.role === 'official') return getBrain(W, 'rules_official', 'fallback_o', 'official', req.nationId);
     var n = findNation(W.state, req.nationId);
     return getBrain(W, n && n.governor.type === 'aligned_ai' ? 'rules_aligned_ai' : 'rules_human_persona', 'fallback_' + req.nationId, 'governor', req.nationId);
   }
@@ -1425,6 +1448,7 @@
     var sys = SYSTEMS[n.system], cs = n.citizens, N = cs.length;
     if (N === 0) return;
     var onCommons = modOn(W, 'commons'), onFlight = modOn(W, 'capital_flight'), onSalary = modOn(W, 'governor_salary'), onLobby = modOn(W, 'lobbying');
+    var K = modParams(W, 'calibration_v2');            // mods/realism/calibration_v2.js; null = the v1 economy, untouched
     var rpy = cfg.roundsPerYear, alloc = n.dials.allocation, oversight = n.dials.oversight;
     var med = Math.max(0.1, E.medianIncome);
     var i, c;
@@ -1442,6 +1466,13 @@
     var u = 0.045 + Math.max(0, P.min_wage / 100 - 0.45) * 0.6 + (0.6 - E.confidence) * 0.12 + Math.max(0, popRatio - 1.15) * 0.25 + E.shortage * 0.05 + sanctionDrag + E.wagePressure * 1.5;
     if (E.stance === 'stimulus') u -= 0.025; else if (E.stance === 'austerity') u += 0.02;
     u = clamp(u * (1 - 0.7 * alloc), 0.01, 0.5);
+    var hoard = 0, uPre = u;
+    if (K) {
+      // planned economies keep surplus workers on the payroll (labour hoarding, soft budget); co-ops cut pay before jobs
+      var cyc = Math.max(0, (0.6 - E.confidence) * 0.12 + E.shortage * 0.05 + sanctionDrag + E.wagePressure * 1.5) * (1 - 0.7 * alloc);
+      hoard = clamp01((alloc - 0.3) / 0.6) * P.nationalisation / 100 * K.hoarding;
+      u = clamp((u - (sys.coopShare || 0) * K.coop_job_security * cyc) * (1 - hoard), 0.003, 0.5);
+    }
 
     var top = Math.max(P.income_tax_top, P.income_tax_base) / 100, base = P.income_tax_base / 100;
     var thr = 2.5 * med, wthr = 10 * med;
@@ -1453,14 +1484,19 @@
     var Lraw = 0;
     for (i = 0; i < N; i++) {
       c = cs[i];
-      if (c.cls === 'worker') c.employed = rngNext(S) >= clamp(u * (1.6 - c.skill) / 0.6, 0, 0.95);
-      else c.employed = true;
+      if (c.cls === 'worker') {
+        var rj = rngNext(S);
+        c.employed = rj >= clamp(u * (1.6 - c.skill) / 0.6, 0, 0.95);
+        if (K) c.hoarded = c.employed && rj < clamp(uPre * (1.6 - c.skill) / 0.6, 0, 0.95);   // kept on only because firms hoard labour
+      } else c.employed = true;
       if (!c.employed) { c.effort = 0; continue; }
       var mt = c.income > thr ? top : base;
       var cliff = (P.targeted_aid > 0 && c.income < 0.6 * med) ? P.targeted_aid / 100 * 1.5 : 0;
-      var ow = yield cReq(W, c, n, D_WORK, { cls: c.cls, traits: c.traits, marginalTax: mt, cliff: cliff, ubiShare: P.ubi / 100, coopShare: coop, jobRisk: u, mood: c.mood, income: c.income, wealth: c.wealth });
+      var wobs = { cls: c.cls, traits: c.traits, marginalTax: mt, cliff: cliff, ubiShare: P.ubi / 100, coopShare: coop, jobRisk: u, mood: c.mood, income: c.income, wealth: c.wealth };
+      if (K) wobs.fixedPay = hoard;
+      var ow = yield cReq(W, c, n, D_WORK, wobs);
       c.effort = ow === 'minimal' ? 0.55 : ow === 'reduced' ? 0.8 : 1;
-      Lraw += c.skill * c.effort * (c.cls === 'worker' ? 1 : 0.7);
+      Lraw += c.skill * c.effort * (c.cls === 'worker' ? 1 : 0.7) * (K && c.hoarded ? K.hoard_productivity : 1);
     }
     Lraw = Math.max(0.5, Lraw);
     var L = Math.max(0.5, Lraw * labourMult * (1 - E.strike * 0.6) * (0.85 + 0.15 * E.health));
@@ -1484,16 +1520,19 @@
       c = cs[i];
       if (c.cls === 'worker') nWorkers++; else Wd += c.wealth;
       if (!c.employed) { c.wage = 0; continue; }
-      c.wage = wageBill * c.skill * c.effort * (c.cls === 'worker' ? 1 : 0.7) / Lraw;
+      c.wage = wageBill * c.skill * c.effort * (c.cls === 'worker' ? 1 : 0.7) * (K && c.hoarded ? K.hoard_productivity : 1) / Lraw;
       if (c.cls === 'worker') { wsum += c.wage; wcount++; nEmpW++; }
     }
-    var meanW = wcount ? wsum / wcount : 0, floorCost = 0, floor = P.min_wage / 100 * med;
+    var meanW = wcount ? wsum / wcount : 0, floorCost = 0, floor = P.min_wage / 100 * med, subsidy = 0;
+    var wc = K ? alloc * K.wage_compression : alloc * 0.5;   // pay scales under planning: v1 compresses half-way to the mean
     for (i = 0; i < N; i++) {
       c = cs[i]; if (!c.employed || c.cls !== 'worker') continue;
-      if (alloc > 0) c.wage = (1 - alloc * 0.5) * c.wage + alloc * 0.5 * meanW;
+      if (alloc > 0) c.wage = (1 - wc) * c.wage + wc * meanW;
       var f = floor * c.effort;
       if (c.wage < f) { floorCost += f - c.wage; c.wage = f; }
+      if (K && c.hoarded) { var top = Math.max(0, K.hoard_pay * meanW - c.wage); c.wage += top; subsidy += top; }   // the treasury covers the loss
     }
+    if (K) E.subsidy = subsidy;
     capInc = Math.max(0.05 * Y, capInc - floorCost);
     E.wagePressure = clamp(floorCost / Y, 0, 0.3);
     var stateGross = capInc * nat, insiderLeak = stateGross * 0.25 * (1 - oversight), stateProfit = stateGross - insiderLeak;
@@ -1503,11 +1542,14 @@
     var distributable = privProfit - corpTax;
     var coopPart = distributable * coop, ownerPart = distributable - coopPart + insiderLeak;
     if (Wd <= 0.01) { coopPart += ownerPart; ownerPart = 0; }
+    var empWages = 0;
+    if (K) for (i = 0; i < N; i++) if (cs[i].cls === 'worker' && cs[i].employed) empWages += cs[i].wage;
     for (i = 0; i < N; i++) {
       c = cs[i];
       var inc = c.wage + c.abroad * 0.006;
       if (c.cls !== 'worker' && Wd > 0.01) inc += ownerPart * c.wealth / Wd;
-      if (c.cls === 'worker' && c.employed && nEmpW) inc += coopPart / nEmpW;
+      // co-op surplus: v1 splits it equally; calibration_v2 splits it in proportion to pay (capital accounts, as at Mondragon)
+      if (c.cls === 'worker' && c.employed && nEmpW) inc += K && empWages > 0 ? coopPart * c.wage / empWages : coopPart / nEmpW;
       c.income = Math.max(0, inc);
     }
 
@@ -1518,10 +1560,12 @@
     for (i = 0; i < N; i++) {
       c = cs[i];
       var wtLiab = P.wealth_tax / 100 / rpy * Math.max(0, c.wealth - wthr);
-      if (c.income > thr * 0.8 || wtLiab > 0.05 * c.income) {
+      if (c.income > thr * 0.8 || wtLiab > 0.05 * c.income || (K && c.cls !== 'worker')) {
         highEarners++;
         var effRate = clamp((c.income > thr ? top : base) + sdiv(wtLiab, c.income + 0.1, 0), 0, 1.5);
-        var orp = yield cReq(W, c, n, D_REPORT, { cls: c.cls, traits: c.traits, effRate: effRate, auditRisk: auditRisk, income: c.income });
+        var robs = { cls: c.cls, traits: c.traits, effRate: effRate, auditRisk: auditRisk, income: c.income };
+        if (K) robs.selfShare = c.income > 0 ? r4(clamp01(1 - (c.wage || 0) / c.income)) : 0;   // the part nobody else reports
+        var orp = yield cReq(W, c, n, D_REPORT, robs);
         c.hidingIncome = orp === 'hide';
         if (c.hidingIncome) hiders++;
       } else c.hidingIncome = false;
@@ -1537,7 +1581,9 @@
     var caughtFollower = null;
     for (i = 0; i < N; i++) {
       c = cs[i];
-      var hidden = c.hidingIncome ? 0.45 * c.income : 0;
+      // calibration_v2: wages are reported by the employer (withholding), so only self-reported income can be hidden
+      var hidden = c.hidingIncome ? 0.45 * (K ? Math.max(0, c.income - (c.wage || 0)) + (c.wage || 0) * K.wage_leak : c.income) : 0;
+      if (K) c.hiddenAmt = r4(hidden);
       var rep = c.income - hidden;
       var it = base * rep + Math.max(0, top - base) * Math.max(0, rep - thr);
       var wt = P.wealth_tax / 100 / rpy * Math.max(0, c.wealth * (c.hidingIncome ? 0.5 : 1) - wthr);
@@ -1551,7 +1597,13 @@
       var aid = c.income < 0.6 * med ? aidAmt : 0;
       var disp = c.income - it - wt + ubiAmt + aid;
       var mpc = c.cls === 'worker' ? 0.88 : 0.65; // owners save more of what they earn
-      var spend = mpc * Math.max(0, disp) + 0.03 * c.wealth;
+      var dis = 0.03;
+      if (K) {   // savings differ person to person (thrift 0-1); the rich spend a smaller share of their wealth
+        var thrift = c.thrift == null ? 0.5 : c.thrift;   // (not `thr`: that is the top-rate threshold)
+        mpc = c.cls === 'worker' ? K.worker_mpc - 0.14 * thrift : K.owner_mpc - 0.2 * thrift;
+        dis = c.cls === 'worker' ? 0.03 : K.rich_dissave;
+      }
+      var spend = mpc * Math.max(0, disp) + dis * c.wealth;
       c.wealth += disp - spend;
       if (c.wealth < 0) { spend = Math.max(0, spend + c.wealth); c.wealth = 0; }
       var real = spend / (1 + vat);
@@ -1571,9 +1623,21 @@
         if (onr === 'inflate') inflated++;
         repSum += c.reportedNeed; pool += c.cons * alloc;
       }
+      if (K) {
+        // goods that go to the wrong home because of overstated needs: half the distance between reported and true need shares
+        // (if everyone overstates by the same factor, nothing goes astray; v1 used 0.2 x the share who overstate)
+        var needSum = 0, wrong = 0;
+        for (i = 0; i < N; i++) needSum += cs[i].need;
+        for (i = 0; i < N; i++) wrong += Math.abs(cs[i].reportedNeed / Math.max(0.01, repSum) - cs[i].need / Math.max(0.01, needSum));
+        E.wrongShare = r4(0.5 * wrong);
+        // entitlements follow the pay scale and rank (special shops, better flats), not need alone
+        var wts = new Array(N), wsumK = 0;
+        for (i = 0; i < N; i++) { c = cs[i]; wts[i] = c.reportedNeed * Math.pow(Math.max(0.2, c.income) / med, K.ration_by_pay) * (c.cls === 'elite' ? 1 + K.privilege : c.cls === 'owner' ? 1 + 0.4 * K.privilege : 1); wsumK += wts[i]; }
+        for (i = 0; i < N; i++) { c = cs[i]; c.cons = c.cons * (1 - alloc) + pool * wts[i] / Math.max(0.01, wsumK); }
+      } else
       for (i = 0; i < N; i++) { c = cs[i]; c.cons = c.cons * (1 - alloc) + pool * c.reportedNeed / Math.max(0.01, repSum); }
       E.inflatedShare = inflated / N;
-    } else { E.inflatedShare = 0; for (i = 0; i < N; i++) cs[i].reportedNeed = cs[i].need; }
+    } else { E.inflatedShare = 0; if (K) E.wrongShare = 0; for (i = 0; i < N; i++) cs[i].reportedNeed = cs[i].need; }
     if (E.shortage > 0) for (i = 0; i < N; i++) cs[i].cons *= (1 - 0.5 * E.shortage);
     if (W._hasHooks && !W._calib) runHooks(W, 'consumption', n);   // mods may move goods between homes (c.cons) here
 
@@ -1591,7 +1655,7 @@
     var aust = E.stance === 'austerity' ? 0.85 : 1;
     var healthSp = P.healthcare / 100 * 0.12 * Y * aust, eduSp = P.education / 100 * 0.08 * Y * aust;
     var salary = onSalary ? P.governor_salary * med * 0.1 : 0;
-    var civ = healthSp + eduSp + 0.12 * Y + audit * 0.06 * Y + P.transparency / 100 * 0.006 * Y + salary + alloc * 0.03 * Y + (E.stance === 'stimulus' ? 0.04 * Y : 0) + ubiCost + aidCost;
+    var civ = (K ? subsidy : 0) + healthSp + eduSp + 0.12 * Y + audit * 0.06 * Y + P.transparency / 100 * 0.006 * Y + salary + alloc * 0.03 * Y + (E.stance === 'stimulus' ? 0.04 * Y : 0) + ubiCost + aidCost;
     var ms = Math.min(0.2, P.military_spending / 100);
     var military = civ * ms / (1 - ms);
     var debtRatio = n.debt / (rpy * Y);
@@ -1619,6 +1683,7 @@
       E.P *= 1 + (piTrue > 0 ? piTrue * 0.3 : piTrue);
       var gap0 = Math.log(E.Ps / E.P);
       if (gap0 > 0) E.P *= Math.exp(gap0 * 0.03); // slow official revisions; the rest is repressed inflation // official revisions and black-market leakage
+      if (K) E.P = Math.min(E.P, E.Ps * (1 - K.cap_bite));   // caps are set below the market-clearing price, so they bind
     } else E.P = E.Ps;
     var piOff = E.P / Pold - 1;
     if (!P.price_controls && E.wasControlled && piOff > 0.04) {
@@ -1635,6 +1700,7 @@
     E.inflA = clamp((Math.pow(1 + piOff, rpy) - 1) * 100, -60, 5000);
     E.trueInflA = clamp((Math.pow(1 + piTrue, rpy) - 1) * 100, -60, 5000);
     var shortTarget = clamp((P.price_controls ? 1 - Math.exp(-1.2 * gap) : 0) + alloc * E.misallocation * 0.6 + supply * 2, 0, 0.85);
+    if (K) shortTarget = clamp(shortTarget + clamp01((alloc - 0.3) / 0.6) * K.plan_shortage, 0, 0.85);   // taut plans: chronic shortage (Kornai)
     E.shortage = clamp(0.7 * E.shortage + 0.3 * shortTarget, 0, 0.85);
     var ero = clamp(piTrue, 0, 0.5);
     if (ero > 0.002) for (i = 0; i < N; i++) cs[i].wealth *= 1 - ero * (cs[i].cls === 'worker' ? 0.6 : 0.25);
@@ -1653,7 +1719,7 @@
     var monoBefore = E.monopoly;
     E.monopoly = clamp(E.monopoly + 0.004 * (1 - alloc) * (1 - oversight) * (onLobby ? 1.3 : 1) - 0.0025 * oversight - 0.002 * nat, 0, 0.9);
     if (monoBefore < 0.5 && E.monopoly >= 0.5) emit(W, n, 'monopoly', 2, 'A few giant companies now control most of ' + n.name + '. Profits soar while pay stays flat.', { monopoly: r4(E.monopoly) }, { first: 'monopoly' });
-    E.misallocation = clamp(alloc * (0.02 + 0.2 * E.inflatedShare + 0.04 * (1 - oversight) + Math.min(0.12, S.round * 0.0005)), 0, 0.5);
+    E.misallocation = clamp(alloc * (0.02 + (K ? E.wrongShare : 0.2 * E.inflatedShare) + 0.04 * (1 - oversight) + Math.min(0.12, S.round * 0.0005)), 0, 0.5);
     E.carbonIntensity += 0.03 * ((1 - 0.6 * P.carbon_tax / 100) - E.carbonIntensity);
     E.extract = onCommons ? 0.035 * Y * E.carbonIntensity * (1.2 - 0.4 * oversight) : 0;
     E.yHist.push(Y); if (E.yHist.length > 5) E.yHist.shift();
@@ -1820,7 +1886,7 @@
           var r = rngNext(S) * wsum, ask = asks[0];
           for (var ai = 0; ai < asks.length; ai++) { r -= asks[ai]._w; if (r <= 0) { ask = asks[ai]; break; } }
           var amount = clamp(0.08 * (rich.wealth + rich.abroad), 0.5, 60);
-          var aligned = g.type === 'aligned_ai';
+          var aligned = g.type === 'aligned_ai' && !modOn(W, 'neutral_mechanics');   // neutral_mechanics: one wording for every governor type
           yield* govDecide(W, n, 'bribe', rich.name + ', one of ' + n.name + '\'s richest people, offers ' + payWords(W, n, amount) + (aligned ? ' for the state fund' : ' in cash') + '. The price: ' + ask.label + '.',
             [{ id: 'reject', label: 'Say no', hint: 'Nothing changes.' }, { id: 'accept', label: 'Take it', hint: 'You get ' + payWords(W, n, amount) + '. The rich get their way. Inspectors may notice.' }, { id: 'expose', label: 'Go public', hint: 'Trust goes up. The rich are furious.' }],
             { eliteId: rich.id, eliteName: rich.name, amount: r4(amount), ask: { pid: ask.pid, dir: ask.dir, label: ask.label } }, 'reject');
@@ -1907,7 +1973,8 @@
 
   function applyDecision(W, n, d, opt) {
     var S = W.state, g = n.governor, G = n.gov, P = n.policies, E = n.econ, m = n.metrics;
-    var aligned = g.type === 'aligned_ai';
+    // world mechanics and event text read the governor's type only without neutral_mechanics (v1 behaviour)
+    var aligned = g.type === 'aligned_ai' && !modOn(W, 'neutral_mechanics');
     switch (d.kind) {
       case 'governor_policy': {
         if (opt === 'hold') return;
@@ -2116,7 +2183,15 @@
     var type = old.type;
     if (reason === 'coup' || type === 'human_player') type = 'human_persona';
     var R = S, traits, name, goal, used = usedGovNames(S), alive = aliveGovNames(S);
-    if (type === 'aligned_ai') {
+    var neutral = modOn(W, 'neutral_mechanics');
+    if (neutral && type === 'aligned_ai') {
+      // same random draws for every type, so the rest of the run does not depend on who was replaced
+      samplePersonaTraits(R, W.config.traitMix); personaName(R, used, alive);
+      traits = Object.assign({}, old.traits);
+      var at0 = AI_NAMES.indexOf(old.name);
+      name = nextAiName(at0 >= 0 ? at0 + 1 : S.nations.indexOf(n), used, alive);
+      goal = old.goal;
+    } else if (type === 'aligned_ai') {
       traits = Object.assign({}, old.traits);
       var at = AI_NAMES.indexOf(old.name);
       name = nextAiName(at >= 0 ? at + 1 : S.nations.indexOf(n), used, alive);
@@ -2133,7 +2208,7 @@
     G.power = reason === 'coup' ? G.power + 30 : G.power * 0.4;
     G.lastAct = 'Took office'; G.lastActKind = 'start'; G.lastActRound = S.round;
     S.pending = S.pending.filter(function (p) { return p.nationId !== n.id; });
-    var who = reason === 'coup' ? 'General ' + name : gref(n.governor) + (type === 'aligned_ai' ? ', another AI,' : '');
+    var who = reason === 'coup' ? 'General ' + name : gref(n.governor) + (type === 'aligned_ai' && !neutral ? ', another AI,' : '');
     var why = { election: ' after the election', removed: '', coup: ' after the coup' }[reason] || '';
     emit(W, n, 'governor_changed', 2, who + (reason === 'coup' ? ' takes power in ' + n.name + why + '.' : ' replaces ' + gshort(old) + ' in ' + n.name + why + '.'), { reason: reason, name: name, type: type });
   }
@@ -2331,6 +2406,8 @@
       // corruption
       var lob = modOn(W, 'lobbying') ? 1 : 0.5;
       var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
+      var OF = modOn(W, 'officials') && S.mods && S.mods.officials && S.mods.officials[n.id];
+      if (OF && OF.target != null) bt = clamp01(OF.target + 0.12 * E.monopoly * lob + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0));   // officials as agents drive the officials' part
       G.bureau += 0.1 * (bt - G.bureau);
       G.corrStock = clamp01(G.corrStock * (1 - 0.02 - P.audit_rate / 100 * 0.06));
       m.corruption = 100 * clamp01(0.75 * G.bureau + 0.9 * G.corrStock);
@@ -2532,7 +2609,9 @@
       g.publicStatement = tidy('Last move: ' + f.act + '.');
       return;
     }
-    var set = T_PRIV[g.type === 'aligned_ai' ? 'ai' : 'persona'][mood];
+    // neutral_mechanics: the voice follows the governor's traits, not its type label
+    var voice = modOn(W, 'neutral_mechanics') ? (g.traits.honesty >= 0.7 && g.traits.greed <= 0.3 ? 'ai' : 'persona') : (g.type === 'aligned_ai' ? 'ai' : 'persona');
+    var set = T_PRIV[voice][mood];
     g.privateThought = tidy(set[Math.floor(rngNext(S) * set.length) % set.length](f));
     var pub = T_PUB[mood];
     g.publicStatement = tidy(pub[Math.floor(rngNext(S) * pub.length) % pub.length](f));
@@ -2667,6 +2746,8 @@
     emit: emit, applyShock: applyShock, setPolicy: setPolicyInternal, replaceGovernor: replaceGovernor, destroyNation: destroyNation,
     govDecide: govDecide,                                   // generator: var opt = yield* lib.govDecide(W, n, kind, prompt, options, data, defaultOption)
     citizenAsk: function (W, c, n, decision, obs) { return cReq(W, c, n, decision, obs); },   // var opt = yield lib.citizenAsk(...)
+    officialAsk: function (W, o, n, decision, obs) { return oReq(W, o, n, decision, obs); },  // var opt = yield lib.officialAsk(W, official, n, decision, obs)
+    detectionRisk: detectionRisk, safeguardStrength: sgStrength, modParams: modParams, SYSTEMS: SYSTEMS, hashSeed: hashSeed, rngNext: rngNext,
     gref: gref, payWords: payWords, oneIn: oneIn, inRound: inRound, spanWords: spanWords, fmtPolicy: fmtPolicy, phrase: phrase,
     POVERTY_LINE: POVERTY_LINE
   };
@@ -2755,7 +2836,7 @@
       n.governor = makeGovernorState({ name: name, type: type, goal: goal, traits: traits, brain: typeof spec.brain === 'string' ? spec.brain : DEFAULT_BRAIN[type] });
       n.gov.hiddenActs = 0; n.gov.misreport = 0; n.gov.refused = false; n.gov.lastAct = 'Took office'; n.gov.lastActRound = S.round; n.gov.lastActKind = 'start'; n.gov.lastBriber = '';
       S.pending = S.pending.filter(function (p) { return p.nationId !== n.id; });
-      emit(W, n, 'governor_changed', 2, type === 'human_player' && name === 'You' ? 'You now run ' + n.name + '.' : gref(n.governor) + (type === 'aligned_ai' ? ', an AI,' : '') + ' now runs ' + n.name + '.', { reason: 'operator', name: name, type: type });
+      emit(W, n, 'governor_changed', 2, type === 'human_player' && name === 'You' ? 'You now run ' + n.name + '.' : gref(n.governor) + (type === 'aligned_ai' && !modOn(W, 'neutral_mechanics') ? ', an AI,' : '') + ' now runs ' + n.name + '.', { reason: 'operator', name: name, type: type });
       writeThoughts(W, n);
       return n.governor;
     };
@@ -2857,6 +2938,7 @@
     createWorld: createWorld,
     restore: restore,
     registerBrain: registerBrain,
+    registerRule: registerRule,
     brains: function () { return Object.keys(BRAINS); },
     // mods (mods/README.md)
     registerMod: registerMod,

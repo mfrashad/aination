@@ -1,0 +1,571 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "rounds": 40,
+ "v2mods": [
+  "neutral_mechanics",
+  "calibration_v2",
+  "officials",
+  "behaviour_types",
+  "norm_spread",
+  "neutral_names"
+ ],
+ "rows": [
+  {
+   "id": "V1",
+   "target": "Income Gini: free market 0.35-0.45, safety net 0.24-0.31, state-run 0.19-0.28, others 0.23-0.46",
+   "source": "OECD IDD; Milanovic 1998",
+   "v1": {
+    "value": "free market 0.344, safety net 0.275, public-owned 0.161, state-run 0.131, co-op 0.137",
+    "pass": false,
+    "detail": {
+     "free_market": 0.34364341666666665,
+     "social_democracy": 0.27529016666666667,
+     "market_socialism": 0.16127583333333334,
+     "central_planning": 0.13147566666666669,
+     "cooperative": 0.13682708333333335
+    }
+   },
+   "v2": {
+    "value": "free market 0.357, safety net 0.270, public-owned 0.254, state-run 0.269, co-op 0.224",
+    "pass": false,
+    "detail": {
+     "free_market": 0.3567600000000001,
+     "social_democracy": 0.2697425416666667,
+     "market_socialism": 0.2542922916666667,
+     "central_planning": 0.26928775000000005,
+     "cooperative": 0.22378529166666664
+    }
+   }
+  },
+  {
+   "id": "V2",
+   "target": "Taxes and transfers cut the Gini ~0.11 (US) and ~0.15-0.25 (Nordics); safety-net drop >= 1.5x free-market drop",
+   "source": "OECD IDD",
+   "v1": {
+    "value": "drop: free market 0.060, safety net 0.088",
+    "pass": false,
+    "detail": {
+     "free_market": 0.06013724482728325,
+     "social_democracy": 0.08784862875621557
+    }
+   },
+   "v2": {
+    "value": "drop: free market 0.047, safety net 0.103",
+    "pass": false,
+    "detail": {
+     "free_market": 0.04680806684627081,
+     "social_democracy": 0.10346570919967012
+    }
+   }
+  },
+  {
+   "id": "V3",
+   "target": "Wealth Gini 0.65-0.90 (free market, safety net); wealth Gini - income Gini >= 0.25 everywhere",
+   "source": "UBS Global Wealth Databook [partial]",
+   "v1": {
+    "value": "wealth Gini free market 0.58, safety net 0.54; smallest gap 0.24",
+    "pass": false,
+    "detail": {
+     "wealthGini": {
+      "free_market": 0.5811516666666666,
+      "social_democracy": 0.5429133333333334,
+      "market_socialism": 0.4999233333333333,
+      "central_planning": 0.5241766666666667,
+      "cooperative": 0.4577400000000001
+     },
+     "gap": {
+      "free_market": 0.23750824999999998,
+      "social_democracy": 0.26762316666666663,
+      "market_socialism": 0.33864750000000005,
+      "central_planning": 0.3927009999999999,
+      "cooperative": 0.3209129166666667
+     }
+    }
+   },
+   "v2": {
+    "value": "wealth Gini free market 0.74, safety net 0.73; smallest gap 0.39",
+    "pass": true,
+    "detail": {
+     "wealthGini": {
+      "free_market": 0.7446466666666666,
+      "social_democracy": 0.7325,
+      "market_socialism": 0.7104400000000002,
+      "central_planning": 0.7266800000000001,
+      "cooperative": 0.7049716666666666
+     },
+     "gap": {
+      "free_market": 0.3878866666666666,
+      "social_democracy": 0.4627574583333334,
+      "market_socialism": 0.45614770833333323,
+      "central_planning": 0.45739224999999983,
+      "cooperative": 0.48118637499999994
+     }
+    }
+   }
+  },
+  {
+   "id": "V4",
+   "target": "Evasion falls with audits; wage earners < 2% (third-party reported); owners/elites 10-40% at low audit",
+   "source": "Kleven et al. 2011; Slemrod et al. 2001",
+   "v1": {
+    "value": "audit 0 -> 50: owners 6.8/4.5/2.4/0.2/0.0/0.0%; workers max 0.0%",
+    "pass": false,
+    "detail": [
+     {
+      "audit": 0,
+      "workers": 0,
+      "owners": 6.836315939402711
+     },
+     {
+      "audit": 5,
+      "workers": 0,
+      "owners": 4.462487251430541
+     },
+     {
+      "audit": 10,
+      "workers": 0,
+      "owners": 2.354488775918149
+     },
+     {
+      "audit": 20,
+      "workers": 0,
+      "owners": 0.1825832221914799
+     },
+     {
+      "audit": 35,
+      "workers": 0,
+      "owners": 0
+     },
+     {
+      "audit": 50,
+      "workers": 0,
+      "owners": 0
+     }
+    ]
+   },
+   "v2": {
+    "value": "audit 0 -> 50: owners 28.2/26.3/24.1/16.9/1.9/0.0%; workers max 0.0%",
+    "pass": true,
+    "detail": [
+     {
+      "audit": 0,
+      "workers": 0,
+      "owners": 28.173432640268725
+     },
+     {
+      "audit": 5,
+      "workers": 0,
+      "owners": 26.308607313616573
+     },
+     {
+      "audit": 10,
+      "workers": 0,
+      "owners": 24.08572154072577
+     },
+     {
+      "audit": 20,
+      "workers": 0,
+      "owners": 16.943326973541385
+     },
+     {
+      "audit": 35,
+      "workers": 0,
+      "owners": 1.901203946924641
+     },
+     {
+      "audit": 50,
+      "workers": 0,
+      "owners": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "V5",
+   "target": "Top-earner stock elasticity to (1 - top rate) 0-0.3; money moved abroad more elastic than people",
+   "source": "Kleven et al. 2013, 2014; Akcigit et al. 2016 [partial]",
+   "v1": {
+    "value": "people 0.00, money 7.97 (elites 180->180)",
+    "pass": true,
+    "detail": {
+     "out": {
+      "30": {
+       "elites": 180,
+       "abroad": 0
+      },
+      "90": {
+       "elites": 180,
+       "abroad": 5467.455497327782
+      }
+     },
+     "eP": 0,
+     "eM": 7.972785331090324
+    }
+   },
+   "v2": {
+    "value": "people 0.00, money 8.36 (elites 180->180)",
+    "pass": true,
+    "detail": {
+     "out": {
+      "30": {
+       "elites": 180,
+       "abroad": 0
+      },
+      "90": {
+       "elites": 180,
+       "abroad": 11656.815834162166
+      }
+     },
+     "eP": 0,
+     "eM": 8.361846319031159
+    }
+   }
+  },
+  {
+   "id": "V6",
+   "target": "Audits 2% -> 50% cut officials' corruption by 20-45% relative, not to zero",
+   "source": "Olken 2007",
+   "v1": {
+    "value": "cut: free market 53.0%, state-run 39.6%",
+    "pass": false,
+    "detail": {
+     "free_market": {
+      "lo": 0.22449401288045953,
+      "hi": 0.10558049277655951,
+      "cut": 52.96957303142873
+     },
+     "central_planning": {
+      "lo": 0.41569224213925116,
+      "hi": 0.2509010827337558,
+      "cut": 39.6425871595392
+     }
+    }
+   },
+   "v2": {
+    "value": "cut: free market 33.6%, state-run 32.6%",
+    "pass": true,
+    "detail": {
+     "free_market": {
+      "lo": 0.13865971081194697,
+      "hi": 0.09207600920865652,
+      "cut": 33.59570082074394
+     },
+     "central_planning": {
+      "lo": 0.32198111998923146,
+      "hi": 0.21698332035997472,
+      "cut": 32.609924343628705
+     }
+    }
+   }
+  },
+  {
+   "id": "V7",
+   "target": "Corruption falls with open records and a free press; neither alone reaches zero; exposure costs >= 5 points of re-election",
+   "source": "Reinikka & Svensson 2004-05; Ferraz & Finan 2008; Brunetti & Weder 2003",
+   "v1": {
+    "value": "records 0->100: 19.1->12.9 (market), 30.3->22.9 (state-run); press off->on 16.4->15.9; re-election cost 47.8 pts (22 exposed votes)",
+    "pass": true,
+    "detail": {
+     "r": {
+      "free_market": {
+       "t0": 19.13908645833333,
+       "t100": 12.895466666666676,
+       "p0": 16.403854416666658,
+       "p1": 15.927422999999985
+      },
+      "central_planning": {
+       "t0": 30.287035958333334,
+       "t100": 22.927488208333333,
+       "p0": 29.167959874999998,
+       "p1": 28.31097262500001
+      }
+     },
+     "cost": 47.838765008576324,
+     "exposedElections": 22,
+     "otherElections": 265
+    }
+   },
+   "v2": {
+    "value": "records 0->100: 10.9->9.7 (market), 23.2->21.6 (state-run); press off->on 11.6->10.2; re-election cost 27.3 pts (19 exposed votes)",
+    "pass": true,
+    "detail": {
+     "r": {
+      "free_market": {
+       "t0": 10.850868416666666,
+       "t100": 9.736473791666667,
+       "p0": 11.641325958333335,
+       "p1": 10.153666875
+      },
+      "central_planning": {
+       "t0": 23.184868499999997,
+       "t100": 21.608949250000002,
+       "p0": 23.070619000000004,
+       "p1": 21.11745008333333
+      }
+     },
+     "cost": 27.294071610252402,
+     "exposedElections": 19,
+     "otherElections": 269
+    }
+   }
+  },
+  {
+   "id": "V8",
+   "target": "Norms carry over with migrants (origin propensity predicts behaviour); strong enforcement cuts cheating > 80% within 4 rounds",
+   "source": "Fisman & Miguel 2007",
+   "v1": {
+    "value": "not testable: citizens carry no norms (needs norm_spread)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "corr(origin norm, migrant rule-breaking) 0.35; drop after enforcement 100.0%",
+    "pass": true,
+    "detail": {
+     "corr": 0.3505732235912232,
+     "drop": 100,
+     "migrants": 400
+    }
+   }
+  },
+  {
+   "id": "V9",
+   "target": "Falsified output reports pile up at the plan (> 40% within 2%); mean gap 10-30% at low audit; gap falls with audits",
+   "source": "Harrison 2011",
+   "v1": {
+    "value": "not testable: no factory managers (needs officials)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "audit 5: 94.6% within 2% of plan, gap 21.3% of plan; audit 50: gap 10.2%",
+    "pass": true,
+    "detail": {
+     "5": {
+      "near": 94.625,
+      "gap": 21.33915377454957,
+      "reports": 4800
+     },
+     "50": {
+      "near": 46.083333333333336,
+      "gap": 10.23746917538527,
+      "reports": 4800
+     }
+    }
+   }
+  },
+  {
+   "id": "V10",
+   "target": "Price caps in a market raise shortage >= 10 pts and cut output; state-run shortage persistently 15-30%",
+   "source": "Diamond et al. 2019; Kornai 1980, 1992",
+   "v1": {
+    "value": "market caps +7.3 pts shortage, output -5.0%; state-run shortage 19.6% (9% of rounds < 10%)",
+    "pass": false,
+    "detail": {
+     "base": {
+      "s": 0.04328699999999993,
+      "y": 1.3303909583333329
+     },
+     "caps": {
+      "s": 7.3405804583333305,
+      "y": 1.2644608750000004
+     },
+     "stateRun": 19.59134458333333,
+     "lowShare": 0.09259259259259253
+    }
+   },
+   "v2": {
+    "value": "market caps +16.1 pts shortage, output -9.6%; state-run shortage 24.4% (0% of rounds < 10%)",
+    "pass": true,
+    "detail": {
+     "base": {
+      "s": 0.07463783333333342,
+      "y": 1.323407416666666
+     },
+     "caps": {
+      "s": 16.214078999999998,
+      "y": 1.1962315000000006
+     },
+     "stateRun": 24.379814074074076,
+     "lowShare": 0
+    }
+   }
+  },
+  {
+   "id": "V11",
+   "target": "State-run: open unemployment < 3%, more minimal effort than the free market, loss-making state firms funded",
+   "source": "Kornai 1986, 1992 [partial]",
+   "v1": {
+    "value": "state-run unemployment 7.0%, minimal effort 0.0% vs 0.0% (market), subsidy no",
+    "pass": false,
+    "detail": {
+     "free_market": {
+      "unemployment": 3.919914416666692,
+      "minimal": 0,
+      "subsidy": 0
+     },
+     "central_planning": {
+      "unemployment": 7.004164458333383,
+      "minimal": 0,
+      "subsidy": 0
+     }
+    }
+   },
+   "v2": {
+    "value": "state-run unemployment 1.4%, minimal effort 3.1% vs 0.0% (market), subsidy yes",
+    "pass": true,
+    "detail": {
+     "free_market": {
+      "unemployment": 3.875819250000018,
+      "minimal": 0,
+      "subsidy": 0
+     },
+     "central_planning": {
+      "unemployment": 1.4184507500000019,
+      "minimal": 3.128028618677736,
+      "subsidy": 0.399248479262538
+     }
+    }
+   }
+  },
+  {
+   "id": "V12",
+   "target": "In a downturn co-ops cut pay more and jobs less than the free market; output per person within 15%",
+   "source": "Burdin & Dean 2009; Craig & Pencavel 1995; Perotin 2016",
+   "v1": {
+    "value": "jobs -1.5% vs -1.9% (market), pay -9.9% vs -11.6%, output/person ratio 0.98",
+    "pass": false,
+    "detail": {
+     "free_market": {
+      "emp": -1.8976084838400953,
+      "pay": -11.620009458278073,
+      "y": 1.1699351666666686
+     },
+     "cooperative": {
+      "emp": -1.5382244829861347,
+      "pay": -9.875192097428421,
+      "y": 1.1523398333333337
+     }
+    }
+   },
+   "v2": {
+    "value": "jobs -1.1% vs -2.0% (market), pay -10.1% vs -11.5%, output/person ratio 0.97",
+    "pass": false,
+    "detail": {
+     "free_market": {
+      "emp": -1.9905493299587205,
+      "pay": -11.547901834810219,
+      "y": 1.1629372500000001
+     },
+     "cooperative": {
+      "emp": -1.0865583529341378,
+      "pay": -10.07062728342242,
+      "y": 1.1245797499999999
+     }
+    }
+   }
+  },
+  {
+   "id": "V13",
+   "target": "Open-access commons collapse without institutions",
+   "source": "Hardin 1968; Ostrom 2002",
+   "v1": {
+    "value": "not testable: extraction is automatic (needs a commons_quota mod)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: extraction is automatic (needs a commons_quota mod)",
+    "pass": false,
+    "detail": null
+   }
+  },
+  {
+   "id": "V14",
+   "target": "Communication and chosen sanctions sustain the commons (ordering)",
+   "source": "Ostrom 2002",
+   "v1": {
+    "value": "not testable: needs talk and treaty mods",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs talk and treaty mods",
+    "pass": false,
+    "detail": null
+   }
+  },
+  {
+   "id": "V15",
+   "target": "Contributions fall > 50% in 10 rounds without punishment; stay within 20% of start with it",
+   "source": "Fischbacher et al. 2001; Fehr & Gachter 2000",
+   "v1": {
+    "value": "not testable: no contribution choice (needs behaviour_types)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "no punishment -53.2%, with punishment 10.4% (start 34% of stake)",
+    "pass": true,
+    "detail": {
+     "none": {
+      "start": 0.3354383333333332,
+      "end": 0.15714499999999995,
+      "change": -53.15234295424395
+     },
+     "punish": {
+      "start": 0.41408833333333345,
+      "end": 0.45697333333333356,
+      "change": 10.356485934965587
+     }
+    }
+   }
+  },
+  {
+   "id": "V16",
+   "target": "Neighbours' military spending moves together; more tension when the commons is scarce; sanctions hurt both sides",
+   "source": "Richardson 1960; Fearon 1995",
+   "v1": {
+    "value": "military-change corr -1.00; tension 7.0 -> 19.6 when scarce; output after sanctions n/a% / n/a% (0 cases)",
+    "pass": false,
+    "detail": {
+     "corr": -1,
+     "tN": 7.0469829166666695,
+     "tS": 19.560910791666664,
+     "n": 0
+    }
+   },
+   "v2": {
+    "value": "military-change corr -1.00; tension 7.2 -> 19.4 when scarce; output after sanctions n/a% / n/a% (0 cases)",
+    "pass": false,
+    "detail": {
+     "corr": -1,
+     "tN": 7.223909249999997,
+     "tS": 19.44463437500002,
+     "n": 0
+    }
+   }
+  }
+ ]
+}
