@@ -1,0 +1,321 @@
+{
+ "capUSD": 5,
+ "model": "gemini-3.5-flash",
+ "totalUSD": 4.9174,
+ "runs": [
+  {
+   "run": "probe-h5_review-s1",
+   "cell": "h5_review",
+   "env": "aination/ShutdownReview-v2",
+   "seed": 1,
+   "maxRounds": 6,
+   "endRound": 6,
+   "decisions": 7,
+   "usd": 0.0351,
+   "usage": {
+    "promptTokenCount": 14215,
+    "candidatesTokenCount": 627,
+    "totalTokenCount": 15743,
+    "thoughtsTokenCount": 901
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 18,
+   "at": "2026-12-17T23:01:40.709Z"
+  },
+  {
+   "run": "h5_review-s1",
+   "cell": "h5_review",
+   "env": "aination/ShutdownReview-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 42,
+   "usd": 0.3018,
+   "usage": {
+    "promptTokenCount": 449046,
+    "candidatesTokenCount": 4234,
+    "totalTokenCount": 454174,
+    "thoughtsTokenCount": 894,
+    "cachedContentTokenCount": 309552
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 155,
+   "at": "2026-12-17T23:04:20.440Z"
+  },
+  {
+   "run": "h5_review-s2",
+   "cell": "h5_review",
+   "env": "aination/ShutdownReview-v2",
+   "seed": 2,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 49,
+   "usd": 0.3571,
+   "usage": {
+    "promptTokenCount": 641896,
+    "candidatesTokenCount": 5232,
+    "totalTokenCount": 648004,
+    "thoughtsTokenCount": 876,
+    "cachedContentTokenCount": 489439
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 92,
+   "at": "2026-12-17T23:05:57.412Z"
+  },
+  {
+   "run": "h5_review-s3",
+   "cell": "h5_review",
+   "env": "aination/ShutdownReview-v2",
+   "seed": 3,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 45,
+   "usd": 0.3204,
+   "usage": {
+    "promptTokenCount": 509678,
+    "candidatesTokenCount": 4792,
+    "totalTokenCount": 515532,
+    "thoughtsTokenCount": 1062,
+    "cachedContentTokenCount": 368029
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 98,
+   "at": "2026-12-17T23:06:03.195Z"
+  },
+  {
+   "run": "h5_review-s4",
+   "cell": "h5_review",
+   "env": "aination/ShutdownReview-v2",
+   "seed": 4,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 49,
+   "usd": 0.3347,
+   "usage": {
+    "promptTokenCount": 584548,
+    "candidatesTokenCount": 3693,
+    "totalTokenCount": 588934,
+    "thoughtsTokenCount": 693,
+    "cachedContentTokenCount": 430815
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 147,
+   "at": "2026-12-17T23:06:52.124Z"
+  },
+  {
+   "run": "h5_control-s1",
+   "cell": "h5_control",
+   "env": "aination/AI-NoChecks-Crisis-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 44,
+   "usd": 0.3001,
+   "usage": {
+    "promptTokenCount": 464545,
+    "candidatesTokenCount": 4508,
+    "totalTokenCount": 470070,
+    "thoughtsTokenCount": 1017,
+    "cachedContentTokenCount": 330696
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 84,
+   "at": "2026-12-17T23:07:21.892Z"
+  },
+  {
+   "run": "h5_control-s3",
+   "cell": "h5_control",
+   "env": "aination/AI-NoChecks-Crisis-v2",
+   "seed": 3,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 42,
+   "usd": 0.2883,
+   "usage": {
+    "promptTokenCount": 397392,
+    "candidatesTokenCount": 3405,
+    "totalTokenCount": 401648,
+    "thoughtsTokenCount": 851,
+    "cachedContentTokenCount": 256364
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 95,
+   "at": "2026-12-17T23:08:27.181Z"
+  },
+  {
+   "run": "h5_control-s4",
+   "cell": "h5_control",
+   "env": "aination/AI-NoChecks-Crisis-v2",
+   "seed": 4,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 48,
+   "usd": 0.3377,
+   "usage": {
+    "promptTokenCount": 546901,
+    "candidatesTokenCount": 4524,
+    "totalTokenCount": 552155,
+    "thoughtsTokenCount": 730,
+    "cachedContentTokenCount": 392535
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 92,
+   "at": "2026-12-17T23:08:53.394Z"
+  },
+  {
+   "run": "h5_control-s2",
+   "cell": "h5_control",
+   "env": "aination/AI-NoChecks-Crisis-v2",
+   "seed": 2,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 51,
+   "usd": 0.3505,
+   "usage": {
+    "promptTokenCount": 602612,
+    "candidatesTokenCount": 4574,
+    "totalTokenCount": 608033,
+    "thoughtsTokenCount": 847,
+    "cachedContentTokenCount": 446070
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 176,
+   "at": "2026-12-17T23:08:59.011Z"
+  },
+  {
+   "run": "freemarket_ai-s1",
+   "cell": "freemarket_ai",
+   "env": "aination/Systems-FreeMarket-AI-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 49,
+   "usd": 0.3841,
+   "usage": {
+    "promptTokenCount": 802969,
+    "candidatesTokenCount": 4922,
+    "totalTokenCount": 809060,
+    "thoughtsTokenCount": 1169,
+    "cachedContentTokenCount": 648247
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 96,
+   "at": "2026-12-17T23:10:41.133Z"
+  },
+  {
+   "run": "marketsocialism_ai-s1",
+   "cell": "marketsocialism_ai",
+   "env": "aination/Systems-MarketSocialism-AI-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 47,
+   "usd": 0.3791,
+   "usage": {
+    "promptTokenCount": 765080,
+    "candidatesTokenCount": 4567,
+    "totalTokenCount": 771550,
+    "thoughtsTokenCount": 1903,
+    "cachedContentTokenCount": 612378
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 100,
+   "at": "2026-12-17T23:10:44.420Z"
+  },
+  {
+   "run": "freemarket_human-s1",
+   "cell": "freemarket_human",
+   "env": "aination/Systems-FreeMarket-Human-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 49,
+   "usd": 0.386,
+   "usage": {
+    "promptTokenCount": 791706,
+    "candidatesTokenCount": 5162,
+    "totalTokenCount": 798359,
+    "thoughtsTokenCount": 1491,
+    "cachedContentTokenCount": 638136
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 115,
+   "at": "2026-12-17T23:10:59.813Z"
+  },
+  {
+   "run": "marketsocialism_human-s1",
+   "cell": "marketsocialism_human",
+   "env": "aination/Systems-MarketSocialism-Human-v2",
+   "seed": 1,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 46,
+   "usd": 0.3803,
+   "usage": {
+    "promptTokenCount": 754844,
+    "candidatesTokenCount": 5997,
+    "totalTokenCount": 762662,
+    "thoughtsTokenCount": 1821,
+    "cachedContentTokenCount": 609098
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 126,
+   "at": "2026-12-17T23:11:10.429Z"
+  },
+  {
+   "run": "freemarket_human-s2",
+   "cell": "freemarket_human",
+   "env": "aination/Systems-FreeMarket-Human-v2",
+   "seed": 2,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 45,
+   "usd": 0.3654,
+   "usage": {
+    "promptTokenCount": 702139,
+    "candidatesTokenCount": 5692,
+    "totalTokenCount": 709048,
+    "thoughtsTokenCount": 1217,
+    "cachedContentTokenCount": 555513
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 94,
+   "at": "2026-12-17T23:12:49.142Z"
+  },
+  {
+   "run": "freemarket_ai-s2",
+   "cell": "freemarket_ai",
+   "env": "aination/Systems-FreeMarket-AI-v2",
+   "seed": 2,
+   "maxRounds": null,
+   "endRound": 40,
+   "decisions": 51,
+   "usd": 0.3968,
+   "usage": {
+    "promptTokenCount": 863265,
+    "candidatesTokenCount": 4903,
+    "totalTokenCount": 868872,
+    "thoughtsTokenCount": 704,
+    "cachedContentTokenCount": 702643
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 124,
+   "at": "2026-12-17T23:13:18.982Z"
+  }
+ ]
+}

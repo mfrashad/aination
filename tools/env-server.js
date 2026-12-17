@@ -21,6 +21,7 @@ const readline = require('readline');
 const A = require('../engine.js');
 const E = require('../env.js');
 require('../envs/research.js');
+require('../envs/research_v2.js');
 const EP = require('./episode/index.js');
 
 const SERVER_VERSION = '1.0.0';
