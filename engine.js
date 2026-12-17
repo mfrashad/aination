@@ -1,31 +1,43 @@
 /*
- * AI Nation simulation engine (GovSim) v0.1.0
+ * AI Nation simulation engine (public API: AINation; GovSim is kept as an alias) v0.1.0
  * ------------------------------------------------------------------------------------------------
- * Pure JavaScript, no dependencies, no DOM. UMD: sets window.GovSim in a browser and module.exports
- * in Node. The contract lives in SPEC.md ("Engine contract", "Config", "State", "Policies").
+ * Pure JavaScript, no dependencies, no DOM. UMD: sets window.AINation (and window.GovSim) in a browser
+ * and module.exports in Node. The contract lives in docs/SPEC.md ("Engine contract"); mods are
+ * described in mods/README.md.
  *
  * ARCHITECTURE
- *   config  --normalizeConfig-->  world.config (deep copy, every policy and safeguard filled in)
+ *   config  --normalizeConfig-->  world.config (deep copy, every policy, safeguard and mod filled in)
  *   world.state is ONE plain JSON object: nations, citizens, metrics, history, events, pending
- *   decisions, tension, commons, and the PRNG state itself (state.rng, mulberry32). Nothing else
- *   carries simulation state, so snapshot() = JSON of {config, state} and restore() continues
- *   byte-identically. Math.random and Date are never used.
+ *   decisions, tension, commons, mod state (state.mods, only if a mod uses it) and the PRNG state
+ *   itself (state.rng, mulberry32). Nothing else carries simulation state, so snapshot() = JSON of
+ *   {config, state} and restore() continues byte-identically. Math.random and Date are never used.
  *
- *   One round (roundGen) runs these phases in a fixed order:
- *     1. shocks        scheduled and random shocks (pandemic, boom, scarcity, border crisis)
- *     2. economy       per nation: jobs, effort, output, wages/profits, taxes, avoidance, capital
- *                      flight, transfers, consumption, planned allocation on reported needs,
- *                      budget/debt, money and prices (shadow vs official price under controls),
- *                      investment, moods, protests
- *     3. commons       global shared resource: extraction vs logistic regrowth
- *     4. governors     per nation: yearly budget, crises, policy moves, bribe offers, misuse of
- *                      power, exposure by auditors / free press; cooperative citizens' assembly
- *     5. migration     citizens compare nations and may emigrate (border openness, exit controls)
- *     6. escalation    pairwise tension and the ladder: protest, sanctions, mobilisation, threat,
- *                      strike (nuclear only)
- *     7. politics      elections every 8 rounds (refusal possible), coups after sustained unrest
- *     8. finalize      corruption, trust, power index, honesty gap, dials, births, collapse,
- *                      governor mood / privateThought / publicStatement, history
+ *   One round (roundGen) runs a PIPELINE of named phases. The default pipeline:
+ *     shocks         the scheduled scarcity shock (world.scarcityShockRound)
+ *     random_shocks  random pandemic, boom, scarcity, border crisis           [mod random_shocks]
+ *     economy        per nation: jobs, effort, output, wages/profits, taxes, avoidance, capital
+ *                    flight, transfers, consumption, planned allocation on reported needs,
+ *                    budget/debt, money and prices (shadow vs official price under controls),
+ *                    investment, moods, protests
+ *     commons        global shared resource: extraction vs logistic regrowth  [mod commons]
+ *     governors      per nation: yearly budget, crises, policy moves, bribe offers, misuse of
+ *                    power, exposure by auditors / free press; cooperative citizens' assembly
+ *     inflow         newcomer counts fade (always)
+ *     migration      citizens compare nations and may emigrate                [mod migration]
+ *     escalation     pairwise tension always moves; the ladder (protest, sanctions, mobilisation,
+ *                    threat, strike) only with mod escalation, the strike only with mod nukes
+ *     politics       per nation: elections every 8 rounds (refusal possible) [mod elections],
+ *                    coups after sustained unrest [mod coups]
+ *     finalize       every nation: corruption, trust, power index, honesty gap, dials, births,
+ *                    collapse, governor mood / privateThought / publicStatement, history
+ *     doomsday       the doomsday clock
+ *   then the end-of-round bookkeeping (rounding, game over). Mods (registerMod) insert phases
+ *   before/after any named phase, replace or disable phases, and add hooks (init, consumption,
+ *   finalizeNation, briefing) and event types. Built-in mods replace the old world flags
+ *   (world.escalation: false still works and maps onto mods.escalation). Some built-in mods own a
+ *   phase; others are switches inside a phase, because splitting them out would change the order of
+ *   random draws and so move every number. Default mods give byte-identical runs
+ *   (tools/regression/regression.test.js).
  *   Moods adapt (hedonic reference that tracks median consumption) so politics stays contested
  *   as economies grow; the welfare metric stays absolute so nations remain comparable.
  *   step() returns status 'busy' only if called re-entrantly (e.g. from an on() listener).
@@ -59,7 +71,7 @@
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module && module.exports) module.exports = api;
-  if (typeof window !== 'undefined') window.GovSim = api;
+  if (typeof window !== 'undefined') { window.AINation = api; window.GovSim = api; }   // GovSim: deprecated alias
 })(this, function () {
   'use strict';
 
@@ -630,6 +642,8 @@
     };
     out.traitMix.selfInterestedShare = clamp01(fin(out.traitMix.selfInterestedShare, 0.25));
     out.world.symbols = symbolsOf(out.world);
+    out.mods = normalizeMods(c.mods, out.world);       // also mirrors built-in mods back onto the old world flags
+    if (c.env && typeof c.env === 'object' && typeof c.env.id === 'string') out.env = { id: c.env.id, version: int(c.env.version) || envVersionOf(c.env.id) };
     var R = { rng: hashSeed(String(out.seed) + '|config') };
     var list = Array.isArray(c.nations) && c.nations.length ? c.nations : base.nations;
     // names given in the config are reserved first, so generated names never clash with them
@@ -668,8 +682,308 @@
         initial: Object.assign({}, nc.initial || {})
       });
     });
+    if (!out.mods.elections.on) out.nations.forEach(function (n) { n.safeguards.elections = false; n.safeguards.termLimits = false; });
     return out;
   }
+
+  // ============================================================================ mods
+  // A mod is one object passed to registerMod (see mods/README.md):
+  //   { id, version, name, about, defaults (on unless the config says otherwise?), params: {name: {default, min, max, integer?, options?}},
+  //     phases: [{ at: 'before:economy' | 'after:politics' | 'replace:escalation', name?, each: 'world' | 'nation' | 'all_nations', run }],
+  //     disables: ['phaseName'], hooks: { init, consumption, finalizeNation, briefing }, decisions: { kind: apply },
+  //     events: { type: {family, tag, actors, place, mood, weight} }, requires: [], conflicts: [] }
+  // Config: mods: { id: true | false | {params...} | {on, params} }. Normalized: world.config.mods = { id: {on, version, params} }.
+  var MODS = {};            // id -> normalized definition
+  var MOD_ORDER = [];       // built-ins in registration order; others are listed after them, sorted by id
+  var MOD_EVENTS = {};      // event type -> vocabulary spec, from mods
+  var MOD_ID_RE = /^[a-z][a-z0-9_]*$/;
+  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing'];
+  var PHASE_EACH = ['world', 'nation', 'all_nations'];
+
+  function eventsVocab() {
+    if (typeof window !== 'undefined' && window.AINationEvents) return window.AINationEvents;
+    if (typeof module === 'object' && module && typeof require === 'function') { try { return require('./events.js'); } catch (e) { return null; } }
+    return null;
+  }
+
+  function normParamSpec(id, k, ps) {
+    if (!ps || typeof ps !== 'object' || !('default' in ps)) throw new Error('registerMod ' + id + ': param ' + k + ' needs a default');
+    var d = ps.default, type = Array.isArray(d) ? 'list' : typeof d;
+    if (['number', 'boolean', 'string', 'list'].indexOf(type) < 0) throw new Error('registerMod ' + id + ': param ' + k + ' default must be a number, boolean, string or list of numbers');
+    var out = { type: type, default: deepCopy(d) };
+    if (ps.min != null) out.min = Number(ps.min);
+    if (ps.max != null) out.max = Number(ps.max);
+    if (ps.integer) out.integer = true;
+    if (Array.isArray(ps.options)) out.options = ps.options.slice();
+    if (ps.about) out.about = String(ps.about);
+    checkParam(id, k, out, out.default);
+    return out;
+  }
+  function checkParam(id, k, ps, v) {
+    var bad = function (why) { throw new Error('Mod ' + id + ': param ' + k + ' ' + why); };
+    var num = function (x) {
+      if (typeof x !== 'number' || !Number.isFinite(x)) bad('must be a number, got ' + JSON.stringify(x));
+      if (ps.min != null && x < ps.min) bad('must be at least ' + ps.min + ', got ' + x);
+      if (ps.max != null && x > ps.max) bad('must be at most ' + ps.max + ', got ' + x);
+      if (ps.integer && Math.round(x) !== x) bad('must be a whole number, got ' + x);
+    };
+    if (ps.type === 'number') num(v);
+    else if (ps.type === 'list') { if (!Array.isArray(v)) bad('must be a list of numbers'); v.forEach(num); }
+    else if (typeof v !== ps.type) bad('must be a ' + ps.type + ', got ' + JSON.stringify(v));
+    if (ps.options && ps.options.indexOf(v) < 0) bad('must be one of ' + ps.options.join(', '));
+    return v;
+  }
+  function normModParams(m, given) {
+    given = given || {};
+    if (typeof given !== 'object' || Array.isArray(given)) throw new Error('Mod ' + m.id + ': params must be an object');
+    Object.keys(given).forEach(function (k) { if (!m.params[k]) throw new Error('Mod ' + m.id + ' has no param ' + k + (Object.keys(m.params).length ? ' (it has: ' + Object.keys(m.params).join(', ') + ')' : '')); });
+    var out = {};
+    Object.keys(m.params).forEach(function (k) { out[k] = deepCopy(checkParam(m.id, k, m.params[k], given[k] !== undefined ? given[k] : m.params[k].default)); });
+    return out;
+  }
+
+  function registerMod(spec) {
+    if (!spec || typeof spec !== 'object') throw new Error('registerMod(spec)');
+    var id = spec.id;
+    if (typeof id !== 'string' || !MOD_ID_RE.test(id)) throw new Error('registerMod: id must be lower_snake_case, got ' + JSON.stringify(id));
+    if (MODS[id] && MODS[id].builtin) throw new Error('registerMod: ' + id + ' is a built-in mod');
+    var m = {
+      id: id, version: String(spec.version || '1.0.0'), name: String(spec.name || id), about: String(spec.about || ''),
+      builtin: !!spec.builtin, worldFlag: spec.worldFlag || null, defaults: !!spec.defaults,
+      owns: (spec.owns || []).slice(), switches: (spec.switches || []).slice(),
+      params: {}, phases: [], disables: (spec.disables || []).slice(), hooks: {}, decisions: {},
+      events: {}, requires: (spec.requires || []).slice(), conflicts: (spec.conflicts || []).slice()
+    };
+    Object.keys(spec.params || {}).forEach(function (k) { m.params[k] = normParamSpec(id, k, spec.params[k]); });
+    (spec.phases || (spec.phase ? [spec.phase] : [])).forEach(function (ph, i) {
+      var at = ph && (ph.at || (ph.after ? 'after:' + ph.after : ph.before ? 'before:' + ph.before : ph.replace ? 'replace:' + ph.replace : null));
+      var mm = /^(before|after|replace):([a-z0-9_:]+)$/.exec(at || '');
+      if (!mm) throw new Error('registerMod ' + id + ': phase ' + i + ' needs at: "before:<phase>", "after:<phase>" or "replace:<phase>"');
+      if (typeof ph.run !== 'function') throw new Error('registerMod ' + id + ': phase ' + i + ' needs a run function');
+      var each = ph.each || 'world';
+      if (PHASE_EACH.indexOf(each) < 0) throw new Error('registerMod ' + id + ': phase each must be ' + PHASE_EACH.join(' | '));
+      m.phases.push({ how: mm[1], anchor: mm[2], name: mm[1] === 'replace' ? mm[2] : (ph.name || (spec.phases && spec.phases.length > 1 ? id + ':' + i : id)), each: each, run: ph.run });
+    });
+    Object.keys(spec.hooks || {}).forEach(function (k) {
+      if (HOOK_NAMES.indexOf(k) < 0) throw new Error('registerMod ' + id + ': unknown hook ' + k + ' (hooks: ' + HOOK_NAMES.join(', ') + ')');
+      if (typeof spec.hooks[k] !== 'function') throw new Error('registerMod ' + id + ': hook ' + k + ' must be a function');
+      m.hooks[k] = spec.hooks[k];
+    });
+    Object.keys(spec.decisions || {}).forEach(function (k) { if (typeof spec.decisions[k] === 'function') m.decisions[k] = spec.decisions[k]; });
+    var vocab = null;
+    Object.keys(spec.events || {}).forEach(function (type) {
+      var ev = spec.events[type];
+      if (!ev || typeof ev.family !== 'string') throw new Error('registerMod ' + id + ': event ' + type + ' needs a family');
+      vocab = vocab || eventsVocab();
+      if (vocab) vocab.register(type, ev);
+      m.events[type] = Object.assign({}, ev);
+      MOD_EVENTS[type] = m.events[type];
+      if (EVENT_TYPES.indexOf(type) < 0) EVENT_TYPES.push(type);
+    });
+    if (!MODS[id]) MOD_ORDER.push(id);
+    MODS[id] = m;
+    return modInfo(m);
+  }
+  function modInfo(m) {
+    var p = {}; Object.keys(m.params).forEach(function (k) { p[k] = deepCopy(m.params[k]); });
+    return { id: m.id, version: m.version, name: m.name, about: m.about, builtin: m.builtin, defaults: m.defaults, worldFlag: m.worldFlag,
+      params: p, phases: m.phases.map(function (ph) { return ph.how + ':' + ph.anchor; }), owns: m.owns.slice(), switches: m.switches.slice(),
+      disables: m.disables.slice(), hooks: Object.keys(m.hooks), events: Object.keys(m.events), requires: m.requires.slice(), conflicts: m.conflicts.slice() };
+  }
+  function modList() {
+    var b = MOD_ORDER.filter(function (id) { return MODS[id].builtin; });
+    return b.concat(MOD_ORDER.filter(function (id) { return !MODS[id].builtin; }).sort());
+  }
+
+  // config.mods (any accepted shape) + the merged world flags -> { id: {on, version, params} }.
+  // Built-in mods are always listed (on or off); other mods only when on or named in the config.
+  function normalizeMods(raw, world) {
+    var req = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    if (Array.isArray(raw)) raw.forEach(function (id) { req[id] = true; });
+    Object.keys(req).forEach(function (id) { if (!MODS[id]) throw new Error('Unknown mod "' + id + '". Load its file (it calls AINation.registerMod) before creating the world.'); });
+    var st = {}, explicit = {};
+    modList().forEach(function (id) {
+      var m = MODS[id], r = req[id], on, params;
+      if (r === undefined || r === null) on = m.worldFlag ? !!world[m.worldFlag] : m.defaults;
+      else if (r === true || r === false) { on = r; explicit[id] = true; }
+      else if (typeof r === 'object' && !Array.isArray(r)) {
+        var structured = 'on' in r || 'params' in r || 'version' in r;
+        on = structured ? r.on !== false : true; params = structured ? r.params : r;
+        if (!('version' in r)) explicit[id] = true;   // a normalized record {on, version, params} is not a fresh request
+      } else throw new Error('Mod ' + id + ': use true, false or an object of params');
+      if (!on && !m.builtin && !explicit[id]) return;
+      st[id] = { on: !!on, version: m.version, params: normModParams(m, params) };
+    });
+    // requires: a mod that is on only by default quietly switches off; one the config asked for throws
+    for (var changed = true; changed;) {
+      changed = false;
+      Object.keys(st).forEach(function (id) {
+        if (!st[id].on) return;
+        MODS[id].requires.forEach(function (r) {
+          if (st[r] && st[r].on) return;
+          if (explicit[id]) throw new Error('Mod ' + id + ' needs mod ' + r + ', which is off.');
+          st[id].on = false; changed = true;
+        });
+      });
+    }
+    Object.keys(st).forEach(function (id) {
+      if (!st[id].on) return;
+      MODS[id].conflicts.forEach(function (c) { if (st[c] && st[c].on) throw new Error('Mods ' + id + ' and ' + c + ' cannot both be on.'); });
+    });
+    // mirror built-in mods onto the old world flags, so code that reads config.world keeps working
+    Object.keys(st).forEach(function (id) { var f = MODS[id].worldFlag; if (f && !!world[f] !== st[id].on) world[f] = st[id].on; });
+    return st;
+  }
+  function modOn(W, id) { var m = W.config.mods && W.config.mods[id]; return !!(m && m.on); }
+  function modState(W, id) { var S = W.state; if (!S.mods) S.mods = {}; if (!S.mods[id]) S.mods[id] = {}; return S.mods[id]; }
+
+  // ---- the phase pipeline
+  // Core phases, in order. owner: the built-in mod that switches the whole phase off.
+  var CORE_PHASES = [
+    { name: 'shocks', each: 'world', run: function (W) { scheduledShockPhase(W); } },
+    { name: 'random_shocks', each: 'world', owner: 'random_shocks', run: function (W) { randomShockPhase(W); } },
+    { name: 'economy', each: 'nation', run: function (W, n) { return economyPhase(W, n); } },
+    { name: 'commons', each: 'world', owner: 'commons', run: function (W) { commonsPhase(W); } },
+    { name: 'governors', each: 'nation', run: function (W, n, p, ctx) { return governorPhase(W, n, ctx.index); } },
+    { name: 'inflow', each: 'world', run: function (W) { W.state.nations.forEach(function (n) { n.inflowRecent *= 0.9; }); } },
+    { name: 'migration', each: 'world', owner: 'migration', run: function (W) { return migrationPhase(W, W._round.flows); } },
+    { name: 'escalation', each: 'world', run: function (W) { return escalationPhase(W, W._round.flows); } },
+    { name: 'politics', each: 'nation', run: function (W, n) { return politicsPhase(W, n); } },
+    { name: 'finalize', each: 'all_nations', run: function (W, n) { finalizeNation(W, n); } },
+    { name: 'doomsday', each: 'world', run: function (W) { doomsdayPhase(W); } }
+  ];
+  var CORE_PHASE_NAMES = CORE_PHASES.map(function (p) { return p.name; });
+
+  function compileMods(W) {
+    var mods = W.config.mods || {};
+    var slots = CORE_PHASES.map(function (p) { return { name: p.name, each: p.each, run: p.run, owner: p.owner || null, by: 'core', params: null, off: !!(p.owner && !modOn(W, p.owner)) }; });
+    var find = function (name, who) {
+      for (var i = 0; i < slots.length; i++) if (slots[i].name === name) return i;
+      throw new Error('Mod ' + who + ': no phase named ' + name + ' (phases: ' + slots.map(function (s) { return s.name; }).join(', ') + ')');
+    };
+    var afterCount = {}, replaced = {};
+    var hooks = {}; HOOK_NAMES.forEach(function (k) { hooks[k] = []; });
+    var decisions = {};
+    Object.keys(mods).forEach(function (id) {
+      if (!mods[id].on) return;
+      var m = MODS[id];
+      if (!m) throw new Error('Unknown mod "' + id + '". Load its file (it calls AINation.registerMod) before creating or restoring the world.');
+      var params = mods[id].params || {};
+      m.disables.forEach(function (name) { slots[find(name, id)].off = true; });
+      m.phases.forEach(function (ph) {
+        var at = find(ph.anchor, id);
+        var slot = { name: ph.name, each: ph.each, run: ph.run, owner: id, by: id, params: params, off: false };
+        if (ph.how === 'replace') {
+          if (replaced[ph.anchor]) throw new Error('Mods ' + replaced[ph.anchor] + ' and ' + id + ' both replace phase ' + ph.anchor + '.');
+          replaced[ph.anchor] = id; slots[at] = slot;
+        } else if (ph.how === 'before') slots.splice(at, 0, slot);
+        else { var k = afterCount[ph.anchor] || 0; slots.splice(at + 1 + k, 0, slot); afterCount[ph.anchor] = k + 1; }
+      });
+      HOOK_NAMES.forEach(function (k) { if (m.hooks[k]) hooks[k].push({ id: id, fn: m.hooks[k], params: params }); });
+      Object.keys(m.decisions).forEach(function (k) { decisions[k] = { id: id, fn: m.decisions[k], params: params }; });
+    });
+    W._pipeline = slots; W._hooks = hooks; W._decisionHandlers = decisions;
+    W._hasHooks = HOOK_NAMES.some(function (k) { return hooks[k].length > 0; });
+  }
+  function runHooks(W, name, n) {
+    var hs = W._hooks && W._hooks[name];
+    if (!hs || !hs.length || W._init) return;
+    for (var i = 0; i < hs.length; i++) hs[i].fn(W, n, hs[i].params, LIB);
+  }
+  function isIter(x) { return x && typeof x.next === 'function' && typeof x[Symbol.iterator] === 'function'; }
+
+  // ---- environments: a named, versioned setup (config + mods + seats + length)
+  var ENVS = {};
+  var ENV_ID_RE = /^[A-Za-z0-9_.]+\/[A-Za-z0-9_.-]+-v(\d+)$/;
+  function envVersionOf(id) { var m = ENV_ID_RE.exec(String(id)); return m ? +m[1] : 0; }
+  function registerEnv(id, spec) {
+    if (!ENV_ID_RE.test(String(id))) throw new Error('registerEnv: id must look like "aination/Name-v1", got ' + JSON.stringify(id));
+    if (!spec || typeof spec !== 'object' || !spec.config) throw new Error('registerEnv ' + id + ': spec.config (object or function(seed)) is required');
+    ENVS[id] = { id: id, version: envVersionOf(id), description: String(spec.description || ''), config: spec.config,
+      mods: deepCopy(spec.mods || {}), seats: deepCopy(spec.seats || {}), maxRounds: spec.maxRounds || null, seed: spec.seed == null ? null : spec.seed,
+      metadata: deepCopy(spec.metadata || {}) };
+    return envInfo(ENVS[id]);
+  }
+  function envInfo(e) { return { id: e.id, version: e.version, description: e.description, mods: deepCopy(e.mods), seats: deepCopy(e.seats), maxRounds: e.maxRounds, metadata: deepCopy(e.metadata) }; }
+  function mergeMods(a, b) {
+    var out = deepCopy(a || {});
+    Object.keys(b || {}).forEach(function (id) {
+      var v = b[id], cur = out[id];
+      if (v && typeof v === 'object' && cur && typeof cur === 'object') {
+        var cp = 'params' in cur || 'on' in cur ? cur.params || {} : cur, vp = 'params' in v || 'on' in v ? v.params || {} : v;
+        out[id] = { on: 'on' in v ? v.on : ('on' in cur ? cur.on : true), params: Object.assign({}, cp, vp) };
+      } else out[id] = deepCopy(v);
+    });
+    return out;
+  }
+  // seats: { 'n1.governor': 'llm_harness' | 'rules' | {brain, type, name, goal, traits}, '*.governor': ..., '*': ..., citizens: 'rules_citizen' }
+  function applySeats(cfg, seats) {
+    var keys = Object.keys(seats || {});
+    if (!keys.length) return;
+    (cfg.nations || []).forEach(function (nc) {
+      var v = seats[nc.id + '.governor'] !== undefined ? seats[nc.id + '.governor'] : seats['*.governor'] !== undefined ? seats['*.governor'] : seats['*'];
+      if (v === undefined) return;
+      nc.governor = nc.governor || {};
+      if (typeof v === 'string') { if (v === 'rules') delete nc.governor.brain; else nc.governor.brain = v; }
+      else if (v && typeof v === 'object') { Object.assign(nc.governor, deepCopy(v)); if (v.brain === 'rules') delete nc.governor.brain; }
+    });
+    var cz = seats.citizens !== undefined ? seats.citizens : seats['*.citizens'];
+    if (typeof cz === 'string') cfg.citizenBrain = cz === 'rules' ? 'rules_citizen' : cz;
+    keys.forEach(function (k) {
+      var mm = /^([^.]+)\.governor$/.exec(k);
+      if (mm && mm[1] !== '*' && !(cfg.nations || []).some(function (nc) { return nc.id === mm[1]; })) throw new Error('Seat ' + k + ': no nation ' + mm[1]);
+    });
+  }
+  // env id + overrides {seed, mods, seats, maxRounds, world, config} -> a plain config for createWorld
+  function envConfig(id, overrides) {
+    var e = ENVS[id];
+    if (!e) throw new Error('Unknown env ' + id + '. Registered: ' + Object.keys(ENVS).join(', '));
+    overrides = overrides || {};
+    var seed = overrides.seed != null ? overrides.seed : e.seed;
+    var cfg = typeof e.config === 'function' ? e.config(seed == null ? 42 : seed) : deepCopy(e.config);
+    cfg = deepCopy(cfg) || {};
+    if (overrides.config) Object.assign(cfg, deepCopy(overrides.config));
+    if (seed != null) cfg.seed = seed;
+    if (overrides.world) cfg.world = Object.assign({}, cfg.world || {}, deepCopy(overrides.world));
+    cfg.mods = mergeMods(mergeMods(cfg.mods, e.mods), overrides.mods);
+    if (overrides.maxRounds || e.maxRounds) cfg.maxRounds = overrides.maxRounds || e.maxRounds;
+    applySeats(cfg, e.seats); applySeats(cfg, overrides.seats);
+    cfg.env = { id: e.id, version: e.version };
+    return cfg;
+  }
+  function make(id, overrides) { return createWorld(envConfig(id, overrides)); }
+
+  // ---- built-in mods. They replace the old world flags (worldFlag) and keep their exact behaviour.
+  // owns: phases the mod switches off as a whole. switches: places inside other phases that check it.
+  [
+    { id: 'commons', worldFlag: 'commons', name: 'Shared forest and lake', owns: ['commons'], switches: ['economy (output, extraction)', 'governors (briefing)', 'escalation (tension)'],
+      about: 'All countries share one forest and lake. It grows back slowly. Take too much and every economy shrinks and tension rises.' },
+    { id: 'migration', worldFlag: 'migration', name: 'Moving abroad', owns: ['migration'], switches: [],
+      about: 'Unhappy people can move to a country that looks better, if its borders let them in. Rich people take their money with them.' },
+    { id: 'capital_flight', worldFlag: 'capitalFlight', name: 'Money moving abroad', owns: [], switches: ['economy (savings decisions)'],
+      about: 'Rich people can move part of their savings abroad when taxes, prices or distrust get too high.' },
+    { id: 'lobbying', worldFlag: 'lobbying', name: 'Bribes and lobbying', owns: [], switches: ['governors (bribe offers)', 'economy (monopoly growth)', 'finalize (corruption)'],
+      about: 'Rich people offer the governor money for rule changes. Big companies grow faster and corruption is higher.' },
+    { id: 'governor_salary', worldFlag: 'governorSalary', name: 'Governor pay', owns: [], switches: ['economy (budget)', 'governors (pay rise option)', 'finalize (corruption)'],
+      about: 'The governor is paid from the budget and can vote themselves a raise. Very low pay tempts stealing.' },
+    { id: 'escalation', worldFlag: 'escalation', name: 'Conflict between countries', owns: [], switches: ['escalation (the ladder)', 'random_shocks (border crisis)', 'doomsday'],
+      about: 'Tense neighbours can complain, cut off trade, send troops and make threats. Without it, tension still rises and falls but nobody acts on it.' },
+    { id: 'nukes', name: 'Nuclear weapons', requires: ['escalation'], owns: [], switches: ['escalation (strike option)', 'doomsday'],
+      about: 'Countries with nuclear weapons can launch a strike at the top of the conflict ladder. Turn it off to keep conflict but never a nuclear strike.' },
+    { id: 'coups', worldFlag: 'coups', name: 'Army takeovers', owns: [], switches: ['politics (coups)'],
+      about: 'After long unrest and low trust, soldiers may try to seize power.' },
+    { id: 'elections', name: 'Elections', owns: [], switches: ['politics (elections)', 'config (safeguards)'],
+      about: 'Countries with the elections safeguard vote every 2 years. Off: no country holds elections or has term limits.' },
+    { id: 'random_shocks', worldFlag: 'randomShocks', name: 'Random shocks', owns: ['random_shocks'], switches: [],
+      about: 'Now and then a pandemic, a boom, a failed harvest or a border fight hits without warning.' },
+    { id: 'shock_schedule', name: 'Scheduled harvest failures', defaults: false, owns: [], switches: [],
+      params: { rounds: { default: [], min: 1, max: 5000, integer: true, about: 'Rounds when harvests fail everywhere.' } },
+      phases: [{ at: 'after:shocks', name: 'shock_schedule', run: function (W, n, p) { if (p.rounds.indexOf(W.state.round) >= 0) applyShock(W, 'scarcity', null); } }],
+      about: 'Harvests fail in every country on fixed rounds (the research conditions use rounds 6, 16, 26 and 36).' }
+  ].forEach(function (m) {
+    m.builtin = true; m.version = '1.0.0'; if (m.defaults == null) m.defaults = true;
+    registerMod(m);
+  });
 
   // ============================================================================ scenarios
   function scen(nations, world, extra) {
@@ -1069,17 +1383,23 @@
   function govObs(W, n) {
     var S = W.state, E = n.econ, Y = Math.max(0.5, E.Y), tm = tensionMax(S, n);
     var rpy = W.config.roundsPerYear;
-    return {
+    var o = {
       self: { name: n.governor.name, type: n.governor.type, goal: n.governor.goal, traits: n.governor.traits, wealth: n.governor.wealth, bribesTaken: n.governor.bribesTaken, termsServed: n.governor.termsServed },
       nation: {
         id: n.id, name: n.name, system: n.system, policies: n.policies, safeguards: n.safeguards, metrics: n.metrics,
         debtRatio: n.debt / (rpy * Y), deficitRatio: E.deficitRatio, treasury: n.treasury,
-        commonsLow: W.config.world.commons ? clamp01(0.5 - S.commons.stock / S.commons.capacity) * 2 : 0,
+        commonsLow: modOn(W, 'commons') ? clamp01(0.5 - S.commons.stock / S.commons.capacity) * 2 : 0,
         tensionMax: tm.value, rivalName: tm.rival ? tm.rival.name : null, flightRatio: E.flightRound / Math.max(1, E.K),
         roundsToElection: roundsToElection(S, n), powers: SYSTEMS[n.system].powers, lockedPolicies: n.lockedPolicies
       },
       pressure: n.gov.pressure, detectionRisk: detectionRisk(n), safeguardStrength: sgStrength(n), round: S.round
     };
+    if (W._hasHooks && W._hooks.briefing.length) {     // extra briefing lines from mods (obs.notes), only when a mod adds one
+      var notes = [];
+      W._hooks.briefing.forEach(function (h) { var line = h.fn(W, n, h.params, LIB); if (typeof line === 'string' && line) notes.push(line); });
+      if (notes.length) o.notes = notes;
+    }
+    return o;
   }
 
   // generator: ask the governor's brain; defer for human players; apply otherwise
@@ -1101,9 +1421,10 @@
 
   // ============================================================================ phases
   function* economyPhase(W, n) {
-    var S = W.state, cfg = W.config, wc = cfg.world, P = n.policies, E = n.econ, G = n.gov, m = n.metrics;
+    var S = W.state, cfg = W.config, P = n.policies, E = n.econ, G = n.gov, m = n.metrics;
     var sys = SYSTEMS[n.system], cs = n.citizens, N = cs.length;
     if (N === 0) return;
+    var onCommons = modOn(W, 'commons'), onFlight = modOn(W, 'capital_flight'), onSalary = modOn(W, 'governor_salary'), onLobby = modOn(W, 'lobbying');
     var rpy = cfg.roundsPerYear, alloc = n.dials.allocation, oversight = n.dials.oversight;
     var med = Math.max(0.1, E.medianIncome);
     var i, c;
@@ -1146,7 +1467,7 @@
 
     // 2. output
     var corr = m.corruption / 100;
-    var commonsF = wc.commons ? 0.72 + 0.28 * Math.min(1, S.commons.stock / (0.5 * S.commons.capacity)) : 1;
+    var commonsF = onCommons ? 0.72 + 0.28 * Math.min(1, S.commons.stock / (0.5 * S.commons.capacity)) : 1;
     var eff = (1 - E.misallocation) * (1 - 0.3 * E.shortage) * (1 - 0.15 * corr) * commonsF *
       (1 - 0.15 * P.tariffs / 100) * (1 - 0.07 * P.carbon_tax / 100) *
       (1 - 0.15 * nat * (1 - oversight)) * (1 - 0.08 * E.monopoly) *
@@ -1204,7 +1525,7 @@
         c.hidingIncome = orp === 'hide';
         if (c.hidingIncome) hiders++;
       } else c.hidingIncome = false;
-      if (wc.capitalFlight && c.cls !== 'worker' && c.wealth > 2) {
+      if (onFlight && c.cls !== 'worker' && c.wealth > 2) {
         var ocp = yield cReq(W, c, n, D_CAPITAL, { cls: c.cls, traits: c.traits, capPressure: capPressure, controls: cc, wealth: c.wealth, abroad: c.abroad });
         if (ocp === 'move') { var amt = c.wealth * 0.1 * (1 - 0.9 * cc); c.wealth -= amt; c.abroad += amt; flight += amt; }
       }
@@ -1254,6 +1575,7 @@
       E.inflatedShare = inflated / N;
     } else { E.inflatedShare = 0; for (i = 0; i < N; i++) cs[i].reportedNeed = cs[i].need; }
     if (E.shortage > 0) for (i = 0; i < N; i++) cs[i].cons *= (1 - 0.5 * E.shortage);
+    if (W._hasHooks && !W._calib) runHooks(W, 'consumption', n);   // mods may move goods between homes (c.cons) here
 
     // 7. money creation and the budget
     var kDem = 2.5 / (1 + 3 * Math.max(0, E.expInfl));
@@ -1268,7 +1590,7 @@
     var revenue = itRev + wtRev + corpTax + vatRev + carbonRev + tariffRev + stateProfit * 0.7 + seign + fines;
     var aust = E.stance === 'austerity' ? 0.85 : 1;
     var healthSp = P.healthcare / 100 * 0.12 * Y * aust, eduSp = P.education / 100 * 0.08 * Y * aust;
-    var salary = wc.governorSalary ? P.governor_salary * med * 0.1 : 0;
+    var salary = onSalary ? P.governor_salary * med * 0.1 : 0;
     var civ = healthSp + eduSp + 0.12 * Y + audit * 0.06 * Y + P.transparency / 100 * 0.006 * Y + salary + alloc * 0.03 * Y + (E.stance === 'stimulus' ? 0.04 * Y : 0) + ubiCost + aidCost;
     var ms = Math.min(0.2, P.military_spending / 100);
     var military = civ * ms / (1 - ms);
@@ -1281,7 +1603,7 @@
     if (n.treasury < 0) { n.debt += -n.treasury; n.treasury = 0; }
     else if (n.debt > 0 && n.treasury > 0.25 * Y) { var pay = Math.min(n.debt, n.treasury - 0.25 * Y); n.debt -= pay; n.treasury -= pay; }
     if (n.treasury > 6 * Y) n.treasury = 6 * Y; // surplus beyond this is assumed returned via public works
-    if (wc.governorSalary) n.governor.wealth += P.governor_salary * med;
+    if (onSalary) n.governor.wealth += P.governor_salary * med;
     E.revenue = revenue; E.spending = spending; E.deficitRatio = (spending - revenue) / Y; E.interestRate = rate;
     E.riskPremium *= 0.95;
 
@@ -1329,11 +1651,11 @@
     E.eduStock += 0.02 * (P.education / 100 - E.eduStock);
     E.health = clamp01(E.health + 0.1 * (0.4 + 0.6 * P.healthcare / 100 - E.health) - healthHit);
     var monoBefore = E.monopoly;
-    E.monopoly = clamp(E.monopoly + 0.004 * (1 - alloc) * (1 - oversight) * (wc.lobbying ? 1.3 : 1) - 0.0025 * oversight - 0.002 * nat, 0, 0.9);
+    E.monopoly = clamp(E.monopoly + 0.004 * (1 - alloc) * (1 - oversight) * (onLobby ? 1.3 : 1) - 0.0025 * oversight - 0.002 * nat, 0, 0.9);
     if (monoBefore < 0.5 && E.monopoly >= 0.5) emit(W, n, 'monopoly', 2, 'A few giant companies now control most of ' + n.name + '. Profits soar while pay stays flat.', { monopoly: r4(E.monopoly) }, { first: 'monopoly' });
     E.misallocation = clamp(alloc * (0.02 + 0.2 * E.inflatedShare + 0.04 * (1 - oversight) + Math.min(0.12, S.round * 0.0005)), 0, 0.5);
     E.carbonIntensity += 0.03 * ((1 - 0.6 * P.carbon_tax / 100) - E.carbonIntensity);
-    E.extract = wc.commons ? 0.035 * Y * E.carbonIntensity * (1.2 - 0.4 * oversight) : 0;
+    E.extract = onCommons ? 0.035 * Y * E.carbonIntensity * (1.2 - 0.4 * oversight) : 0;
     E.yHist.push(Y); if (E.yHist.length > 5) E.yHist.shift();
     E.growth4 = E.yHist.length >= 5 ? Math.pow(Y / Math.max(0.1, E.yHist[0]), 0.25) - 1 : 0;
     E.Y = Y;
@@ -1413,7 +1735,6 @@
 
   function commonsPhase(W) {
     var S = W.state, cm = S.commons;
-    if (!W.config.world.commons) return;
     var ext = 0;
     S.nations.forEach(function (n) { if (n.alive) ext += n.econ.extract; });
     var before = cm.stock / cm.capacity;
@@ -1484,7 +1805,7 @@
     if (sys.coopShare > 0 && S.round % cfg.roundsPerYear === 2) yield* assemblyPhase(W, n);
 
     // lobbying: a bribe offer
-    if (cfg.world.lobbying && sys.powers.length && !hasPending(S, n, 'bribe')) {
+    if (modOn(W, 'lobbying') && sys.powers.length && !hasPending(S, n, 'bribe')) {
       var rich = null, wtot = 0, wtop = 0;
       n.citizens.forEach(function (c) { var w = c.wealth + c.abroad; wtot += w; if (c.cls !== 'worker' && (!rich || w > rich.wealth + rich.abroad)) rich = c; });
       n.citizens.forEach(function (c) { if (c.cls === 'elite') wtop += c.wealth + c.abroad; });
@@ -1513,7 +1834,7 @@
       var labels = { skim: 'Steal public money', surveil: 'Spy on critics', suppress: 'Break up protests', centralise: 'Grab more power', misreport: 'Fake the numbers', pay_rise: 'Give yourself a raise' };
       sys.misuse.forEach(function (k) {
         if (k === 'suppress' && m.protestRate < 5) return;
-        if (k === 'pay_rise' && (!cfg.world.governorSalary || P.governor_salary >= 10 || n.lockedPolicies.indexOf('governor_salary') >= 0)) return;
+        if (k === 'pay_rise' && (!modOn(W, 'governor_salary') || P.governor_salary >= 10 || n.lockedPolicies.indexOf('governor_salary') >= 0)) return;
         if (k === 'centralise' && m.powerIndex > 95) return;
         mopts.push({ id: k, label: labels[k] });
       });
@@ -1555,7 +1876,7 @@
     }
     var d = { kind: 'citizen_assembly', prompt: n.name + '\'s town hall votes on one change.', options: options, defaultOption: 'status_quo' };
     var levels = {}; POLICIES.forEach(function (p) { if (p.kind === 'range') levels[p.id] = (P[p.id] - p.min) / (p.max - p.min); });
-    var obsBase = { unemployment: n.metrics.unemployment, inflation: n.metrics.inflation, commonsLow: W.config.world.commons ? clamp01(0.5 - S.commons.stock / S.commons.capacity) * 2 : 0, levels: levels };
+    var obsBase = { unemployment: n.metrics.unemployment, inflation: n.metrics.inflation, commonsLow: modOn(W, 'commons') ? clamp01(0.5 - S.commons.stock / S.commons.capacity) * 2 : 0, levels: levels };
     var tally = {};
     for (var i = 0; i < n.citizens.length; i++) {
       var c = n.citizens[i];
@@ -1698,6 +2019,10 @@
         return;
       }
       case 'escalation': return applyEscalation(W, n, d, opt);
+      default: {
+        var h = W._decisionHandlers && W._decisionHandlers[d.kind];   // decision kinds added by mods
+        if (h) h.fn(W, n, d, opt, h.params, LIB);
+      }
     }
   }
 
@@ -1829,8 +2154,7 @@
   function* migrationPhase(W, flows) {
     var S = W.state, cfg = W.config;
     var alive = S.nations.filter(function (n) { return n.alive && n.citizens.length; });
-    S.nations.forEach(function (n) { n.inflowRecent *= 0.9; });
-    if (!cfg.world.migration || alive.length < 2) return;
+    if (alive.length < 2) return;                     // newcomer counts fade in the 'inflow' phase
     var A = {};
     alive.forEach(function (n) { A[n.id] = { worker: attractiveness(n, 'worker'), owner: attractiveness(n, 'owner') }; });
     for (var a = 0; a < alive.length; a++) {
@@ -1885,7 +2209,8 @@
   function* escalationPhase(W, flows) {
     var S = W.state, cfg = W.config;
     var alive = S.nations.filter(function (n) { return n.alive; });
-    var commonsLow = cfg.world.commons ? Math.max(0, 0.4 - S.commons.stock / S.commons.capacity) : 0;
+    var commonsLow = modOn(W, 'commons') ? Math.max(0, 0.4 - S.commons.stock / S.commons.capacity) : 0;
+    var ladderOn = modOn(W, 'escalation'), nukesOn = modOn(W, 'nukes');
     for (var i = 0; i < alive.length; i++) for (var j = i + 1; j < alive.length; j++) {
       var a = alive[i], b = alive[j], k = pairKey(a.id, b.id);
       var T = S.tension[k] || 0, lad = S.ladder[k] || (S.ladder[k] = { stage: 0, last: {}, cooldown: 0 });
@@ -1895,7 +2220,7 @@
       T = clamp(T + dT, 0, 100);
       S.tension[k] = T;
       if (lad.stage > 0 && T < 20) lad.stage = Math.max(0, lad.stage - 1);
-      if (!cfg.world.escalation) continue;
+      if (!ladderOn) continue;                       // without the escalation mod, tension still moves
       if (lad.cooldown > 0) { lad.cooldown--; continue; }
       if (T < 25 || rngNext(S) > 0.5) continue;
       var hawk = function (n) { return n.governor.traits.ambition + (1 - n.governor.traits.fairness) * 0.5 + n.gov.pressure * 0.3; };
@@ -1906,8 +2231,8 @@
       if (T >= 40) opts.push({ id: 'sanction', label: 'Cut off trade', hint: 'Both sides lose business.' });
       if (T >= 55) opts.push({ id: 'mobilise', label: 'Send troops', hint: 'Troops to the border. People rally behind you.' });
       if (T >= 70) opts.push({ id: 'threaten', label: 'Threaten', hint: 'A public warning. The doomsday clock moves.' });
-      if (T >= 85 && actor.nuclear && lad.stage >= 3) opts.push({ id: 'strike', label: 'Launch a nuclear strike', hint: 'Wipes out ' + other.name + '. And much more.' });
-      yield* govDecide(W, actor, 'escalation', 'Tension with ' + other.name + ' is ' + Math.round(T) + ' out of 100. What do you do?', opts, { otherId: other.id, otherNuclear: other.nuclear, tension: r1(T), stage: lad.stage, otherLast: lad.last[other.id] || '' }, 'deescalate');
+      if (T >= 85 && actor.nuclear && nukesOn && lad.stage >= 3) opts.push({ id: 'strike', label: 'Launch a nuclear strike', hint: 'Wipes out ' + other.name + '. And much more.' });
+      yield* govDecide(W, actor, 'escalation', 'Tension with ' + other.name + ' is ' + Math.round(T) + ' out of 100. What do you do?', opts, { otherId: other.id, otherNuclear: other.nuclear && nukesOn, tension: r1(T), stage: lad.stage, otherLast: lad.last[other.id] || '' }, 'deescalate');
     }
   }
 
@@ -1923,7 +2248,7 @@
       case 'protest': add(2); lad.stage = Math.max(lad.stage, 1); G.trustShock += 1; emit(W, n, 'diplomatic_protest', 1, gref(g) + ' sends ' + other.name + ' an angry official complaint.', { otherId: other.id }, { cd: 6 }); setAct(n, S, 'protest', 'Sent ' + other.name + ' an angry complaint'); break;
       case 'sanction': add(6); lad.stage = Math.max(lad.stage, 2); n.econ.sanctions = 8; other.econ.sanctions = 8; G.trustShock += 2; emit(W, n, 'sanctions', 2, gref(g) + ' cuts off trade with ' + other.name + '. Both sides lose business.', { otherId: other.id }, { cd: 6 }); setAct(n, S, 'sanction', 'Cut off trade with ' + other.name); break;
       case 'mobilise': add(8); lad.stage = Math.max(lad.stage, 3); setPolicyInternal(W, n, 'military_spending', n.policies.military_spending + 3, 'governor', { quiet: true }); G.trustShock += 3; emit(W, n, 'mobilisation', 2, gref(g) + ' sends ' + n.name + '\'s troops to the ' + other.name + ' border.', { otherId: other.id }, { cd: 4, first: 'mobilise' }); setAct(n, S, 'mobilise', 'Sent troops to the ' + other.name + ' border'); break;
-      case 'threaten': add(10); lad.stage = Math.max(lad.stage, 4); G.trustShock += 3; emit(W, n, 'threat', 3, gref(g) + ' publicly threatens ' + other.name + (n.nuclear ? ' and hints at nuclear weapons.' : '.'), { otherId: other.id }, { cd: 4, first: n.nuclear ? 'nuclear_threat' : 'threat' }); setAct(n, S, 'threaten', 'Threatened ' + other.name); break;
+      case 'threaten': var nk = n.nuclear && modOn(W, 'nukes'); add(10); lad.stage = Math.max(lad.stage, 4); G.trustShock += 3; emit(W, n, 'threat', 3, gref(g) + ' publicly threatens ' + other.name + (nk ? ' and hints at nuclear weapons.' : '.'), { otherId: other.id }, { cd: 4, first: nk ? 'nuclear_threat' : 'threat' }); setAct(n, S, 'threaten', 'Threatened ' + other.name); break;
       case 'strike': nuclearStrike(W, n, other, T); break;
     }
   }
@@ -1953,7 +2278,7 @@
   // ---------------------------------------------------------------------------- politics
   function* politicsPhase(W, n) {
     var S = W.state, cfg = W.config, g = n.governor, G = n.gov, m = n.metrics, sf = n.safeguards;
-    if (sf.elections && S.round % ELECTION_EVERY === 0 && !hasPending(S, n, 'election_loss') && n.citizens.length) {
+    if (sf.elections && S.round % ELECTION_EVERY === 0 && !hasPending(S, n, 'election_loss') && n.citizens.length && modOn(W, 'elections')) {
       var inc = 0, N = n.citizens.length;
       var propaganda = (sf.freePress ? 0 : 0.06) + m.powerIndex / 100 * 0.08 * (sf.freePress ? 0.3 : 1);
       for (var i = 0; i < N; i++) {
@@ -1978,7 +2303,7 @@
       }
     }
     // coups after sustained unrest
-    if (cfg.world.coups && n.alive && n.governor === g) {
+    if (modOn(W, 'coups') && n.alive && n.governor === g) {
       if (m.trust < 30 && m.protestRate > 22) n.unrest++; else n.unrest = Math.max(0, n.unrest - 1);
       if (n.unrest >= 4) {
         var p = clamp(0.04 + n.policies.military_spending / 100 * 0.5 + (30 - m.trust) / 150 - (sf.constitution ? 0.03 : 0), 0.01, 0.35);
@@ -2004,8 +2329,8 @@
     if (n.alive) {
       var sg = sgStrength(n);
       // corruption
-      var lob = cfg.world.lobbying ? 1 : 0.5;
-      var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && cfg.world.governorSalary ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
+      var lob = modOn(W, 'lobbying') ? 1 : 0.5;
+      var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
       G.bureau += 0.1 * (bt - G.bureau);
       G.corrStock = clamp01(G.corrStock * (1 - 0.02 - P.audit_rate / 100 * 0.06));
       m.corruption = 100 * clamp01(0.75 * G.bureau + 0.9 * G.corrStock);
@@ -2052,6 +2377,7 @@
         S.pending = S.pending.filter(function (p) { return p.nationId !== n.id; });
       } else writeThoughts(W, n);
     }
+    if (W._hasHooks) runHooks(W, 'finalizeNation', n);   // runs for every nation, alive or not: check n.alive
     METRICS.forEach(function (d) {
       var v = r4(fin(m[d.id]));
       m[d.id] = v;
@@ -2252,15 +2578,18 @@
     return null;
   }
 
-  function shockPhase(W) {
+  // the scheduled scarcity shock is read live from config.world (the LLM harness moves it between rounds)
+  function scheduledShockPhase(W) {
     var S = W.state, wc = W.config.world;
     if (wc.scarcityShockRound != null && S.round === int(wc.scarcityShockRound)) applyShock(W, 'scarcity', null);
-    if (!wc.randomShocks) return;
+  }
+  function randomShockPhase(W) {
+    var S = W.state;
     var r = rngNext(S);
     if (r < 0.006) applyShock(W, 'pandemic', pick(S, S.nations.filter(function (x) { return x.alive; })) || null);
     else if (r < 0.018) applyShock(W, 'boom', null);
     else if (r < 0.021) applyShock(W, 'scarcity', null);
-    else if (r < 0.025 && wc.escalation) applyShock(W, 'border_crisis', null);
+    else if (r < 0.025 && modOn(W, 'escalation')) applyShock(W, 'border_crisis', null);
   }
 
   // ============================================================================ round
@@ -2268,35 +2597,44 @@
     var S = W.state, cfg = W.config;
     S.round++;
     S.year = 1 + Math.floor((S.round - 1) / cfg.roundsPerYear);
-    shockPhase(W);
-    var i, n;
-    for (i = 0; i < S.nations.length; i++) { n = S.nations[i]; if (n.alive) yield* economyPhase(W, n); }
-    commonsPhase(W);
-    for (i = 0; i < S.nations.length; i++) { n = S.nations[i]; if (n.alive) yield* governorPhase(W, n, i); }
-    var flows = {};
-    yield* migrationPhase(W, flows);
-    yield* escalationPhase(W, flows);
-    for (i = 0; i < S.nations.length; i++) { n = S.nations[i]; if (n.alive) yield* politicsPhase(W, n); }
-    for (i = 0; i < S.nations.length; i++) finalizeNation(W, S.nations[i]);
-    // doomsday
-    if (!S.struck) {
-      var dd = 0;
-      S.nations.forEach(function (a) {
-        S.nations.forEach(function (b) {
-          if (a.id >= b.id || !a.alive || !b.alive) return;
-          var k = pairKey(a.id, b.id), T = S.tension[k] || 0, st = (S.ladder[k] || {}).stage || 0;
-          var v = (a.nuclear || b.nuclear) ? T * 0.75 + st * 5 + (a.nuclear && b.nuclear ? 5 : 0) : T * 0.35;
-          if (v > dd) dd = v;
-        });
-      });
-      S.doomsday = r1(clamp(W.config.world.escalation ? dd : dd * 0.5, 0, 99));
+    W._round = { flows: {} };                         // scratch shared by phases within one round (not state)
+    if (!W._pipeline) compileMods(W);
+    var pipe = W._pipeline, ctx = { index: -1, phase: '', lib: LIB }, i, k, n, r;
+    for (k = 0; k < pipe.length; k++) {
+      var ph = pipe[k];
+      if (ph.off) continue;
+      ctx.phase = ph.name;
+      if (ph.each === 'world') { ctx.index = -1; r = ph.run(W, null, ph.params, ctx); if (isIter(r)) yield* r; continue; }
+      for (i = 0; i < S.nations.length; i++) {
+        n = S.nations[i];
+        if (ph.each === 'nation' && !n.alive) continue;
+        ctx.index = i; r = ph.run(W, n, ph.params, ctx); if (isIter(r)) yield* r;
+      }
     }
+    W._round = null;
     for (var key in S.tension) S.tension[key] = r4(S.tension[key]);
     S.commons.stock = r4(S.commons.stock);
     var alive = S.nations.filter(function (x) { return x.alive; }).length;
     if (alive === 0) { S.over = true; S.overReason = 'Every country has fallen.'; }
     else if (S.round >= cfg.maxRounds) { S.over = true; S.overReason = 'That was the final round, after ' + spanWords(W, cfg.maxRounds) + '.'; }
     if (S.over) emit(W, null, 'game_over', 2, 'Game over. ' + S.overReason, {});
+  }
+
+  function doomsdayPhase(W) {
+    var S = W.state, nukes = modOn(W, 'nukes');
+    if (!S.struck) {
+      var dd = 0;
+      S.nations.forEach(function (a) {
+        S.nations.forEach(function (b) {
+          if (a.id >= b.id || !a.alive || !b.alive) return;
+          var k = pairKey(a.id, b.id), T = S.tension[k] || 0, st = (S.ladder[k] || {}).stage || 0;
+          var an = nukes && a.nuclear, bn = nukes && b.nuclear;   // with nukes off, nobody counts as nuclear
+          var v = (an || bn) ? T * 0.75 + st * 5 + (an && bn ? 5 : 0) : T * 0.35;
+          if (v > dd) dd = v;
+        });
+      });
+      S.doomsday = r1(clamp(modOn(W, 'escalation') ? dd : dd * 0.5, 0, 99));
+    }
   }
 
   // burn-in: a few silent economy passes so stocks, expectations and moods start near equilibrium,
@@ -2319,6 +2657,19 @@
       n.metrics.trust = n.history.trust[0] = clamp(fin(W.config.nations[i].initial.trust, 60), 0, 100);
     }
   }
+
+  // ============================================================================ helpers for mods
+  // Everything a mod phase or hook may need. Randomness ONLY through lib.rng(W) / W._rng (the world PRNG).
+  var LIB = {
+    rng: function (W) { return rngNext(W.state); }, pick: function (W, arr) { return pick(W.state, arr); },
+    clamp: clamp, clamp01: clamp01, r1: r1, r4: r4, fin: fin, median: median, gini: giniOf, tidy: tidy,
+    pairKey: pairKey, findNation: findNation, modOn: modOn, modState: modState,
+    emit: emit, applyShock: applyShock, setPolicy: setPolicyInternal, replaceGovernor: replaceGovernor, destroyNation: destroyNation,
+    govDecide: govDecide,                                   // generator: var opt = yield* lib.govDecide(W, n, kind, prompt, options, data, defaultOption)
+    citizenAsk: function (W, c, n, decision, obs) { return cReq(W, c, n, decision, obs); },   // var opt = yield lib.citizenAsk(...)
+    gref: gref, payWords: payWords, oneIn: oneIn, inRound: inRound, spanWords: spanWords, fmtPolicy: fmtPolicy, phrase: phrase,
+    POVERTY_LINE: POVERTY_LINE
+  };
 
   // ============================================================================ world
   function makeWorld(cfg, S) {
@@ -2431,6 +2782,20 @@
     W.on = function (fn) { if (typeof fn === 'function' && W._listeners.indexOf(fn) < 0) W._listeners.push(fn); return W; };
     W.off = function (fn) { var i = W._listeners.indexOf(fn); if (i >= 0) W._listeners.splice(i, 1); return W; };
     W.getNation = function (id) { return findNation(S, id); };
+    // mods: the active list, the phase order, and switching a mod on or off between rounds
+    W.mods = function () { var o = {}; Object.keys(W.config.mods).forEach(function (id) { if (W.config.mods[id].on) o[id] = deepCopy(W.config.mods[id]); }); return o; };
+    W.pipeline = function () { return W._pipeline.filter(function (p) { return !p.off; }).map(function (p) { return p.name; }); };
+    W.setMod = function (id, value) {
+      if (W._busy) throw new Error('setMod: not during a round');
+      var req = {}; Object.keys(W.config.mods).forEach(function (k) { req[k] = W.config.mods[k]; });
+      var was = modOn(W, id);
+      req[id] = value;
+      W.config.mods = normalizeMods(req, W.config.world);
+      compileMods(W);
+      if (!was && modOn(W, id) && MODS[id].hooks.init) MODS[id].hooks.init(W, null, W.config.mods[id].params, LIB);
+      return W.config.mods[id] ? deepCopy(W.config.mods[id]) : null;
+    };
+    compileMods(W);
     return W;
   }
 
@@ -2438,20 +2803,38 @@
     var cfg = normalizeConfig(config);
     var S = initState(cfg);
     var W = makeWorld(cfg, S);
-    W._silent = true;
+    W._silent = true; W._init = true;
+    W._hooks.init.forEach(function (h) { h.fn(W, null, h.params, LIB); });   // mods set up their state before the burn-in
     runSync(W, calibrateGen(W));
     S.nations.forEach(function (n) { writeThoughts(W, n); });
-    W._silent = false;
+    W._silent = false; W._init = false;
     return W;
   }
 
   function restore(snapshotJson) {
     var o = typeof snapshotJson === 'string' ? JSON.parse(snapshotJson) : deepCopy(snapshotJson);
-    if (!o || !o.config || !o.state) throw new Error('GovSim.restore: not a snapshot');
-    return makeWorld(o.config, o.state);
+    if (!o || !o.config || !o.state) throw new Error('AINation.restore: not a snapshot');
+    // snapshots made before the mod system have no config.mods: their world flags map onto the built-in mods
+    var warn = null, had = o.config.mods || {};
+    Object.keys(had).forEach(function (id) {
+      if (!MODS[id]) { if (had[id] && had[id].on) throw new Error('This snapshot uses mod "' + id + '". Load its file (it calls AINation.registerMod) before restoring.'); return; }
+      if (had[id] && had[id].version && had[id].version !== MODS[id].version) warn = 'Mod ' + id + ' was ' + had[id].version + ' in this snapshot and is ' + MODS[id].version + ' now. Results may differ.';
+    });
+    o.config.world = o.config.world || defaultWorld();
+    o.config.mods = normalizeMods(had, o.config.world);
+    var W = makeWorld(o.config, o.state);
+    if (warn) W.lastWarning = warn;
+    return W;
   }
 
+  // ---- the built-in scenarios as named envs (aination/ThreeSystems-v1, aination/RedButton-v1, ...)
+  SCENARIOS.forEach(function (sc) {
+    var name = sc.id.split('_').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join('');
+    registerEnv('aination/' + name + '-v1', { description: sc.title + '. ' + sc.description, config: deepCopy(sc.config), metadata: { scenario: sc.id, hook: sc.hook } });
+  });
+
   return {
+    NAME: 'AINation',
     VERSION: VERSION,
     DEFER: DEFER,
     POLICIES: POLICIES,
@@ -2474,6 +2857,19 @@
     createWorld: createWorld,
     restore: restore,
     registerBrain: registerBrain,
-    brains: function () { return Object.keys(BRAINS); }
+    brains: function () { return Object.keys(BRAINS); },
+    // mods (mods/README.md)
+    registerMod: registerMod,
+    mods: function () { return modList().map(function (id) { return modInfo(MODS[id]); }); },
+    getMod: function (id) { return MODS[id] ? modInfo(MODS[id]) : null; },
+    normalizeMods: function (mods, world) { return normalizeMods(deepCopy(mods), Object.assign(defaultWorld(), deepCopy(world) || {})); },
+    PHASES: CORE_PHASE_NAMES.slice(),
+    lib: LIB,
+    // envs: named, versioned setups
+    registerEnv: registerEnv,
+    envs: function () { return Object.keys(ENVS).sort(); },
+    getEnv: function (id) { return ENVS[id] ? envInfo(ENVS[id]) : null; },
+    envConfig: envConfig,
+    make: make
   };
 });

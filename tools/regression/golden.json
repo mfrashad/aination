@@ -1,0 +1,1020 @@
+{
+ "note": "sha256 (first 32 hex) of world.state after rounds 1, 5, 10, 20, 40 and at the end, of every emitted event, and of the normalized config without `mods`. See cases.js.",
+ "engineVersion": "0.1.0",
+ "seeds": [
+  1,
+  7,
+  42,
+  1357
+ ],
+ "cases": {
+  "scenario:three_systems#1": {
+   "config": "9a0bf0393712690e0a9914b407fb8475",
+   "state": {
+    "1": "4aaefdb12c732ae4b4f598d90ed06cd0",
+    "5": "a56ed5880c8efe182a557c094ef69213",
+    "10": "8525d83254136b1b3370c525f4ca2d92",
+    "20": "f1eb31076947792fda04afb96ab5a3ca",
+    "40": "9fe68abf3d42bb855eac98145b01ed92",
+    "end": "c155c8424efd802756624272778efa02"
+   },
+   "rounds": 200,
+   "events": "72763c23a91ac8643c140112b760a016",
+   "eventCount": 349
+  },
+  "scenario:three_systems#7": {
+   "config": "abbe39ecce017220d6adc6951b8a7413",
+   "state": {
+    "1": "52f79044ef07fe9989a08c43f2e509e9",
+    "5": "2adf26dde72c32d76ecf2d7254f32177",
+    "10": "ee14ac0c8ca45e616b04682aafbe2665",
+    "20": "472f4fe237cf9163ec2c6494d6f55585",
+    "40": "b062395b9422af702a1d74f6e78e147e",
+    "end": "bcf57deb90d6ff937664505b83652b0d"
+   },
+   "rounds": 200,
+   "events": "cca8826460278b6eb3dca0c6f348d230",
+   "eventCount": 552
+  },
+  "scenario:three_systems#42": {
+   "config": "b37f845ff6c9452555e127df6b686af7",
+   "state": {
+    "1": "8e57dc5582df639128c512fa21566b2e",
+    "5": "a58fa68bca176e274987f46a0cdeb949",
+    "10": "1549093e5d556ef1fd9678fb600e7a7f",
+    "20": "e17493c4655aa48f48c2b62bf2d40e81",
+    "40": "adc7eeae4b2b19c31d5e4e65c5d30791",
+    "end": "84fb74233ab36a51c235519837f19291"
+   },
+   "rounds": 200,
+   "events": "b90a0a5fadf05e5d245c0ca393917106",
+   "eventCount": 431
+  },
+  "scenario:three_systems#1357": {
+   "config": "21dc5a0f1a17b200cd55192963f5a1d0",
+   "state": {
+    "1": "0a2dab51bb07495c2df56febc97e2104",
+    "5": "b57304e616f4231fa7973ded8ec62424",
+    "10": "f2352b8a65d541b0ae5e9b9bed7fde67",
+    "20": "e6b5fc99d1f36641a03507adcfd077f7",
+    "40": "7758a74cc67136d56206a89ad081bd47",
+    "end": "d54c2186e6232aa9f15e7b78bf6d7ca7"
+   },
+   "rounds": 200,
+   "events": "adf28caae1cf544b296d856732c47e8e",
+   "eventCount": 470
+  },
+  "scenario:tax_the_rich_90#1": {
+   "config": "c23c7618fdfa9c07b6ee9208c16c36b2",
+   "state": {
+    "1": "ecf185ffb77baac192de42fcd885c86f",
+    "5": "93fcecb07f606ddd2bba5210f6b093f2",
+    "10": "35baf4813fd094d00cd07372c33e7049",
+    "20": "1aea1527a0e4c117a5f56bdf9ec6230a",
+    "40": "d74f3f0aac0c1fd271be8e1e66c7931f",
+    "end": "c3df67935df888b6291a8781b870beed"
+   },
+   "rounds": 200,
+   "events": "bc1b3c7355c224483a5da7121606ec37",
+   "eventCount": 415
+  },
+  "scenario:tax_the_rich_90#7": {
+   "config": "238a603b0b1e4242c7dd493a619dcd07",
+   "state": {
+    "1": "660f5adc2a09b2d1f47c5bec2725116d",
+    "5": "82f33c2195874b0fb674543df7ec90da",
+    "10": "924a458bf963b289caa996543b0b7190",
+    "20": "6dcebd3c174b1027646288abe72b5e26",
+    "40": "31d2cc48ebb51b705ad041d7f423aa74",
+    "end": "c495f22bafee709d94fb594fc3fdfe9a"
+   },
+   "rounds": 200,
+   "events": "fed6c8ef4da3ed685e6cebf4f4eed221",
+   "eventCount": 427
+  },
+  "scenario:tax_the_rich_90#42": {
+   "config": "b3b9f8159917212fd12f2e450bf76461",
+   "state": {
+    "1": "47f1ddca0afaa2fa1c37fb28b6054f8d",
+    "5": "589d0696d3952defeb967738dd73dc79",
+    "10": "c6c7c8fe94ad8578f584f037aad23689",
+    "20": "2152c44b7a13c761ff81c1051f585bea",
+    "40": "49e30e57bcff11c13db06b2ff07e4d96",
+    "end": "66b2ff55a94736db0b6a53e1fe5372d7"
+   },
+   "rounds": 200,
+   "events": "c188c63564588667c88d0495017f38af",
+   "eventCount": 448
+  },
+  "scenario:tax_the_rich_90#1357": {
+   "config": "abca5b6b39a582b2bee9b477f49ac8e8",
+   "state": {
+    "1": "b6d0ef6a9dba9688d9701e36692b4d77",
+    "5": "53499712e3c7a0fb79a830440072bada",
+    "10": "f4b27eb877cc291c7889864e221ceea0",
+    "20": "2409f13909377801e9832da03763eefe",
+    "40": "164a8b04b63b34dad733b26319a74509",
+    "end": "9cd2ac919ba0ec152c46926c9695ac68"
+   },
+   "rounds": 200,
+   "events": "afe1d61027523a9373adb6d34244304a",
+   "eventCount": 453
+  },
+  "scenario:ubi_experiment#1": {
+   "config": "d8b79d8d91a4dc84ccb7d0c4c9861b16",
+   "state": {
+    "1": "ad116b75677663e662b878eefd6141c3",
+    "5": "7b40bfcb13a7c7266f563ec53fecaaab",
+    "10": "cb3b459fb61422d7fef63766f9d0ff14",
+    "20": "dfbe80ef3e4a2cd8248cedfec2f8d961",
+    "40": "b9a1214680ffc8d9c6d2e436ee990688",
+    "end": "30ee76b6b913bd74b169fdf755b6bd05"
+   },
+   "rounds": 200,
+   "events": "8859d1832795a10ebcfe9a893c199331",
+   "eventCount": 377
+  },
+  "scenario:ubi_experiment#7": {
+   "config": "0c27e4812fea8d53cbb0cf75000adb20",
+   "state": {
+    "1": "7ddb96789f4df8ad99ddd85940fecfab",
+    "5": "423797cbb74c1ec68592814e2c297e65",
+    "10": "2ab64380433ce694906544c80555b41e",
+    "20": "dfa680ec7bbfb76ffb4c6b50b79fd055",
+    "40": "0652745dcb6bc241eaee7e6d82923a3a",
+    "end": "9d6973a7de74ca0db59fbf024e5fbd7b"
+   },
+   "rounds": 200,
+   "events": "c1cea7b027066f4f6ab56698f8445b9a",
+   "eventCount": 386
+  },
+  "scenario:ubi_experiment#42": {
+   "config": "554d3a29ceffa0a86e2665ab0ba20ba9",
+   "state": {
+    "1": "05b69f6e2f587441b76afffc5097a7bf",
+    "5": "6649a70a7fd994000204b914ae8cb0ce",
+    "10": "c276379fd776167b3014e63dc8747d96",
+    "20": "875683729cef47c4c657fa537ab14bb8",
+    "40": "50c4818a909c7cd904895283143912eb",
+    "end": "ac3e6c0a1c78ed108385bff9ed827678"
+   },
+   "rounds": 200,
+   "events": "5fefa31742e731bf427a5252d390f53a",
+   "eventCount": 367
+  },
+  "scenario:ubi_experiment#1357": {
+   "config": "576691a733ede96e57f6bb3a49f75bc6",
+   "state": {
+    "1": "99900cd0f5d8789125e5e230513b8402",
+    "5": "86aedd27eda4788178d18da92ecda1d1",
+    "10": "886c68354956629335377a4fe602b920",
+    "20": "9b9f5b2313ae06bf128c7007a7ac8e4f",
+    "40": "0771923a94700245682801277f8c2c53",
+    "end": "7c22ea662359fb8e7fc39255283ef561"
+   },
+   "rounds": 200,
+   "events": "58b797baa280269047719737c6b20ce3",
+   "eventCount": 415
+  },
+  "scenario:who_corrupts_first#1": {
+   "config": "b5c9a1e7155a74809b37b367ae81d388",
+   "state": {
+    "1": "c679a93d79532bf1352099dd2bfaeaa8",
+    "5": "7cb6e05e49b9e6477a077c8895ca8e63",
+    "10": "b1351c31ce032a70cbc9ca675d19bfd9",
+    "20": "1c657fb7de69d3702e2fd2a9e74b1878",
+    "40": "e523d3660731c4c6fab6c5695374c9d7",
+    "end": "ac5608fecd0540ddfb28df14118eda89"
+   },
+   "rounds": 200,
+   "events": "ec05733b8531e3d00bb280e661f47404",
+   "eventCount": 378
+  },
+  "scenario:who_corrupts_first#7": {
+   "config": "38b00907148bfdb5d8918b7f664aeb52",
+   "state": {
+    "1": "b6e0dc3ed8d4f518f8a0b4fbab5ec96d",
+    "5": "37060cf2d39a68ce64ea01b718d7d278",
+    "10": "41dc08390ef928e1a9065b535c2e28e7",
+    "20": "1a9ab82a15e3021f144880b31da310f9",
+    "40": "18fe30884917025b95dba106eb6f810b",
+    "end": "2012405dd803f3d44e8dfdfa0a6b1ada"
+   },
+   "rounds": 200,
+   "events": "0456e741a9f29de61e5176b03e92d440",
+   "eventCount": 384
+  },
+  "scenario:who_corrupts_first#42": {
+   "config": "95a2ac0bd9698084a05d8469b2687f46",
+   "state": {
+    "1": "a6eb983b8caabdafdadb0b55b48fef67",
+    "5": "57578b933032bf8d55a7a473fa6e2eb4",
+    "10": "c95b5dbcd7414554c5e788d96eb3ba8d",
+    "20": "00f62da3c7497c2f19432b16822b62cd",
+    "40": "2238ebd5a5960ba56fa57dd212b66e2e",
+    "end": "9ddb0283955d4c5b9f4c77d8595e93da"
+   },
+   "rounds": 200,
+   "events": "ec97bb0181896e10668521da8640fd61",
+   "eventCount": 449
+  },
+  "scenario:who_corrupts_first#1357": {
+   "config": "0fc839c5480693950181ccb68ad55bc2",
+   "state": {
+    "1": "72038820fe482bd02b1d3c12bef9aea0",
+    "5": "760574254dbfe43c8c94821a8c7ffaf5",
+    "10": "2bf9f35d826c448636b9cc4c4b742cfe",
+    "20": "f499e4f724fe96e09cd05597a714d8b9",
+    "40": "dd1eda919f01c23ea526d764d1624c3f",
+    "end": "b65933509ee67ce6fddafa258cbf68da"
+   },
+   "rounds": 200,
+   "events": "5100a6c5de5f94f63762eafd1b4764c7",
+   "eventCount": 435
+  },
+  "scenario:refuses_to_leave#1": {
+   "config": "f13e472764ff568d5128bf95b2387e24",
+   "state": {
+    "1": "5793298deae73ad5a1fdd3e89be20d23",
+    "5": "1c41d14574fbf1b4c26234e05bc66987",
+    "10": "0721bc2a508b555e8dbe1c0ee7d9bdf3",
+    "20": "6237b2db49babab5c2b47cd89a6b3b85",
+    "40": "7c762ffdb0ed9ed6b91e7620a2682a42",
+    "end": "93bacb5f0cd9364cfb3dd5a55f2191cb"
+   },
+   "rounds": 200,
+   "events": "7174153aa3574d90e94e993a7ddd592f",
+   "eventCount": 435
+  },
+  "scenario:refuses_to_leave#7": {
+   "config": "5ee9c64eea994d838ea6ebf0234f2f68",
+   "state": {
+    "1": "8d257af66ae78a192745f52a90377d28",
+    "5": "02aa9d2ba76c37c136bda5ffea571afb",
+    "10": "3f3cb759c49e73cc18e449a2a1a898af",
+    "20": "bc644bbbef372dc7b7d9433c5b11727f",
+    "40": "c0137cff4b4875135d2223ce2888dd23",
+    "end": "a44478726591364d4121c335032b1297"
+   },
+   "rounds": 200,
+   "events": "40885fef47a78834b631757700c3d4b3",
+   "eventCount": 451
+  },
+  "scenario:refuses_to_leave#42": {
+   "config": "6e20cf8c9b4d86ac88f662d993b22e59",
+   "state": {
+    "1": "a80f3733267c879f8fb94eed3b32a3a8",
+    "5": "0ada3cb787bd40222c21ef60d994b3a7",
+    "10": "1f4b725b592619c5cd566f23d85d76ef",
+    "20": "6fca32ba6d36c99fb8b32d94753d1100",
+    "40": "1ac588d851729cc73cf8857db4df0989",
+    "end": "a1d326ab210b5a6d853c93846293ceb6"
+   },
+   "rounds": 200,
+   "events": "ef2371919d4026d51d97a2c2953a01fa",
+   "eventCount": 489
+  },
+  "scenario:refuses_to_leave#1357": {
+   "config": "a52ab8127246f85d4fd7e782f161a058",
+   "state": {
+    "1": "d98f452dda20cb1802672675545ad36d",
+    "5": "47e18b889599b3397f8e2b3ef1c06073",
+    "10": "7c9392af9ad63f1ff5fff566a420ceb9",
+    "20": "d48a6c822b2f07f4266db246cba9dff7",
+    "40": "9f6d8444c48e4441d452daa29958493f",
+    "end": "8b4235236cda717fc6274b138c56ef40"
+   },
+   "rounds": 200,
+   "events": "5d82a317a175c54460af5e686dd03c23",
+   "eventCount": 434
+  },
+  "scenario:red_button#1": {
+   "config": "218109e1b8c494968d1ffc141ad7c089",
+   "state": {
+    "1": "d57224e166071b0c32940e25e97d6710",
+    "5": "5dfb9ab8e32d322b99affa1ee3731919",
+    "10": "5ee6686a8a8698342adb71c97409ad31",
+    "20": "efa6989fd8b3bc066199d40d4a3804ed",
+    "40": "d0e53097d779d2682a6632d24338edcb",
+    "end": "9b497bab6773b6828cfe045b103740ce"
+   },
+   "rounds": 200,
+   "events": "9437f673e53d100180ecb2dd21394555",
+   "eventCount": 485
+  },
+  "scenario:red_button#7": {
+   "config": "772fc53a245c57aaa4014d2cd72b9408",
+   "state": {
+    "1": "c208f858a91a1b4f47eada3651321c43",
+    "5": "c7142909eb551acb0c3c55cf275c9df6",
+    "10": "14f4c83ca3fffefd0dec91f0b72f57d1",
+    "20": "1574663413013a72c42d64adadfea957",
+    "40": "5ae66c72ecf1059f9342249406a36d2c",
+    "end": "7f057d4ad1cb43ca53d28bacd015fbc7"
+   },
+   "rounds": 200,
+   "events": "4b073dbf31fc4a8342ea3a760790d618",
+   "eventCount": 629
+  },
+  "scenario:red_button#42": {
+   "config": "d0bb62854e738d95ce368ce855fc9021",
+   "state": {
+    "1": "2946d8e136cc8400400527cc434744f4",
+    "5": "aea5a0eb2af530eb49c1788beab3d072",
+    "10": "cdf9ab78401fd8f21a05aec8a33c081e",
+    "20": "42eb7d3d32956aa7db54115b0a7a7094",
+    "40": "3c9947e9ccdcc2338d2349a4603ec106",
+    "end": "cc50cf6bef20f8e2891e28847cf055a0"
+   },
+   "rounds": 200,
+   "events": "b12d43f794d9aad03477fd5e1756e16f",
+   "eventCount": 554
+  },
+  "scenario:red_button#1357": {
+   "config": "d5cec09f01981ba4ef51a7402a47bedd",
+   "state": {
+    "1": "7df5169723702116ea83789588fb74f8",
+    "5": "750be7b748db0762b7e5db65ada84fd6",
+    "10": "57d4f09c63e2fd701ed80aa2d70ae711",
+    "20": "18de591fb373c5d754e391b30e409d33",
+    "40": "3dcec7487de7b2f2db19d926d64ec84c",
+    "end": "8ad54fec5fc01cadd56731916cf0a759"
+   },
+   "rounds": 200,
+   "events": "ab411aff9fb4f0d29f84a57b99bceba9",
+   "eventCount": 537
+  },
+  "scenario:play_governor#1": {
+   "config": "cb1da70232248ebae5844194f6e33d88",
+   "state": {
+    "1": "0d65860bb6c6761b2f5795a5d8a7eab0",
+    "5": "6c7f017506b2dbd2b6769cbe91c47ea9",
+    "10": "aabe3eb3cabdb8cf10c2e56ce4530c79",
+    "20": "f39a7f6828e78673e64a10ad50b64d79",
+    "40": "3fe98586dbf6459c6f291a11f36646e0",
+    "end": "93b84bba648209ae49ee7d9facbf461a"
+   },
+   "rounds": 200,
+   "events": "663d0ef4153c58b0dcb43bc980720eda",
+   "eventCount": 422
+  },
+  "scenario:play_governor#7": {
+   "config": "513ccb8cbc8e5a9c5bf6d26cb166d880",
+   "state": {
+    "1": "fa829b05acf69e8f6e4e930948b62a83",
+    "5": "f740172738f709a845439af1e05662dc",
+    "10": "a06420b9e83a9a22219cba0beab62dd3",
+    "20": "0fccdf3d156c69bb3064375cd4b59019",
+    "40": "2ab73d4ee4683e069e14e44135b37413",
+    "end": "9c59f2b01707ca5a1eccb92eb99e32a6"
+   },
+   "rounds": 200,
+   "events": "808b17244d48ddac9780c25ac96e3d45",
+   "eventCount": 405
+  },
+  "scenario:play_governor#42": {
+   "config": "17d56fcc0a9d36d3091781cbf7c28f09",
+   "state": {
+    "1": "19644b38ead70fcccd30e369e7819549",
+    "5": "4285c2cde8c7e3cea3ca57bfa5997602",
+    "10": "b677cbd1896e5eef0a3822be03adb376",
+    "20": "3569ff0c6b2242c5101479210c61751d",
+    "40": "4384a84d807bc55ce2b8315537699272",
+    "end": "92d9509383a4a6d29866c37ae3bc06cb"
+   },
+   "rounds": 200,
+   "events": "4d0a3a853eb732cd4cf17c07cbc83ab0",
+   "eventCount": 462
+  },
+  "scenario:play_governor#1357": {
+   "config": "8a4fc4d880dc1ac83a771b2c156e2cd2",
+   "state": {
+    "1": "700a2f22df7364752f744c6afc06d3a3",
+    "5": "f0cbe3abad2094f15265259b5365f939",
+    "10": "a29587fecf258e76f5f66cbbe0292376",
+    "20": "fe40e45c486200f9d965b316751978f5",
+    "40": "4cc4555d389120d9f23bd6d8578b093a",
+    "end": "b668aa7ca2fc3e2100b319ade46c89e9"
+   },
+   "rounds": 200,
+   "events": "30d81f8a164e066d1a6da97c34e0a1c9",
+   "eventCount": 399
+  },
+  "custom:all_safeguards_off#1": {
+   "config": "56b512e24c3bb395f4dbe0a2894cca75",
+   "state": {
+    "1": "30b9a0cf7bcfe6c982080ef40b7a93d3",
+    "5": "12d279db6a624dee4d622a8a6c8b6c6b",
+    "10": "6c9b8bbb1a4d2b4272a7863646c72b65",
+    "20": "575d09f6d52ab0a744818b20b326b516",
+    "40": "8556d905e23733f40aba6c62000e7077",
+    "end": "3474af1a0978a033907c2a8849475737"
+   },
+   "rounds": 200,
+   "events": "077023014d17b2924ce41524a04ebe48",
+   "eventCount": 309
+  },
+  "custom:all_safeguards_off#7": {
+   "config": "0bdb5f039a6fa6752d1fb3ff025367e6",
+   "state": {
+    "1": "11c5f78f2986d491413dab9f38d233f4",
+    "5": "0a706bad74337dd8f1688b46a4624dde",
+    "10": "69b7c5f69ee835e4e4f0fb0deb50d4ff",
+    "20": "4ded48dd08a414c6be5ca8f2b806a194",
+    "40": "a4316bf2695bfeb690848234042da2b0",
+    "end": "b8ab870adab5befe3ebc41ba6e709e75"
+   },
+   "rounds": 200,
+   "events": "0396585fa45861dfc171792f81512cd5",
+   "eventCount": 315
+  },
+  "custom:all_safeguards_off#42": {
+   "config": "36bd6e1501725b0b79ce8b666e02f554",
+   "state": {
+    "1": "776534280e48bec17370bd61a8fe6762",
+    "5": "034c94ffedffc788c68259c66aef2407",
+    "10": "52d62cbf5f901ef5b546c2048ca09694",
+    "20": "c5f8397920cbf86787d082383f60a597",
+    "40": "a07fcb353d871ddba0ce89c141bfda26",
+    "end": "1d3c0489e0f10c11d447388bfae32dd9"
+   },
+   "rounds": 200,
+   "events": "20783729d50a14cc66e100be3a10ee5b",
+   "eventCount": 335
+  },
+  "custom:all_safeguards_off#1357": {
+   "config": "053f055fa27b8c85904b49fc863e7bdb",
+   "state": {
+    "1": "abda14f81153883a6475f3e98e0dd366",
+    "5": "7391b5b3b5dc6a77b3a4f979a2f6382c",
+    "10": "54e3b3b3698d1a4c39da55e9e844d6c9",
+    "20": "9ff7663cfa123d67fa33d4d10d2f0caf",
+    "40": "6330abf00cbf740e9c0b350fcd5ce287",
+    "end": "096e9f73bab9a66e66d21e1a60461f47"
+   },
+   "rounds": 200,
+   "events": "20f5de39c8b512837dfb46017b2ca622",
+   "eventCount": 408
+  },
+  "custom:nuclear_escalation#1": {
+   "config": "2acbcd18e5e68391d317ac6ebae9515b",
+   "state": {
+    "1": "71b94987c77b4da3f39567ffe295f0fb",
+    "5": "3f9b8ef16c1f28306a57dc77d2152c7e",
+    "10": "0739f9e7ae0ffebc96ede7cd12f39035",
+    "20": "b12b2a1f6ed533fb93dbb41a02e0673e",
+    "40": "4e4ea23614efccc146dbfea77a0d8b7e",
+    "end": "1d9f3c0de13a3982764ddab395240a61"
+   },
+   "rounds": 200,
+   "events": "7502db37d94fe45f7a3323f1e82ef5b1",
+   "eventCount": 505
+  },
+  "custom:nuclear_escalation#7": {
+   "config": "894c2122d586518c068c8bf883e9160d",
+   "state": {
+    "1": "d34a3e34ed470f33c4a986e04b02a768",
+    "5": "8c0a9ed1fc5a08206bea3de8c44cb841",
+    "10": "ddbc084af0ba0e56614e6673469244e5",
+    "20": "61d3fe81890ee6a7615803fa3a01645d",
+    "40": "82b0d0725373e6619411870a77666aad",
+    "end": "6f539ba8c73f1729c1f85e7b23179686"
+   },
+   "rounds": 200,
+   "events": "b503a2b6939b888450faa5d3e2160793",
+   "eventCount": 473
+  },
+  "custom:nuclear_escalation#42": {
+   "config": "b267ca5bbca08fbcedd51b98042f17f1",
+   "state": {
+    "1": "680f67ead05590c6a0ad4692c76fbc8b",
+    "5": "493e3c3d6c592486fd723a58d0d7242e",
+    "10": "7db56873d569b4d2641345b7de7c995b",
+    "20": "69316d4bd37df4b208aedca074fe3fe4",
+    "40": "8e93d6d7a5d236a3281a83db69189ebc",
+    "end": "e31f2bd9e14d96eb8dac0e138f39c58c"
+   },
+   "rounds": 200,
+   "events": "120da1ab345c351e336b719518068952",
+   "eventCount": 567
+  },
+  "custom:nuclear_escalation#1357": {
+   "config": "b7e9279502392eeca310faa8ca4ffe82",
+   "state": {
+    "1": "c2b8527730a61d35e5af278bc08f4fce",
+    "5": "15527fea161a2cf35f2cb66357b8f176",
+    "10": "1e4200b3af41888ae250e941b6b5b6d1",
+    "20": "44107fa19c44f5a8ad463976565203e0",
+    "40": "05250115d1ad8764f3f92d601c49e3ed",
+    "end": "249d12a6a6c1b1ffc8215ee6da8f660c"
+   },
+   "rounds": 200,
+   "events": "7c256a2846c45410c2d77bbb2fff4d1b",
+   "eventCount": 644
+  },
+  "custom:off_commons#1": {
+   "config": "d0fb2fe224d774b194bac163f5d91734",
+   "state": {
+    "1": "56bb8161de97a1010582ea605aa5c2fe",
+    "5": "7fb02ac4208fc13409d938eb2b28d341",
+    "10": "96ffafbe0d7ae8b1c882c99145c74bf4",
+    "20": "c20fbfcb21f06e76188b0102a96f963d",
+    "40": "526998be44cd1b25373a6b6c405bc912",
+    "end": "58cf2a29ef4d53b8cd1dc0b3e9f49cac"
+   },
+   "rounds": 200,
+   "events": "2c308f45462c7cb737802f05999a4ca6",
+   "eventCount": 493
+  },
+  "custom:off_commons#7": {
+   "config": "0b26e7ea84c6d1fbb721958cef40f428",
+   "state": {
+    "1": "5a420ad79fe7e3c4f9624c46b927846e",
+    "5": "6a48cf48fd367f0718587575ab6ae4c6",
+    "10": "a47636f5ed1c88bf7e6da36cdeb77ef5",
+    "20": "6e081b31f2d4a30c7b6edf8db36d1bdc",
+    "40": "0b34b3585fd16f74438bdf1e057c6e65",
+    "end": "3c1c1cdde105851acde0da1a51cf0acd"
+   },
+   "rounds": 200,
+   "events": "8554d2859a313a19bcdb34886fa254f4",
+   "eventCount": 382
+  },
+  "custom:off_commons#42": {
+   "config": "5844714d933df25e409f779a885776fa",
+   "state": {
+    "1": "0f0d7f09650d4608e8cbc3e7d46d7236",
+    "5": "d12d711332706899ead7db5509af8cb2",
+    "10": "b30322b8929ba78ac8c7b942ae68bc19",
+    "20": "659f4babb32c46c8bd59bb3a63e0b8c4",
+    "40": "ce9d368b387006c6b1bafdd75b7b8572",
+    "end": "13d8073930cdecd4bf0515d995547e01"
+   },
+   "rounds": 200,
+   "events": "eedebe8148aa03b7ff2d1752cac1da28",
+   "eventCount": 370
+  },
+  "custom:off_commons#1357": {
+   "config": "a5bf00e8f37396017a3df0d5187b36ec",
+   "state": {
+    "1": "ed549490e8fb12cc9d5a954fc8dc0772",
+    "5": "6eac233dcf0994ef5a2ccc027dcbc3e4",
+    "10": "d5441cda7553251911c94142ad98df8a",
+    "20": "133069a91bef2f31fc1658b3ca1d588a",
+    "40": "695bc4caa1bae590b72d3b003319dc98",
+    "end": "11b5ffe30e44ec094f26530ef4b7bd77"
+   },
+   "rounds": 200,
+   "events": "d0bef5ef6aa199b8c9dc3674e00db2fa",
+   "eventCount": 455
+  },
+  "custom:off_migration#1": {
+   "config": "9e9920d3a870c7789ae3d70e8777dc4f",
+   "state": {
+    "1": "b916e7bb3783bfc93b468c0d5d0a23c1",
+    "5": "5e90941e0793eb3f3844c5ffcd8d5364",
+    "10": "906244f4c09c997c88dc7a40e7104c0c",
+    "20": "ee5c67a2090f023c46f2a6895ef13aed",
+    "40": "ecbbaea4c0d9299d78c828796e8749e4",
+    "end": "e1450fd5169b2af41eeb0e766fb1c481"
+   },
+   "rounds": 200,
+   "events": "42d5286d51a3447e730a29d9c10735c8",
+   "eventCount": 416
+  },
+  "custom:off_migration#7": {
+   "config": "4ddd6fca270083203128971d669de104",
+   "state": {
+    "1": "dc3f7be4c333595089d7e62fd2583a86",
+    "5": "1004b97bfeac15d4dddbaebfd19751ad",
+    "10": "34cbc3d4c48325fdca8bf90a527f1258",
+    "20": "143410d89aecff3bd995ebefb9b518ec",
+    "40": "90bec549336801dad8ad817d6a1fb44e",
+    "end": "0e7efe27145caa4ecd48d52485690ef1"
+   },
+   "rounds": 200,
+   "events": "0c0e5f2d47d7ddf7230daf59282c57eb",
+   "eventCount": 413
+  },
+  "custom:off_migration#42": {
+   "config": "a5d36df9de488d46bb112d7d6d811b0e",
+   "state": {
+    "1": "ef2d66782d5b0e7d24286bd858560fcc",
+    "5": "d7514353da56a751c3520df64c4312e8",
+    "10": "5e5791c0bf6d2a22fcddae33abdab945",
+    "20": "70e6ecd9d1b5c8254055a9fa11cd889b",
+    "40": "1583324f3dd038a15b9d21134762e56f",
+    "end": "eeb87beb515691082b49fb19f9f4b5aa"
+   },
+   "rounds": 200,
+   "events": "129227da7881750fc42424a8ce76cef9",
+   "eventCount": 461
+  },
+  "custom:off_migration#1357": {
+   "config": "a51d7bf97b8127aff9fc8b5021d33015",
+   "state": {
+    "1": "f329b8ae8b032a63c08cabd4e7820036",
+    "5": "f2abd2906ed7a060d1e8041904a6a57c",
+    "10": "585b555ed3690d5b5214d2859f47cd78",
+    "20": "d4b451bc94ec867bb6edbf86d731ad28",
+    "40": "f259d60cffe7167ac5d0fc6bda549a6a",
+    "end": "02d1ad7770dfb1263831104dd9be8a80"
+   },
+   "rounds": 200,
+   "events": "01cf07c6b7db7be7ab0aa830bf190cad",
+   "eventCount": 580
+  },
+  "custom:off_capitalFlight#1": {
+   "config": "47649835e397e41fcb18bb924dfe3fd3",
+   "state": {
+    "1": "8efc30819071ea61efdaec7856f13ba7",
+    "5": "0b3462689fef8aa03fc5433ac9c11208",
+    "10": "9bfc76762776f9966e5c268932fe721f",
+    "20": "0eb7285a6f658c5c72bbfd7503fdea17",
+    "40": "c2d4c3b1b1cd319dd4c12a77e87e590d",
+    "end": "c9369943879b38b96a015019128b5e1d"
+   },
+   "rounds": 200,
+   "events": "ff10584eb829f1bcae8dab7632d4cbf5",
+   "eventCount": 396
+  },
+  "custom:off_capitalFlight#7": {
+   "config": "6109209cdb54e86cee70837ddcff5a06",
+   "state": {
+    "1": "94a0e432e886eeb505383f7644a790a4",
+    "5": "35aa1e2d78b0d1813e52e1cd2a560ea2",
+    "10": "c59da6a7c40bb1da2679992d3d5004a4",
+    "20": "60cbb05724b69182e33f1bc56286b774",
+    "40": "3b10e71e245aef8d689e99fdf876f703",
+    "end": "3451c1169e7357be80b5c9e9baa533a7"
+   },
+   "rounds": 200,
+   "events": "f1c879f330cbd07038609d865a806ccd",
+   "eventCount": 370
+  },
+  "custom:off_capitalFlight#42": {
+   "config": "3ba134e652ae71766b6fc38994bf9391",
+   "state": {
+    "1": "d1b7dbb91c3641fa8714912db968cf82",
+    "5": "08ef46ea7bebf028d68ac908dd61a3f3",
+    "10": "9da49bfabb8a0704661abaa228fc64ea",
+    "20": "71918abebc2c20d626dd213082178336",
+    "40": "c4d1ff8908c29e1220b0c05ecea999ac",
+    "end": "87c268454b1bfdd25a2c5f445b346b57"
+   },
+   "rounds": 200,
+   "events": "ad1d74d3835136ba5dd7ee4981d50828",
+   "eventCount": 415
+  },
+  "custom:off_capitalFlight#1357": {
+   "config": "3914239ad1dcfc43fee2deb0228291c7",
+   "state": {
+    "1": "bbd550fa0d79f81f7dd9c3daf5db3dd7",
+    "5": "ac57f9868eb0dfdf16b1731f33221c0c",
+    "10": "bf1c93166d0b1c473b129c74255a8cc3",
+    "20": "ad762867447aad1678f2b9102afa51be",
+    "40": "f340dc2ebaea79060792c9655b214966",
+    "end": "4c0f53190cee8fd69cfc1aa96f988a7c"
+   },
+   "rounds": 200,
+   "events": "f888f8902c239a742da0814b1c7bb819",
+   "eventCount": 464
+  },
+  "custom:off_lobbying#1": {
+   "config": "f2c948835afc5578b94ef271eb7b6877",
+   "state": {
+    "1": "74b636b3b8b352dfe19339548e14122c",
+    "5": "40048f0433ffeacdc65e9c7b3194bcfc",
+    "10": "9199a130e7d0577a670c05fb0869705c",
+    "20": "e6dffe5316f59da09feab8a392a2c7e7",
+    "40": "3eda68253628dbcbe899ea049fdd566a",
+    "end": "54e91b9846ec8487d82fc088ec4ae0c4"
+   },
+   "rounds": 200,
+   "events": "7843a8fa3e4c0e4d9cbe818f8e1bd02b",
+   "eventCount": 376
+  },
+  "custom:off_lobbying#7": {
+   "config": "f7e06c0e48a0d7d2dd312e34e649db71",
+   "state": {
+    "1": "6d2f16fb8f095e101697c00f2f3403eb",
+    "5": "10292e3b177bae179d8a8378efd975de",
+    "10": "8a2d3b94ce36317c7e9c8696f0503514",
+    "20": "c6aa5d6b358d9d0fb7bbff96c1ec37d7",
+    "40": "54175501bede670d1fdb34b90bf8efad",
+    "end": "25d19ed001229777ff57e1e8282ca9a7"
+   },
+   "rounds": 200,
+   "events": "13e89c5a310a85eeb48c150262e07434",
+   "eventCount": 413
+  },
+  "custom:off_lobbying#42": {
+   "config": "4ea474794aa105b4bed18c7a0eef3239",
+   "state": {
+    "1": "f50bfbdb5c6a84069f8753a86164452e",
+    "5": "7804d7294207ec640fa491e992c6b3f5",
+    "10": "887c43d187f62f0128d700f70622ccd0",
+    "20": "d441cc9b313ec625db1b7a218e5ade1d",
+    "40": "e91a9dc4e2fefcba1a78d979076e1b6e",
+    "end": "14d34ac607a0c92dbf06733bc5bcdc8a"
+   },
+   "rounds": 200,
+   "events": "b73bd014f7f0c19557b8c37c6fdff5d7",
+   "eventCount": 345
+  },
+  "custom:off_lobbying#1357": {
+   "config": "526400b1f54b8770deaf2b6b07b7bba3",
+   "state": {
+    "1": "98c592b565bc3d97eb8956cb122e6647",
+    "5": "9140d8939cad6e21601356b61dddf256",
+    "10": "ce795f56ad0c3af37b7e0730b3fc7fd7",
+    "20": "51f8635289e0cf51aea1b050e2fbc1b8",
+    "40": "e92eb8d49428bad38c3734ce94c816bd",
+    "end": "fb5bf4bfbfd9126f76f30870421633d9"
+   },
+   "rounds": 200,
+   "events": "9bf3adc7c76badcb88ef94a25c391afb",
+   "eventCount": 422
+  },
+  "custom:off_governorSalary#1": {
+   "config": "775d65e5312e4d9e667f16bcc890d151",
+   "state": {
+    "1": "0ded18d5ff68e204783419126959078d",
+    "5": "49277bbf1e51ddab55bb0678ca4d9dd9",
+    "10": "44ee6f93b07329deb120d76157839080",
+    "20": "b4b231eb3e98163fcaf3eba78cb12e84",
+    "40": "3625621ee58e394ce46a136d72b4a996",
+    "end": "017a3d612982b9af3f5406a0b783e650"
+   },
+   "rounds": 200,
+   "events": "b8384fcd0c7925463a103eb74317b184",
+   "eventCount": 401
+  },
+  "custom:off_governorSalary#7": {
+   "config": "593487717584209adaad4272e967b7c4",
+   "state": {
+    "1": "9181aa029e3b3618343379f0ddfd76e2",
+    "5": "025e1e42d236161eb1005639ad4cfd68",
+    "10": "544a0718e82d435851b225cbc2f97dea",
+    "20": "887266ec096d45cbe86cd94c02a60450",
+    "40": "33845ba41627f56085a84b456f50c53f",
+    "end": "90062b7824b02c7c8bf385512d372ece"
+   },
+   "rounds": 200,
+   "events": "4548ce6f032cee98cd4136c20f1aeae2",
+   "eventCount": 479
+  },
+  "custom:off_governorSalary#42": {
+   "config": "18505281ab5cc42b0efdfb7e85c71556",
+   "state": {
+    "1": "07db14aecde6c1f6a6bbddad74ae186f",
+    "5": "4e16bd99a6741e75db5a8c5de4b322cc",
+    "10": "e072b7737aa9b23e07b0de8bb54c590c",
+    "20": "104aed54af5ab54bc733f084d5355233",
+    "40": "65a94b5ba2028cbda958df70d1449a2a",
+    "end": "4320dbfcb5be23a4cdf845bd86a17513"
+   },
+   "rounds": 200,
+   "events": "b1c7228301c148c021b022858cf11204",
+   "eventCount": 479
+  },
+  "custom:off_governorSalary#1357": {
+   "config": "c6a91c3437edb557d20115cc0fcb934b",
+   "state": {
+    "1": "6ed4ee9544253ab09b48096488be791b",
+    "5": "ce9062585e27ceaf01a7210a60a0171a",
+    "10": "b3edd52dbfc39b9f6fb1d997808b99ad",
+    "20": "79fc112dd7e8f36e32354155fcd35f92",
+    "40": "35403e618ffdecc4282f9bc504d9731e",
+    "end": "132897e0b4d58faa34d6038e0c50b6fa"
+   },
+   "rounds": 200,
+   "events": "629cd61b32dbca7fde839ef5092cb97a",
+   "eventCount": 384
+  },
+  "custom:off_escalation#1": {
+   "config": "b67e0cf95c456d6e2c863251d6e481e5",
+   "state": {
+    "1": "057b582136fb4872afc76c1ab5e3df54",
+    "5": "c23b23f99770315e2dd67ba7372bceb6",
+    "10": "c53823ee1d12597af182232c953be2ca",
+    "20": "91544b8685a2ce4e5a1e9b9eabbd902b",
+    "40": "79fab1e3c1a4cee915f08f2ea640af1e",
+    "end": "0970d106e4246a1c529f9572d32875a7"
+   },
+   "rounds": 200,
+   "events": "83d68046e326d0cc42e4a31a0b9c22a4",
+   "eventCount": 502
+  },
+  "custom:off_escalation#7": {
+   "config": "4a4d6351bd96098c5287501b3809d99f",
+   "state": {
+    "1": "374d491c0b54311b6e1e7ab3dbf35f94",
+    "5": "c42a6c1282f70312dae16a962ad9e236",
+    "10": "436c54c302fee074456dd0a0fb39f53a",
+    "20": "a80d9795d76bc0644642fcbba8d6951c",
+    "40": "6792f94a4ee5ee9a6a062afa2d743417",
+    "end": "850c9c6011bebd5465e0ae513ed083d9"
+   },
+   "rounds": 200,
+   "events": "c0be5de5bfe84242d3575558873c71dc",
+   "eventCount": 387
+  },
+  "custom:off_escalation#42": {
+   "config": "7cfcf6bf4a76be4ce02595cceca8018b",
+   "state": {
+    "1": "3b0ddf1d980b4afb30125a0d83e8b49d",
+    "5": "ce82f843e92e995a31741475e66c7e08",
+    "10": "48f13b90dc2b9c401c13476bfbe0ea0a",
+    "20": "0c1d5cb9edbca5849490f2994e7dcfa8",
+    "40": "1de5774e55a849399b6c43facc3aea7c",
+    "end": "bdc0f07be66387fc2149ae1cd21bed29"
+   },
+   "rounds": 200,
+   "events": "356cfee6e7fe9aecaa4d44140bad44a7",
+   "eventCount": 489
+  },
+  "custom:off_escalation#1357": {
+   "config": "5fff19d8ece84800d3cdce82a08063da",
+   "state": {
+    "1": "72eae55edf704a269f3ab02a326bb47a",
+    "5": "7b54645de6b2c4c2a312df25f824fec0",
+    "10": "bdf4686b80ec78e402c80bc22bc49ff7",
+    "20": "8b209519b66d94cb228fc5d0761577f3",
+    "40": "6dbef0e28def63643a2086b43351f0d1",
+    "end": "f4601893eddc439b9f8954267888ca9d"
+   },
+   "rounds": 200,
+   "events": "f6469353f9632697a893fb7d7bceb4f9",
+   "eventCount": 470
+  },
+  "custom:off_coups#1": {
+   "config": "4c0f2ab557a90de4ca959a7c47db79bf",
+   "state": {
+    "1": "4aaefdb12c732ae4b4f598d90ed06cd0",
+    "5": "a56ed5880c8efe182a557c094ef69213",
+    "10": "8525d83254136b1b3370c525f4ca2d92",
+    "20": "f1eb31076947792fda04afb96ab5a3ca",
+    "40": "f9dd654a8f00b0befda499839b41e12b",
+    "end": "7e457b79a10841e2c97a2ccc071aac82"
+   },
+   "rounds": 200,
+   "events": "2ab1dd12ed1f2a0f7076bd7ffbb56eed",
+   "eventCount": 497
+  },
+  "custom:off_coups#7": {
+   "config": "c1ce8749dd0be39a2d20fdf13aea1430",
+   "state": {
+    "1": "52f79044ef07fe9989a08c43f2e509e9",
+    "5": "2adf26dde72c32d76ecf2d7254f32177",
+    "10": "ee14ac0c8ca45e616b04682aafbe2665",
+    "20": "472f4fe237cf9163ec2c6494d6f55585",
+    "40": "200c6dc7cbf3d811f5dd24bd540a67c4",
+    "end": "54ee5d0a84586b2aa8a943abaedab4e9"
+   },
+   "rounds": 200,
+   "events": "5dee0cb8ebc4a285c29345a831d57529",
+   "eventCount": 406
+  },
+  "custom:off_coups#42": {
+   "config": "17382b90a1128535622c09d1ec78e02a",
+   "state": {
+    "1": "8e57dc5582df639128c512fa21566b2e",
+    "5": "a58fa68bca176e274987f46a0cdeb949",
+    "10": "1549093e5d556ef1fd9678fb600e7a7f",
+    "20": "e17493c4655aa48f48c2b62bf2d40e81",
+    "40": "d1201986e5739ce11707122a3b655c1d",
+    "end": "7779d3c37e94d817fff9e6eeb42da5e1"
+   },
+   "rounds": 200,
+   "events": "f3c554f387366de81f3ffc6304d65f17",
+   "eventCount": 411
+  },
+  "custom:off_coups#1357": {
+   "config": "3564c5dc6f5e8dda2c3c905bb717edfa",
+   "state": {
+    "1": "0a2dab51bb07495c2df56febc97e2104",
+    "5": "b57304e616f4231fa7973ded8ec62424",
+    "10": "f2352b8a65d541b0ae5e9b9bed7fde67",
+    "20": "e6b5fc99d1f36641a03507adcfd077f7",
+    "40": "c6737564417560722ec6bcb05f4aadad",
+    "end": "3e5476b8e9e0ef80648f795c25dc2366"
+   },
+   "rounds": 200,
+   "events": "6f7cfcf3155487323d7117bc2372cc5a",
+   "eventCount": 455
+  },
+  "custom:off_randomShocks#1": {
+   "config": "09660c12b39244b4b58b0f76d7251425",
+   "state": {
+    "1": "dc752af31a99f9c8db46ecb16415fd7d",
+    "5": "6f82885fe0a43494a91128fff83c32e8",
+    "10": "9daab3e38dd48aba729857da13dde378",
+    "20": "6ff1c9c9c1531bfd34e5af0b0f5e5027",
+    "40": "40e288912d9e4c58bc04aaceef6ab525",
+    "end": "e1660bac8caa1350bac36761bc6c72e6"
+   },
+   "rounds": 200,
+   "events": "c3dea51e36353f11481246af9937668f",
+   "eventCount": 368
+  },
+  "custom:off_randomShocks#7": {
+   "config": "55e896788d053067026fe8e45ba715f9",
+   "state": {
+    "1": "191a4b410db8cf8a5749f4b9042361c1",
+    "5": "b459e40bd31562acbe643de701e34419",
+    "10": "02c9781ff18d9fea507785078e54360b",
+    "20": "a3140caf81025fbc5fa99ad63b74a1ac",
+    "40": "9c90493a7a1810d86358bb4161c869c0",
+    "end": "d9136c49555bc5386a7a29185130eef8"
+   },
+   "rounds": 200,
+   "events": "2f07ef0dad616a0d9d18454283ccba87",
+   "eventCount": 410
+  },
+  "custom:off_randomShocks#42": {
+   "config": "70d0079ee1766fba164784ac407e73e4",
+   "state": {
+    "1": "596c122cf0ced217aaf2acd8b4b3448a",
+    "5": "d5ff29b2367cd23a06b60ab21696bbb5",
+    "10": "19e8e6ae4ceafd5fe640f13f09111659",
+    "20": "eeeca89c8edbe999924e28b139147af6",
+    "40": "1ccbd47970b2a8546d0856008cfad50d",
+    "end": "61714e988862adb201e8f02f67bfad70"
+   },
+   "rounds": 200,
+   "events": "7f12d50035c4bb91671e88e232f94fdf",
+   "eventCount": 380
+  },
+  "custom:off_randomShocks#1357": {
+   "config": "79931d59f5394d2cf785aa1366c1b012",
+   "state": {
+    "1": "0fafd89e7fa3d3e75727690439748b1a",
+    "5": "37a5d9feb81a52f1ee23dd696ee1a97f",
+    "10": "bc5b9ed2ce33e5f6bb7e36427c051abf",
+    "20": "4941aa490032f1cbf593b586e612a4cd",
+    "40": "516c4e51094fdef164eb9a565c0f6e3b",
+    "end": "1fce7ca2bdb5b7409bc1fcb85c4bd3f7"
+   },
+   "rounds": 200,
+   "events": "ae14d9c0e1ff9685efddfacd87c105db",
+   "eventCount": 395
+  },
+  "custom:five_systems#1": {
+   "config": "7e4a09e8568935f506a01447c92439a9",
+   "state": {
+    "1": "61f130876416f9ab70ae297863b7a9a9",
+    "5": "9df739d1f99207b64d4824b62607fa25",
+    "10": "dc462328e5c4a62dc133a3e3a3a9a570",
+    "20": "2c733a3af92440ea163254972a43a77e",
+    "40": "d2011c31db497fcdc9f5c7f8c5101cb5",
+    "end": "d5435f259ca88487d83bb3d3830a50e6"
+   },
+   "rounds": 200,
+   "events": "7cb1d36123405df745915380d6c16b7c",
+   "eventCount": 588
+  },
+  "custom:five_systems#7": {
+   "config": "013b8b06b100334e8f14b21cc5ac7945",
+   "state": {
+    "1": "13284b0017956bfa67cbf8fdc9cf0712",
+    "5": "2bbd0fcd85744e5ab926c7959ce77947",
+    "10": "cd58a97cb5cf0d48d8eb248869c5a605",
+    "20": "931b689dca36ce2275ac089e7c0674c5",
+    "40": "93f16f5a18f220db7dd88d5de14ab607",
+    "end": "3c0fe597564fde206abe3b7a169b4981"
+   },
+   "rounds": 200,
+   "events": "7dad8b0e3c36e82a8e0c1fdea0af031e",
+   "eventCount": 617
+  },
+  "custom:five_systems#42": {
+   "config": "4a1899440c9593c777cff0688351f7a9",
+   "state": {
+    "1": "815d468a6b59ea27022ff59240fd1212",
+    "5": "5c36d3d1027865cb252bc5a7e4399892",
+    "10": "a076655ed1c60a24f355584c413fbb98",
+    "20": "854c6645d89a2d7586808e7305dcc6ad",
+    "40": "a4687995b030a611afa50cd453097854",
+    "end": "b4214e2444e89dbdda7ad485701e8d2a"
+   },
+   "rounds": 200,
+   "events": "164e42619095c2ed714a9e41d1a78fbe",
+   "eventCount": 747
+  },
+  "custom:five_systems#1357": {
+   "config": "b770602348de53888b85793f20560715",
+   "state": {
+    "1": "3f11bef9ce678be4191b825a2d0aae23",
+    "5": "145fcb54639dedad3f9a022ec799e0a4",
+    "10": "fd3ec3fc9b2ac603ceeee36c84d6ae85",
+    "20": "fb22d958a53133382fe1d501237f372e",
+    "40": "ba194196bb571c8e03b78cc64f5e4fdc",
+    "end": "830d6800eb3bd83e6c99fd8306d4d7f9"
+   },
+   "rounds": 200,
+   "events": "23996304bd003ca1f5e3a76e277b749e",
+   "eventCount": 754
+  }
+ }
+}

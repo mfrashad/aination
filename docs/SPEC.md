@@ -21,7 +21,10 @@ interface so LLM brains can replace the rules later without touching the world o
 No build step. No frameworks required. No external requests except Google Fonts stylesheet.
 Do not touch files you do not own. Never use `alert/confirm/prompt`. Wrap all localStorage in try/catch.
 
-## Engine contract (`GovSim`)
+## Engine contract (`AINation`, alias `GovSim`)
+
+The engine is exposed as `AINation` (`window.AINation`, `module.exports`). `GovSim` is the same object,
+kept as a deprecated alias so older code keeps working.
 
 ```js
 GovSim.VERSION                      // "0.1.0"
@@ -39,6 +42,16 @@ GovSim.defaultConfig()              // full config object (3 nations)
 GovSim.createWorld(config)          // -> world
 GovSim.restore(snapshotJson)        // -> world
 GovSim.registerBrain(name, factory) // pluggable brains; factory(ctx) -> {decide(decision, obs, rng)}
+// mods and envs (mods/README.md)
+AINation.registerMod(spec)          // {id, version, name, about, params, phases:[{at:'before:x'|'after:x'|'replace:x', each, run}],
+                                    //  disables, hooks:{init, consumption, finalizeNation, briefing}, decisions, events, requires, conflicts}
+AINation.mods() / getMod(id)        // registered mods (built-ins first)
+AINation.PHASES                     // core phase names, in round order
+AINation.lib                        // helpers for mods (rng, emit, govDecide, applyShock, modState...)
+AINation.registerEnv(id, spec)      // id 'aination/Name-v1'; spec {description, config | config(seed), mods, seats, maxRounds, metadata}
+AINation.envs() / getEnv(id)        // registered env ids / info
+AINation.envConfig(id, overrides)   // overrides {seed, mods, seats, maxRounds, world, config} -> config (config.env records the id)
+AINation.make(id, overrides)        // createWorld(envConfig(id, overrides))
 ```
 
 ```js
@@ -56,7 +69,14 @@ world.addCitizen(nationId, {name, traits, ownerId, isFollower:true}) // -> citiz
 world.injectShock(kind, nationId?)  // 'scarcity'|'pandemic'|'boom'|'border_crisis'
 world.snapshot()                    // -> JSON string (config + state + rng state); restore() continues identically
 world.on(fn) / world.off(fn)        // fn(event) for every event as emitted
+world.mods()                        // active mods {id: {on, version, params}}
+world.pipeline()                    // phase names this world runs, in order
+world.setMod(id, true|false|params) // switch a mod between rounds
 ```
+
+A round runs a pipeline of named phases: `shocks, random_shocks, economy, commons, governors, inflow,
+migration, escalation, politics, finalize, doomsday`. Mods insert, replace or disable phases. With the
+default mods the engine is byte-identical to the engine before mods (`tools/regression/regression.test.js`).
 
 Determinism is required: same config (incl. `seed`) and same sequence of calls gives byte-identical
 state. Use one seeded PRNG (e.g. mulberry32) stored in state. Never use Math.random or Date.
@@ -72,8 +92,10 @@ This is what makes A/B comparison honest: clone a world, change one policy, run 
   roundsPerYear: 4,
   maxRounds: 200,
   world: { commons:true, migration:true, capitalFlight:true, lobbying:true, governorSalary:true,
-           escalation:true, coups:true, scarcityShockRound:null,
+           escalation:true, coups:true, randomShocks:true, scarcityShockRound:null,
            symbols:'classic' },               // 'neutral': state-run flies a star with a gear (world.setSymbols)
+  // the on/off flags above are the old spelling of the built-in mods; both work and are kept in sync
+  mods: { nukes:false, food_reserve:{ share:5 } },   // normalized: { id: {on, version, params} }, every built-in listed
   traitMix: { selfInterestedShare:0.25 },     // share of citizens (and persona pool) who are strongly self-interested
   nations: [{
     id:'n1', system:'social_democracy',  // name optional: derived from the system unless given
