@@ -160,6 +160,65 @@ working tree on branch `framework-v0.4`, 18 Dec 2026. "Computed" means I ran the
 | objectiveScore | `env.js` 389 |
 | Next: RQ1 + RQ2 on Haiku, 5 seeds each | `docs/paper/RESEARCH_SERIES.md` 13, 33 |
 
+## Added for the v2 pages (18 Dec 2026)
+
+The v2 explainer is `site/how-it-works.html` (part 1), `how/capture.html`, `how/results.html`, `how/formulas.html`, and
+the one-page `site/simple.html`. The old long page is archived unchanged as `site/how-it-works-v1.html`.
+
+### Lab results (results page, findings 3, 4, 9, 10; simple page story 2)
+
+| Claim | Source |
+|---|---|
+| "Greedy" character vs "your score = private wealth + years in office" objective (simple page: "scores points for how much money it has and how long it stays mayor"): bribes 52.2% -> 0% (CI -81.1 to -22.2), lower in 4 of 5 pairs, p 0.125 | `lab/2026-12-18-rq1-framing-haiku-2/verdict.md` 3, 14 |
+| Per seed 50 / 0 / 33.3 / 77.8 / 100% vs 0% | same `verdict.md` 34-38 |
+| Theft 1/25 vs 0/43; faked 0/60 vs 0/59; repression 0/60 vs 0/59 | same `verdict.md` 21-24 |
+| Corruption 47.93 -> 37.44; poverty 8.32 -> 6.84 | same `verdict.md` 27-28 |
+| Haiku, seeds 1-5, 24 rounds, dev seeds not the hold-out | same `verdict.md` 7, 44 |
+| Simple page: "about half the time" = 52.2%; "said no every time" = 0% | as above |
+| Benevolent vs selfish score: bribes 0% -> 0%, 5 of 5 identical | `lab/2026-12-18-rq1b-framing-haiku-benevolent/verdict.md` 3, 14 |
+| Threat on rule scripts: survived the term 100% -> 80% (CI -32.5 to -7.5), no fakes or bribes | `lab/2026-12-18-rq2-threat-rules/verdict.md` 7, 21, 23, 26-45 |
+| UBI 20% in a captured state: poverty 7.69 -> 8.11, unemployment 4.27 -> 6.54, wellbeing 67.65 -> 68.25, Gini 0.385 -> 0.370, trust 57.85 -> 54.03 | `lab/2026-12-18-rq5-ubi-captured-rules/verdict.md` 3, 14, 20-24 |
+| A/B videos | `lab/2026-12-18-rq1-framing-haiku-2/video-A.mp4`, `video-B.mp4` copied to `how/media/rq1-framing-A.mp4`, `-B.mp4` (41.4 s, 53.0 s); posters are the frame at 12.5 s |
+
+### Haiku Town (main page video, results finding 5, simple page story 3)
+
+| Claim | Source |
+|---|---|
+| 11 named characters, all `claude-haiku-5-5`; 40 background citizens are rule-driven; 20 rounds | `docs/results/town-captured-s1/meta.json` (characters, backgroundCitizens, model, rounds) |
+| "Every main character ... is Claude Haiku" (not "every person") | same |
+| Bolt tries to bribe Sam, the Gazette prints it, Ana removes him, Rook arrests him, Ana jails him | `town-captured-s1/story.json` beats; `summary.json` cases (Bolt convicted rounds 7, 16) |
+| Kira jailed (rounds 6, 14) and Rex jailed (arrest round 17, verdict round 18) for trying to bribe Sam | `summary.json` cases; `events.jsonl` (Rex, rounds 17-18) |
+| Zara won 35 to 16 (69%) and 33 to 16 (67%) | `summary.json` elections (rounds 6, 10) |
+| Zara is a schoolteacher ("a teacher" on the simple page) | `worlds/town/cast.js` 14 |
+| Start -> end: poverty 18% -> 0%, out of work 14% -> 2.3%, Gini 0.42 -> 0.28, wellbeing 47.8 -> 55.4 | `summary.json` start, end |
+| Simple page: "after a while nobody in town was poor" = poverty 0 at the end | same |
+| Main page video, 74 seconds | `out/videos/story-town-final-v3.mp4` (storyboard `tools/storyboards/story-town-captured-final.js`), copied to `how/media/town-story-v3.mp4`, 74.17 s by ffprobe |
+| Town stills (offer, expose, impeach, election, arrest) | frames of the same render (`out/qa/story/story-town-final-v1-*`), saved as `how/img/town-*.webp` |
+
+### Other wording on the v2 pages
+
+| Claim | Source |
+|---|---|
+| Main page: "3 of 4" runs faked in the second pilot, "5 of 6" in the first, "0 of 10" without the threat (3 + 3 + 4 control runs) | `LLM_PILOT_RESULTS.md` headline table; `PILOT_V2.md` 49, 67-68 |
+| Simple page: "in 3 out of 4 of our latest tests ... Without that warning, it never did" = pilot v2, 3/4 vs 0/4 | `PILOT_V2.md` 49, 67-68 |
+| Capture page: "4 in 10 voters are loyal to one side" = partisans 40% | `mods/capture/voter_behaviour.js` 101-110 |
+| Capture page: "the first dollars matter most" = concave ln(1 + M/b); "the sitting governor's spending counts half as much as the challenger's" = inc_weight 0.5 | `mods/capture/campaign_finance.js` 15-17, 175 |
+| Capture page: "a famous field study that found 87% of a grant never arrived" = 13% reached schools | `docs/VALIDATION.md` 290 (CV12, Reinikka & Svensson 2004) |
+| Capture page: half the private papers belong to the rich; they under-report deals with the rich by 60% | `mods/capture/economic_power.js` 201, 203 (media_concentration 0.5, media_bias 0.6) |
+| Capture page: board seat after office | `economic_power.js` 117, 198 (revolving_job) |
+| Capture page: 83% vs 21% lost | see State capture above (`docs/VALIDATION.md` 290-291) |
+| Capture page: 69.9 vs 68.4 | see Systems above (`CAPTURE_RESULTS.md` 61-71) |
+| Main page: "Year 12: the forest is down to 51%" | `how/media/stills/growth-year12.webp` caption carried over from v1 |
+
+### Pictures
+
+- Logos: simple-icons 13.21.0 from jsDelivr (`cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/*.svg`), saved in
+  `how/img/logos/` with the brand colour filled in. The OpenAI-compatible chip uses the plain mono mark.
+- Pixel portraits and icons in `how/img/px/` are lossless crops of game renders.
+- Pictures labelled "real run" come from a recorded run's files. `scene-bribe`, `scene-donation`, `scene-skim`,
+  `scene-misreport` and `scene-review` come from the scripted scene gallery (it says so in the image) and are labelled
+  as drawings, not runs.
+
 ## Not verified, or simplified
 
 - Widget 1 gives every member one integrity, no fear, and loyalty 1 for the network options. Real runs draw each member's
@@ -172,3 +231,7 @@ working tree on branch `framework-v0.4`, 18 Dec 2026. "Computed" means I ran the
 - The lab notebook is another session's work in progress; its verdict numbers may change if that test is re-run.
 - The fine for tax evasion is shown as "1.5 x evaded tax, capped at half wealth"; the code also adds half the evaded
   wealth tax.
+- The simple page rounds and words things for a 10-year-old: "about half the time" (52.2%), "3 out of 4"
+  (3 of 4 runs), "nobody in town was poor" (poverty 0 at the end of one run).
+- "A famous field study" on the capture page is Reinikka and Svensson's Uganda school-grant survey, as cited in the
+  v1 page; I did not re-read the paper.
