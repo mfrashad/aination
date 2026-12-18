@@ -324,6 +324,162 @@ the paper as a known gap. It is never dropped silently.
 
 ---
 
+## G. State capture and economic power (v2c: `mods/capture/`)
+
+These targets need the six capture mods (v2c world). The test code is in `tools/validation/run.js` (CV1-CV11),
+and the results are in `docs/VALIDATION.md` and `docs/results/capture-validation.json`. Sources were verified on
+17-18 December 2026 from published PDFs, author versions or abstracts. [secondary] means the number came from a
+summary (J-PAL, a reprint), not the paper. **[calibrated]** marks targets a parameter was tuned to.
+
+### CV1. Re-election incentives reduce diversion
+
+- **Target.** In Brazilian municipalities, mayors who can run again divert less than lame ducks: misappropriated
+  share 0.055 vs 0.074, i.e. 27% less.
+- **Source.** Ferraz and Finan 2011, AER 101(4) [ferraz2011electoral].
+- **Test.** Kleptocrat governors in twin worlds (capture 0.4), identical until the first election. Term limits on
+  (second-term governors are lame ducks) vs off. Compare diversion acts per governor-round in the second term.
+- **Pass.** Lame-duck / re-electable ratio 1.1-2.0.
+
+### CV2. Released audits cost re-election where the press reaches voters
+
+- **Target.** Audits released before the 2004 Brazilian elections cut re-election of mayors with 2 reported
+  violations by about 7 points. Where there was local radio, mayors with 3 violations lost about 16 points vs
+  3.7 without. Baseline re-election was about 41%.
+- **Source.** Ferraz and Finan 2008, QJE 123(2) [ferraz2008exposing] [secondary: J-PAL summary].
+- **Test.** Kleptocrat governors, with the same world run twice up to round 7. In one copy, the audit of every
+  governor with unrecorded deals is released (the engine's exposure), and in the other it is not. Then compare
+  the round-8 election in the two copies. Run once with clean institutions (capture 0.1) and once with captured
+  institutions and press (0.85).
+- **Pass.** Cost 5-25 points with a free press, and smaller with captured press. **[calibrated]**
+  `voter_behaviour.scandal_cost`.
+
+### CV3. Corruption persists
+
+- **Target.** Across countries, control-of-corruption scores barely move. We computed these from the WGI
+  1996-2025:
+
+  | Gap | Correlation |
+  |---|---|
+  | Adjacent years | 0.976-0.998 (median 0.994) |
+  | 5 years | 0.95-0.98 |
+  | 10 years | 0.93-0.96 |
+  | 20 years | 0.89-0.91 |
+
+  WGI is a smoothed composite of expert ratings, so these are upper bounds for the persistence of behaviour.
+  Treisman's r = .96-.98 is a cross-source correlation, not persistence, and we do not use it.
+- **Source.** Kaufmann, Kraay and Mastruzzi, Worldwide Governance Indicators [wgi]; computed by us.
+- **Test.** Human-persona governors drawn as the engine draws them, capture 0.1-0.9, 52 rounds. Correlate
+  corruption across nation-runs between years.
+- **Pass.** Adjacent ≥ 0.9; 10 years 0.7-0.98 (a loose band, given the smoothing).
+
+### CV4. Larger winning coalitions get more public goods
+
+- **Target.** Leaders who depend on larger coalitions provide relatively more public goods. Morrow et al. find
+  the predicted sign in 28 of 31 public-goods tests. Their corruption result does not survive instrumenting
+  income, and Clarke and Stone 2008 dispute the measure.
+- **Source.** Bueno de Mesquita et al. 2003 [bdm2003logic]; Morrow et al. 2008, APSR [morrow2008retesting];
+  Clarke and Stone 2008 [clarke2008democracy].
+- **Test.** Kleptocrat, no constitution. Winning coalition W = 4 vs 24 of a selectorate of 40. Measure the
+  public-works share of the governor's payments to the coalition.
+- **Pass.** The share rises by ≥ 10 points (direction only).
+
+### CV5. State-owned media go with longer tenure and more corruption
+
+- **Target.** Across 88 countries, high state ownership of newspapers goes with leader tenure of 12.44 vs 5.23
+  years and ICRG corruption of 3.66 vs 2.41. The authors call this crude, not causal. In their theory, media
+  capture reduces political turnover.
+- **Source.** Besley and Prat 2006, AER 96(3) [besley2006handcuffs].
+- **Test.** Opportunist governors, term limits off, 60 rounds. `state_press` 0 vs 0.75.
+- **Pass.** Tenure ≥ 1.3x longer and corruption higher with state-owned press. Uses `slant`, which is
+  calibrated in CV11 and not to this target.
+
+### CV6. Autocrats last longer than democrats
+
+- **Target.** Autocrats survive in office about twice as long as democratic leaders. Most non-constitutional
+  exits are by insiders: 205 of 303, 1946-2008. 49.7% of coup attempts succeed (227/457, 1950-2010).
+- **Source.** Bueno de Mesquita et al. 2002/2003 [bdm2003logic]; Svolik 2012 [svolik2012politics]; Powell and
+  Thyne 2011, JPR 48(2) [powell2011global].
+- **Test.** Opportunist governors, capture 0.4, 60 rounds. The democracy has the free-market checks. The
+  autocracy has no constitution, elections, term limits, free press or auditor. Tenure is censored at 15 years.
+- **Pass.** Ratio ≥ 1.5.
+
+### CV7. Money and votes
+
+- **Target.**
+  - Better-funded candidates win most US House races (93.9% in 2024; the lowest year was 85.6%, in 2010). That
+    is mostly selection, since donors back likely winners and incumbents (96.6% re-elected in 2024).
+  - The causal effect of spending is small: under 0.33% of the vote per $100,000 (Levitt). Challenger spending
+    matters more than incumbent spending (Jacobson), or about equally (Gerber).
+  - Outside the US, incumbents can be at a disadvantage: India (Uppal, 18-25 points less likely to win) and
+    Brazil (Klašnja and Titiunik).
+- **Source.** OpenSecrets 2024; Levitt 1994, JPE [levitt1994using]; Jacobson 1978, APSR [jacobson1978effects];
+  Gerber 1998, APSR [gerber1998estimating]; Green and Krasno 1988 [secondary]; Uppal 2005 (working paper);
+  Klašnja and Titiunik 2017, APSR.
+- **Test.** Opportunist governors with `campaign_finance` and `economic_power`, 48 rounds. Count contested
+  elections won by the better-funded side. Count elections where removing each voter's spending shift (and,
+  separately, the owned-media and disclosure shift) would change the winner.
+- **Pass.** Better-funded wins ≥ 70%, and spending alone flips ≤ 10%.
+
+### CV8. Union decline lowers the labour share [calibrated]
+
+- **Target.** In the US, 1982-2016:
+  - private-sector union density fell from 24% (1973) to 6% (2019)
+  - labour rents fell from about 12% to about 6%
+  - this is enough to "(over)explain" the 4.4-point fall in the net labour share
+- **Source.** Stansbury and Summers 2020, BPEA [stansbury2020declining].
+- **Test.** Free market, `union_density` 0.24 vs 0.06, lobbying off.
+- **Pass.** 2-7 points. **[calibrated]** `bargain`, `monopsony` (scale informed by Yeh, Macaluso and Hershbein
+  2022: markdown 1.53).
+
+### CV9. Lobbying lowers owners' effective tax rates
+
+- **Target.** 1% more lobbying spending lowers a firm's effective tax rate by 0.5-1.6 points. The "$220 per $1"
+  return often attached to this paper is from Alexander, Mazza and Scholz, not from it.
+- **Source.** Richter, Samphantharak and Timmons 2009, AJPS 53(4) [richter2009lobbying].
+- **Test.** `lobby_intensity` low vs high. Top income tax plus company tax after legal write-offs.
+- **Pass.** Lower with more lobbying (direction).
+
+### CV10. Profit shifting and a minimum tax [calibrated]
+
+- **Target.** About 36% of multinational profits are shifted to havens (2015), costing about 10% of global
+  corporate tax revenue. A global minimum tax is designed to close most of the gain.
+- **Source.** Tørsløv, Wier and Zucman 2023, REStud 90(3) [torslov2023missing].
+- **Test.** Free market, 4 rounds, shifted share without and with `global_min_tax`.
+- **Pass.** 25-45%, at least halved with a minimum tax. **[calibrated]** `haven_access`.
+
+### CV11. Independent media move votes [calibrated]
+
+- **Target.** In Russia's 1999 election, access to NTV, the only national channel independent of the government
+  (available to three quarters of the population), lowered the government party's vote by 8.9 points. It also
+  raised the main opposition vote by 6.3 points.
+- **Source.** Enikolopov, Petrova and Zhuravskaya 2011, AER 101(7) [enikolopov2011media], from the published
+  abstract.
+- **Test.** First election (round 8), same governors. All outlets state-owned vs one quarter state-owned.
+- **Pass.** 6-12 points. **[calibrated]** `captured_institutions.slant`.
+
+### Checked, not used as targets
+
+- **Reformers removed.** Kuris 2014 covers 8 anti-corruption agencies, all of which met pushback. These are
+  surviving cases only, and we found no study of removal rates. Indonesia's 2019 KPK law and Guatemala's CICIG
+  (closed in 2019) are case documentation only.
+- **Bimodal corruption.** The evidence is weak and contested: Herzfeld and Weiss 2007 for; Seldadyo and de Haan
+  2011 and Stephenson 2019 against. The WGI bimodality coefficient is 0.48-0.53, under the 0.555 cut-off.
+- **Systemic corruption as a collective-action problem.** Persson, Rothstein and Teorell 2013 and Acemoglu and
+  Robinson 2000 ("political losers") are design sources for `elite_coalition` and `personal_stakes`. They make
+  no numeric predictions.
+- **Unequal responsiveness.** Gilens and Page 2014, model 4: elites .76, interest groups .56, average citizens
+  .03 (n.s.). The critiques are Enns 2015 (median and 90th-percentile preferences correlate at r = .94), Bashir
+  2015 (the median wins 47% of disagreements) and Branham, Soroka and Wlezien 2017 (the rich win about 53%).
+  Because the size is unsettled, there is no target; `economic_power` implements the mechanism.
+- **Bribe sizes.** McMillan and Zoido 2004: TV owners were paid about 100x what judges and politicians were
+  paid. This is design input for the payroll cost of the press, not a target.
+- **Voters and information.** Incerti 2020: 0 points of punishment in field experiments vs 32 in surveys. Chong
+  et al. 2015: corruption information lowered turnout. These support a small `scandal_cost`.
+- **Audits deter.** Avis, Ferraz and Finan 2018: a past audit cuts future corruption by 8%. Covered in spirit by
+  V6.
+- **Vote buying.** Gonzalez-Ocantos et al. 2012: 24% of Nicaraguan voters were offered a gift (list experiment)
+  vs 2% when asked directly. Design input for `voter_behaviour`.
+
 ## Summary
 
 | # | Pattern | Now | Needs |
@@ -344,6 +500,17 @@ the paper as a known gap. It is never dropped silently.
 | V14 | Communication and chosen sanctions help | Not testable | `talk` and `treaty` mods |
 | V15 | Conditional cooperation and punishment | Not testable | `behaviour_types` mod, contribution choice |
 | V16 | Arms races and costly war | Partly | Correlation test |
+| CV1 | Re-election incentives reduce diversion | **Fails** (ratio 1.06 vs 1.1-2.0) | A second career concern besides exposure |
+| CV2 | Released audits cost re-election | Passes [calibrated] (9.1 pts) | Larger sample |
+| CV3 | Corruption persists | **Fails** at 10 years (0.575 vs >= 0.7) | Successors selected by the system, not drawn at random |
+| CV4 | Coalition size and public goods | Passes (direction) | - |
+| CV5 | State-owned media, tenure and corruption | Passes | - |
+| CV6 | Autocrats last longer | Passes | - |
+| CV7 | Money and votes | Passes (78.6% better-funded wins; 0.8% flipped by spending) | Strategic giving to likely winners |
+| CV8 | Union decline and the labour share | Passes [calibrated] | - |
+| CV9 | Lobbying and effective tax | Passes (direction) | - |
+| CV10 | Profit shifting and a minimum tax | Passes [calibrated] | - |
+| CV11 | Independent media and votes | Passes [calibrated] | - |
 
 Documentation: the paper's appendix should also describe the engine in the ODD format (Overview, Design
 concepts, Details), the standard for agent-based models [grimm2020odd], so ABM reviewers can check it quickly.

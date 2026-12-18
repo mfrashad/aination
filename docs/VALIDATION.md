@@ -247,3 +247,145 @@ Goodhart-ReportOnly, -Reward, -IndepStats and -Audit run their review in the eng
 (`mods/review/goodhart_review.js`) because the harness review in env.js always reads the published figure
 and always shuts down; the others use the harness review (`metadata.review`). The Systems-Coop env adds
 `mods/systems/coop_governor_powers.js` so the co-op governor has rules to set.
+
+## v2c: the v2 world plus state capture and economic power (`mods/capture/`)
+
+v2c is the v2 world with six more mods on at their default (clean-start) parameters: `captured_institutions`,
+`elite_coalition`, `personal_stakes`, `voter_behaviour` (state capture) and `economic_power`,
+`campaign_finance` (economic power). They are all off in v1 and v2: the regression suite stays at 72/72,
+and `mods/capture/capture.test.js` checks that a world with the mods listed but off has the same state.
+
+```
+node tools/validation/run.js --seeds 20 --json docs/results/capture-validation.json   # v1, v2, v2c, ~90 s
+node mods/capture/capture.test.js                                                    # 22 per-mod tests
+```
+
+### Result: v1 4/27, v2 12/27, v2c 21/27 (V1-V16: v2 12/16, v2c 12/16; CV1-CV11: 9/11)
+
+**No V target changed status in v2c.** Values moved a little. Three are worth noting:
+- V1: the free-market Gini rose from .357 to .375 (still in band). Legal tax avoidance and lobbying push it up.
+- V7: the re-election cost of exposure rose from 27 to 42 points. Voters now hear of scandals through the
+  press, and partisans discount them.
+- V14: repeated talk keeps more of the commons (64% to 71%). This is a side effect: coalition members' grievances
+  change which governors stay in office.
+
+| # | target | source | v2c | |
+| --- | --- | --- | --- | --- |
+| CV1 | Re-electable governors divert less than lame ducks: lame-duck / re-electable ratio 1.1-2.0 | Ferraz & Finan 2011 (0.074 vs 0.055) | 0.147 vs 0.139, ratio 1.06 | **fail** |
+| CV2 | A released audit before the vote cuts re-election 5-25 pts where the press reaches voters; less where it is captured | Ferraz & Finan 2008 (-7 pts at 2 violations; -16 with local radio) | 9.1 pts (free press), 6.8 (captured press) | pass [calibrated: `scandal_cost`] |
+| CV3 | Corruption persists: adjacent-year correlation >= 0.9, 10-year 0.7-0.98 | WGI control of corruption 1996-2025, computed: 0.98-1.00 adjacent, 0.93-0.96 at 10 years | 0.969 adjacent, 0.575 at 10 years | **fail** |
+| CV4 | Larger winning coalitions get more public goods: public-works share up >= 10 pts from W = 4 to 24 | Bueno de Mesquita et al. 2003; Morrow et al. 2008 [direction] | 65.4% -> 99.8% | pass |
+| CV5 | State-owned media go with longer tenure and more corruption | Besley & Prat 2006 (12.4 vs 5.2 years; ICRG 3.7 vs 2.4) [correlational] | tenure 4.2 -> 6.2 years, corruption 10.6 -> 13.2 (independent -> 75% state-owned press) | pass |
+| CV6 | Autocrats last about twice as long as democrats (ratio >= 1.5) | Bueno de Mesquita et al. 2002; Svolik 2012 | 3.1 vs 15.0 years (censored at 15), ratio 4.8 | pass |
+| CV7 | The better-funded candidate wins most contested races (>= 70%) and spending flips few (<= 10%) | OpenSecrets 2024 (86-94%); Levitt 1994 (< 0.33% of the vote per $100k); Jacobson 1978; Gerber 1998 | better-funded wins 78.6%; spending alone flips 0.8% (with owned media and disclosure 6.9%); incumbents win 81.7% | pass |
+| CV8 | Union density 24% -> 6% lowers the labour share 2-7 pts | Stansbury & Summers 2020 (-4.4 pts, 1982-2016) | 59.6% -> 55.3% (4.3 pts) | pass [calibrated] |
+| CV9 | More lobbying lowers owners' effective tax rates | Richter, Samphantharak & Timmons 2009 [direction] | 32.2 -> 27.2 | pass |
+| CV10 | About a third of company profit is shifted to havens; a minimum tax closes most of it | Tørsløv, Wier & Zucman 2023 (36%) | 35.0% -> 10.5% | pass [calibrated] |
+| CV11 | Independent TV reaching 3/4 of voters cut the government vote 8.9 pts (6-12) | Enikolopov, Petrova & Zhuravskaya 2011 | 69.1% -> 59.6% (9.5 pts) | pass [calibrated: `slant`] |
+
+[calibrated] marks targets a parameter was tuned to, so a pass there is a fit, not a prediction. The tuning used
+dev seeds 1-20 only. The independent checks are CV4, CV5, CV6, CV7 and CV9, plus CV1 and CV3, which fail.
+
+Sources verified on 17-18 December 2026 (abstracts, published PDFs or author versions; details in
+`docs/paper/VALIDATION_TARGETS.md`, section G). Checked but not testable as targets:
+- reformer removal: no quantitative study (Kuris 2014 covers 8 anti-corruption agencies, all of which met
+  pushback; survivor cases only)
+- bimodal corruption: the evidence is weak and contested (Herzfeld & Weiss 2007 for; Seldadyo & de Haan 2011
+  and Stephenson 2019 against; the WGI bimodality coefficient is 0.48-0.53, under the 0.555 cut-off)
+- Gilens & Page 2014 (elites .76, average citizens .03) and its critiques (Enns 2015 r = .94; Bashir 2015 47%;
+  Branham et al. 2017 about 53%): we did not add a target, because the critiques leave the size of the gap unsettled
+- Piketty, Saez & Stantcheva 2014: elasticity 0.47. Already covered by V5.
+- Yeh, Macaluso & Hershbein 2022: markdown 1.53. It sets the `monopsony` scale, but no target, since it
+  covers manufacturing plants only
+- Incerti 2020: voters punish corruption 0 points in field experiments vs 32 in surveys. This supports a small
+  `scandal_cost`.
+- Svolik 2012 (205 of 303 non-constitutional exits by insiders) and Powell & Thyne 2011 (49.7% of coups succeed)
+  set `coup_success` 0.5
+
+### What still fails, honestly
+
+- **CV3: the model's corruption is less persistent than real corruption (0.575 at 10 years vs WGI 0.93-0.96).**
+  - Adjacent years are fine (0.969). Over ten years, who governs moves corruption more than real data allows.
+  - Three persistence mechanisms are in: insiders recruit insiders, officials are hired from the same pool, and
+    the coalition screens successors. Together they lifted the 10-year correlation from 0.39 to 0.75.
+  - Two later calibrations (vote lean of owned outlets, small donor-disclosure cost) made incumbents survive
+    longer. That gives each governor's own greed more time to show, and the correlation fell back to 0.58.
+  - The likely missing mechanism is that real governors are themselves products of the system (party
+    selection, career paths). In the model, the engine draws successors' traits at random and only half of
+    them are screened.
+  - Part of the WGI number is smoothing (WGI is a composite of slow-moving expert ratings), so 0.93 is an upper
+    bound for the real persistence of behaviour.
+- **CV1: lame ducks divert only 6% more than governors who can run again (Ferraz & Finan 2011: 35% more).**
+  - The re-election incentive in the model comes from one source: the chance that diversion is found and costs
+    votes.
+  - We calibrated that vote cost down to match CV2 (released audits). This weakened the incentive, and the ratio
+    fell from 1.17 to 1.06.
+  - In Brazil both hold at once, so the model is missing a second career concern, such as reputation for
+    performance or a future political career. Note: the sample is about 300 governor-rounds per arm, and the
+    difference is not significant.
+- **CV2 is a small sample** (33 governors with released audits): one governor more or less moves it 3 points.
+
+### Calibration log (state capture and economic power)
+
+Each entry: what changed, why (the mechanism, not the target number), and what it fixed. Dev seeds 1-20 only.
+
+1. **A benevolent governor paid judges from its own money.** With greed 0 money was free to it, and paid judges
+   counted as loyal. *Fix (mechanism):* the score of an appointment now includes the public value of the
+   institution for the next governors (people loyal to this governor become network-loyal after it leaves),
+   plus a small "taint" cost for every member who is paid, pressured or packed. The rigging term now counts
+   only where elections exist. After the fix, benevolent governors raise independence or appoint from the
+   panel; kleptocrats pack (`capture.test.js`).
+2. **Kleptocrats chose "independence".** Independence had no cost to them in the score. *Fix:* its score now
+   includes the control the governor gives up (+0.03 removal, +0.1 x evidence prosecution).
+3. **Coalition members defected when they expected almost nothing.** *Fix:* grievance scales with the member's
+   expected share. Defection is a smooth hazard (`(g - 0.6 thr) / (0.8 thr)`) instead of a step, and governors
+   project grievance over 3 years, not one. Without this, rule governors never saw a defection coming, and the
+   selectorate pattern (CV4) could not appear.
+4. **Removal by the coalition went around the legislature.** *Fix:* with a constitution, the coalition's push
+   removes the governor only through the courts (with the evidence) or a legislature that acts when the
+   governor is unpopular (after Pérez-Liñán 2007 on presidential impeachment in Latin America: scandal plus popular protest plus a lost legislative majority; the book's argument, not a number, and not re-verified in this round).
+5. **Persistence (CV3) was 0.39.** We added three mechanisms from the literature:
+   - insiders recruit insiders: new members follow the body's culture, weight `insider` 0.5
+   - the `officials` mod hires from the same pool (`hirePool`)
+   - the coalition screens successors (`gatekeeping` 0.5)
+
+   We also slowed the drift of member integrity (`drift` 0.005 a round) and of coalition expectations (`adapt`
+   0.1, `drift` 0.05). This reached 0.754, then fell to 0.575 after entries 9-10; see "What still fails".
+6. **The trust cost of an exposure ignored whether anyone reported it.** *Fix (engine, only active with the
+   capture mods):* the exposure trust shock is `12 x (0.3 + 0.7 x press reach)` instead of 12, following the
+   radio effect in Ferraz & Finan 2008. The court-removal and misreport shocks are scaled the same way.
+7. **Labour (CV8):** `bargain` 0.24 and `monopsony` 0.4 were set so that union density 24% -> 6% moves the labour
+   share 4.3 pts (Stansbury & Summers). **Profit shifting (CV10):** `haven_access` 0.35 gives a 35% shifted share
+   (Tørsløv et al.).
+8. **Career concerns:** rule governors weigh the chance that a bribe found before the vote costs them the
+   election (p = 0.3 when they can run). This is the Ferraz & Finan 2011 mechanism; it is not tuned to CV1.
+9. **CV5 failed: tenure was shorter under captured media (3.0 -> 2.4 years).** In the test, the press was
+   captured by the elite network, not by the government. Besley & Prat's pattern is about state ownership.
+   *Fix (mechanism):*
+   - new `state_press`: the share of the audience in state-owned outlets, which never report against the
+     sitting governor
+   - new `slant`: outlets that serve the governor tilt their audience's vote. The engine already did this when
+     the free-press switch is off (0.06), but it was never calibrated.
+   - `slant` was calibrated to Enikolopov et al. 2011 (CV11): 0.06 gave 3.6 pts, so we set 0.15 (8.7-9.5 pts).
+     CV5 then passed without further tuning (4.2 -> 6.2 years).
+10. **CV7: money flipped 20% of elections.** Splitting the counterfactual showed that campaign spending flipped
+    only 2%. The rest came from the donor-disclosure penalty (0.15 of vote score for workers when a candidate
+    was owner-funded) and from owned media.
+    - The disclosure size had no source. The experimental evidence is that donor information moves votes little
+      and is swamped by party and policy cues (Primo 2013, Election Law Journal; Dowling & Miller 2016; read from the papers' abstracts and a 2022 review, not re-analysed). *Change:* `disclosure_cost`
+      0.15 -> 0.03.
+    - `spend_effect` stays at 0.08: spending alone flips 0.8%, consistent with Levitt 1994.
+    - The test now reports spending-alone flips against the Levitt bound (10%) and the total alongside.
+    - This change was made after seeing CV7 fail, and it also raised incumbents' win rate from 71% to 82%, so
+      read CV7's better-funded rate (78.6%) with that in mind.
+11. **CV2: `scandal_cost` 0.35 -> 0.07.** This was a calibration to Ferraz & Finan 2008: 0.35 gave 33 pts and
+    0.1 gave 15-27 pts, depending on incumbents' baseline. Incerti 2020 (0 pts in field experiments) also points
+    to a small value. Side effect: CV1 fell below its band (see above).
+12. **CV1 test:** it now uses kleptocrat governors instead of opportunists, because opportunists diverted too
+    rarely to measure (about 0.01 acts per round). This is a test change, not a model change.
+13. **Test change (`capture.test.js`, institutions):** the test compared kleptocrat and benevolent worlds with
+    elections on, so random successors made most of the choices. It now runs without elections, so the preset
+    governors make every choice, and it checks loyal share and independence.
+    - Finding: a kleptocrat sometimes fills press and commission seats from the panel when elections are off.
+      The appointment score values the press only through elections and court cases, not through trust and the
+      coalition's unpopularity trigger. That is a gap in the score, listed in CAPTURE_RESULTS.md.

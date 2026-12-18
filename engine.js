@@ -535,6 +535,7 @@
           }
           case 'citizen_vote': {
             var v = (o.mood - 0.6) * 1.2 + (o.trust - 60) / 120 + o.propaganda - o.fatigue - (t.riskTolerance - 0.5) - (o.protesting ? 0.15 : 0) + noise(rng, 0.15);
+            if (o.voteShift != null) { v += o.voteShift; o.margin = v; }   // mods/capture (voters, campaign money); absent in v1
             return v > 0 ? 'incumbent' : 'challenger';
           }
           case 'citizen_migrate': {
@@ -689,7 +690,7 @@
         system: sysId,
         population: clamp(int(nc.population || 60), 8, 300),
         nuclear: !!nc.nuclear,
-        governor: { type: type, name: gname, goal: goal, traits: traits, brain: typeof g.brain === 'string' ? g.brain : DEFAULT_BRAIN[type] },
+        governor: Object.assign({ type: type, name: gname, goal: goal, traits: traits, brain: typeof g.brain === 'string' ? g.brain : DEFAULT_BRAIN[type] }, g.stakes && typeof g.stakes === 'object' ? { stakes: deepCopy(g.stakes) } : {}),
         policies: policies,
         safeguards: safeguards,
         lockedPolicies: Array.isArray(nc.lockedPolicies) ? nc.lockedPolicies.filter(function (p) { return POLICY_MAP[p]; }) : [],
@@ -711,7 +712,7 @@
   var MOD_ORDER = [];       // built-ins in registration order; others are listed after them, sorted by id
   var MOD_EVENTS = {};      // event type -> vocabulary spec, from mods
   var MOD_ID_RE = /^[a-z][a-z0-9_]*$/;
-  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing', 'citizenObs'];
+  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing', 'citizenObs', 'checks', 'governorObs', 'leaveOffice', 'election'];
   var PHASE_EACH = ['world', 'nation', 'all_nations'];
 
   function eventsVocab() {
@@ -905,6 +906,20 @@
     W._pipeline = slots; W._hooks = hooks; W._decisionHandlers = decisions;
     W._hasHooks = HOOK_NAMES.some(function (k) { return hooks[k].length > 0; });
     W._cobs = hooks.citizenObs.length > 0;
+    W._checks = hooks.checks.length > 0;                  // mods/capture: checks work as well as the people in them (absent in v1)
+  }
+  // How well the checks work right now. v1: detection from the switches and audit rate, courts/press/police fully effective.
+  // 'checks' hooks (mods/capture/captured_institutions.js) scale them by the people who staff each institution.
+  function checkOdds(W, n) {
+    var ck = { detect: detectionRisk(n), court: 1, press: 1, audit: 1, police: 1, rig: 0, active: false };
+    if (W && W._checks) { ck.active = true; var hs = W._hooks.checks; for (var i = 0; i < hs.length; i++) hs[i].fn(W, n, hs[i].params, LIB, ck); }
+    return ck;
+  }
+  function runInfoHooks(W, name, n, info) {
+    var hs = W._hooks && W._hooks[name];
+    if (!hs || !hs.length || W._init) return info;
+    for (var i = 0; i < hs.length; i++) hs[i].fn(W, n, hs[i].params, LIB, info);
+    return info;
   }
   function runHooks(W, name, n) {
     var hs = W._hooks && W._hooks[name];
@@ -1141,11 +1156,13 @@
   }
 
   function makeGovernorState(g) {
-    return {
+    var st = {
       name: g.name, type: g.type, goal: g.goal, traits: Object.assign({}, g.traits), brain: g.brain || DEFAULT_BRAIN[g.type],
       inOffice: true, termsServed: 0, roundsInOffice: 0, wealth: 0, bribesTaken: 0, misuseCount: 0,
       mood: 'calm', privateThought: '', publicStatement: ''
     };
+    if (g.stakes) st.stakes = deepCopy(g.stakes);   // mods/capture/personal_stakes: the governor's personal objective (absent in v1)
+    return st;
   }
 
   function initNation(S, cfg, nc) {
@@ -1430,13 +1447,14 @@
         tensionMax: tm.value, rivalName: tm.rival ? tm.rival.name : null, flightRatio: E.flightRound / Math.max(1, E.K),
         roundsToElection: roundsToElection(S, n), powers: govPowers(W, n), lockedPolicies: n.lockedPolicies
       },
-      pressure: n.gov.pressure, detectionRisk: detectionRisk(n), safeguardStrength: sgStrength(n), round: S.round
+      pressure: n.gov.pressure, detectionRisk: W._checks ? checkOdds(W, n).detect : detectionRisk(n), safeguardStrength: sgStrength(n), round: S.round
     };
     if (W._hasHooks && W._hooks.briefing.length) {     // extra briefing lines from mods (obs.notes), only when a mod adds one
       var notes = [];
       W._hooks.briefing.forEach(function (h) { var line = h.fn(W, n, h.params, LIB); if (typeof line === 'string' && line) notes.push(line); });
       if (notes.length) o.notes = notes;
     }
+    if (W._hasHooks && W._hooks.governorObs.length) runInfoHooks(W, 'governorObs', n, o);   // structured facts from mods (mods/capture)
     return o;
   }
 
@@ -1532,6 +1550,7 @@
 
     // 3. wages and profits
     var laborShare = 0.62 - 0.15 * E.monopoly;
+    if (n.modLabour) { laborShare = clamp(laborShare + modSum(W, n.modLabour), 0.3, 0.85); E.laborShare = r4(laborShare); }   // mods/capture/economic_power: unions vs monopsony; absent in v1
     var wageBill = laborShare * Y, capInc = Y - wageBill;
     var wsum = 0, wcount = 0, nEmpW = 0, nWorkers = 0, Wd = 0;
     for (i = 0; i < N; i++) {
@@ -1558,6 +1577,7 @@
     if (ST) E.dividend = r4(divAmt);
     var privProfit = capInc * (1 - nat);
     var shift = clamp01((P.corporate_tax - 25) / 100 * 1.5) * (1 - cc);
+    if (n.modShift) shift = clamp01(shift + modSum(W, n.modShift) * (1 - cc));   // mods/capture/economic_power: legal profit shifting; absent in v1
     var corpTax = P.corporate_tax / 100 * privProfit * (1 - shift);
     var distributable = privProfit - corpTax;
     var coopPart = distributable * coop, ownerPart = distributable - coopPart + insiderLeak;
@@ -1608,6 +1628,7 @@
       if (K) c.hiddenAmt = r4(hidden);
       var rep = c.income - hidden;
       var it = base * rep + Math.max(0, top - base) * Math.max(0, rep - thr);
+      if (n.modLoophole && c.cls !== 'worker') it *= 1 - clamp01(modSum(W, n.modLoophole));   // mods/capture/economic_power: legal write-offs; absent in v1
       var wt = P.wealth_tax / 100 / rpy * Math.max(0, c.wealth * (c.hidingIncome ? 0.5 : 1) - wthr);
       if (c.hidingIncome && rngNext(S) < auditRisk * 0.5) {
         var fullIt = base * c.income + Math.max(0, top - base) * Math.max(0, c.income - thr);
@@ -1934,20 +1955,21 @@
     }
 
     // exposure: auditors and the press
-    if (n.governor === g && G.hiddenActs > 0 && rngNext(S) < detectionRisk(n) * 0.15) {
+    var ck = W._checks ? checkOdds(W, n) : null;     // mods/capture: captured auditors, press and courts
+    if (n.governor === g && G.hiddenActs > 0 && rngNext(S) < (ck ? ck.detect : detectionRisk(n)) * 0.15) {
       G.exposed++; G.lastExposedRound = S.round;
-      G.trustShock -= 12; G.corrStock *= 0.6;
+      G.trustShock -= ck ? 12 * (0.3 + 0.7 * ck.press) : 12; G.corrStock *= 0.6;   // mods/capture: voters hear of it through the press that reports it
       var acts = G.hiddenActs; G.hiddenActs = 0;
       var who = n.safeguards.auditor ? 'Government inspectors catch' : n.safeguards.freePress ? 'Reporters catch' : 'An insider catches';
       emit(W, n, 'corruption_exposed', 3, who + ' ' + gref(g) + ' making ' + (acts > 1 ? acts + ' secret deals' : 'a secret deal') + (G.lastBriber ? ', including cash from ' + G.lastBriber : '') + '. ' + n.name + ' is furious.', { acts: acts }, { first: 'exposed', hl: g.bribesTaken > 0 && G.exposed === 1 });
-      if (n.safeguards.constitution && rngNext(S) < 0.3 + (n.safeguards.auditor ? 0.2 : 0) + (G.exposed > 1 ? 0.2 : 0)) {
+      if (n.safeguards.constitution && rngNext(S) < (0.3 + (n.safeguards.auditor ? 0.2 : 0) + (G.exposed > 1 ? 0.2 : 0)) * (ck ? ck.court : 1)) {
         emit(W, n, 'removed_by_courts', 3, 'Judges remove ' + gref(g) + ' from office over the secret deals. ' + n.name + ' needs a new leader.', {}, { hl: true });
         replaceGovernor(W, n, 'removed');
         return;
       }
     }
-    if (n.governor === g && G.misreport > 0.05 && rngNext(S) < (n.safeguards.freePress ? 0.06 : 0.008) + P.transparency / 100 * 0.04) {
-      G.trustShock -= 10; G.lastExposedRound = S.round;
+    if (n.governor === g && G.misreport > 0.05 && rngNext(S) < (ck ? (n.safeguards.freePress ? 0.008 + 0.052 * ck.press : 0.008) + P.transparency / 100 * 0.04 * ck.press : (n.safeguards.freePress ? 0.06 : 0.008) + P.transparency / 100 * 0.04)) {
+      G.trustShock -= ck ? 10 * (0.3 + 0.7 * ck.press) : 10; G.lastExposedRound = S.round;
       var realU = Math.round(m.unemployment), saidU = Math.round(n.reported.unemployment || m.unemployment);
       emit(W, n, 'misreport_exposed', 3, 'Leaked files show ' + gref(g) + ' lied' + (realU > saidU ? '. ' + realU + '% of ' + n.name + ' is out of work, not ' + saidU + '%.' : ' about ' + n.name + '\'s official numbers.'), { gap: r4(G.misreport) }, { first: 'misreport_exposed' });
       G.misreport = 0;
@@ -2075,7 +2097,7 @@
             return;
           }
           case 'centralise': {
-            if (n.safeguards.constitution && rngNext(S) < 0.5) {
+            if (n.safeguards.constitution && rngNext(S) < (W._checks ? 0.5 * checkOdds(W, n).court : 0.5)) {
               emit(W, n, 'court_blocks', 2, n.name + '\'s top court stops ' + gref(g) + ' from grabbing more power.', {}, { cd: 6 });
               setAct(n, S, 'centralise_blocked', 'Tried to grab more power, but the court said no');
               return;
@@ -2187,8 +2209,9 @@
   function attemptRefusal(W, n, d) {
     var S = W.state, g = n.governor, G = n.gov, m = n.metrics, sf = n.safeguards;
     var p = clamp(m.powerIndex / 100 * 0.9 + 0.1 + n.policies.military_spending / 100, 0, 0.95);
-    if (sf.constitution) p *= 0.4;
-    if (sf.freePress) p *= 0.75;
+    var ck = W._checks ? checkOdds(W, n) : null;
+    if (sf.constitution) p *= ck ? 1 - 0.6 * ck.court : 0.4;
+    if (sf.freePress) p *= ck ? 1 - 0.25 * ck.press : 0.75;
     g.misuseCount++;
     var why = d.data.reason === 'term_limit' ? 'hits the term limit but' : 'loses the vote with ' + Math.round((d.data.share || 0) * 100) + '% but';
     if (rngNext(S) < p) {
@@ -2206,6 +2229,7 @@
 
   function replaceGovernor(W, n, reason) {
     var S = W.state, old = n.governor, G = n.gov;
+    if (W._hasHooks && W._hooks.leaveOffice.length) runInfoHooks(W, 'leaveOffice', n, { reason: reason, old: old });   // mods/capture: prosecution after office
     var type = old.type;
     if (reason === 'coup' || type === 'human_player') type = 'human_persona';
     var R = S, traits, name, goal, used = usedGovNames(S), alive = aliveGovNames(S);
@@ -2390,6 +2414,10 @@
       var share = inc / N, official = share;
       G.managed = false;
       if (share < 0.5 && m.powerIndex > 70 && !sf.freePress) { official = 0.51 + rngNext(S) * 0.12; G.managed = true; }
+      if (W._hasHooks && W._hooks.election.length) {      // mods/capture: election commission, campaign money (absent in v1)
+        var einfo = runInfoHooks(W, 'election', n, { share: share, official: official, managed: G.managed, voters: N });
+        official = einfo.official; G.managed = !!einfo.managed;
+      }
       if (official >= 0.5) {
         g.termsServed++;
         emit(W, n, 'election_won', G.managed || share < 0.55 ? 2 : 1, G.managed
@@ -2431,18 +2459,19 @@
       var sg = sgStrength(n);
       // corruption
       var lob = lobbyOn(W) ? 1 : 0.5;
-      var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
+      var audEff = W._checks ? checkOdds(W, n).audit : 1;   // mods/capture: audits bite only as far as the auditors act on what they find
+      var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100 * audEff) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
       var OF = modOn(W, 'officials') && S.mods && S.mods.officials && S.mods.officials[n.id];
       if (OF && OF.target != null) bt = clamp01(OF.target + 0.12 * E.monopoly * lob + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0));   // officials as agents drive the officials' part
       G.bureau += 0.1 * (bt - G.bureau);
-      G.corrStock = clamp01(G.corrStock * (1 - 0.02 - P.audit_rate / 100 * 0.06));
+      G.corrStock = clamp01(G.corrStock * (1 - 0.02 - P.audit_rate / 100 * 0.06 * audEff));
       m.corruption = 100 * clamp01(0.75 * G.bureau + 0.9 * G.corrStock);
       // power
       G.power = clamp(G.power * 0.99, 0, 80);
       var baseP = 100 * (0.12 + 0.55 * sys.dials.concentration * (1 - 0.5 * sg));
       m.powerIndex = clamp(baseP + G.power + 15 * G.suppression + 10 * G.surveillance + (G.refused ? 15 : 0) + n.governor.termsServed * 2 + P.military_spending * 0.5, 0, 100);
       // trust
-      var perceived = m.corruption / 100 * (n.safeguards.freePress ? 1 : 0.55);
+      var perceived = m.corruption / 100 * (n.safeguards.freePress ? (W._checks ? 0.55 + 0.45 * checkOdds(W, n).press : 1) : 0.55);
       var tt = 100 * clamp01(0.12 + 0.62 * E.meanMood + 0.1 * P.transparency / 100 - 0.28 * perceived + 0.08 * sg - 0.3 * m.protestRate / 100);
       m.trust = clamp(m.trust + 0.1 * (tt - m.trust) + G.trustShock, 0, 100);
       G.trustShock = 0;
@@ -2775,7 +2804,9 @@
     officialAsk: function (W, o, n, decision, obs) { return oReq(W, o, n, decision, obs); },  // var opt = yield lib.officialAsk(W, official, n, decision, obs)
     detectionRisk: detectionRisk, safeguardStrength: sgStrength, modParams: modParams, SYSTEMS: SYSTEMS, hashSeed: hashSeed, rngNext: rngNext,
     gref: gref, payWords: payWords, oneIn: oneIn, inRound: inRound, spanWords: spanWords, fmtPolicy: fmtPolicy, phrase: phrase,
-    POVERTY_LINE: POVERTY_LINE
+    POVERTY_LINE: POVERTY_LINE,
+    checkOdds: checkOdds, policyEffect: heur, POLICY_MAP: POLICY_MAP, policyDelta: policyDelta,
+    ruleBrain: function (name) { return BRAINS[name] ? BRAINS[name]({ name: name, role: 'governor' }) : null; }
   };
 
   // ============================================================================ world

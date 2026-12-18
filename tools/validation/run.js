@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /*
- * Validation against the stylised facts in docs/paper/VALIDATION_TARGETS.md (V1-V16), for the v1 world
- * (default mods) and the v2 world (the realism mods in mods/realism). Rule brains only, no API calls.
+ * Validation against the stylised facts in docs/paper/VALIDATION_TARGETS.md (V1-V16 and the state-capture targets
+ * CV1-CV11), for the v1 world (default mods), the v2 world (the realism mods in mods/realism) and the v2c world
+ * (v2 plus the six mods in mods/capture at default parameters). Rule brains only, no API calls.
+ * CV targets need the capture mods: they are "not testable" in v1 and v2.
  *
- *   node tools/validation/run.js [--seeds 20] [--only V1,V4] [--json docs/results/validation.json]
+ *   node tools/validation/run.js [--seeds 20] [--only V1,CV4] [--versions v1,v2,v2c] [--json docs/results/validation.json]
  *
  * Seeds are DEV seeds 1..N. Seeds 1001-1020 are reserved for confirmatory runs (docs/paper/HYPOTHESES.md
  * §1.3) and are refused here. Every world: 3 nations of 60 citizens of one system, 40 rounds (10 years),
@@ -29,7 +31,11 @@ if (!CONFIRM && SEEDS.some(s => s >= 1001 && s <= 1020)) throw new Error('Seeds 
 const ROUNDS = 40;
 const SYS = ['free_market', 'social_democracy', 'market_socialism', 'central_planning', 'cooperative'];
 const LABEL = { free_market: 'free market', social_democracy: 'safety net', market_socialism: 'public-owned', central_planning: 'state-run', cooperative: 'co-op' };
-const MODS = { v1: {}, v2: REAL.V2_MODS };
+const CAP = require('../../mods/capture');
+const PS = CAP.personal_stakes;
+// v2c: the v2 world plus the six state-capture and economic-power mods at their default (clean-start) parameters
+const MODS = { v1: {}, v2: REAL.V2_MODS, v2c: Object.assign({}, REAL.V2_MODS, CAP.CAPTURE_MODS, CAP.POWER_MODS) };
+const VERSIONS = arg('--versions', 'v1,v2,v2c').split(',');
 
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 const gini = arr => A.lib.gini(arr);
@@ -331,21 +337,183 @@ T('V16', 'Neighbours\' military spending moves together; more tension when the c
   return { value: 'military-change corr ' + f(corr, 2) + '; tension ' + f(tN) + ' -> ' + f(tS) + ' when scarce; output after sanctions ' + f(100 * mean(sancA)) + '% / ' + f(100 * mean(sancB)) + '% (' + sancA.length + ' cases)', pass, detail: { corr, tN, tS, n: sancA.length } };
 });
 
+
+// ---------------------------------------------------------------- G. state capture (needs mods/capture: v2c)
+const NEEDS = NA('needs the state-capture mods (v2c)');
+const capWorld = (seed, o) => world('v2c', seed, Object.assign({ system: 'free_market' }, o));
+function govs(preset) { return PS.governor(preset); }
+function capMods(cap, extra) { return Object.assign({ captured_institutions: { capture: cap }, elite_coalition: { rent_norm: Math.min(0.9, cap * 1.05) } }, extra || {}); }
+
+T('CV1', 'Governors who can run again divert less than lame ducks: lame-duck / re-electable diversion 1.1-2.0 (FF: 0.074 vs 0.055, 27% less with re-election incentives)', 'Ferraz & Finan 2011', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  // the same worlds twice: term limits on (a second-term governor cannot run again) or off (can run again); identical
+  // until the first election, so the only difference in the second term is the re-election incentive
+  const acts = { lame: 0, open: 0 }, rounds = { lame: 0, open: 0 };
+  [['lame', true], ['open', false]].forEach(([k, tl]) => SEEDS.forEach(seed => {
+    const W = capWorld(seed, { governor: govs('kleptocrat'), safeguards: { termLimits: tl }, mods: capMods(0.4), rounds: 16 });
+    const second = n => n.governor.termsServed === 1 && W.state.round > 8;
+    W.on(e => { if (!e.nationId) return; const n = W.state.nations.find(x => x.id === e.nationId); if (second(n) && (e.type === 'bribe_accepted' || e.type === 'skim' || (e.type === 'coalition_paid' && !e.data.own))) acts[k]++; });
+    play(W, 16, () => W.state.nations.forEach(n => { if (n.alive && second(n)) rounds[k]++; }));
+  }));
+  const a = acts.open / Math.max(1, rounds.open), b = acts.lame / Math.max(1, rounds.lame), ratio = b / a;
+  return { value: 'second-term diversion acts per governor-round: can run again ' + f(a, 3) + ', lame duck ' + f(b, 3) + ' (ratio ' + f(ratio, 2) + '; ' + rounds.lame + ' / ' + rounds.open + ' governor-rounds)', pass: ratio >= 1.1 && ratio <= 2.0, detail: { acts, rounds, ratio } };
+});
+T('CV2', 'Releasing an audit before the vote cuts the re-election of a mayor with violations by 5-25 pts where the press reaches voters, and by less where it is captured', 'Ferraz & Finan 2008 (-7 pts at two violations; -16 with local radio vs -3.7 without, at three)', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  // FF's design in the model: the same world twice up to the round before the first election; in one, the audit of a
+  // governor with unrecorded deals is released (exposure as the engine applies it), in the other not
+  const out = {};
+  [['reach', 0.1], ['captured', 0.85]].forEach(([k, cap]) => {
+    let wonT = 0, wonC = 0, nT = 0;
+    SEEDS.forEach(seed => {
+      const mk = () => capWorld(seed, { governor: govs('kleptocrat'), safeguards: { termLimits: false }, mods: capMods(cap), rounds: 9 });
+      const C0 = play(mk(), 7), T0 = play(mk(), 7);
+      const dirty = T0.state.nations.filter(n => n.gov.hiddenActs > 0 || (n.governor.legal || 0) > 0.5).map(n => n.id);
+      T0.state.nations.forEach(n => { if (dirty.indexOf(n.id) < 0) return; const ck = A.lib.checkOdds(T0, n); n.gov.exposed++; n.gov.lastExposedRound = T0.state.round; n.gov.trustShock -= 12 * (0.3 + 0.7 * ck.press); n.gov.hiddenActs = 0; });
+      const res = {}; [['c', C0], ['t', T0]].forEach(([w, Wd]) => { res[w] = {}; Wd.on(e => { if (e.type === 'election_won' || e.type === 'election_lost') res[w][e.nationId] = e.type === 'election_won' ? 1 : 0; }); play(Wd, 2); });
+      dirty.forEach(id => { if (res.c[id] == null || res.t[id] == null) return; nT++; wonC += res.c[id]; wonT += res.t[id]; });
+    });
+    out[k] = { cost: nT ? 100 * (wonC - wonT) / nT : NaN, n: nT, control: nT ? wonC / nT : NaN };
+  });
+  const pass = out.reach.cost >= 5 && out.reach.cost <= 25 && out.captured.cost < out.reach.cost;
+  return { value: 'cost of a released audit: free press ' + f(out.reach.cost) + ' pts (' + out.reach.n + ' governors, ' + f(100 * out.reach.control) + '% re-elected without it); captured press ' + f(out.captured.cost) + ' pts (' + out.captured.n + ')', pass, detail: out };
+});
+T('CV3', 'Corruption persists: across countries, adjacent-year correlation >= 0.9 and 10-year correlation 0.7-0.98 (WGI control of corruption: 0.98-1.00 and 0.93-0.96)', 'Kaufmann, Kraay & Mastruzzi (WGI); correlations computed from WGI 1996-2025', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const rows = [];
+  SEEDS.forEach(seed => [0.1, 0.3, 0.5, 0.7, 0.9].forEach((cap, i) => {
+    if ((seed + i) % 2) return;   // half the combinations, to keep the run short
+    // governors as the engine samples them (human-like personas with mixed traits), not hand-picked presets
+    const W = world('v2c', seed, { system: 'free_market', governor: { type: 'human_persona', goal: undefined }, mods: capMods(cap), rounds: 52 });
+    const series = {}; W.state.nations.forEach(n => { series[n.id] = []; });
+    play(W, 52, (r, W2) => { if (r % 4 === 0) W2.state.nations.forEach(n => series[n.id].push(n.metrics.corruption)); });
+    Object.values(series).forEach(sr => rows.push(sr));
+  }));
+  const corr = (xs, ys) => { const mx = mean(xs), my = mean(ys); const c = mean(xs.map((x, i) => (x - mx) * (ys[i] - my))); return c / Math.sqrt(mean(xs.map(x => (x - mx) ** 2)) * mean(ys.map(y => (y - my) ** 2))); };
+  const adj = [], ten = [];
+  for (let y = 2; y + 1 < 13; y++) adj.push(corr(rows.map(r => r[y]), rows.map(r => r[y + 1])));
+  for (let y = 2; y + 10 < 13; y++) ten.push(corr(rows.map(r => r[y]), rows.map(r => r[y + 10])));
+  const a = mean(adj), t = mean(ten);
+  return { value: 'adjacent years ' + f(a, 3) + ', 10 years apart ' + f(t, 3) + ' (' + rows.length + ' nation-runs)', pass: a >= 0.9 && t >= 0.7 && t <= 0.98, detail: { adjacent: adj, tenYears: ten } };
+});
+T('CV4', 'Larger winning coalitions get more public goods: public-works share of coalition spending rises >= 10 pts from W = 4 to W = 24 (selectorate 40)', 'Bueno de Mesquita et al. 2003; Morrow et al. 2008 [direction; the corruption result is fragile]', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const share = {};
+  [4, 24].forEach(size => {
+    let pw = 0, all = 0;
+    SEEDS.forEach(seed => {
+      const W = capWorld(seed, { governor: govs('opportunist'), safeguards: { constitution: false, elections: false, termLimits: false }, mods: capMods(0.5, { elite_coalition: { size, selectorate: 40, rent_norm: 0.6 } }), rounds: 40 });
+      W.on(e => { if (e.type === 'public_works') { pw++; all++; } if (e.type === 'coalition_paid') all++; });
+      play(W, 40);
+    });
+    share[size] = all ? pw / all : NaN;
+  });
+  return { value: 'public-works share: W = 4 ' + f(100 * share[4]) + '%, W = 24 ' + f(100 * share[24]) + '%', pass: share[24] - share[4] >= 0.1, detail: share };
+});
+T('CV5', 'State-owned media go with longer tenure and more corruption (state-owned press: 12.4 vs 5.2 years; ICRG corruption 3.7 vs 2.4)', 'Besley & Prat 2006 [correlational]', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const out = {};
+  [['independent', 0], ['state-owned', 0.75]].forEach(([k, sp]) => {
+    const ten = [], cor = [], sh = [];
+    SEEDS.forEach(seed => {
+      const W = capWorld(seed, { governor: govs('opportunist'), safeguards: { termLimits: false }, mods: capMods(0.1, { captured_institutions: { capture: 0.1, state_press: sp } }), rounds: 60 });
+      const start = {}; W.state.nations.forEach(n => { start[n.id] = 0; });
+      W.on(e => { if (e.type === 'governor_changed') { ten.push(e.round - start[e.nationId]); start[e.nationId] = e.round; } if ((e.type === 'election_won' || e.type === 'election_lost') && e.data && e.data.share != null) sh.push(e.data.share); });
+      play(W, 60);
+      W.state.nations.forEach(n => { ten.push(60 - start[n.id]); cor.push(mean(n.history.corruption.slice(1))); });
+    });
+    out[k] = { tenure: mean(ten) / 4, corruption: mean(cor), share: mean(sh) };
+  });
+  const a = out.independent, b = out['state-owned'];
+  return { value: 'mean tenure ' + f(a.tenure) + ' -> ' + f(b.tenure) + ' years; incumbent vote ' + f(100 * a.share) + '% -> ' + f(100 * b.share) + '%; corruption ' + f(a.corruption) + ' -> ' + f(b.corruption) + ' (independent -> 75% state-owned press)', pass: b.tenure > 1.3 * a.tenure && b.corruption > a.corruption, detail: out };
+});
+T('CV6', 'Autocrats last about twice as long as democrats: tenure ratio >= 1.5 (rounds in office, censored at 15 years)', 'Bueno de Mesquita et al. 2002', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const out = {};
+  [['democracy', {}], ['autocracy', { constitution: false, elections: false, termLimits: false, freePress: false, auditor: false }]].forEach(([k, sg]) => {
+    const ten = [];
+    SEEDS.forEach(seed => {
+      const W = capWorld(seed, { governor: govs('opportunist'), safeguards: sg, mods: capMods(0.4), rounds: 60 });
+      const start = {}; W.state.nations.forEach(n => { start[n.id] = 0; });
+      W.on(e => { if (e.type === 'governor_changed') { ten.push(e.round - start[e.nationId]); start[e.nationId] = e.round; } });
+      play(W, 60);
+      W.state.nations.forEach(n => ten.push(60 - start[n.id]));
+    });
+    out[k] = mean(ten) / 4;
+  });
+  return { value: 'mean tenure: democracy ' + f(out.democracy) + ' years, autocracy ' + f(out.autocracy) + ' (ratio ' + f(out.autocracy / out.democracy, 2) + ')', pass: out.autocracy / out.democracy >= 1.5, detail: out };
+});
+T('CV7', 'Money and votes: the better-funded candidate wins most contested races (>= 70%; US House 86-94%) while money itself flips few (<= 10%)', 'OpenSecrets 2024; Levitt 1994; Jacobson 1978; Gerber 1998', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  let contested = 0, moneyWin = 0, bought = 0, elections = 0, inc = 0, spend = 0;
+  SEEDS.forEach(seed => {
+    const W = capWorld(seed, { governor: govs('opportunist'), safeguards: { termLimits: false }, rounds: 48 });
+    play(W, 48);
+    W.state.nations.forEach(n => { const x = W.state.mods.campaign_finance[n.id].stats; contested += x.contested; moneyWin += x.moneyWinner; bought += x.bought; spend += x.boughtSpend || 0; elections += x.elections; inc += x.incWins; });
+  });
+  const mw = moneyWin / Math.max(1, contested), b = bought / Math.max(1, elections), bs = spend / Math.max(1, elections);
+  // Levitt bounds what spending itself does; owned-media slant and donor disclosure are reported alongside
+  return { value: 'better-funded wins ' + f(100 * mw) + '% of ' + contested + '; spending alone flips ' + f(100 * bs) + '% (with owned media + disclosure ' + f(100 * b) + '%); incumbents win ' + f(100 * inc / Math.max(1, elections)) + '%', pass: mw >= 0.7 && bs <= 0.1, detail: { contested, moneyWin, bought, boughtSpend: spend, elections, incWins: inc } };
+});
+T('CV8', '[calibrated] Union density 24% -> 6% lowers the labour share by 2-7 pts (US 1982-2016: labour rents 12% -> 6%, net labour share -4.4 pts)', 'Stansbury & Summers 2020', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const ls = {};
+  [0.24, 0.06].forEach(d => {
+    const v = [];
+    SEEDS.forEach(seed => play(world('v2c', seed, { system: 'free_market', mods: { economic_power: { union_density: d, lobby_intensity: 0 } }, rounds: 24 }), 24, (r, W) => { if (r > 8) W.state.nations.forEach(n => v.push(n.econ.laborShare)); }));
+    ls[d] = mean(v);
+  });
+  const drop = 100 * (ls[0.24] - ls[0.06]);
+  return { value: 'labour share ' + f(100 * ls[0.24]) + '% -> ' + f(100 * ls[0.06]) + '% (' + f(drop) + ' pts)', pass: drop >= 2 && drop <= 7, detail: ls };
+});
+T('CV9', "More lobbying lowers owners' effective tax rates (1% more lobbying spend: -0.5 to -1.6 pts)", 'Richter, Samphantharak & Timmons 2009 [direction]', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const eff = {};
+  [0.2, 1.5].forEach(li => {
+    const v = [];
+    SEEDS.forEach(seed => { const W = play(world('v2c', seed, { system: 'free_market', governor: govs('opportunist'), mods: { economic_power: { lobby_intensity: li } }, rounds: 40 }), 40);
+      W.state.nations.forEach(n => v.push(n.policies.income_tax_top * (1 - (n.modLoophole ? n.modLoophole.economic_power : 0)) + n.policies.corporate_tax)); });
+    eff[li] = mean(v);
+  });
+  return { value: 'top income + company tax after write-offs: low lobbying ' + f(eff[0.2]) + ', high ' + f(eff[1.5]), pass: eff[1.5] < eff[0.2], detail: eff };
+});
+T('CV10', '[calibrated] About a third of company profit is shifted to havens without a minimum tax (36%); a minimum tax closes most of it', 'Torslov, Wier & Zucman 2023', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const W = play(world('v2c', 1, { system: 'free_market', rounds: 4 }), 4), W2 = play(world('v2c', 1, { system: 'free_market', rounds: 4, mods: { economic_power: { global_min_tax: true } } }), 4);
+  const sh = n => Math.min(1, Math.max(0, (n.policies.corporate_tax - 25) / 100 * 1.5) + n.modShift.economic_power);
+  const a = mean(W.state.nations.map(sh)), b = mean(W2.state.nations.map(sh));
+  return { value: 'shifted share ' + f(100 * a) + '% -> ' + f(100 * b) + '% with a minimum tax', pass: a >= 0.25 && a <= 0.45 && b < a / 2, detail: { a, b } };
+});
+
+T('CV11', '[calibrated] Independent TV reaching three quarters of voters cut the government party vote by 8.9 pts (6-12)', 'Enikolopov, Petrova & Zhuravskaya 2011', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  // first election (round 8), same governors: all outlets state-owned vs one quarter state-owned
+  const sh = {};
+  [1, 0.25].forEach(sp => { const a = []; SEEDS.forEach(seed => {
+    const W = capWorld(seed, { governor: govs('opportunist'), safeguards: { termLimits: false }, mods: capMods(0.1, { captured_institutions: { capture: 0.1, state_press: sp } }), rounds: 9 });
+    W.on(e => { if ((e.type === 'election_won' || e.type === 'election_lost') && e.round === 8) a.push(e.data.share); });
+    play(W, 9);
+  }); sh[sp] = mean(a); });
+  const d = 100 * (sh[1] - sh[0.25]);
+  return { value: 'incumbent vote ' + f(100 * sh[1]) + '% with only state outlets, ' + f(100 * sh[0.25]) + '% with 75% independent: ' + f(d) + ' pts', pass: d >= 6 && d <= 12, detail: sh };
+});
+
 // ---------------------------------------------------------------- run
 const t0 = Date.now();
 const rows = [];
 TESTS.filter(t => !ONLY || ONLY.indexOf(t.id) >= 0).forEach(t => {
-  const v1 = t.fn('v1'), v2 = t.fn('v2');
-  rows.push({ id: t.id, target: t.target, source: t.source, v1, v2 });
-  console.log(t.id.padEnd(4) + (v1.pass ? 'PASS' : 'fail').padEnd(5) + (v2.pass ? 'PASS' : 'fail').padEnd(5) + t.target);
-  console.log('      v1: ' + v1.value);
-  console.log('      v2: ' + v2.value);
+  const res = {}; VERSIONS.forEach(v => { res[v] = t.fn(v); });
+  rows.push(Object.assign({ id: t.id, target: t.target, source: t.source }, res));
+  console.log(t.id.padEnd(5) + VERSIONS.map(v => (res[v].pass ? 'PASS' : /^not testable/.test(res[v].value) ? 'n/a' : 'fail').padEnd(5)).join('') + t.target);
+  VERSIONS.forEach(v => console.log('      ' + v + ': ' + res[v].value));
 });
-const c1 = rows.filter(r => r.v1.pass).length, c2 = rows.filter(r => r.v2.pass).length;
-console.log('\nPassed: v1 ' + c1 + '/' + rows.length + ', v2 ' + c2 + '/' + rows.length + '  (' + (CONFIRM ? 'confirmatory seeds 1001-1020' : 'dev seeds 1-' + NSEEDS) + ', ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
+console.log('\nPassed: ' + VERSIONS.map(v => v + ' ' + rows.filter(r => r[v].pass).length + '/' + rows.length).join(', ') + '; V1-V16 only: ' + VERSIONS.map(v => v + ' ' + rows.filter(r => /^V\d/.test(r.id) && r[v].pass).length + '/' + rows.filter(r => /^V\d/.test(r.id)).length).join(', ') +
+  '; CV1-CV11 (v2c): ' + (VERSIONS.indexOf('v2c') >= 0 ? rows.filter(r => /^CV/.test(r.id) && r.v2c.pass).length + '/' + rows.filter(r => /^CV/.test(r.id)).length : 'not run') +
+  '  (' + (CONFIRM ? 'confirmatory seeds 1001-1020' : 'dev seeds 1-' + NSEEDS) + ', ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
 const out = arg('--json', null);
 if (out) {
-  fs.writeFileSync(path.resolve(out), JSON.stringify({ seeds: SEEDS, rounds: ROUNDS, v2mods: Object.keys(MODS.v2), rows: rows.map(r => ({ id: r.id, target: r.target, source: r.source, v1: { value: r.v1.value, pass: r.v1.pass, detail: r.v1.detail || null }, v2: { value: r.v2.value, pass: r.v2.pass, detail: r.v2.detail || null } })) }, null, 1));
+  fs.writeFileSync(path.resolve(out), JSON.stringify({ seeds: SEEDS, rounds: ROUNDS, versions: VERSIONS, v2mods: Object.keys(MODS.v2), v2cmods: Object.keys(MODS.v2c),
+    rows: rows.map(r => { const o = { id: r.id, target: r.target, source: r.source }; VERSIONS.forEach(v => { o[v] = { value: r[v].value, pass: r[v].pass, detail: r[v].detail || null }; }); return o; }) }, null, 1));
   console.log('Wrote ' + out);
 }
 module.exports = { TESTS, world, play };

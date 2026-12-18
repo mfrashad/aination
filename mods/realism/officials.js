@@ -41,11 +41,18 @@
   var ROLE_WORD = { clerk: 'clerk', manager: 'factory manager', inspector: 'inspector', planner: 'planner' };
 
   function noise(L, W, s) { return (L.rng(W) - 0.5) * 2 * s; }
-  function makeOfficial(W, L, st, role) {
+  function makeOfficial(W, L, st, role, n) {
     var u = function () { return L.r4(L.rng(W)); };
     var o = { id: 'o' + (++st.nextId), role: role, name: NAMES[Math.floor(L.rng(W) * NAMES.length) % NAMES.length],
       greed: u(), honesty: u(), debt: L.r4(0.6 * L.rng(W) * L.rng(W)), network: u(), wealth: 2, corrupt: false, act: 'none', gains: 0, caught: 0, since: W.state.round };
+    if (n && W._checks) o.honesty = L.r4(o.honesty * hirePool(W, n));   // mods/capture: hires come from the society's pool (no extra draws)
     return o;
+  }
+  // mods/capture/captured_institutions: in a captured state new officials are hired through the same networks, so their
+  // honesty is scaled down with the society's pool integrity (1 = unchanged at pool integrity >= 0.6). v2 without capture: 1.
+  function hirePool(W, n) {
+    var ci = W.state.mods && W.state.mods.captured_institutions && W.state.mods.captured_institutions[n.id];
+    return ci && ci.pool != null ? Math.min(1, 0.4 + ci.pool) : 1;
   }
   function staff(W, L, p) {
     var st = L.modState(W, ID);
@@ -53,19 +60,22 @@
     W.state.nations.forEach(function (n) {
       if (st[n.id]) return;
       var list = [], k;
-      for (k = 0; k < p.clerks; k++) list.push(makeOfficial(W, L, st, 'clerk'));
-      for (k = 0; k < p.managers; k++) list.push(makeOfficial(W, L, st, 'manager'));
-      for (k = 0; k < p.inspectors; k++) list.push(makeOfficial(W, L, st, 'inspector'));
-      for (k = 0; k < p.planners; k++) list.push(makeOfficial(W, L, st, 'planner'));
+      for (k = 0; k < p.clerks; k++) list.push(makeOfficial(W, L, st, 'clerk', n));
+      for (k = 0; k < p.managers; k++) list.push(makeOfficial(W, L, st, 'manager', n));
+      for (k = 0; k < p.inspectors; k++) list.push(makeOfficial(W, L, st, 'inspector', n));
+      for (k = 0; k < p.planners; k++) list.push(makeOfficial(W, L, st, 'planner', n));
       st[n.id] = { list: list, level: 0.2, share: 0.2, target: null, plan: null, taut: p.tautness, reports: [], fx: null,
         stats: { rounds: 0, acts: 0, caught: 0, lookedAway: 0, reports: 0, nearTarget: 0, gapSum: 0, inflated: 0 }, caughtYear: 0 };
     });
     return st;
   }
   // chance that one corrupt act is found by an inspector this round
-  function coverage(n, p) {
+  // W (optional): with mods/capture/captured_institutions on, inspectors find only as much as the auditors and police who act on it
+  function coverage(n, p, W) {
     var P = n.policies, s = n.safeguards;
-    return Math.max(0, Math.min(0.9, p.base_cover + P.audit_rate / 100 * p.audit_cover + (s.auditor ? 0.1 : 0) + P.transparency / 100 * 0.06 + (s.freePress ? 0.05 : 0)));
+    var c = Math.max(0, Math.min(0.9, p.base_cover + P.audit_rate / 100 * p.audit_cover + (s.auditor ? 0.1 : 0) + P.transparency / 100 * 0.06 + (s.freePress ? 0.05 : 0)));
+    if (W && W._checks) { var ck = A.lib.checkOdds(W, n); c *= Math.sqrt(ck.audit * ck.police); }
+    return c;
   }
 
   // ---------------------------------------------------------------- rule brain for officials
@@ -110,7 +120,7 @@
     if (!st || !n.citizens.length) return;
     var E = n.econ, P = n.policies, med = Math.max(0.1, E.medianIncome), alloc = n.dials.allocation, rpy = W.config.roundsPerYear;
     var brain = p.brain || null;
-    var x = { risk: coverage(n, p), riskWeight: p.risk_weight, peerShare: st.share, queue: L.clamp01(E.shortage * 2 + (alloc >= 0.3 ? 0.35 * alloc : 0) + 0.1), shortage: E.shortage };
+    var x = { risk: coverage(n, p, W), riskWeight: p.risk_weight, peerShare: st.share, queue: L.clamp01(E.shortage * 2 + (alloc >= 0.3 ? 0.35 * alloc : 0) + 0.1), shortage: E.shortage };
     var plan = alloc >= 0.5;
     var fx = { sold: 0, bribes: 0, bribers: 0, misalloc: 0 }, weight = 0, active = 0, acts = [];
     var list = st.list, i, o, opt;
@@ -202,7 +212,7 @@
     caught.forEach(function (q) {
       var idx = list.indexOf(q); if (idx < 0) return;
       st.stats.caught++; st.caughtYear++;
-      var nw = makeOfficial(W, L, L.modState(W, ID), q.role);
+      var nw = makeOfficial(W, L, L.modState(W, ID), q.role, n);
       list[idx] = nw;
       L.emit(W, n, 'official_caught', 2, 'An inspector in ' + n.name + ' reports ' + q.name + ', a ' + ROLE_WORD[q.role] + ', for ' + ({ take_bribes: 'taking money to skip the queue', sell_stock: 'selling public stock privately', report_target_met: 'faking output figures' }[q.act] || 'breaking the rules') + '. ' + q.name + ' is fined and fired.', { role: q.role, act: q.act }, { cd: 4, first: 'official_caught' });
     });
@@ -287,5 +297,6 @@
   A.registerMod(def);
   def.rule = ruleOfficial;
   def.coverage = coverage;
+  def.hirePool = hirePool;
   return def;
 });

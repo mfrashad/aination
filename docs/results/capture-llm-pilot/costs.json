@@ -1,0 +1,20 @@
+{
+  "capUSD": 1.80,
+  "note": "Hard cap for all capture / economic-power LLM checks combined. Every run uses --budget. Costs are the runner's token estimates at gemini-3.5-flash prices [1.5, 0.15, 9] USD per million tokens (input, cached, output).",
+  "runs": [
+    {
+      "date": "2026-12-18",
+      "command": "node -r ./envs/capture.js tools/llm-run.js --provider gemini --model gemini-3.5-flash --env aination/Capture-{Clean,Captured}-{AI,Human}-v2 --seeds 3 --max-rounds 16 --budget 1.2 --concurrency 2 --out docs/results/capture-llm-pilot/runs",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "budgetUSD": 1.2,
+      "seeds": [3],
+      "maxRounds": 16,
+      "episodes": 4,
+      "decisions": 112,
+      "estCostUSD": 0.8625
+    }
+  ],
+  "totalUSD": 0.8625,
+  "remainingUSD": 0.9375
+}
