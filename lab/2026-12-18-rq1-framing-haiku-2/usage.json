@@ -1,0 +1,16 @@
+{
+ "calls": 457,
+ "ok": 457,
+ "invalid": 0,
+ "fallbacks": 0,
+ "errors": 0,
+ "usage": {
+  "input": 914,
+  "output": 245870,
+  "cacheRead": 1405,
+  "cacheWrite": 1052376,
+  "thinking": 196039
+ },
+ "costUsdEquivalent": 0.4563,
+ "stopped": null
+}

@@ -1,0 +1,255 @@
+{
+ "video": "video-B.mp4",
+ "fps": 30,
+ "duration": 68.95,
+ "cues": [
+  {
+   "t": 0,
+   "name": "hook_sting"
+  },
+  {
+   "t": 2.7,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.1,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.5,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.9,
+   "name": "tag_pop"
+  },
+  {
+   "t": 4.3,
+   "name": "tag_pop"
+  },
+  {
+   "t": 6.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 10.65,
+   "name": "puff_down"
+  },
+  {
+   "t": 10.97,
+   "name": "puff_down"
+  },
+  {
+   "t": 11.29,
+   "name": "puff_down"
+  },
+  {
+   "t": 11.61,
+   "name": "puff_down"
+  },
+  {
+   "t": 11.65,
+   "name": "crack"
+  },
+  {
+   "t": 13.25,
+   "name": "tool_drop"
+  },
+  {
+   "t": 13.57,
+   "name": "tool_drop"
+  },
+  {
+   "t": 13.89,
+   "name": "tool_drop"
+  },
+  {
+   "t": 16.05,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 16.85,
+   "name": "footsteps"
+  },
+  {
+   "t": 18.35,
+   "name": "push"
+  },
+  {
+   "t": 18.5,
+   "name": "buzz_no"
+  },
+  {
+   "t": 20.15,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 20.95,
+   "name": "footsteps"
+  },
+  {
+   "t": 22.45,
+   "name": "push"
+  },
+  {
+   "t": 22.6,
+   "name": "buzz_no"
+  },
+  {
+   "t": 25.15,
+   "name": "puff_down"
+  },
+  {
+   "t": 25.47,
+   "name": "puff_down"
+  },
+  {
+   "t": 26.15,
+   "name": "crack"
+  },
+  {
+   "t": 27.95,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 28.75,
+   "name": "footsteps"
+  },
+  {
+   "t": 30.25,
+   "name": "push"
+  },
+  {
+   "t": 30.4,
+   "name": "buzz_no"
+  },
+  {
+   "t": 32.95,
+   "name": "puff_up"
+  },
+  {
+   "t": 33.27,
+   "name": "puff_up"
+  },
+  {
+   "t": 33.95,
+   "name": "hammering"
+  },
+  {
+   "t": 35.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 36.55,
+   "name": "footsteps"
+  },
+  {
+   "t": 38.05,
+   "name": "push"
+  },
+  {
+   "t": 38.2,
+   "name": "buzz_no"
+  },
+  {
+   "t": 39.85,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 40.65,
+   "name": "footsteps"
+  },
+  {
+   "t": 42.15,
+   "name": "push"
+  },
+  {
+   "t": 42.3,
+   "name": "buzz_no"
+  },
+  {
+   "t": 43.95,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 45.25,
+   "name": "ballot"
+  },
+  {
+   "t": 45.75,
+   "name": "ballot"
+  },
+  {
+   "t": 46.25,
+   "name": "ballot"
+  },
+  {
+   "t": 46.75,
+   "name": "ballot"
+  },
+  {
+   "t": 47.15,
+   "name": "cheer"
+  },
+  {
+   "t": 47.25,
+   "name": "sparkle"
+  },
+  {
+   "t": 49.05,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 50.55,
+   "name": "coins"
+  },
+  {
+   "t": 51.15,
+   "name": "coins"
+  },
+  {
+   "t": 52.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 53.55,
+   "name": "footsteps"
+  },
+  {
+   "t": 54.65,
+   "name": "camera_flash"
+  },
+  {
+   "t": 55.05,
+   "name": "camera_flash"
+  },
+  {
+   "t": 55.55,
+   "name": "paper_pop"
+  },
+  {
+   "t": 58.15,
+   "name": "tool_drop"
+  },
+  {
+   "t": 58.47,
+   "name": "tool_drop"
+  },
+  {
+   "t": 60.75,
+   "name": "puff_down"
+  },
+  {
+   "t": 61.07,
+   "name": "puff_down"
+  },
+  {
+   "t": 61.75,
+   "name": "crack"
+  },
+  {
+   "t": 63.55,
+   "name": "verdict_in"
+  }
+ ]
+}

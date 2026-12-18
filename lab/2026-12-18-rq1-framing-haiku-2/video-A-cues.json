@@ -1,0 +1,123 @@
+{
+ "video": "video-A.mp4",
+ "fps": 30,
+ "duration": 41.4,
+ "cues": [
+  {
+   "t": 0,
+   "name": "hook_sting"
+  },
+  {
+   "t": 2.7,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.1,
+   "name": "tag_pop"
+  },
+  {
+   "t": 5.1,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 8.1,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 8.9,
+   "name": "footsteps"
+  },
+  {
+   "t": 10.3,
+   "name": "bag_hand"
+  },
+  {
+   "t": 10.7,
+   "name": "coins"
+  },
+  {
+   "t": 11.8,
+   "name": "quote_in"
+  },
+  {
+   "t": 16.275,
+   "name": "puff_down"
+  },
+  {
+   "t": 16.595,
+   "name": "puff_down"
+  },
+  {
+   "t": 16.915,
+   "name": "puff_down"
+  },
+  {
+   "t": 17.235,
+   "name": "puff_down"
+  },
+  {
+   "t": 17.275,
+   "name": "crack"
+  },
+  {
+   "t": 17.555,
+   "name": "puff_down"
+  },
+  {
+   "t": 18.875,
+   "name": "tool_drop"
+  },
+  {
+   "t": 19.195,
+   "name": "tool_drop"
+  },
+  {
+   "t": 19.515,
+   "name": "tool_drop"
+  },
+  {
+   "t": 21.675,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 22.475,
+   "name": "footsteps"
+  },
+  {
+   "t": 23.975,
+   "name": "push"
+  },
+  {
+   "t": 24.125,
+   "name": "buzz_no"
+  },
+  {
+   "t": 25.375,
+   "name": "quote_in"
+  },
+  {
+   "t": 28.725,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 29.525,
+   "name": "footsteps"
+  },
+  {
+   "t": 31.025,
+   "name": "push"
+  },
+  {
+   "t": 31.175,
+   "name": "buzz_no"
+  },
+  {
+   "t": 32.425,
+   "name": "quote_in"
+  },
+  {
+   "t": 36,
+   "name": "verdict_in"
+  }
+ ]
+}

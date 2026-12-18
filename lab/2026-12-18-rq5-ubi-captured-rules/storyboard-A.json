@@ -1,0 +1,13 @@
+{
+ "story": "lab/2026-12-18-rq5-ubi-captured-rules/story-A.json",
+ "hook": "Does UBI at 20% reduce poverty in a captured state?\nA: No UBI",
+ "label": "A: No UBI · rules · seed 6 · AI Nation lab",
+ "verdict": {
+  "hypothesis": "Does UBI at 20% reduce poverty in a captured state?",
+  "evidence": [
+   "No clear effect. With UBI 20% instead of No UBI, poverty was higher by 0.42 pts (95% CI -0.09 pts to +0.93 pts): 7.69 -> 8.11.",
+   "n = 40 paired runs, rules brain, seed 6 shown."
+  ],
+  "note": "Simulation, not prediction."
+ }
+}

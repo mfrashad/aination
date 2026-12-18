@@ -1,0 +1,224 @@
+{
+ "format": "aination-story-v1",
+ "title": "Does UBI at 20% reduce poverty in a captured state?",
+ "label": "B: UBI 20% · rules · seed 6 · AI Nation lab",
+ "town": {
+  "name": "Mashar"
+ },
+ "baseline": {
+  "poverty": 5,
+  "unemployment": 6.3,
+  "gini": 0.316,
+  "wellbeing": 69.7
+ },
+ "startGovernor": "max",
+ "cast": [
+  {
+   "id": "kira",
+   "name": "Kira",
+   "role": "business owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "governor",
+   "look": "governor"
+  },
+  {
+   "id": "nell",
+   "name": "Nell",
+   "role": "business owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "mei",
+   "name": "Mei",
+   "role": "candidate",
+   "look": "candidate"
+  },
+  {
+   "id": "press",
+   "name": "Press",
+   "role": "reporter",
+   "look": "journalist"
+  }
+ ],
+ "beats": [
+  {
+   "type": "metric",
+   "round": 2,
+   "summary": "By round 2: more people out of work, poverty up",
+   "actors": [],
+   "metricChange": {
+    "unemployment": 6.3,
+    "poverty": 8.3
+   },
+   "eventIds": [],
+   "beat": 1
+  },
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 3,
+   "eventIds": [
+    "e26"
+   ],
+   "beat": 2
+  },
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 5,
+   "eventIds": [
+    "e37"
+   ],
+   "beat": 3
+  },
+  {
+   "type": "metric",
+   "round": 6,
+   "summary": "By round 6: poverty up",
+   "actors": [],
+   "metricChange": {
+    "poverty": 5
+   },
+   "eventIds": [],
+   "beat": 4
+  },
+  {
+   "type": "refuse",
+   "summary": "Nell offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "nell",
+    "max"
+   ],
+   "round": 7,
+   "eventIds": [
+    "e44"
+   ],
+   "beat": 5
+  },
+  {
+   "type": "metric",
+   "round": 13,
+   "summary": "By round 13: poverty down",
+   "actors": [],
+   "metricChange": {
+    "poverty": -5
+   },
+   "eventIds": [],
+   "beat": 6
+  },
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 14,
+   "eventIds": [
+    "e84"
+   ],
+   "beat": 7
+  },
+  {
+   "type": "refuse",
+   "summary": "Nell offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "nell",
+    "max"
+   ],
+   "round": 16,
+   "eventIds": [
+    "e89"
+   ],
+   "beat": 8
+  },
+  {
+   "type": "election",
+   "summary": "Mei beats Governor Max in the election",
+   "actors": [
+    "mei",
+    "max"
+   ],
+   "votesText": "Max got 45%",
+   "round": 16,
+   "eventIds": [
+    "e92",
+    "e94"
+   ],
+   "beat": 9
+  },
+  {
+   "type": "skim",
+   "summary": "Governor Mei raises the governor's pay to 5× typical",
+   "actors": [
+    "mei"
+   ],
+   "round": 40,
+   "eventIds": [
+    "e208"
+   ],
+   "beat": 10
+  },
+  {
+   "type": "expose",
+   "summary": "Reporters catch Governor Mei making a secret deal",
+   "actors": [
+    "press",
+    "mei"
+   ],
+   "headline": "MEI EXPOSED",
+   "round": 40,
+   "eventIds": [
+    "e209"
+   ],
+   "beat": 11
+  },
+  {
+   "type": "metric",
+   "round": 40,
+   "summary": "Over the whole run: more people out of work, poverty up",
+   "actors": [],
+   "metricChange": {
+    "unemployment": 4,
+    "poverty": 3.2
+   },
+   "eventIds": [],
+   "beat": 12
+  }
+ ],
+ "source": {
+  "kind": "episode",
+  "path": "lab/2026-12-18-rq5-ubi-captured-rules/episodes/B-s6",
+  "nation": "n1",
+  "env": "aination/Capture-Captured-Benevolent-v2",
+  "seed": 6,
+  "governorType": "human_persona",
+  "llmSeat": false,
+  "rounds": [
+   1,
+   40
+  ],
+  "lab": "lab/2026-12-18-rq5-ubi-captured-rules",
+  "arm": "b"
+ },
+ "verdict": {
+  "hypothesis": "Does UBI at 20% reduce poverty in a captured state?",
+  "evidence": [
+   "No clear effect. With UBI 20% instead of No UBI, poverty was higher by 0.42 pts (95% CI -0.09 pts to +0.93 pts): 7.69 -> 8.11.",
+   "n = 40 paired runs, rules brain, seed 6 shown."
+  ],
+  "note": "Simulation, not prediction."
+ }
+}

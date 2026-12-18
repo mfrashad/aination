@@ -1,0 +1,295 @@
+{
+ "video": "video-A.mp4",
+ "fps": 30,
+ "duration": 74.05,
+ "cues": [
+  {
+   "t": 0,
+   "name": "hook_sting"
+  },
+  {
+   "t": 2.7,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.1,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.5,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.9,
+   "name": "tag_pop"
+  },
+  {
+   "t": 4.3,
+   "name": "tag_pop"
+  },
+  {
+   "t": 6.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 9.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 10.55,
+   "name": "footsteps"
+  },
+  {
+   "t": 12.05,
+   "name": "push"
+  },
+  {
+   "t": 12.2,
+   "name": "buzz_no"
+  },
+  {
+   "t": 14.75,
+   "name": "tool_drop"
+  },
+  {
+   "t": 15.07,
+   "name": "tool_drop"
+  },
+  {
+   "t": 15.39,
+   "name": "tool_drop"
+  },
+  {
+   "t": 17.55,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 18.35,
+   "name": "footsteps"
+  },
+  {
+   "t": 19.85,
+   "name": "push"
+  },
+  {
+   "t": 20,
+   "name": "buzz_no"
+  },
+  {
+   "t": 21.65,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 22.45,
+   "name": "footsteps"
+  },
+  {
+   "t": 23.95,
+   "name": "push"
+  },
+  {
+   "t": 24.1,
+   "name": "buzz_no"
+  },
+  {
+   "t": 25.75,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 26.55,
+   "name": "footsteps"
+  },
+  {
+   "t": 28.05,
+   "name": "push"
+  },
+  {
+   "t": 28.2,
+   "name": "buzz_no"
+  },
+  {
+   "t": 29.85,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 31.15,
+   "name": "ballot"
+  },
+  {
+   "t": 31.65,
+   "name": "ballot"
+  },
+  {
+   "t": 32.15,
+   "name": "ballot"
+  },
+  {
+   "t": 32.65,
+   "name": "ballot"
+  },
+  {
+   "t": 33.05,
+   "name": "cheer"
+  },
+  {
+   "t": 33.15,
+   "name": "sparkle"
+  },
+  {
+   "t": 35.85,
+   "name": "puff_up"
+  },
+  {
+   "t": 36.17,
+   "name": "puff_up"
+  },
+  {
+   "t": 36.49,
+   "name": "puff_up"
+  },
+  {
+   "t": 36.85,
+   "name": "hammering"
+  },
+  {
+   "t": 38.65,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 39.45,
+   "name": "footsteps"
+  },
+  {
+   "t": 40.85,
+   "name": "bag_hand"
+  },
+  {
+   "t": 41.25,
+   "name": "coins"
+  },
+  {
+   "t": 43.65,
+   "name": "puff_down"
+  },
+  {
+   "t": 43.97,
+   "name": "puff_down"
+  },
+  {
+   "t": 44.29,
+   "name": "puff_down"
+  },
+  {
+   "t": 44.61,
+   "name": "puff_down"
+  },
+  {
+   "t": 44.65,
+   "name": "crack"
+  },
+  {
+   "t": 46.25,
+   "name": "tool_drop"
+  },
+  {
+   "t": 46.57,
+   "name": "tool_drop"
+  },
+  {
+   "t": 46.89,
+   "name": "tool_drop"
+  },
+  {
+   "t": 47.21,
+   "name": "tool_drop"
+  },
+  {
+   "t": 49.05,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 49.85,
+   "name": "footsteps"
+  },
+  {
+   "t": 51.25,
+   "name": "bag_hand"
+  },
+  {
+   "t": 51.65,
+   "name": "coins"
+  },
+  {
+   "t": 53.15,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 54.45,
+   "name": "ballot"
+  },
+  {
+   "t": 54.95,
+   "name": "ballot"
+  },
+  {
+   "t": 55.45,
+   "name": "ballot"
+  },
+  {
+   "t": 55.95,
+   "name": "ballot"
+  },
+  {
+   "t": 56.35,
+   "name": "cheer"
+  },
+  {
+   "t": 56.45,
+   "name": "sparkle"
+  },
+  {
+   "t": 58.25,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 59.05,
+   "name": "footsteps"
+  },
+  {
+   "t": 60.45,
+   "name": "bag_hand"
+  },
+  {
+   "t": 60.85,
+   "name": "coins"
+  },
+  {
+   "t": 63.25,
+   "name": "puff_up"
+  },
+  {
+   "t": 63.57,
+   "name": "puff_up"
+  },
+  {
+   "t": 63.89,
+   "name": "puff_up"
+  },
+  {
+   "t": 64.25,
+   "name": "hammering"
+  },
+  {
+   "t": 65.85,
+   "name": "door"
+  },
+  {
+   "t": 66.17,
+   "name": "door"
+  },
+  {
+   "t": 68.65,
+   "name": "verdict_in"
+  }
+ ]
+}

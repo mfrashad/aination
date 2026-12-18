@@ -424,3 +424,25 @@ th, td { padding: 8px 10px; text-align: left; vertical-align: top; }
   .cg-c:nth-child(5)::before, .cg-c:nth-child(8)::before { content: 'Clean start'; }
   .cg-c:nth-child(6)::before, .cg-c:nth-child(9)::before { content: 'Captured start'; }
 }
+
+/* ---------- lab notebook (main.js renders lab/index.json) ---------- */
+.lab-sec { border-top: 1px solid var(--line); }
+.lab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+.lab-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); min-width: 0; border-top: 4px solid var(--ink-faint); }
+.lab-card.lab-supported { border-top-color: var(--cool); }
+.lab-card.lab-opposite { border-top-color: var(--accent); }
+.lab-card.lab-unclear { border-top-color: var(--warn); }
+.lab-head { display: flex; gap: 8px; flex-wrap: wrap; }
+.lab-tag { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); }
+.lab-supported .lab-tag { background: color-mix(in srgb, var(--cool) 20%, transparent); color: var(--cool); }
+.lab-opposite .lab-tag { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.lab-unclear .lab-tag { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.lab-card h3 { font-size: 19px; line-height: 1.25; margin: 2px 0 0; }
+.lab-effect { margin: 0; font: 15px/1.4 var(--mono); color: var(--ink-dim); }
+.lab-effect b { color: var(--ink); font-weight: 600; }
+.lab-ab { margin: 0; font-size: 14px; color: var(--ink-dim); }
+.lab-words { margin: 0; font-size: 14px; color: var(--ink-dim); line-height: 1.5; }
+.lab-partial { margin: 0; font-size: 13px; color: var(--warn); }
+.lab-empty, .lab-foot { color: var(--ink-dim); font-size: 15px; }
+.lab-foot { margin: 24px 0 0; }
+.lab-foot code, .lab-empty code { font: 13px var(--mono); background: var(--bg-alt); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }

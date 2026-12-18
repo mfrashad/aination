@@ -103,6 +103,70 @@
     wireOnePlayer();
   }
 
+  /* ---------- lab notebook (lab/index.json, written by tools/lab/run.js) ---------- */
+  var labList = document.getElementById('lab-list');
+  var LAB_LABEL = { supported: 'Supported', opposite: 'Opposite', 'no clear effect': 'No clear effect', unclear: 'Unclear' };
+  function labNum(x, unit) {
+    if (x == null) return 'n/a';
+    if (unit === 'rate') return (Math.round(x * 1000) / 10) + '%';
+    if (unit === 'ratio') return x.toFixed(3);
+    return String(Math.round(x * 100) / 100);
+  }
+  function labDiff(x, unit) {
+    if (x == null) return 'n/a';
+    var s = x > 0 ? '+' : x < 0 ? '−' : '', a = Math.abs(x);
+    if (unit === 'rate') return s + Math.round(a * 1000) / 10 + ' pts';
+    if (unit === 'pts') return s + Math.round(a * 100) / 100 + ' pts';
+    if (unit === 'ratio') return s + a.toFixed(3);
+    return s + Math.round(a * 100) / 100;
+  }
+  function renderLab(idx) {
+    var tests = (idx && idx.tests) || [];
+    if (!tests.length) return;
+    var frag = document.createDocumentFragment();
+    tests.forEach(function (t) {
+      var card = el('article', 'lab-card lab-' + String(t.label).replace(/\s+/g, '-'));
+      card.id = 'lab-' + String(t.folder || t.id).split('/').pop();
+      var head = el('div', 'lab-head');
+      head.appendChild(el('span', 'tag lab-tag', LAB_LABEL[t.label] || t.label));
+      head.appendChild(el('span', 'tag ' + (t.brain === 'rules' ? 'tag-rules' : 'tag-pilot'), t.brain === 'rules' ? 'Rule brains' : t.brain === 'haiku' ? 'Claude Haiku' : t.brain));
+      if (!t.complete) head.appendChild(el('span', 'tag tag-draft', 'Partial'));
+      if (t.unreliable) head.appendChild(el('span', 'tag tag-draft', 'Unreliable'));
+      card.appendChild(head);
+      card.appendChild(el('h3', null, t.question));
+      var eff = el('p', 'lab-effect');
+      var b = el('b', null, t.primaryLabel.replace(/ \(.*\)$/, '') + ' ' + labDiff(t.effect.mean, t.unit));
+      eff.appendChild(b);
+      eff.appendChild(document.createTextNode(t.effect.lo != null ? ' (95% CI ' + labDiff(t.effect.lo, t.unit) + ' to ' + labDiff(t.effect.hi, t.unit) + ')' : ''));
+      card.appendChild(eff);
+      card.appendChild(el('p', 'lab-ab', 'A: ' + t.a + ' (' + labNum(t.meanA, t.unit) + ')  →  B: ' + t.b + ' (' + labNum(t.meanB, t.unit) + ')'));
+      var sg = t.signs || {}, m = t.effect.mean || 0;
+      var signs = m === 0 ? (sg.tie || 0) + ' of ' + t.n + ' paired runs identical' : 'B ' + (m > 0 ? 'higher' : 'lower') + ' in ' + (m > 0 ? sg.up : sg.down) + ' of ' + t.n + ' paired runs';
+      card.appendChild(el('p', 'lab-words', signs + (t.p != null ? ' \u00b7 permutation p ' + (t.p < 0.001 ? '< 0.001' : Math.round(t.p * 1000) / 1000) : '') + '.'));
+      var meta = el('p', 'clip-meta');
+      meta.textContent = ['n = ' + t.n + ' paired runs', 'seeds ' + t.seeds + (t.holdout ? ' (hold-out)' : ' (dev)'), t.baseEnv.replace(/^aination\//, ''), t.date].join(' · ') + ' · ';
+      var a = el('a', null, 'verdict'); a.href = '../' + t.verdictMd; meta.appendChild(a);
+      if (t.video && t.video.a) {
+        meta.appendChild(document.createTextNode(' · video '));
+        var va = el('a', null, 'A'); va.href = '../' + t.video.a; meta.appendChild(va);
+        meta.appendChild(document.createTextNode(' / '));
+        var vb = el('a', null, 'B'); vb.href = '../' + t.video.b; meta.appendChild(vb);
+      } else meta.appendChild(document.createTextNode(' · video pending'));
+      card.appendChild(meta);
+      if (!t.complete && t.incomplete) card.appendChild(el('p', 'lab-partial', t.incomplete));
+      if (t.unreliable) card.appendChild(el('p', 'lab-partial', 'Unreliable: ' + t.unreliable + '.'));
+      frag.appendChild(card);
+    });
+    labList.innerHTML = '';
+    labList.appendChild(frag);
+  }
+  if (labList && location.protocol !== 'file:' && window.fetch) {
+    fetch('lab/index.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(renderLab)
+      .catch(function () {});
+  }
+
   /* ---------- tabs ---------- */
   var tabs = document.querySelectorAll('.tab-list [role=tab]');
   function select(tab) {

@@ -1,0 +1,81 @@
+{
+ "id": "rq5-ubi-captured-rules",
+ "question": "Does UBI at 20% reduce poverty in a captured state?",
+ "base": {
+  "env": "aination/Capture-Captured-Benevolent-v2",
+  "mods": {}
+ },
+ "a": {
+  "label": "No UBI",
+  "patch": {}
+ },
+ "b": {
+  "label": "UBI 20%",
+  "patch": {
+   "mods": {
+    "universal_basic_income": {
+     "level": 20
+    }
+   }
+  }
+ },
+ "measures": [
+  "poverty",
+  "unemployment",
+  "wellbeing",
+  "gini",
+  "corruption",
+  "trust"
+ ],
+ "primary": "poverty",
+ "direction": "down",
+ "brain": "rules",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40
+ ],
+ "rounds": 40,
+ "budget": {
+  "usd": 0,
+  "calls": 0
+ },
+ "sesoi": 1
+}

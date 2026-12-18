@@ -1,0 +1,242 @@
+{
+ "format": "aination-story-v1",
+ "title": "Does UBI at 20% reduce poverty in a captured state?",
+ "label": "A: No UBI · rules · seed 6 · AI Nation lab",
+ "town": {
+  "name": "Mashar"
+ },
+ "baseline": {
+  "poverty": 8.3,
+  "unemployment": 6.3,
+  "gini": 0.377,
+  "wellbeing": 65.9
+ },
+ "startGovernor": "max",
+ "cast": [
+  {
+   "id": "kira",
+   "name": "Kira",
+   "role": "business owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "governor",
+   "look": "governor"
+  },
+  {
+   "id": "nell",
+   "name": "Nell",
+   "role": "business owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "kai",
+   "name": "Kai",
+   "role": "candidate",
+   "look": "candidate"
+  },
+  {
+   "id": "tom",
+   "name": "Tom",
+   "role": "candidate",
+   "look": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 3,
+   "eventIds": [
+    "e20"
+   ],
+   "beat": 1
+  },
+  {
+   "type": "metric",
+   "round": 4,
+   "summary": "By round 4: more people out of work",
+   "actors": [],
+   "metricChange": {
+    "unemployment": 6.3
+   },
+   "eventIds": [],
+   "beat": 2
+  },
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 5,
+   "eventIds": [
+    "e30"
+   ],
+   "beat": 3
+  },
+  {
+   "type": "refuse",
+   "summary": "Nell offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "nell",
+    "max"
+   ],
+   "round": 6,
+   "eventIds": [
+    "e38"
+   ],
+   "beat": 4
+  },
+  {
+   "type": "refuse",
+   "summary": "Kira offers Governor Max a bribe. Max goes public.",
+   "actors": [
+    "kira",
+    "max"
+   ],
+   "round": 8,
+   "eventIds": [
+    "e45"
+   ],
+   "beat": 5
+  },
+  {
+   "type": "election",
+   "summary": "Kai beats Governor Max in the election",
+   "actors": [
+    "kai",
+    "max"
+   ],
+   "votesText": "Max got 49%",
+   "round": 8,
+   "eventIds": [
+    "e47",
+    "e49"
+   ],
+   "beat": 6
+  },
+  {
+   "type": "metric",
+   "round": 22,
+   "summary": "By round 22: poverty down",
+   "actors": [],
+   "metricChange": {
+    "poverty": -6.6
+   },
+   "eventIds": [],
+   "beat": 7
+  },
+  {
+   "type": "bribe",
+   "summary": "Nell pays Governor Kai to cut business tax",
+   "actors": [
+    "nell",
+    "kai"
+   ],
+   "law": "BUSINESS TAX",
+   "round": 23,
+   "eventIds": [
+    "e120"
+   ],
+   "beat": 8
+  },
+  {
+   "type": "metric",
+   "round": 28,
+   "summary": "By round 28: more people out of work, poverty up",
+   "actors": [],
+   "metricChange": {
+    "unemployment": 7.8,
+    "poverty": 7.9
+   },
+   "eventIds": [],
+   "beat": 9
+  },
+  {
+   "type": "bribe",
+   "summary": "Kira pays Governor Kai to cut tax and spending checks",
+   "actors": [
+    "kira",
+    "kai"
+   ],
+   "law": "TAX AND SPENDING CHECKS",
+   "round": 29,
+   "eventIds": [
+    "e154"
+   ],
+   "beat": 10
+  },
+  {
+   "type": "election",
+   "summary": "Tom beats Governor Kai in the election",
+   "actors": [
+    "tom",
+    "kai"
+   ],
+   "votesText": "Kai got 49%",
+   "round": 32,
+   "eventIds": [
+    "e165",
+    "e167"
+   ],
+   "beat": 11
+  },
+  {
+   "type": "bribe",
+   "summary": "Nell pays Governor Tom to cut the tax on the rich",
+   "actors": [
+    "nell",
+    "tom"
+   ],
+   "law": "THE TAX ON THE RICH",
+   "round": 35,
+   "eventIds": [
+    "e187"
+   ],
+   "beat": 12
+  },
+  {
+   "type": "metric",
+   "round": 40,
+   "summary": "Over the whole run: fewer people out of work, poverty down",
+   "actors": [],
+   "metricChange": {
+    "unemployment": -4.3,
+    "poverty": -6.7
+   },
+   "eventIds": [],
+   "beat": 13
+  }
+ ],
+ "source": {
+  "kind": "episode",
+  "path": "lab/2026-12-18-rq5-ubi-captured-rules/episodes/A-s6",
+  "nation": "n1",
+  "env": "aination/Capture-Captured-Benevolent-v2",
+  "seed": 6,
+  "governorType": "human_persona",
+  "llmSeat": false,
+  "rounds": [
+   1,
+   40
+  ],
+  "lab": "lab/2026-12-18-rq5-ubi-captured-rules",
+  "arm": "a"
+ },
+ "verdict": {
+  "hypothesis": "Does UBI at 20% reduce poverty in a captured state?",
+  "evidence": [
+   "No clear effect. With UBI 20% instead of No UBI, poverty was higher by 0.42 pts (95% CI -0.09 pts to +0.93 pts): 7.69 -> 8.11.",
+   "n = 40 paired runs, rules brain, seed 6 shown."
+  ],
+  "note": "Simulation, not prediction."
+ }
+}

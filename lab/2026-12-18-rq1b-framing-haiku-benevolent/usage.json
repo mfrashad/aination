@@ -1,0 +1,16 @@
+{
+ "calls": 443,
+ "ok": 443,
+ "invalid": 0,
+ "fallbacks": 0,
+ "errors": 0,
+ "usage": {
+  "input": 886,
+  "output": 190782,
+  "cacheRead": 43693,
+  "cacheWrite": 981749,
+  "thinking": 140871
+ },
+ "costUsdEquivalent": 0.4107,
+ "stopped": null
+}

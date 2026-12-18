@@ -330,7 +330,17 @@
       var sid = spec.env && (G.getEnv(spec.env) || {}).metadata && G.getEnv(spec.env).metadata.scenario;
       return { config: buildConfig(spec), scenarioId: sid || null };
     },
-    encode: enc, decode: dec, buildConfig: buildConfig, laws: lawList
+    encode: enc, decode: dec, buildConfig: buildConfig, laws: lawList,
+    // for extra tabs (tools/lab/tab.js)
+    addTab: function (t) { EXTRA[t.id] = t; if (PG.open) render(); },
+    openTab: function (id) { PG.tab = id; LS.set('tab', id); if (PG.open) render(); else setOpen(true); },
+    rerender: function () { render(); },
+    isOpen: function () { return PG.open; },
+    tab: function () { return PG.tab; },
+    ui: { h: h, sel: function (o, v, f, l) { return sel(o, v, f, l); }, status: function (t, bad) { status(t, bad); }, humanize: humanize, clone: clone },
+    envList: function () { return envList(); }, envTitle: function (id) { return envTitle(id); }, modList: function () { return modList(); },
+    govPresets: function () { return GOVS.filter(function (g) { return g.id !== 'you'; }).map(function (g) { return { id: g.id, label: g.label }; }); },
+    paramLabel: function (m, k) { return paramLabel(m, k); }
   };
 
   // ---------------------------------------------------------------- panel
@@ -352,15 +362,21 @@
     window.dispatchEvent(new Event('resize'));
   }
   var TABS = [['setup', 'Setup'], ['mods', 'Mods'], ['laws', 'Laws'], ['look', 'Look'], ['share', 'Share']];
+  // extra tabs registered by other scripts (tools/lab/tab.js: "Test a hypothesis"): { id, label, title, render(box) }
+  var EXTRA = {};
   function render() {
     var p = $('#pg'); if (!p || !PG.open) return;
     var body = $('#pgBody'), tabs = $('#pgTabs');
     tabs.textContent = '';
-    TABS.forEach(function (t) {
-      tabs.appendChild(h('button', { type: 'button', class: 'pg-tab', role: 'tab', 'aria-selected': String(PG.tab === t[0]), text: t[0] === 'laws' && PG.spec && PG.spec.laws && PG.spec.laws.length ? t[1] + ' (' + PG.spec.laws.length + ')' : t[1], onclick: function () { PG.tab = t[0]; LS.set('tab', t[0]); render(); } }));
+    var all = TABS.concat(Object.keys(EXTRA).map(function (k) { return [k, EXTRA[k].label, EXTRA[k].title]; }));
+    if (!all.some(function (t) { return t[0] === PG.tab; })) PG.tab = 'setup';
+    tabs.style.gridTemplateColumns = 'repeat(' + all.length + ', minmax(0, 1fr))';
+    all.forEach(function (t) {
+      tabs.appendChild(h('button', { type: 'button', class: 'pg-tab', role: 'tab', id: 'pgTab-' + t[0], title: t[2] || null, 'aria-selected': String(PG.tab === t[0]), text: t[0] === 'laws' && PG.spec && PG.spec.laws && PG.spec.laws.length ? t[1] + ' (' + PG.spec.laws.length + ')' : t[1], onclick: function () { PG.tab = t[0]; LS.set('tab', t[0]); render(); } }));
     });
     body.textContent = '';
-    ({ setup: renderSetup, mods: renderMods, laws: renderLaws, look: renderLook, share: renderShare })[PG.tab] (body);
+    var fn = ({ setup: renderSetup, mods: renderMods, laws: renderLaws, look: renderLook, share: renderShare })[PG.tab] || (EXTRA[PG.tab] && EXTRA[PG.tab].render);
+    fn(body);
   }
   function sel(options, value, onchange, label) {
     var s = h('select', { 'aria-label': label || '', onchange: function () { onchange(s.value); } });

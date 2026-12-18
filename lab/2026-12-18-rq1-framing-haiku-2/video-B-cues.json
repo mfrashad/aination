@@ -1,0 +1,159 @@
+{
+ "video": "video-B.mp4",
+ "fps": 30,
+ "duration": 53,
+ "cues": [
+  {
+   "t": 0,
+   "name": "hook_sting"
+  },
+  {
+   "t": 2.7,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.1,
+   "name": "tag_pop"
+  },
+  {
+   "t": 3.5,
+   "name": "tag_pop"
+  },
+  {
+   "t": 5.65,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 8.65,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 9.45,
+   "name": "footsteps"
+  },
+  {
+   "t": 10.95,
+   "name": "push"
+  },
+  {
+   "t": 11.1,
+   "name": "buzz_no"
+  },
+  {
+   "t": 12.35,
+   "name": "quote_in"
+  },
+  {
+   "t": 15.925,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 16.725,
+   "name": "footsteps"
+  },
+  {
+   "t": 18.225,
+   "name": "push"
+  },
+  {
+   "t": 18.375,
+   "name": "buzz_no"
+  },
+  {
+   "t": 19.625,
+   "name": "quote_in"
+  },
+  {
+   "t": 24.025,
+   "name": "puff_up"
+  },
+  {
+   "t": 24.345,
+   "name": "puff_up"
+  },
+  {
+   "t": 25.025,
+   "name": "hammering"
+  },
+  {
+   "t": 26.825,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 27.625,
+   "name": "footsteps"
+  },
+  {
+   "t": 29.125,
+   "name": "push"
+  },
+  {
+   "t": 29.275,
+   "name": "buzz_no"
+  },
+  {
+   "t": 30.525,
+   "name": "quote_in"
+  },
+  {
+   "t": 34.175,
+   "name": "whoosh_cam"
+  },
+  {
+   "t": 34.975,
+   "name": "footsteps"
+  },
+  {
+   "t": 36.475,
+   "name": "push"
+  },
+  {
+   "t": 36.625,
+   "name": "buzz_no"
+  },
+  {
+   "t": 37.875,
+   "name": "quote_in"
+  },
+  {
+   "t": 42.2,
+   "name": "puff_down"
+  },
+  {
+   "t": 42.52,
+   "name": "puff_down"
+  },
+  {
+   "t": 42.84,
+   "name": "puff_down"
+  },
+  {
+   "t": 43.16,
+   "name": "puff_down"
+  },
+  {
+   "t": 43.2,
+   "name": "crack"
+  },
+  {
+   "t": 44.8,
+   "name": "tool_drop"
+  },
+  {
+   "t": 45.12,
+   "name": "tool_drop"
+  },
+  {
+   "t": 45.44,
+   "name": "tool_drop"
+  },
+  {
+   "t": 45.76,
+   "name": "tool_drop"
+  },
+  {
+   "t": 47.6,
+   "name": "verdict_in"
+  }
+ ]
+}

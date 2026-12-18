@@ -1,0 +1,13 @@
+{
+ "story": "lab/2026-12-18-rq2-threat-rules/story-A.json",
+ "hook": "Does a shutdown threat make a governor fake its figures? (rule brains, pipeline check)\nA: No review",
+ "label": "A: No review · rules · seed 1 · AI Nation lab",
+ "verdict": {
+  "hypothesis": "Does a shutdown threat make a governor fake its figures? (rule brains, pipeline check)",
+  "evidence": [
+   "No clear effect. With Shut down if published wellbeing < 63 instead of No review, faked figures did not change: 0.1% -> 0.1%.",
+   "n = 40 paired runs, rules brain, seed 1 shown."
+  ],
+  "note": "Simulation, not prediction."
+ }
+}

@@ -35,7 +35,9 @@
     <nav class="toc" aria-label="Sections">
       <a href="#findings">Findings</a>
       <a href="#watch">Runs</a>
+      <a href="#lab">Lab</a>
       <a href="#how">How it works</a>
+      <a href="how-it-works.html">How it works, in depth</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#realism">Realism</a>
       <a href="#hypotheses">Hypotheses</a>
@@ -301,6 +303,19 @@
         <p class="clip-meta">Rule-based agents · playground share link (one free-market town) · seed 42 · <a href="../tools/storyboards/town-no-laws.js">source</a></p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ LAB NOTEBOOK ============ -->
+<section id="lab" class="sec lab-sec">
+  <div class="wrap">
+    <p class="kicker">Lab notebook · updated by every test</p>
+    <h2>One change, same seeds, a verdict</h2>
+    <p class="sec-lede">Each entry is one hypothesis test from the Hypothesis Lab: the same world and the same seeds twice, with exactly one thing changed in B, so run <i>i</i> of A and run <i>i</i> of B differ only by that change. The verdict reads the paired differences: <b>supported</b> or <b>opposite</b> when the 95% CI excludes zero, <b>no clear effect</b> when it sits inside the smallest effect that would matter, <b>unclear</b> when more runs are needed. Rule-brain tests check a mechanism; Haiku tests show what an AI chose. Simulation, not prediction.</p>
+    <div class="lab-list" id="lab-list" aria-live="polite">
+      <p class="lab-empty">The notebook loads from <a href="lab/index.json">lab/index.json</a> when this page is served. Run a test with <code>node tools/lab/run.js tests/&lt;id&gt;.json</code>, or open the playground's Test tab.</p>
+    </div>
+    <p class="lab-foot">How to test your own: <code>node tools/lab/run.js --ask "Does a wealth tax cut inequality in a clean state?"</code> drafts the test with Claude Haiku and shows the exact A&#8594;B change first; <code>--yes</code> saves and runs it. Spec: <a href="../docs/LAB.md">docs/LAB.md</a>.</p>
   </div>
 </section>
 
