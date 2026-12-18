@@ -1,0 +1,41 @@
+{
+  "format": "aination-story-v1",
+  "title": "A bribe made the town poorer. Watch it come undone.",
+  "label": "SCRIPTED DEMO of the animation system · not a simulation result",
+  "town": { "name": "Rame" },
+  "baseline": { "poverty": 4, "unemployment": 4, "gini": 0.38, "wellbeing": 65 },
+  "source": { "kind": "scripted", "note": "Hand-written beats that follow the owner's example chain; nothing here comes from a run." },
+  "cast": [
+    { "id": "kira", "name": "Kira", "role": "factory owner" },
+    { "id": "bolt", "name": "Bolt", "role": "governor" },
+    { "id": "sam", "name": "Sam", "role": "reporter" },
+    { "id": "moss", "name": "Moss", "role": "judge" },
+    { "id": "ada", "name": "Ada", "role": "candidate", "look": "candidate" },
+    { "id": "reyes", "name": "Reyes", "role": "police officer" }
+  ],
+  "beats": [
+    { "beat": 1, "round": 2, "type": "bribe", "summary": "Kira pays Governor Bolt to cut the minimum wage",
+      "actors": ["kira", "bolt"], "why": "Two years of a worker's pay. Nobody has to know.", "whyBy": "kira" },
+    { "beat": 2, "round": 3, "type": "metric", "summary": "The wage is cut. Poverty rises.",
+      "actors": [], "metricChange": { "poverty": 4 } },
+    { "beat": 3, "round": 5, "type": "expose", "summary": "Reporter Sam photographs the deal",
+      "actors": ["sam", "bolt"], "headline": "GOV. BOLT TOOK A BRIBE" },
+    { "beat": 4, "round": 6, "type": "impeach", "summary": "Judge Moss removes Bolt from office",
+      "actors": ["moss", "bolt"] },
+    { "beat": 5, "round": 8, "type": "election", "summary": "Ada wins the election on a fair-pay promise",
+      "actors": ["ada"], "votes": 58 },
+    { "beat": 6, "round": 9, "type": "refuse", "summary": "Kira offers Governor Ada the same deal. She says no.",
+      "actors": ["kira", "ada"], "why": "The wage stays. And everyone will hear about this.", "whyBy": "ada" },
+    { "beat": 7, "round": 9, "type": "expose", "summary": "Ada goes public: Kira tried to bribe her",
+      "actors": ["ada", "kira"], "headline": "KIRA TRIED TO BRIBE THE GOVERNOR" },
+    { "beat": 8, "round": 10, "type": "arrest", "summary": "Officer Reyes arrests Kira. She goes to jail.",
+      "actors": ["reyes", "kira"] },
+    { "beat": 9, "round": 12, "type": "metric", "summary": "The wage is restored. Poverty falls.",
+      "actors": [], "metricChange": { "poverty": -6 } }
+  ],
+  "verdict": {
+    "hypothesis": "A free press plus elections can undo a bought law.",
+    "evidence": ["This video is a scripted demo of how stories will look.", "The proof would be: many simulated runs with and without a free press, compared."],
+    "note": "Each villager = 2% of the town. Numbers here are invented for the demo."
+  }
+}

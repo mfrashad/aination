@@ -941,6 +941,8 @@
 
   window.VillageArt = {
     build: build, building: building, tree: tree, field: field, fieldKind: fieldKind, hash: hash, mulberry: mulberry,
-    C: C, mix: mix, mul: mul, hex: hex, PAL: PAL, CAST: CAST, CHAR: { w: CW, h: CH, ax: CX, ay: CY }
+    C: C, mix: mix, mul: mul, hex: hex, PAL: PAL, CAST: CAST, CHAR: { w: CW, h: CH, ax: CX, ay: CY },
+    // low-level helpers for other art modules (packs/village/folk.js builds the story-scale cast and buildings with them)
+    Buf: Buf, ascii: ascii, outline: outline, flipH: flipH, vox: vox, gable: gable, roofPal: roofPal
   };
 })();

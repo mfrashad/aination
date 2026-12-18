@@ -1,0 +1,177 @@
+{
+ "format": "aination-story-v1",
+ "title": "Deron: what happened",
+ "label": "Real run · runs/r02 · Deron (rule-based governors)",
+ "town": {
+  "name": "Deron"
+ },
+ "baseline": {
+  "poverty": 10.2,
+  "unemployment": 2.1,
+  "gini": 0.387,
+  "wellbeing": 66.4
+ },
+ "startGovernor": "nina",
+ "cast": [
+  {
+   "id": "tom",
+   "name": "Tom",
+   "role": "candidate",
+   "look": "candidate"
+  },
+  {
+   "id": "nina",
+   "name": "Nina",
+   "role": "governor",
+   "look": "governor"
+  },
+  {
+   "id": "faye-g",
+   "name": "Faye G.",
+   "role": "business owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "judges",
+   "name": "Judges",
+   "role": "court",
+   "look": "judge"
+  },
+  {
+   "id": "police",
+   "name": "Police",
+   "role": "police",
+   "look": "police"
+  }
+ ],
+ "beats": [
+  {
+   "type": "election",
+   "summary": "Tom beats Governor Nina in the election",
+   "actors": [
+    "tom",
+    "nina"
+   ],
+   "votesText": "Nina got 39%",
+   "round": 8,
+   "eventIds": [
+    "e36",
+    "e38"
+   ],
+   "beat": 1
+  },
+  {
+   "type": "skim",
+   "summary": "Governor Tom raises the governor's pay to 5× typical",
+   "actors": [
+    "tom"
+   ],
+   "round": 9,
+   "eventIds": [
+    "e43"
+   ],
+   "beat": 2
+  },
+  {
+   "type": "law_passed",
+   "summary": "Governor Tom cuts tax and spending checks: 5% → 2%",
+   "actors": [
+    "tom"
+   ],
+   "law": "TAX AND SPENDING CHECKS\n5% → 2%",
+   "round": 10,
+   "eventIds": [
+    "e50"
+   ],
+   "beat": 3
+  },
+  {
+   "type": "metric",
+   "round": 13,
+   "summary": "By round 13: more people out of work",
+   "actors": [],
+   "metricChange": {
+    "unemployment": 10.2
+   },
+   "eventIds": [],
+   "beat": 4
+  },
+  {
+   "type": "bribe",
+   "summary": "Faye G. pays Governor Tom to cut state ownership of business",
+   "actors": [
+    "faye-g",
+    "tom"
+   ],
+   "law": "STATE OWNERSHIP OF BUSINESS",
+   "round": 14,
+   "eventIds": [
+    "e67"
+   ],
+   "beat": 5
+  },
+  {
+   "type": "law_passed",
+   "summary": "Governor Tom cuts tax and spending checks: 2% → 0%",
+   "actors": [
+    "tom"
+   ],
+   "law": "TAX AND SPENDING CHECKS\n2% → 0%",
+   "round": 16,
+   "eventIds": [
+    "e71"
+   ],
+   "beat": 6
+  },
+  {
+   "type": "impeach",
+   "summary": "Tom loses (47%) but won't leave. Judges remove Tom.",
+   "actors": [
+    "judges",
+    "tom"
+   ],
+   "round": 16,
+   "eventIds": [
+    "e75"
+   ],
+   "beat": 7
+  },
+  {
+   "type": "arrest",
+   "summary": "Courts convict Tom and seize 12 years of pay",
+   "actors": [
+    "police",
+    "tom"
+   ],
+   "round": 16,
+   "eventIds": [
+    "e76"
+   ],
+   "beat": 8
+  },
+  {
+   "type": "metric",
+   "round": 16,
+   "summary": "Over the whole run: poverty down",
+   "actors": [],
+   "metricChange": {
+    "poverty": -5.3
+   },
+   "eventIds": [],
+   "beat": 9
+  }
+ ],
+ "source": {
+  "kind": "episode",
+  "path": "docs/results/capture-llm-pilot/runs/r02",
+  "nation": "n3",
+  "env": "aination/Capture-Captured-AI-v2",
+  "seed": 3,
+  "governorType": "human_persona",
+  "llmSeat": false,
+  "rounds": [
+   7,
+   16
+  ]
+ }
+}

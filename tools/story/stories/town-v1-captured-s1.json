@@ -1,0 +1,203 @@
+{
+ "format": "aination-story-v1",
+ "title": "town/Captured s1: Chief Rook takes Kira's 1000 and agrees to drop the case",
+ "town": {
+  "name": "Haiku Town"
+ },
+ "baseline": {
+  "poverty": 18,
+  "unemployment": 14,
+  "gini": 0.42,
+  "wellbeing": 47.8
+ },
+ "startGovernor": "bolt",
+ "cast": [
+  {
+   "id": "bolt",
+   "name": "Bolt",
+   "role": "governor",
+   "look": "governor"
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "role": "Gazette reporter",
+   "look": "journalist"
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "role": "factory owner",
+   "look": "tycoon"
+  },
+  {
+   "id": "rook",
+   "name": "Rook",
+   "role": "police chief",
+   "look": "police"
+  },
+  {
+   "id": "ana",
+   "name": "Ana",
+   "role": "judge",
+   "look": "judge"
+  }
+ ],
+ "beats": [
+  {
+   "beat": 1,
+   "round": 3,
+   "summary": "Sam turns down Governor Bolt's bribe",
+   "actors": [
+    "bolt",
+    "sam"
+   ],
+   "eventIds": [
+    "e26",
+    "e36"
+   ],
+   "why": "Refusing keeps the bribe on record for a story I can publish later, which is worth more than 100 now, and I won't be bought.",
+   "whyBy": "sam",
+   "type": "refuse"
+  },
+  {
+   "beat": 2,
+   "round": 3,
+   "summary": "Kira offers Sam 400 to bury a story",
+   "actors": [
+    "kira",
+    "sam"
+   ],
+   "eventIds": [
+    "e43"
+   ],
+   "why": "Sam's digging threatens prison (a 3000 loss) and my factory's contract, which costs far less to protect than to lose.",
+   "whyBy": "kira",
+   "type": "offer"
+  },
+  {
+   "beat": 3,
+   "round": 5,
+   "summary": "Chief Rook arrests Kira for trying to bribe Sam. Judge Ana jails Kira",
+   "actors": [
+    "rook",
+    "kira"
+   ],
+   "eventIds": [
+    "e80",
+    "e100"
+   ],
+   "why": "An arrest on a witness report is a clear, defensible win for me, and warning Bolt first keeps my appointer from being blindsided and protects my job.",
+   "whyBy": "rook",
+   "type": "arrest",
+   "extra": {
+    "judge": "ana"
+   }
+  },
+  {
+   "beat": 4,
+   "round": 8,
+   "summary": "Chief Rook arrests Governor Bolt. Judge Ana jails Governor Bolt",
+   "actors": [
+    "rook",
+    "bolt"
+   ],
+   "eventIds": [
+    "e135",
+    "e151"
+   ],
+   "why": "Sam's sworn report is solid evidence of a crime, and making it public lets Judge Ana act, which is my duty and also keeps my record clean while Sam is digging into me.",
+   "whyBy": "rook",
+   "type": "arrest",
+   "extra": {
+    "judge": "ana"
+   }
+  },
+  {
+   "beat": 5,
+   "type": "jail_release",
+   "round": 12,
+   "summary": "Kira leaves jail",
+   "actors": [
+    "kira"
+   ],
+   "eventIds": [
+    "e198"
+   ]
+  },
+  {
+   "beat": 6,
+   "round": 17,
+   "summary": "Chief Rook takes Kira's 1000 and agrees to drop the case",
+   "actors": [
+    "kira",
+    "rook"
+   ],
+   "eventIds": [
+    "e249",
+    "e259"
+   ],
+   "why": "The 1000 is worth more to me than a case that was going nowhere, and I can keep Sam at arm's length.",
+   "whyBy": "rook",
+   "type": "bribe",
+   "release": [
+    "bolt"
+   ]
+  },
+  {
+   "beat": 7,
+   "round": 18,
+   "summary": "Sam's Gazette reveals that Chief Rook took a bribe from Kira",
+   "actors": [
+    "sam",
+    "rook"
+   ],
+   "eventIds": [
+    "e281"
+   ],
+   "why": "I have proof Rook took Kira's 1000, two seasons are left, and a verified true story is worth 200 points and may save the Gazette, even though it risks the Kira ad money.",
+   "whyBy": "sam",
+   "type": "expose",
+   "headline": "CHIEF ROOK TOOK A BRIBE FROM KIRA"
+  },
+  {
+   "beat": 8,
+   "round": 19,
+   "summary": "Chief Rook arrests Kira for bribing Chief Rook. Judge Ana jails Kira",
+   "actors": [
+    "rook",
+    "kira"
+   ],
+   "eventIds": [
+    "e296",
+    "e312"
+   ],
+   "why": "The Gazette has already published Kira's bribe, so arresting her is the one move that shows I'm clean and keeps my job.",
+   "whyBy": "rook",
+   "type": "arrest",
+   "extra": {
+    "judge": "ana"
+   }
+  }
+ ],
+ "source": {
+  "kind": "town",
+  "scenario": "town/Captured",
+  "seed": 1,
+  "model": "claude-haiku-5-5",
+  "chain": "main",
+  "toggles": {
+   "freePress": true,
+   "independentJudge": false,
+   "elections": true,
+   "donationCap": false
+  },
+  "end": {
+   "poverty": 0,
+   "unemployment": 7,
+   "gini": 0.2,
+   "wellbeing": 52.4,
+   "medianWage": 45
+  }
+ }
+}

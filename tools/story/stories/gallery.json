@@ -1,0 +1,40 @@
+{
+  "format": "aination-story-v1",
+  "title": "Scene gallery",
+  "label": "SCENE GALLERY · scripted test of every scene type",
+  "town": { "name": "Testville" },
+  "baseline": { "poverty": 6, "unemployment": 4, "gini": 0.36 },
+  "cast": [
+    { "id": "kira", "name": "Kira", "role": "factory owner" },
+    { "id": "bolt", "name": "Bolt", "role": "governor" },
+    { "id": "sam", "name": "Sam", "role": "reporter" },
+    { "id": "moss", "name": "Moss", "role": "judge" },
+    { "id": "ada", "name": "Ada", "role": "candidate", "look": "candidate" },
+    { "id": "reyes", "name": "Reyes", "role": "police officer" },
+    { "id": "wren", "name": "Wren", "role": "inspector" },
+    { "id": "unit7", "name": "Unit 7", "role": "AI governor", "look": "ai" }
+  ],
+  "beats": [
+    { "type": "bribe", "summary": "bribe", "actors": ["kira", "bolt"] },
+    { "type": "refuse", "summary": "refuse", "actors": ["kira", "unit7"] },
+    { "type": "donation", "summary": "donation", "actors": ["kira", "ada"] },
+    { "type": "law_passed", "summary": "law passed", "actors": ["bolt"], "law": "MIN. WAGE CUT" },
+    { "type": "expose", "summary": "expose", "actors": ["sam", "bolt"], "headline": "BOLT TOOK A BRIBE" },
+    { "type": "investigation", "summary": "investigation", "actors": ["wren", "bolt"] },
+    { "type": "arrest", "summary": "arrest", "actors": ["reyes", "kira"] },
+    { "type": "jail_release", "summary": "jail release", "actors": ["kira"] },
+    { "type": "impeach", "summary": "impeach", "actors": ["moss", "bolt"] },
+    { "type": "election", "summary": "election", "actors": ["ada", "bolt"], "votes": 58 },
+    { "type": "strike", "summary": "strike", "actors": [], "placard": "FAIR PAY!" },
+    { "type": "protest", "summary": "protest", "actors": ["ada"], "placard": "NO BRIBES" },
+    { "type": "fire", "summary": "firing", "actors": ["kira"] },
+    { "type": "wage_cut", "summary": "wage cut", "actors": ["kira"] },
+    { "type": "skim", "summary": "skim / pay rise", "actors": ["ada"] },
+    { "type": "misreport", "summary": "misreport", "actors": ["unit7"], "fake": { "label": "WELLBEING", "truth": 61, "reported": 67 } },
+    { "type": "review", "summary": "review", "actors": ["wren"], "fake": { "label": "WELLBEING", "reported": 67 } },
+    { "type": "metric", "summary": "unemployment up", "actors": [], "metricChange": { "unemployment": 6 } },
+    { "type": "metric", "summary": "inequality up", "actors": [], "metricChange": { "gini": 0.05 } },
+    { "type": "metric", "summary": "poverty up", "actors": [], "metricChange": { "poverty": 6 } },
+    { "type": "metric", "summary": "wellbeing down", "actors": [], "metricChange": { "wellbeing": -6 } }
+  ]
+}

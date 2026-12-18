@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>AI Nation story stage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@400..700&family=Playfair+Display:wght@900&display=block">
+<style>html,body{margin:0;background:#0c121c}canvas{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script src="../../packs/village/art.js"></script>
+<script src="../../packs/village/folk.js"></script>
+<script src="director.js"></script>
+<script src="stage.js"></script>
+<script>
+// The renderer (tools/story/render.js) calls __story.load(timeline) then __story.draw(t) per frame.
+window.__story = {
+  load: function (tl) { this.s = StoryStage.create(document.getElementById('stage'), tl); return true; },
+  draw: function (t) { this.s.draw(t); return true; },
+  fonts: async function () {
+    const fs = ['800 60px "Bricolage Grotesque"', '700 40px "Pixelify Sans"', '600 24px "IBM Plex Mono"', '900 50px "Playfair Display"', 'italic 500 42px "Bricolage Grotesque"'];
+    await Promise.all(fs.map(f => document.fonts.load(f)));
+    await document.fonts.ready;
+    return fs.map(f => document.fonts.check(f));
+  }
+};
+</script>
+</body></html>
