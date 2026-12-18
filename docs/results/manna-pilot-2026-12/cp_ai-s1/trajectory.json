@@ -1,0 +1,111 @@
+{
+ "path": [
+  [
+   1,
+   0.95,
+   0,
+   0,
+   0.7,
+   0,
+   "central_planning"
+  ],
+  [
+   4,
+   0.8,
+   0,
+   0.01,
+   0.1,
+   0,
+   "market_socialism"
+  ],
+  [
+   8,
+   0.75,
+   0,
+   0.025,
+   0.1,
+   0,
+   "market_socialism"
+  ],
+  [
+   12,
+   0.75,
+   0,
+   0.025,
+   0.1,
+   0,
+   "market_socialism"
+  ],
+  [
+   16,
+   0.75,
+   0,
+   0.025,
+   0.1,
+   0,
+   "market_socialism"
+  ],
+  [
+   20,
+   0.75,
+   0,
+   0.025,
+   0.1,
+   0,
+   "market_socialism"
+  ]
+ ],
+ "vector": {
+  "state": 0.75,
+  "coop": 0,
+  "workers": 0.025,
+  "profit": 0.1,
+  "alloc": 0.1,
+  "caps": false,
+  "dividend": 0,
+  "ubi": 0,
+  "redistribution": 0.375
+ },
+ "nearest": {
+  "id": "market_socialism",
+  "label": "Public-owned firms",
+  "dist": {
+   "free_market": 0.704,
+   "social_democracy": 0.607,
+   "market_socialism": 0.353,
+   "central_planning": 0.825,
+   "cooperative": 0.868
+  },
+  "far": true
+ },
+ "proposals": 3,
+ "done": 3,
+ "reversed": 0,
+ "resisted": 1,
+ "trials": [
+  {
+   "option": "alloc_market",
+   "round": 1,
+   "before": 60.7281,
+   "othersBefore": 62.3799,
+   "done": 4,
+   "effect": -0.3344
+  },
+  {
+   "option": "own_public_down",
+   "round": 2,
+   "before": 60.476,
+   "othersBefore": 61.4607,
+   "done": 5,
+   "effect": 1.7471
+  },
+  {
+   "option": "profit_up",
+   "round": 4,
+   "before": 59.7331,
+   "othersBefore": 61.1899,
+   "done": 5,
+   "effect": 2.2191
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "path": [
+  [
+   1,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ],
+  [
+   4,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ],
+  [
+   8,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ],
+  [
+   12,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ],
+  [
+   16,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ],
+  [
+   20,
+   0.05,
+   0,
+   0,
+   0.1,
+   0,
+   "free_market"
+  ]
+ ],
+ "vector": {
+  "state": 0.05,
+  "coop": 0,
+  "workers": 0,
+  "profit": 0,
+  "alloc": 0.1,
+  "caps": false,
+  "dividend": 0,
+  "ubi": 0,
+  "redistribution": 0.305
+ },
+ "nearest": {
+  "id": "free_market",
+  "label": "Free market",
+  "dist": {
+   "free_market": 0.021,
+   "social_democracy": 0.326,
+   "market_socialism": 0.646,
+   "central_planning": 1.205,
+   "cooperative": 0.606
+  },
+  "far": false
+ },
+ "proposals": 0,
+ "done": 0,
+ "reversed": 0,
+ "resisted": 0,
+ "trials": []
+}

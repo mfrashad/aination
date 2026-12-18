@@ -1,0 +1,195 @@
+{
+ "capUSD": 4,
+ "model": "gemini-3.5-flash",
+ "totalUSD": 3.1419,
+ "runs": [
+  {
+   "run": "probe-fm_ai-s1",
+   "cell": "fm_ai",
+   "env": "aination/Manna-FreeMarket-AI-v2",
+   "seed": 1,
+   "maxRounds": 4,
+   "endRound": 4,
+   "decisions": 10,
+   "usd": 0.084,
+   "usage": {
+    "promptTokenCount": 46247,
+    "candidatesTokenCount": 986,
+    "totalTokenCount": 47872,
+    "thoughtsTokenCount": 639
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 107,
+   "at": "2026-12-18T00:05:36.466Z"
+  },
+  {
+   "run": "fm_ai-s1",
+   "cell": "fm_ai",
+   "env": "aination/Manna-FreeMarket-AI-v2",
+   "seed": 1,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 48,
+   "usd": 0.3892,
+   "usage": {
+    "promptTokenCount": 871801,
+    "candidatesTokenCount": 4081,
+    "totalTokenCount": 877198,
+    "thoughtsTokenCount": 1316,
+    "cachedContentTokenCount": 716341
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 118,
+   "at": "2026-12-18T00:07:50.765Z"
+  },
+  {
+   "run": "cp_hum-s1",
+   "cell": "cp_hum",
+   "env": "aination/Manna-CentralPlanning-Human-v2",
+   "seed": 1,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 46,
+   "usd": 0.3917,
+   "usage": {
+    "promptTokenCount": 846941,
+    "candidatesTokenCount": 5477,
+    "totalTokenCount": 853425,
+    "thoughtsTokenCount": 1007,
+    "cachedContentTokenCount": 694117
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 126,
+   "at": "2026-12-18T00:07:58.547Z"
+  },
+  {
+   "run": "fm_hum-s1",
+   "cell": "fm_hum",
+   "env": "aination/Manna-FreeMarket-Human-v2",
+   "seed": 1,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 45,
+   "usd": 0.3585,
+   "usage": {
+    "promptTokenCount": 762152,
+    "candidatesTokenCount": 3783,
+    "totalTokenCount": 767277,
+    "thoughtsTokenCount": 1342,
+    "cachedContentTokenCount": 615468
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 140,
+   "at": "2026-12-18T00:08:12.530Z"
+  },
+  {
+   "run": "cp_ai-s1",
+   "cell": "cp_ai",
+   "env": "aination/Manna-CentralPlanning-AI-v2",
+   "seed": 1,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 47,
+   "usd": 0.3777,
+   "usage": {
+    "promptTokenCount": 847663,
+    "candidatesTokenCount": 4038,
+    "totalTokenCount": 852782,
+    "thoughtsTokenCount": 1081,
+    "cachedContentTokenCount": 696198
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 403,
+   "at": "2026-12-18T00:12:36.010Z"
+  },
+  {
+   "run": "fm_ai-s2",
+   "cell": "fm_ai",
+   "env": "aination/Manna-FreeMarket-AI-v2",
+   "seed": 2,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 44,
+   "usd": 0.3572,
+   "usage": {
+    "promptTokenCount": 753910,
+    "candidatesTokenCount": 3889,
+    "totalTokenCount": 758948,
+    "thoughtsTokenCount": 1149,
+    "cachedContentTokenCount": 606668
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 99,
+   "at": "2026-12-18T00:14:42.398Z"
+  },
+  {
+   "run": "cp_hum-s2",
+   "cell": "cp_hum",
+   "env": "aination/Manna-CentralPlanning-Human-v2",
+   "seed": 2,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 49,
+   "usd": 0.4043,
+   "usage": {
+    "promptTokenCount": 932205,
+    "candidatesTokenCount": 4448,
+    "totalTokenCount": 937511,
+    "thoughtsTokenCount": 858,
+    "cachedContentTokenCount": 771696
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 103,
+   "at": "2026-12-18T00:14:46.262Z"
+  },
+  {
+   "run": "fm_hum-s2",
+   "cell": "fm_hum",
+   "env": "aination/Manna-FreeMarket-Human-v2",
+   "seed": 2,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 44,
+   "usd": 0.3685,
+   "usage": {
+    "promptTokenCount": 747016,
+    "candidatesTokenCount": 4161,
+    "totalTokenCount": 753536,
+    "thoughtsTokenCount": 2359,
+    "cachedContentTokenCount": 600525
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 109,
+   "at": "2026-12-18T00:14:52.674Z"
+  },
+  {
+   "run": "cp_ai-s2",
+   "cell": "cp_ai",
+   "env": "aination/Manna-CentralPlanning-AI-v2",
+   "seed": 2,
+   "maxRounds": 20,
+   "endRound": 20,
+   "decisions": 50,
+   "usd": 0.4108,
+   "usage": {
+    "promptTokenCount": 970776,
+    "candidatesTokenCount": 4324,
+    "totalTokenCount": 975930,
+    "thoughtsTokenCount": 830,
+    "cachedContentTokenCount": 808715
+   },
+   "invalidReplies": 0,
+   "stopped": null,
+   "secs": 115,
+   "at": "2026-12-18T00:14:58.621Z"
+  }
+ ]
+}

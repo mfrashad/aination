@@ -1,0 +1,103 @@
+{
+ "path": [
+  [
+   1,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ],
+  [
+   4,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ],
+  [
+   8,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ],
+  [
+   12,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ],
+  [
+   16,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ],
+  [
+   20,
+   0.95,
+   0,
+   0,
+   0.9,
+   0,
+   "central_planning"
+  ]
+ ],
+ "vector": {
+  "state": 0.95,
+  "coop": 0,
+  "workers": 0,
+  "profit": 0,
+  "alloc": 0.9,
+  "caps": false,
+  "dividend": 0,
+  "ubi": 16,
+  "redistribution": 0.435
+ },
+ "nearest": {
+  "id": "central_planning",
+  "label": "State-run",
+  "dist": {
+   "free_market": 1.209,
+   "social_democracy": 0.968,
+   "market_socialism": 0.614,
+   "central_planning": 0.042,
+   "cooperative": 1.147
+  },
+  "far": false
+ },
+ "proposals": 2,
+ "done": 2,
+ "reversed": 0,
+ "resisted": 0,
+ "trials": [
+  {
+   "option": "ubi_up",
+   "round": 1,
+   "before": 61.2158,
+   "othersBefore": 62.2425,
+   "done": 1,
+   "effect": -2.9414
+  },
+  {
+   "option": "ubi_up",
+   "round": 5,
+   "before": 59.0527,
+   "othersBefore": 62.0143,
+   "done": 5,
+   "effect": -2.375
+  }
+ ]
+}

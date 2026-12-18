@@ -37,6 +37,7 @@ const A = require('../engine.js');
 const E = require('../env.js');
 const R = require('../envs/research.js');
 require('../envs/research_v2.js');
+require('../envs/benchmark.js'); require('../envs/islands.js');
 const COND = require('./llm-conditions.js');
 const LLM = require('../agents/llm.js');
 const EP = require('./episode/index.js');
