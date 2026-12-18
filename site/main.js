@@ -66,6 +66,7 @@
       phone.appendChild(vid);
       card.appendChild(phone);
       if (v.status === 'draft') card.appendChild(el('span', 'tag tag-draft', 'Draft cut'));
+      if (v.badge) card.appendChild(el('span', 'tag tag-rules', v.badge));
       card.appendChild(el('h3', null, v.title));
       if (v.caption) card.appendChild(el('p', null, v.caption));
       var meta = el('p', 'clip-meta');

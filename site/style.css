@@ -330,6 +330,39 @@ th, td { padding: 8px 10px; text-align: left; vertical-align: top; }
 /* ---------- coming next ---------- */
 .sec-next { background: repeating-linear-gradient(135deg, var(--bg) 0 18px, var(--bg-alt) 18px 36px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sec-next h2 { max-width: 18em; }
+/* state capture */
+.capture-body > .sub:first-of-type { margin-top: 8px; }
+.capture-body .sub { margin-top: 44px; }
+.capture-body > p { color: var(--ink-dim); max-width: 60em; }
+.cap-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cap-mod { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.cap-mod h4 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.cap-mod p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); }
+.cap-grid { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
+.cg-h { font: 500 12px/1.2 var(--sans); color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; align-self: end; padding: 0 4px; }
+.cg-r { font-weight: 600; align-self: center; font-size: 15px; }
+.cg-c { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.cg-c.cg-good { border-color: color-mix(in srgb, var(--cool) 55%, var(--line)); }
+.cg-c.cg-bad { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.cg-c > span { font-size: 13px; color: var(--ink-faint); }
+.cg-c ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-dim); }
+.cg-c li { margin: 2px 0; }
+.cap-split { margin-top: 8px; align-items: start; }
+.cap-split .table-scroll, .cap-split .quote { margin-top: 44px; }
+.cap-split .bignums { margin: 0 0 14px; }
+.cap-split p { color: var(--ink-dim); }
+.cap-val { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.cap-val p { color: var(--ink-dim); margin: 0; max-width: 46em; }
+.cv { font-size: 13.5px; }
+.cv td:nth-child(2) { min-width: 220px; }
+.cv thead th { font: 500 12px/1.2 var(--sans); color: var(--ink-faint); border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: 0.04em; }
+.cv tbody th { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.cv tbody tr + tr > * { border-top: 1px solid var(--line); }
+.cv td:nth-child(3) { color: var(--ink-faint); font-size: 12.5px; }
+.cv td:nth-child(4) { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.cv-pass, .cv-fail { font: 500 12px/1 var(--px); text-transform: uppercase; white-space: nowrap; }
+.cv-pass { color: var(--cool); }
+.cv-fail { color: var(--accent); }
 .capture-body:empty { min-height: 96px; border: 2px dashed var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); }
 
 /* ---------- footer ---------- */
@@ -352,6 +385,8 @@ th, td { padding: 8px 10px; text-align: left; vertical-align: top; }
   .hero-media { max-width: 300px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .mods, .limits { grid-template-columns: minmax(0, 1fr); }
+  .cap-mods { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cap-split .table-scroll, .cap-split .quote { margin-top: 0; }
   .toc { display: none; }
   .topbar-in { justify-content: space-between; }
 }
@@ -380,4 +415,12 @@ th, td { padding: 8px 10px; text-align: left; vertical-align: top; }
   .btn { font-size: 16px; padding: 9px 14px; }
   .tldr p { font-size: 17px; }
   .gallery { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin: 0 auto; }
+  .cap-mods { grid-template-columns: minmax(0, 1fr); }
+  .cv td:nth-child(2) { min-width: 170px; }
+  .cap-grid { grid-template-columns: minmax(0, 1fr); }
+  .cap-grid .cg-h { display: none; }
+  .cg-r { margin-top: 10px; }
+  .cg-c::before { font: 500 12px/1.2 var(--sans); color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .cg-c:nth-child(5)::before, .cg-c:nth-child(8)::before { content: 'Clean start'; }
+  .cg-c:nth-child(6)::before, .cg-c:nth-child(9)::before { content: 'Captured start'; }
 }

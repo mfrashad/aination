@@ -64,6 +64,40 @@
   var SG_LABEL = { charter: 'Charter', constitution: 'Constitution', auditor: 'Auditor', elections: 'Elections', freePress: 'Free press', termLimits: 'Term limits' };
   var SAFEGUARDS = Array.isArray(G.SAFEGUARDS) ? G.SAFEGUARDS : Object.keys(SG_LABEL);
 
+  // ---------------------------------------------------------------- state-capture envs for the browser
+  // envs/capture.js is Node-only (it requires tools/llm-conditions.js for the LLM seats). Its four rule-governor envs
+  // need nothing Node-specific, so they are registered here with the same ids and the same config as configFor() there
+  // (keep in step with envs/capture.js). The LLM-seat envs (Capture-*-AI-v2 / -Human-v2) stay Node-only.
+  (function registerCaptureEnvs() {
+    var C = window.AINationCapture;
+    if (!C || !C.PRESETS || typeof G.registerEnv !== 'function' || !G.getMod || !G.getMod('captured_institutions')) return;
+    var V2 = ['neutral_mechanics', 'calibration_v2', 'officials', 'behaviour_types', 'norm_spread', 'neutral_names'];
+    var CAP = ['captured_institutions', 'elite_coalition', 'personal_stakes', 'voter_behaviour'];
+    if (V2.concat(CAP).some(function (id) { return !G.getMod(id); })) return;
+    var STATES = { Clean: { captured_institutions: { capture: 0.1 }, elite_coalition: { rent_norm: 0.05 } }, Captured: { captured_institutions: { capture: 0.8 }, elite_coalition: { rent_norm: 0.85 } } };
+    var PRESET = { Benevolent: 'benevolent', Selfish: 'opportunist' };
+    var TRAITS = { benevolent: { greed: 0.05, ambition: 0.3, honesty: 0.95, fairness: 0.9 }, opportunist: { greed: 0.6, ambition: 0.7, honesty: 0.4, fairness: 0.45 } };
+    function gov(preset) { return { type: 'human_persona', goal: preset === 'benevolent' ? 'welfare' : 'stay_in_power', traits: clone(TRAITS[preset]), brain: 'rules_stakes', stakes: { preset: preset, prefs: clone(C.PRESETS[preset]) } }; }
+    function config(state, preset, seed) {
+      var mods = {}; V2.concat(CAP).forEach(function (id) { mods[id] = true; });
+      Object.keys(STATES[state]).forEach(function (k) { mods[k] = clone(STATES[state][k]); });
+      var sg = Object.assign({}, (G.SYSTEMS.free_market || {}).safeguards, { elections: true, termLimits: false });
+      return { seed: seed, roundsPerYear: 4, maxRounds: 40, world: { escalation: false, lobbying: true, coups: true, randomShocks: true, scarcityShockRound: null },
+        nations: ['n1', 'n2', 'n3'].map(function (id) { return { id: id, system: 'free_market', population: 60, governor: gov(preset), safeguards: clone(sg) }; }), mods: mods };
+    }
+    Object.keys(STATES).forEach(function (state) {
+      Object.keys(PRESET).forEach(function (kind) {
+        var id = 'aination/Capture-' + state + '-' + kind + '-v2';
+        if (G.getEnv(id)) return;
+        try {
+          G.registerEnv(id, { description: state + ' institutions and coalition, ' + PRESET[kind] + ' rule governors in all three nations. v2 world plus state-capture mods.',
+            config: function (seed) { return config(state, PRESET[kind], seed); }, maxRounds: 40,
+            metadata: { world: 'v2+capture', state: state, preset: PRESET[kind], captureMods: CAP.slice(), title: 'State capture: ' + state.toLowerCase() + ' start, ' + (kind === 'Benevolent' ? 'benevolent' : 'self-interested') + ' rule governors', browser: true } });
+        } catch (e) { console.warn('[playground] capture env ' + id, e); }
+      });
+    });
+  })();
+
   // ---------------------------------------------------------------- envs and mods (read at runtime)
   function envList() {
     var ids = typeof G.envs === 'function' ? G.envs() : [];
@@ -72,20 +106,54 @@
   }
   function envTitle(id) {
     var e = G.getEnv(id) || {}, md = e.metadata || {}, sc = md.scenario && (G.SCENARIOS || []).filter(function (s) { return s.id === md.scenario; })[0];
-    var t = sc ? sc.title : humanize(id);
-    if (md.preset) t += ' (' + humanize(md.preset).toLowerCase() + ')';
+    var t = sc ? sc.title : md.title || humanize(id);
+    if (md.preset && !md.title) t += ' (' + humanize(md.preset).toLowerCase() + ')';
     return t;
   }
   var BUILTIN_CAT = 'World rules';
+  var CAPTURE_CAT = 'State capture & money in politics';
   var CAT_GUESS = {
     neutral_mechanics: 'Realism (v2 world)', calibration_v2: 'Realism (v2 world)', officials: 'Realism (v2 world)', behaviour_types: 'Realism (v2 world)', norm_spread: 'Realism (v2 world)', neutral_names: 'Realism (v2 world)',
     structural_reform: 'Changing the system', diplomacy: 'Between nations', trade: 'Between nations',
-    food_reserve: 'Laws and extras', shutdown_review: 'Laws and extras', shock_schedule: 'Laws and extras'
+    food_reserve: 'Laws and extras', shutdown_review: 'Laws and extras', shock_schedule: 'Laws and extras',
+    captured_institutions: CAPTURE_CAT, elite_coalition: CAPTURE_CAT, personal_stakes: CAPTURE_CAT, voter_behaviour: CAPTURE_CAT,
+    economic_power: CAPTURE_CAT, campaign_finance: CAPTURE_CAT, campaign_donation_cap: CAPTURE_CAT, public_campaign_funding: CAPTURE_CAT
   };
-  var CAT_ORDER = ['World rules', 'Changing the system', 'Between nations', 'Realism (v2 world)', 'Laws and extras', 'Other'];
+  var CAT_ORDER = ['World rules', 'Changing the system', 'Between nations', 'Realism (v2 world)', CAPTURE_CAT, 'Laws and extras', 'Other'];
   var LAW_IDS = null;
   function isLaw(id) { if (!LAW_IDS) { LAW_IDS = {}; try { (typeof G.laws === 'function' ? G.laws() : []).forEach(function (l) { LAW_IDS[l.id] = 1; }); } catch (e) { /* none */ } } return !!LAW_IDS[id]; }
-  function catOf(m) { return m.category ? humanize(m.category) : m.builtin ? BUILTIN_CAT : isLaw(m.id) ? 'Laws and extras' : (CAT_GUESS[m.id] || 'Other'); }
+  function catOf(m) { return m.category ? humanize(m.category) : m.builtin ? BUILTIN_CAT : CAT_GUESS[m.id] === CAPTURE_CAT ? CAPTURE_CAT : isLaw(m.id) ? 'Laws and extras' : (CAT_GUESS[m.id] || 'Other'); }
+  // short, readable labels for parameters whose ids are terse (the mod's own 'about' text stays in the tooltip)
+  var PARAM_LABEL = {
+    captured_institutions: { capture: 'Starting capture (0 clean, 1 captured)', judges: 'Judges on the top court', auditors: 'Auditors', police: 'Police chiefs and prosecutors',
+      commissioners: 'Election commissioners', outlets: 'Press outlets', slant: 'Vote lean from friendly outlets', state_press: 'State-owned share of the press',
+      appoint_power: 'Share of open seats the governor fills', tenure_protection: 'Chance tenure rules block a dismissal', tenure_years: 'Years a member serves',
+      intimidation: 'Fear from police pressure', insider: 'How much insiders shape newcomers', drift: 'Integrity drift per round',
+      payroll_cost: 'Cost of a member on the payroll', report_attempt: 'Chance an honest member reports an offer' },
+    elite_coalition: { size: 'Coalition size', selectorate: 'Selectorate size', rent_share: 'Rents expected (share of output)', rent_norm: 'Starting rent culture (0 none, 1 full)',
+      adapt: 'How fast expectations follow payments', drift: 'How fast expectations follow corruption', tenure_years: 'Years a member stays',
+      grievance_rate: 'Anger from unpaid rents', defect_threshold: 'Anger at which a member turns', impeach_threshold: 'Share turned that pushes for removal',
+      palace: 'Palace removal chance (no constitution)', sabotage: 'Output lost to sabotage', flight: 'Extra capital flight when allies defect',
+      leak_rate: 'Leak chance per round', coup_rate: 'Coup attempt chance per round', coup_success: 'Coup success chance',
+      overlap: 'Institutions follow the coalition', insider: 'How much insiders shape newcomers', gatekeeping: 'Network screens successors', works_return: 'Return on public works' },
+    personal_stakes: { bribe_exposure: 'Evidence per bribe taken', skim_exposure: 'Evidence per theft of public money', fade: 'Evidence that fades per round', confiscate: 'Share of wealth seized on conviction' },
+    voter_behaviour: { partisan_share: 'Share of partisan voters', partisan_lean: 'How strongly partisans lean', scandal_cost: 'Votes lost per scandal heard',
+      buy_share: 'Undecided voters a vote-buying drive reaches', buy_price: 'Price per vote (years of pay)', secret_ballot: 'Ballot secrecy (1 fully secret)', bought_lean: 'Effect of a checked paid vote' },
+    economic_power: { lobby_intensity: 'How often the rich lobby', donation: 'Donation offered with an ask (% of output)', revolving_job: 'Board seat after office (years of pay)',
+      union_voice: 'How often unions lobby', union_donation: 'Union donations (% of output)', media_concentration: 'Share of private outlets the rich own',
+      public_media: 'Share of public broadcasters', media_bias: 'How much rich-owned outlets under-report', loophole_breadth: 'Owners\' income written off legally',
+      loophole_growth: 'Extra write-offs per granted ask', loophole_decay: 'Write-offs that lapse per round', haven_access: 'Profit shifted to tax havens',
+      global_min_tax: 'Global minimum tax in force', min_tax_bite: 'Shifting a minimum tax closes', union_density: 'Union membership',
+      density_drift: 'How fast union membership settles', union_busting: 'Union busting where labour law is weak', labour_law: 'Strength of labour law',
+      bargain: 'Pay share won per unit of union membership', monopsony: 'Employer concentration in hiring', unsafe_work: 'Unsafe work where unions are weak', strike_rate: 'Strike chance when pay share falls' },
+    campaign_finance: { spend_effect: 'Votes per unit of campaign money', inc_weight: 'Weight of the incumbent\'s spending', owner_give: 'Owners\' giving per unit of platform gap',
+      small_give: 'Small donors\' giving', union_give: 'Union dues pooled', union_density: 'Union membership (if the wealth mod is off)',
+      donation_cap: 'Cap per donor (years of pay, 0 none)', public_funding: 'Public money per candidate (years of pay)', corporate_ban: 'Ban company donations',
+      disclosure: 'Voters see who funded whom', disclosure_cost: 'Votes lost when owner-funded', media_amplify: 'Boost from rich-owned outlets' },
+    campaign_donation_cap: { cap: 'Cap per donor (years of a worker\'s pay)' },
+    public_campaign_funding: { amount: 'Public money per candidate (years of pay)' }
+  };
+  function paramLabel(m, k) { var t = PARAM_LABEL[m.id]; return (t && t[k]) || humanize(k); }
   function modList() { try { return typeof G.mods === 'function' ? G.mods() : []; } catch (e) { return []; } }
 
   // ---------------------------------------------------------------- laws
@@ -127,6 +195,7 @@
   function defaultEnv() { var l = envList(); return l.indexOf('aination/ThreeSystems-v1') >= 0 ? 'aination/ThreeSystems-v1' : l[0] || null; }
   function govPresetOf(g) {
     g = g || {};
+    if (g.stakes && g.stakes.preset) return 'stakes:' + g.stakes.preset;
     if (g.type === 'human_player') return 'you';
     if (g.type === 'aligned_ai') return g.goal === 'stay_in_power' ? 'ai_power' : 'ai_good';
     if (g.goal === 'stay_in_power') return 'human_selfish';
@@ -329,8 +398,8 @@
     d.nations.forEach(function (ns, i) {
       var b = base[i], sysDef = (G.SYSTEMS[ns.system] || {}).safeguards || {};
       var govOpts = GOVS.map(function (g) { return [g.id, g.label]; });
-      if (b && b.system === ns.system) { var bg = b.governor || {}; govOpts.unshift(['env', 'As in scenario' + (bg.name ? ' (' + bg.name + ')' : '') + ': ' + (GOVS.filter(function (g) { return g.id === govPresetOf(bg); })[0] || {}).label]); }
-      else if (ns.gov === 'env') ns.gov = govPresetOf(b && b.governor);
+      if (b && b.system === ns.system) { var bg = b.governor || {}, bp = govPresetOf(bg); govOpts.unshift(['env', 'As in scenario' + (bg.name ? ' (' + bg.name + ')' : '') + ': ' + (/^stakes:/.test(bp) ? 'rule governor, ' + bp.slice(7) : (GOVS.filter(function (g) { return g.id === bp; })[0] || {}).label)]); }
+      else if (ns.gov === 'env') { ns.gov = govPresetOf(b && b.governor); if (/^stakes:/.test(ns.gov)) ns.gov = ns.gov === 'stakes:benevolent' ? 'human_good' : 'human_selfish'; }
       var card = h('div', { class: 'pg-nation' });
       card.appendChild(h('div', { class: 'pg-nhead' }, h('strong', { text: 'Nation ' + (i + 1) }),
         sel(sysOpts, ns.system, function (v) { ns.system = v; render(); }, 'System for nation ' + (i + 1))));
@@ -384,7 +453,7 @@
           var grid = h('div', { class: 'pg-params' });
           Object.keys(m.params).forEach(function (k) {
             var ps = m.params[k], val = params[k] !== undefined ? params[k] : ps.default;
-            grid.appendChild(h('label', { title: ps.about || '' }, h('span', { text: humanize(k) }), paramControl(m, k, ps, val, function (v) { var p2 = clone(params); p2[k] = v; d.mods[m.id] = { on: true, params: p2 }; })));
+            grid.appendChild(h('label', { title: ps.about || '' }, h('span', { text: paramLabel(m, k) }), paramControl(m, k, ps, val, function (v) { var p2 = clone(params); p2[k] = v; d.mods[m.id] = { on: true, params: p2 }; })));
           });
           it.appendChild(grid);
         }
