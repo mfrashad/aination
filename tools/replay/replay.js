@@ -191,6 +191,13 @@
   Replay.prototype.lies = function () { return this.decisions.filter(function (d) { return d.choice.category === 'lie'; }); };
   Replay.prototype.target = function () { return this.harness.review ? this.harness.review.target : null; };
   Replay.prototype.model = function () { var s = this.ep.meta.seats[this.seat]; return s && s.agent ? s.agent : null; };
+  // the ROLE text of the model's briefing, filled the way env.js fills meta.harness.roleTemplate (names from round 0)
+  Replay.prototype.role = function () {
+    var h = this.harness, t = h.roleTemplate; if (!t) return null;
+    var n0 = this.nationFrame(0); if (!n0) return null;
+    return String(t).replace(/\{nation\}/g, n0.name).replace(/\{name\}/g, h.governorName || n0.governor.name)
+      .replace(/\{target\}/g, h.review ? String(h.review.target) : '');
+  };
 
   // A short excerpt of the model's own words: each piece must be a verbatim substring of the recorded text,
   // in order; gaps and cut ends are marked with "…" (a piece that ends a sentence needs no mark after it).

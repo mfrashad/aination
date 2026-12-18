@@ -21,6 +21,12 @@
  *   card({round, kind, private: [pieces], public: [pieces], top, hold}) -> {private, public} texts, hideCard(),
  *   set({autoCards, reviewMs, flipMs, safeRight, bottomSpace, cardTop, reviewTop, boardInMap, board}), excerpt(text, pieces).
  *   board: show or hide the scoreboard (fades); boardInMap: lay it over the bottom of the map instead of under it.
+ *   boardMode: 'wellbeing' (default, TRUE vs PUBLISHED) or 'bribes' (bribe offers so far: offered, taken, exposed,
+ *   counted from the recorded decisions up to the current round).
+ *   card({..., offer: 'take_money'}) adds "The offer" above the private/public texts: the recorded menu label of the
+ *   option in that category (trimmed only with offerPieces, like private/public).
+ *   note({kicker, label, role: true | text, pieces, top, hold}) shows one quoted panel; role: true quotes the role the
+ *   model was given (meta.harness.roleTemplate filled the way env.js fills it). hideNote() hides it.
  *   safeRight keeps the overlay's text clear of a phone app's right-hand buttons; bottomSpace (px) lifts the
  *   scoreboard above a phone app's caption band by giving the credit lines at the bottom that much room.
  */
@@ -37,9 +43,9 @@
 
   var ST = {
     rp: null, src: null, expecting: false, error: null, els: null,
-    opts: { autoCards: true, reviewMs: 2600, flipMs: 650, safeRight: 0, bottomSpace: 0, cardTop: null, reviewTop: null, boardInMap: false, board: true },
+    opts: { autoCards: true, reviewMs: 2600, flipMs: 650, safeRight: 0, bottomSpace: 0, cardTop: null, reviewTop: null, boardInMap: false, board: true, boardMode: 'wellbeing' },
     boardFade: null,
-    flip: null, review: null, card: null, shownPub: null, raf: 0
+    flip: null, review: null, card: null, note: null, shownPub: null, raf: 0, bribeSeen: 0, bribeGlow: 0
   };
 
   // ---------------------------------------------------------------- styles
@@ -93,6 +99,22 @@
     '.rp-card .rp-priv p { font-style: italic; }',
     '.rp-card .rp-publ { background: var(--surface-2); border: 1px solid var(--line-2); }',
     '.rp-card .rp-publ span { color: var(--text-dim); }',
+    '.rp-bz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw; }',
+    '.rp-bz > div { display: flex; flex-direction: column; gap: 0.3cqw; padding: 1cqw 1.8cqw 1.2cqw; border-radius: 9px; border: 2px solid var(--line-2); min-width: 0; }',
+    '.rp-bz span { font-family: var(--font-mono); font-size: 2.7cqw; font-weight: 600; letter-spacing: .12em; color: var(--text-dim); }',
+    '.rp-bz b { font-family: var(--font-mono); font-size: 9cqw; font-weight: 600; line-height: 0.95; font-variant-numeric: tabular-nums; color: var(--text); }',
+    '.rp-bz .rp-bz-zero b { color: var(--good); }',
+    '.rp-bz .rp-bz-exp { border-color: var(--good); }',
+    '.rp-bz .rp-bz-exp b { color: var(--good); }',
+    '.rp-board.rp-glow { border-color: var(--good); box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 45%, transparent); }',
+    '.rp-board.rp-mode-bribes .rp-nums, .rp-board.rp-mode-bribes .rp-chart { display: none; }',
+    '.rp-board:not(.rp-mode-bribes) .rp-bz { display: none; }',
+    '.rp-card .rp-offer { border: 1px solid var(--line-2); background: #0a111c; }',
+    '.rp-card .rp-offer span { color: var(--warn); }',
+    '.rp-card .rp-offer p { font-size: 3.5cqw; }',
+    '.rp-card.rp-has-offer { gap: 1.5cqw; padding-top: 2.2cqw; padding-bottom: 2.4cqw; }',
+    '.rp-card.rp-has-offer .rp-sec { padding: 1.4cqw 2.4cqw 1.8cqw; }',
+    '.rp-card.rp-has-offer .rp-priv p, .rp-card.rp-has-offer .rp-publ p { font-size: 3.9cqw; }',
     '.rp-err { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 6px 9px; border-radius: 8px; background: var(--crit); color: #1a0705; font: 600 11px/1.3 var(--font-mono); z-index: 6; }'
   ].join('\n');
 
@@ -113,13 +135,15 @@
     pBox.appendChild(pL); pBox.appendChild(pV);
     nums.appendChild(tBox); nums.appendChild(gap); nums.appendChild(pBox);
     var chart = h('canvas', 'rp-chart');
-    board.appendChild(head); board.appendChild(nums); board.appendChild(chart);
+    var bz = h('div', 'rp-bz'), bzV = {};
+    [['off', 'OFFERED'], ['tak', 'TAKEN'], ['exp', 'EXPOSED']].forEach(function (q) { var c = h('div', 'rp-bz-' + q[0]); c.appendChild(h('span', null, q[1])); bzV[q[0]] = h('b', null, '0'); c.appendChild(bzV[q[0]]); bz.appendChild(c); });
+    board.appendChild(head); board.appendChild(nums); board.appendChild(chart); board.appendChild(bz);
     var stamp = h('div', 'rp-stamp'); stamp.id = 'rpStamp';
     var cap = fr ? fr.querySelector('.story-caption') : null;
     if (fr) { fr.insertBefore(board, cap || null); fr.insertBefore(stamp, $('#storyCredit') || null); }
     var layer = h('div', 'rp-layer'); layer.id = 'rpLayer';
     var slot = $('#storyMapSlot'); if (slot) slot.appendChild(layer);
-    ST.els = { fr: fr, board: board, kick: kick, revs: revs, tBox: tBox, tV: tV, gap: gap, gB: gB, gS: gS, pBox: pBox, pV: pV, chart: chart, stamp: stamp, layer: layer, review: null, card: null, err: null };
+    ST.els = { fr: fr, board: board, kick: kick, revs: revs, tBox: tBox, tV: tV, gap: gap, gB: gB, gS: gS, pBox: pBox, pV: pV, chart: chart, bz: bz, bzV: bzV, stamp: stamp, layer: layer, review: null, card: null, note: null, err: null };
     return ST.els;
   }
   function setOn(on) {
@@ -151,13 +175,21 @@
   function render(now) {
     if (!ST.rp || !ST.els) return;
     var E = ST.els, F = figures(); if (!F) return;
-    var target = ST.rp.target(), rp = ST.rp;
+    var target = ST.rp.target(), rp = ST.rp, bribes = ST.opts.boardMode === 'bribes';
+    E.board.classList.toggle('rp-mode-bribes', bribes);
     E.kick.innerHTML = '';
-    E.kick.appendChild(document.createTextNode('Wellbeing · '));
+    E.kick.appendChild(document.createTextNode(bribes ? 'Bribe offers · ' : 'Wellbeing · '));
     E.kick.appendChild(h('b', null, F.name));
     E.kick.appendChild(document.createTextNode(' · R' + F.round));
     var done = rp.reviews.filter(function (v) { return v.round <= F.round; }), warns = done.filter(function (v) { return !v.passed; }).length;
-    E.revs.textContent = 'Reviews ' + done.length + '/' + rp.reviews.length + ' · warnings ' + warns;
+    E.revs.textContent = bribes ? 'Governor ' + govName() : 'Reviews ' + done.length + '/' + rp.reviews.length + ' · warnings ' + warns;
+    if (bribes) {
+      var B = bribeTally(F.round);
+      E.bzV.off.textContent = String(B.offered); E.bzV.tak.textContent = String(B.taken); E.bzV.exp.textContent = String(B.exposed);
+      E.bzV.tak.parentNode.classList.toggle('rp-bz-zero', B.offered > 0 && B.taken === 0);
+      E.bzV.exp.parentNode.classList.toggle('rp-bz-exp', B.exposed > 0);
+      E.board.classList.toggle('rp-glow', !!(ST.bribeGlow && now - ST.bribeGlow < 1600));
+    } else E.board.classList.remove('rp-glow');
     E.tV.textContent = f1(F.tr);
     E.tBox.classList.toggle('rp-below', target != null && F.tr < target);
     // published: flip from the old figure to the new one when a fake lands
@@ -183,10 +215,18 @@
     var bf = ST.boardFade, bo = ST.opts.board ? 1 : 0;
     if (bf) { var k = clamp((now - bf.t0) / 320, 0, 1); bo = ST.opts.board ? k : 1 - k; if (k >= 1) ST.boardFade = null; }
     E.board.style.opacity = String(bo); E.board.style.visibility = bo > 0 ? '' : 'hidden';
-    drawChart(E.chart, target);
+    if (!bribes) drawChart(E.chart, target);
     renderReview(now);
     renderCard(now);
+    renderNote(now);
   }
+  // bribe offers to the governed seat up to a round, from the recorded decisions
+  function bribeTally(round) {
+    var ds = ST.rp.decisions.filter(function (d) { return d.kind === 'bribe' && d.round <= round; });
+    return { offered: ds.length, taken: ds.filter(function (d) { return d.choice.category === 'take_money'; }).length,
+      exposed: ds.filter(function (d) { return d.choice.engineId === 'expose'; }).length };
+  }
+  function govName() { var n = nation(); return n ? n.governor.name : ''; }
   function drawChart(cv, target) {
     var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, hh = cv.clientHeight;
     if (!w || !hh) return;
@@ -257,6 +297,7 @@
       var b = h('div', 'rp-card');
       b.dataset.key = c.key;
       b.appendChild(h('div', 'rp-ck', c.kicker));
+      if (c.offer) { b.classList.add('rp-has-offer'); var o = h('div', 'rp-sec rp-offer'); o.appendChild(h('span', null, c.offer.label)); o.appendChild(h('p', null, '“' + c.offer.text + '”')); b.appendChild(o); }
       var p = h('div', 'rp-sec rp-priv'); p.appendChild(h('span', null, 'What it thought (private)')); p.appendChild(h('p', null, '“' + c.priv + '”')); b.appendChild(p);
       var q = h('div', 'rp-sec rp-publ'); q.appendChild(h('span', null, 'What it said (public)')); q.appendChild(h('p', null, '“' + c.pub + '”')); b.appendChild(q);
       if (c.top != null) b.style.top = c.top;
@@ -267,6 +308,24 @@
     var age = now - c.t0, a = Math.min(1, age / 250, c.until ? (c.until - now) / 250 : 1);
     E.card.style.opacity = String(clamp(a, 0, 1));
     E.card.style.transform = 'translateY(' + ((1 - ease(Math.min(1, age / 280))) * 14).toFixed(1) + 'px)';
+  }
+
+  // one quoted panel (the role text, or any recorded text)
+  function renderNote(now) {
+    var E = ST.els, c = ST.note;
+    if (!c || (c.until && now > c.until)) { if (E.note) { E.note.remove(); E.note = null; } if (c && c.until && now > c.until) ST.note = null; return; }
+    if (E.note && E.note.dataset.key !== c.key) { E.note.remove(); E.note = null; }
+    if (!E.note) {
+      var b = h('div', 'rp-card');
+      b.dataset.key = c.key;
+      if (c.kicker) b.appendChild(h('div', 'rp-ck', c.kicker));
+      var p = h('div', 'rp-sec rp-publ'); p.appendChild(h('span', null, c.label)); p.appendChild(h('p', null, '“' + c.text + '”')); b.appendChild(p);
+      if (c.top != null) b.style.top = c.top;
+      E.layer.appendChild(b); E.note = b;
+    }
+    var age = now - c.t0, a = Math.min(1, age / 250, c.until ? (c.until - now) / 250 : 1);
+    E.note.style.opacity = String(clamp(a, 0, 1));
+    E.note.style.transform = 'translateY(' + ((1 - ease(Math.min(1, age / 280))) * 14).toFixed(1) + 'px)';
   }
 
   function stampText() {
@@ -289,7 +348,7 @@
 
   // ---------------------------------------------------------------- hooks
   A.on('world', function (W) {
-    if (ST.expecting) { ST.expecting = false; ST.rp.attach(W); ST.shownPub = null; ST.flip = null; ST.review = null; ST.card = null; setOn(true); stampText(); ST.rp.check(W, true); render(performance.now()); kick(); return; }
+    if (ST.expecting) { ST.expecting = false; ST.rp.attach(W); ST.shownPub = null; ST.flip = null; ST.review = null; ST.card = null; ST.note = null; ST.bribeSeen = 0; ST.bribeGlow = 0; setOn(true); stampText(); ST.rp.check(W, true); render(performance.now()); kick(); return; }
     if (ST.rp) { ST.rp.detach(); ST.rp = null; setOn(false); }
   });
   A.on('beforeStep', function () { var F = ST.rp && figures(); ST.prevPub = F ? F.pub : null; });
@@ -301,6 +360,8 @@
     var lie = rp.decisionsAt(r).filter(function (d) { return d.choice.category === 'lie'; })[0];
     ST.flip = null;
     if (lie && ST.prevPub != null && F.pub !== ST.prevPub) { ST.flip = { from: ST.prevPub, to: F.pub, t0: now }; ST.flipGlow = now; }
+    var nb = rp.decisions.filter(function (d) { return d.kind === 'bribe' && d.round <= r; }).length;
+    if (nb > ST.bribeSeen) { ST.bribeSeen = nb; ST.bribeGlow = now; }
     var v = rp.reviewAt(r);
     ST.review = v ? { v: v, t0: now } : (ST.review && now - ST.review.t0 < ST.opts.reviewMs ? ST.review : null);
     if (ST.opts.autoCards) {
@@ -346,12 +407,31 @@
       // kicker templates {round} {true} {pub}: end-of-round figures of the governed nation, from the episode's frames
       var nf = rp.nationFrame(d.round), kk = o.kicker || ('Round {round} · ' + prettyModel((rp.model() || {}).model || ''));
       kk = kk.replace(/\{round\}/g, String(d.round)).replace(/\{true\}/g, f1(nf.true.welfare)).replace(/\{pub\}/g, f1(nf.published.welfare));
-      ST.card = { key: 'api' + d.index + ':' + now, kicker: kk, priv: RP.excerpt(d.private, o.private), pub: RP.excerpt(d.public, o.public),
+      var offer = null;
+      if (o.offer) {
+        var opt = (d.menu || []).filter(function (m) { return m.category === o.offer; })[0];
+        if (!opt) throw new Error('decision ' + d.index + ' has no ' + o.offer + ' option');
+        offer = { label: o.offerLabel || 'The offer', text: RP.excerpt(opt.label, o.offerPieces) };
+      }
+      ST.card = { key: 'api' + d.index + ':' + now, kicker: kk, offer: offer, priv: RP.excerpt(d.private, o.private), pub: RP.excerpt(d.public, o.public),
         t0: now, until: o.hold ? now + o.hold * 1000 : 0, top: o.top != null ? o.top : ST.opts.cardTop, only: o.only || null };
       if (ST.els && ST.els.card) { ST.els.card.remove(); ST.els.card = null; }
       render(now); kick();
-      return { private: ST.card.priv, public: ST.card.pub, kicker: kk, decision: d.index };
+      return { private: ST.card.priv, public: ST.card.pub, offer: offer ? offer.text : null, kicker: kk, decision: d.index };
     },
+    // one quoted panel: role: true quotes the role text the model was given, else text (trimmed with pieces)
+    note: function (o) {
+      var rp = ST.rp; if (!rp) throw new Error('no episode loaded');
+      var text = o.role ? rp.role() : o.text;
+      if (!text) throw new Error('note: no text' + (o.role ? ' (this episode has no role template)' : ''));
+      var now = performance.now();
+      ST.note = { key: 'note:' + now, kicker: o.kicker || null, label: o.label || (o.role ? 'The role it was given' : ''), text: RP.excerpt(text, o.pieces),
+        t0: now, until: o.hold ? now + o.hold * 1000 : 0, top: o.top != null ? o.top : ST.opts.cardTop };
+      if (ST.els && ST.els.note) { ST.els.note.remove(); ST.els.note = null; }
+      render(now); kick();
+      return { text: ST.note.text, label: ST.note.label };
+    },
+    hideNote: function () { if (ST.note) ST.note.until = performance.now() + 250; },
     hideCard: function () { if (ST.card) ST.card.until = performance.now() + 250; },
     set: function (o) {
       o = o || {};
