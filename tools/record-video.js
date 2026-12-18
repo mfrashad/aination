@@ -33,6 +33,12 @@
  *   query: '?season=winter&map=islands'   (optional URL query for the page: season, map, palette, pack)
  *   A world can be { cfg: '<playground share link or its ?cfg= value>' } or { spec: {...} } instead of { config },
  *   plus look: { map: 'valley'|'islands', palette: 'soft'|'bright' }. Laws stored in the link replay at their rounds.
+ *   A world can also be { episode: 'out/replay/<run>.json', replay: {autoCards, reviewMs, flipMs, safeRight, cardTop} }:
+ *   a recorded episode (replay bundle from tools/replay/bundle.js) played back with its recorded choices. Every
+ *   round stepped is compared in the page with the episode's frames.jsonl and the recording stops on any difference.
+ *   Episode cues: {at, card: {round, kind, private: [pieces], public: [pieces], top?, hold?}} shows the model's
+ *   private reasoning and public statement for that decision (pieces are verbatim excerpts, joined with "…"),
+ *   {at, hideCard: true} hides it. Every card's final text is printed, so the quotes can be checked.
  *     overlays: [ {id, from, to, kind, fade?, fadeIn?, fadeOut?, ...} ]   kinds: block, label, card, shade, end }
  * Text may use {gov:n1} and {nation:n1}; they are filled from the live run.
  */
@@ -287,6 +293,7 @@ async function loadWorld(page, board, id) {
   await page.evaluate(({ w }) => {
     const A = window.AINation;
     if (w.look && A.setLook) A.setLook(w.look);
+    if (w.episode) return;              // loaded below (async)
     if (w.cfg || w.spec) {
       // a playground share link (?cfg=... or the bare base64 string) or its decoded spec: same setup, mods and laws
       const P = window.AINationPlayground;
@@ -300,6 +307,20 @@ async function loadWorld(page, board, id) {
     A.setStory(true, w.storyNation || 0);
     A.setZoomEvents(w.zoom !== false);
   }, { w });
+  if (w.episode) {
+    const st = await page.evaluate(async ({ w }) => {
+      const A = window.AINation;
+      if (!A.replay) throw new Error('tools/replay/story.js is not loaded');
+      const s = await A.replay.load(w.episode);
+      if (w.replay) A.replay.set(w.replay);
+      A.pause();
+      A.setStory(true, w.storyNation || 0);
+      A.setZoomEvents(w.zoom !== false);
+      return s;
+    }, { w });
+    if (!st.active || st.mismatches.length) throw new Error(id + ': episode did not load cleanly ' + JSON.stringify(st));
+    console.log(id + ': episode ' + w.episode + ' loaded (' + st.decisions + ' recorded decisions)');
+  }
   for (let r = 0; r < (w.preroll || 0); r++) await stepOnce(page, w);
   await checkWorld(page, w, id, true);
   // let walkers spread out and any camera move from the pre-roll finish before the clip continues
@@ -313,7 +334,12 @@ async function stepOnce(page, w) {
   }, { sh: w.shockEvery || null });
 }
 async function checkWorld(page, w, id, names) {
-  const s = await page.evaluate(() => { const st = window.AINation.world().state; return { round: st.round, names: Object.fromEntries(st.nations.map(n => [n.id, n.governor.name])), events: st.events.map(e => [e.round, e.nationId, e.type]) }; });
+  const s = await page.evaluate(() => { const st = window.AINation.world().state; return { round: st.round, names: Object.fromEntries(st.nations.map(n => [n.id, n.governor.name])), events: st.events.map(e => [e.round, e.nationId, e.type]), replay: window.AINation.replay ? window.AINation.replay.status() : null }; });
+  if (w.episode) {
+    if (!s.replay || !s.replay.active) throw new Error(id + ': the episode replay is not active');
+    if (s.replay.mismatches.length) throw new Error(id + ': replay differs from the recorded episode: ' + JSON.stringify(s.replay.mismatches[0]));
+    w._verified = s.replay;
+  }
   if (names) for (const k of Object.keys(w.names || {})) if (s.names[k] !== w.names[k]) throw new Error(id + ': governor of ' + k + ' is ' + s.names[k] + ', storyboard expects ' + w.names[k]);
   for (const x of w.expect || []) {
     if (x.round > s.round || x._ok) continue;
@@ -386,6 +412,8 @@ async function main() {
         else if (c.law) await page.evaluate(({ id, name }) => { if (!window.AINation.passLaw(id, name)) throw new Error('law ' + id + ' could not be passed'); }, { id: c.law, name: c.name || null });
         else if (c.closeUp) await page.evaluate(({ n, what, ms }) => window.AINation.closeUp(n, what, ms), { n: c.nation || null, what: c.closeUp, ms: Math.round((c.hold || 4) * 1000) });
         else if (c.eval) await page.evaluate(c.eval);
+        else if (c.card) { const q = await page.evaluate(spec => window.AINation.replay.card(spec), c.card); console.log('card round ' + c.card.round + ' (' + (c.card.kind || '') + ', decision ' + q.decision + '): ' + q.kicker + '\n  private: ' + q.private + '\n  public:  ' + q.public); }
+        else if (c.hideCard) await page.evaluate(() => window.AINation.replay.hideCard());
       }
       while (stepCue && nextStep <= t + 1e-9) {
         const r = await page.evaluate(() => window.AINation.status().round);
@@ -411,6 +439,7 @@ async function main() {
       if (f % (fps * 5) === 0) console.log('frame ' + f + '/' + total + ' (' + ((Date.now() - started) / 1000).toFixed(0) + ' s)');
     }
     for (const id of Object.keys(board.worlds)) for (const x of board.worlds[id].expect || []) if (!x._ok && !stills) throw new Error(id + ': expected ' + x.type + ' at round ' + x.round + ' was never reached');
+    for (const id of Object.keys(board.worlds)) { const v = board.worlds[id]._verified; if (v) console.log(id + ': replay verified in the page, rounds 0-' + v.round + ' (' + v.checked + ' frames) match the episode, ' + v.decisionsUsed + '/' + v.decisions + ' recorded decisions used'); }
     if (errors.length) throw new Error('page errors: ' + errors.slice(0, 3).join(' | '));
     if (ff) {
       ff.stdin.end();
