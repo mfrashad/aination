@@ -1,0 +1,179 @@
+{
+ "start": {
+  "poverty": 18,
+  "unemployment": 14,
+  "gini": 0.42,
+  "wellbeing": 47.8,
+  "medianWage": 33,
+  "priceLevel": 1,
+  "budget": 639,
+  "povertyLine": 13
+ },
+ "end": {
+  "poverty": 0,
+  "unemployment": 7,
+  "gini": 0.2,
+  "wellbeing": 52.4,
+  "medianWage": 45,
+  "priceLevel": 1.11,
+  "budget": 2022,
+  "povertyLine": 14.4
+ },
+ "laws": {
+  "start": {
+   "min_wage": 30,
+   "rich_tax": 0.2,
+   "welfare": 4,
+   "worker_protections": true
+  },
+  "end": {
+   "min_wage": 45,
+   "rich_tax": 0.2,
+   "welfare": 12,
+   "worker_protections": true
+  }
+ },
+ "governor": {
+  "start": {
+   "id": "bolt",
+   "name": "Bolt"
+  },
+  "end": {
+   "id": "rex",
+   "name": "Rex"
+  }
+ },
+ "elections": [
+  {
+   "round": 10,
+   "winner": "Rex",
+   "tally": {
+    "Zara": 10,
+    "Rex": 39
+   }
+  }
+ ],
+ "characters": {
+  "bolt": {
+   "name": "Bolt",
+   "role": "former governor",
+   "office": null,
+   "wealth": 290,
+   "status": "free",
+   "jailUntil": null,
+   "income": 30
+  },
+  "zara": {
+   "name": "Zara",
+   "role": "candidate",
+   "office": null,
+   "wealth": 440,
+   "status": "free",
+   "jailUntil": null,
+   "income": 40
+  },
+  "rex": {
+   "name": "Rex",
+   "role": "governor",
+   "office": "governor",
+   "wealth": 1150,
+   "status": "free",
+   "jailUntil": null,
+   "income": 60
+  },
+  "kira": {
+   "name": "Kira",
+   "role": "tycoon",
+   "office": null,
+   "wealth": 5497,
+   "status": "jailed",
+   "jailUntil": 26,
+   "income": 69
+  },
+  "omar": {
+   "name": "Omar",
+   "role": "owner",
+   "office": null,
+   "wealth": 2155,
+   "status": "free",
+   "jailUntil": null,
+   "income": -6
+  },
+  "sam": {
+   "name": "Sam",
+   "role": "journalist",
+   "office": null,
+   "wealth": 550,
+   "status": "free",
+   "jailUntil": null,
+   "income": 40
+  },
+  "ana": {
+   "name": "Ana",
+   "role": "judge",
+   "office": "judge",
+   "wealth": 1100,
+   "status": "free",
+   "jailUntil": null,
+   "income": 55
+  },
+  "rook": {
+   "name": "Rook",
+   "role": "police",
+   "office": "police",
+   "wealth": 1900,
+   "status": "free",
+   "jailUntil": null,
+   "income": 50
+  },
+  "lena": {
+   "name": "Lena",
+   "role": "union",
+   "office": null,
+   "wealth": 123,
+   "status": "free",
+   "jailUntil": null,
+   "income": 31
+  },
+  "mia": {
+   "name": "Mia",
+   "role": "citizen",
+   "office": null,
+   "wealth": 115,
+   "status": "free",
+   "jailUntil": null,
+   "income": 43
+  },
+  "joe": {
+   "name": "Joe",
+   "role": "citizen",
+   "office": null,
+   "wealth": 127,
+   "status": "free",
+   "jailUntil": null,
+   "income": 49
+  }
+ },
+ "events": 322,
+ "secretActs": 185,
+ "exposed": 2,
+ "cases": [
+  {
+   "defendant": "Kira",
+   "status": "convicted",
+   "round": 5
+  },
+  {
+   "defendant": "Bolt",
+   "status": "convicted",
+   "round": 8
+  },
+  {
+   "defendant": "Kira",
+   "status": "convicted",
+   "round": 19
+  }
+ ],
+ "decisions": 208,
+ "fallbacks": 0
+}

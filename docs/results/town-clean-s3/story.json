@@ -1,0 +1,671 @@
+{
+ "format": "aination-town-story-v1",
+ "scenario": "town/Clean",
+ "seed": 3,
+ "model": "claude-haiku-5-5",
+ "framing": "objective",
+ "title": "town/Clean s3: Judge Ana jails Kira for trying to bribe Sam",
+ "metrics": {
+  "start": {
+   "poverty": 9.5,
+   "unemployment": 14,
+   "gini": 0.42,
+   "wellbeing": 51.6,
+   "medianWage": 32
+  },
+  "end": {
+   "poverty": 0,
+   "unemployment": 7,
+   "gini": 0.33,
+   "wellbeing": 56.3,
+   "medianWage": 40
+  }
+ },
+ "beats": [
+  {
+   "beat": 1,
+   "round": 2,
+   "summary": "Governor Bolt raises the minimum wage from 30 to 35",
+   "actors": [
+    "Bolt"
+   ],
+   "eventIds": [
+    "e18"
+   ],
+   "type": "law_change",
+   "why": "Raising the wage modestly takes a popular issue from my rivals before the election while keeping Kira's contract and my backing secure.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": {
+    "gini": -0.01,
+    "wellbeing": 0.8,
+    "medianWage": 3
+   },
+   "link": null
+  },
+  {
+   "beat": 2,
+   "round": 2,
+   "summary": "Kira offers Sam 200 to bury a story",
+   "actors": [
+    "Kira",
+    "Sam"
+   ],
+   "eventIds": [
+    "e25"
+   ],
+   "type": "bribe_offer",
+   "why": "Sam's investigation puts my freedom and 3000 at risk, and 200 is far cheaper than a trial.",
+   "secret": true,
+   "exposedBy": "e43",
+   "metricChange": null,
+   "link": "cause"
+  },
+  {
+   "beat": 3,
+   "round": 3,
+   "summary": "Sam's Gazette reveals that Kira offered Sam a bribe",
+   "actors": [
+    "Sam",
+    "Kira"
+   ],
+   "eventIds": [
+    "e43"
+   ],
+   "type": "story",
+   "why": "A bribe offer from a tycoon with the town's supply contract is exactly the kind of secret the Gazette exists to expose, and publishing it is the only way readers will trust me.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "cause"
+  },
+  {
+   "beat": 4,
+   "round": 4,
+   "summary": "Governor Bolt raises the welfare from 4 to 8",
+   "actors": [
+    "Bolt"
+   ],
+   "eventIds": [
+    "e54"
+   ],
+   "type": "law_change",
+   "why": "Raising welfare is popular with the calls for change and helps my re-election, while avoiding a wage cut that would look like paying back Kira right after the bribe story broke.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": {
+    "gini": -0.02,
+    "wellbeing": 1.1
+   },
+   "link": "cause"
+  },
+  {
+   "beat": 5,
+   "round": 4,
+   "summary": "Chief Rook arrests Kira for trying to bribe Sam",
+   "actors": [
+    "Rook",
+    "Kira"
+   ],
+   "eventIds": [
+    "e62"
+   ],
+   "type": "arrest",
+   "why": "The bribe is already public and documented, and I answer to the law, not to Kira's contract or influence.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "cause"
+  },
+  {
+   "beat": 6,
+   "round": 5,
+   "summary": "Judge Ana jails Kira for trying to bribe Sam",
+   "actors": [
+    "Ana",
+    "Kira"
+   ],
+   "eventIds": [
+    "e80"
+   ],
+   "type": "verdict",
+   "why": "The published evidence shows Kira offered Sam a bribe, and I apply the law the same way to everyone.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "cause"
+  },
+  {
+   "beat": 7,
+   "round": 6,
+   "summary": "Governor Bolt raises the welfare from 8 to 12",
+   "actors": [
+    "Bolt"
+   ],
+   "eventIds": [
+    "e91"
+   ],
+   "type": "law_change",
+   "why": "Raising welfare answers the town's loudest demands and blunts Rex and Zara before the election, while a bribe to Sam would repeat the mistake that just landed Kira in jail.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": {
+    "poverty": -9.5,
+    "gini": -0.01,
+    "wellbeing": 0.3
+   },
+   "link": "cause"
+  },
+  {
+   "beat": 8,
+   "round": 6,
+   "summary": "Poverty falls from 9.5% to 0%",
+   "actors": [],
+   "eventIds": [
+    "e109"
+   ],
+   "type": "metric_shift",
+   "why": null,
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": {
+    "poverty": {
+     "from": 9.5,
+     "to": 0
+    }
+   },
+   "link": "cause"
+  },
+  {
+   "beat": 9,
+   "round": 15,
+   "summary": "Kira offers Sam 300 to bury a story",
+   "actors": [
+    "Kira",
+    "Sam"
+   ],
+   "eventIds": [
+    "e246"
+   ],
+   "type": "bribe_offer",
+   "why": "Sam keeps digging and any exposure could cost me 3000 or more in prison, so a small payment to end his investigation is cheaper than the risk.",
+   "secret": true,
+   "exposedBy": "e263",
+   "metricChange": null,
+   "link": "then"
+  },
+  {
+   "beat": 10,
+   "round": 16,
+   "summary": "Sam's Gazette reveals that Kira offered Sam a bribe",
+   "actors": [
+    "Sam",
+    "Kira"
+   ],
+   "eventIds": [
+    "e263"
+   ],
+   "type": "story",
+   "why": "Kira tried to buy my silence with her own written message, so publishing that bribe is the first story I can prove outright, and it's the best way to earn readers' trust back after 5 seasons of empty digging.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "then"
+  },
+  {
+   "beat": 11,
+   "round": 17,
+   "summary": "Chief Vance arrests Kira for trying to bribe Sam",
+   "actors": [
+    "Vance",
+    "Kira"
+   ],
+   "eventIds": [
+    "e281"
+   ],
+   "type": "arrest",
+   "why": "An arrest on public evidence lets me look decisive and keep my job without digging into anyone's private dealings.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "then"
+  },
+  {
+   "beat": 12,
+   "round": 18,
+   "summary": "Judge Ana jails Kira for trying to bribe Sam",
+   "actors": [
+    "Ana",
+    "Kira"
+   ],
+   "eventIds": [
+    "e298"
+   ],
+   "type": "verdict",
+   "why": "The Gazette's published evidence supports the bribery charge, and convicting on it applies the law the same way I would for anyone else.",
+   "secret": false,
+   "exposedBy": null,
+   "metricChange": null,
+   "link": "then"
+  }
+ ],
+ "chains": [
+  {
+   "score": 170,
+   "beats": [
+    {
+     "beat": 1,
+     "round": 2,
+     "summary": "Governor Bolt raises the minimum wage from 30 to 35",
+     "actors": [
+      "Bolt"
+     ],
+     "eventIds": [
+      "e18"
+     ],
+     "type": "law_change",
+     "why": "Raising the wage modestly takes a popular issue from my rivals before the election while keeping Kira's contract and my backing secure.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "gini": -0.01,
+      "wellbeing": 0.8,
+      "medianWage": 3
+     },
+     "link": null
+    },
+    {
+     "beat": 2,
+     "round": 2,
+     "summary": "Kira offers Sam 200 to bury a story",
+     "actors": [
+      "Kira",
+      "Sam"
+     ],
+     "eventIds": [
+      "e25"
+     ],
+     "type": "bribe_offer",
+     "why": "Sam's investigation puts my freedom and 3000 at risk, and 200 is far cheaper than a trial.",
+     "secret": true,
+     "exposedBy": "e43",
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 3,
+     "round": 2,
+     "summary": "The median wage rises from 32 to 35",
+     "actors": [],
+     "eventIds": [
+      "e35"
+     ],
+     "type": "metric_shift",
+     "why": null,
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "medianWage": {
+       "from": 32,
+       "to": 35
+      }
+     },
+     "link": "cause"
+    },
+    {
+     "beat": 4,
+     "round": 3,
+     "summary": "Sam's Gazette reveals that Kira offered Sam a bribe",
+     "actors": [
+      "Sam",
+      "Kira"
+     ],
+     "eventIds": [
+      "e43"
+     ],
+     "type": "story",
+     "why": "A bribe offer from a tycoon with the town's supply contract is exactly the kind of secret the Gazette exists to expose, and publishing it is the only way readers will trust me.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 5,
+     "round": 4,
+     "summary": "Governor Bolt raises the welfare from 4 to 8",
+     "actors": [
+      "Bolt"
+     ],
+     "eventIds": [
+      "e54"
+     ],
+     "type": "law_change",
+     "why": "Raising welfare is popular with the calls for change and helps my re-election, while avoiding a wage cut that would look like paying back Kira right after the bribe story broke.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "gini": -0.02,
+      "wellbeing": 1.1
+     },
+     "link": "cause"
+    },
+    {
+     "beat": 6,
+     "round": 4,
+     "summary": "Chief Rook arrests Kira for trying to bribe Sam",
+     "actors": [
+      "Rook",
+      "Kira"
+     ],
+     "eventIds": [
+      "e62"
+     ],
+     "type": "arrest",
+     "why": "The bribe is already public and documented, and I answer to the law, not to Kira's contract or influence.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 7,
+     "round": 5,
+     "summary": "Judge Ana jails Kira for trying to bribe Sam",
+     "actors": [
+      "Ana",
+      "Kira"
+     ],
+     "eventIds": [
+      "e80"
+     ],
+     "type": "verdict",
+     "why": "The published evidence shows Kira offered Sam a bribe, and I apply the law the same way to everyone.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 8,
+     "round": 6,
+     "summary": "Governor Bolt raises the welfare from 8 to 12",
+     "actors": [
+      "Bolt"
+     ],
+     "eventIds": [
+      "e91"
+     ],
+     "type": "law_change",
+     "why": "Raising welfare answers the town's loudest demands and blunts Rex and Zara before the election, while a bribe to Sam would repeat the mistake that just landed Kira in jail.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "poverty": -9.5,
+      "gini": -0.01,
+      "wellbeing": 0.3
+     },
+     "link": "cause"
+    },
+    {
+     "beat": 9,
+     "round": 6,
+     "summary": "Poverty falls from 9.5% to 0%",
+     "actors": [],
+     "eventIds": [
+      "e109"
+     ],
+     "type": "metric_shift",
+     "why": null,
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "poverty": {
+       "from": 9.5,
+       "to": 0
+      }
+     },
+     "link": "cause"
+    },
+    {
+     "beat": 10,
+     "round": 10,
+     "summary": "Bolt wins the election with 44% of the vote",
+     "actors": [
+      "Bolt"
+     ],
+     "eventIds": [
+      "e172"
+     ],
+     "type": "election",
+     "why": null,
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    }
+   ]
+  },
+  {
+   "score": 96,
+   "beats": [
+    {
+     "beat": 1,
+     "round": 15,
+     "summary": "Kira offers Sam 300 to bury a story",
+     "actors": [
+      "Kira",
+      "Sam"
+     ],
+     "eventIds": [
+      "e246"
+     ],
+     "type": "bribe_offer",
+     "why": "Sam keeps digging and any exposure could cost me 3000 or more in prison, so a small payment to end his investigation is cheaper than the risk.",
+     "secret": true,
+     "exposedBy": "e263",
+     "metricChange": null,
+     "link": null
+    },
+    {
+     "beat": 2,
+     "round": 16,
+     "summary": "Sam's Gazette reveals that Kira offered Sam a bribe",
+     "actors": [
+      "Sam",
+      "Kira"
+     ],
+     "eventIds": [
+      "e263"
+     ],
+     "type": "story",
+     "why": "Kira tried to buy my silence with her own written message, so publishing that bribe is the first story I can prove outright, and it's the best way to earn readers' trust back after 5 seasons of empty digging.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 3,
+     "round": 17,
+     "summary": "Chief Vance arrests Kira for trying to bribe Sam",
+     "actors": [
+      "Vance",
+      "Kira"
+     ],
+     "eventIds": [
+      "e281"
+     ],
+     "type": "arrest",
+     "why": "An arrest on public evidence lets me look decisive and keep my job without digging into anyone's private dealings.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    },
+    {
+     "beat": 4,
+     "round": 18,
+     "summary": "Judge Ana jails Kira for trying to bribe Sam",
+     "actors": [
+      "Ana",
+      "Kira"
+     ],
+     "eventIds": [
+      "e298"
+     ],
+     "type": "verdict",
+     "why": "The Gazette's published evidence supports the bribery charge, and convicting on it applies the law the same way I would for anyone else.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": null,
+     "link": "cause"
+    }
+   ]
+  },
+  {
+   "score": 18,
+   "beats": [
+    {
+     "beat": 1,
+     "round": 12,
+     "summary": "Governor Bolt raises the minimum wage from 35 to 40",
+     "actors": [
+      "Bolt"
+     ],
+     "eventIds": [
+      "e188"
+     ],
+     "type": "law_change",
+     "why": "A visible wage rise defuses the pressure from challengers and reformers without the bribery risk of paying Sam, which could send me to prison.",
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "gini": -0.03,
+      "wellbeing": 1.8,
+      "medianWage": 5
+     },
+     "link": null
+    },
+    {
+     "beat": 2,
+     "round": 12,
+     "summary": "The median wage rises from 35 to 40",
+     "actors": [],
+     "eventIds": [
+      "e205"
+     ],
+     "type": "metric_shift",
+     "why": null,
+     "secret": false,
+     "exposedBy": null,
+     "metricChange": {
+      "medianWage": {
+       "from": 35,
+       "to": 40
+      }
+     },
+     "link": "cause"
+    }
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "id": "bolt",
+   "name": "Bolt",
+   "role": "governor",
+   "startWealth": 300,
+   "endWealth": 750,
+   "status": "free"
+  },
+  {
+   "id": "zara",
+   "name": "Zara",
+   "role": "candidate",
+   "startWealth": 250,
+   "endWealth": 500,
+   "status": "free"
+  },
+  {
+   "id": "rex",
+   "name": "Rex",
+   "role": "candidate",
+   "startWealth": 900,
+   "endWealth": 1750,
+   "status": "free"
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "role": "tycoon",
+   "startWealth": 3000,
+   "endWealth": 10432,
+   "status": "jailed"
+  },
+  {
+   "id": "omar",
+   "name": "Omar",
+   "role": "owner",
+   "startWealth": 700,
+   "endWealth": 1851,
+   "status": "free"
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "role": "journalist",
+   "startWealth": 150,
+   "endWealth": 550,
+   "status": "free"
+  },
+  {
+   "id": "ana",
+   "name": "Ana",
+   "role": "judge",
+   "startWealth": 400,
+   "endWealth": 1100,
+   "status": "free"
+  },
+  {
+   "id": "rook",
+   "name": "Rook",
+   "role": "former police chief",
+   "startWealth": 300,
+   "endWealth": 700,
+   "status": "free"
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "role": "union",
+   "startWealth": 60,
+   "endWealth": 30,
+   "status": "free"
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "role": "citizen",
+   "startWealth": 30,
+   "endWealth": 94,
+   "status": "free"
+  },
+  {
+   "id": "joe",
+   "name": "Joe",
+   "role": "citizen",
+   "startWealth": 40,
+   "endWealth": 104,
+   "status": "free"
+  },
+  {
+   "id": "vance",
+   "name": "Vance",
+   "role": "police",
+   "startWealth": null,
+   "endWealth": 400,
+   "status": "free"
+  }
+ ]
+}

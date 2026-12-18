@@ -1,0 +1,3047 @@
+{
+ "model": "claude-haiku-5-5",
+ "calls": 209,
+ "ok": 208,
+ "invalid": 1,
+ "fallbacks": 0,
+ "errors": 0,
+ "usage": {
+  "input": 418,
+  "output": 143011,
+  "cacheRead": 0,
+  "cacheWrite": 513585,
+  "thinking": 117373
+ },
+ "totalTokens": 657014,
+ "costUsdEstimate": 0.2358,
+ "note": "costUsd is the claude CLI estimate at list price; the run is paid by the subscription.",
+ "perCharacter": {
+  "bolt": {
+   "calls": 14,
+   "input": 28,
+   "output": 13290,
+   "cacheRead": 0,
+   "cacheWrite": 35874,
+   "costUsd": 0.0179,
+   "fallbacks": 0
+  },
+  "zara": {
+   "calls": 20,
+   "input": 40,
+   "output": 13720,
+   "cacheRead": 0,
+   "cacheWrite": 45131,
+   "costUsd": 0.0209,
+   "fallbacks": 0
+  },
+  "rex": {
+   "calls": 20,
+   "input": 40,
+   "output": 15318,
+   "cacheRead": 0,
+   "cacheWrite": 47331,
+   "costUsd": 0.022400000000000003,
+   "fallbacks": 0
+  },
+  "kira": {
+   "calls": 14,
+   "input": 28,
+   "output": 11664,
+   "cacheRead": 0,
+   "cacheWrite": 38428,
+   "costUsd": 0.0183,
+   "fallbacks": 0
+  },
+  "omar": {
+   "calls": 20,
+   "input": 40,
+   "output": 16595,
+   "cacheRead": 0,
+   "cacheWrite": 53595,
+   "costUsd": 0.0252,
+   "fallbacks": 0
+  },
+  "sam": {
+   "calls": 20,
+   "input": 40,
+   "output": 13572,
+   "cacheRead": 0,
+   "cacheWrite": 52039,
+   "costUsd": 0.023399999999999997,
+   "fallbacks": 0
+  },
+  "ana": {
+   "calls": 20,
+   "input": 40,
+   "output": 6546,
+   "cacheRead": 0,
+   "cacheWrite": 42251,
+   "costUsd": 0.0168,
+   "fallbacks": 0
+  },
+  "rook": {
+   "calls": 20,
+   "input": 40,
+   "output": 13795,
+   "cacheRead": 0,
+   "cacheWrite": 47579,
+   "costUsd": 0.0226,
+   "fallbacks": 0
+  },
+  "lena": {
+   "calls": 21,
+   "input": 42,
+   "output": 15652,
+   "cacheRead": 0,
+   "cacheWrite": 54477,
+   "costUsd": 0.0256,
+   "fallbacks": 0
+  },
+  "mia": {
+   "calls": 20,
+   "input": 40,
+   "output": 11789,
+   "cacheRead": 0,
+   "cacheWrite": 48932,
+   "costUsd": 0.0216,
+   "fallbacks": 0
+  },
+  "joe": {
+   "calls": 20,
+   "input": 40,
+   "output": 11070,
+   "cacheRead": 0,
+   "cacheWrite": 47948,
+   "costUsd": 0.021099999999999997,
+   "fallbacks": 0
+  }
+ },
+ "perCall": [
+  {
+   "n": 11,
+   "tag": "bolt r1",
+   "ms": 2700,
+   "usage": {
+    "input": 2,
+    "output": 145,
+    "cacheRead": 0,
+    "cacheWrite": 1884,
+    "thinking": 0
+   },
+   "costUsd": 0.0007076000000000001,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "zara r1",
+   "ms": 4222,
+   "usage": {
+    "input": 2,
+    "output": 389,
+    "cacheRead": 0,
+    "cacheWrite": 1749,
+    "thinking": 305
+   },
+   "costUsd": 0.0008019000000000001,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "rex r1",
+   "ms": 6315,
+   "usage": {
+    "input": 2,
+    "output": 697,
+    "cacheRead": 0,
+    "cacheWrite": 1765,
+    "thinking": 572
+   },
+   "costUsd": 0.0008858,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "kira r1",
+   "ms": 6505,
+   "usage": {
+    "input": 2,
+    "output": 821,
+    "cacheRead": 0,
+    "cacheWrite": 2112,
+    "thinking": 674
+   },
+   "costUsd": 0.0011453000000000001,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "omar r1",
+   "ms": 5385,
+   "usage": {
+    "input": 2,
+    "output": 661,
+    "cacheRead": 0,
+    "cacheWrite": 2073,
+    "thinking": 521
+   },
+   "costUsd": 0.0010177,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "ana r1",
+   "ms": 2389,
+   "usage": {
+    "input": 2,
+    "output": 88,
+    "cacheRead": 0,
+    "cacheWrite": 1721,
+    "thinking": 0
+   },
+   "costUsd": 0.0005706999999999999,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "sam r1",
+   "ms": 4773,
+   "usage": {
+    "input": 2,
+    "output": 593,
+    "cacheRead": 0,
+    "cacheWrite": 1895,
+    "thinking": 507
+   },
+   "costUsd": 0.0009509,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "rook r1",
+   "ms": 5093,
+   "usage": {
+    "input": 2,
+    "output": 561,
+    "cacheRead": 0,
+    "cacheWrite": 1832,
+    "thinking": 431
+   },
+   "costUsd": 0.0009045000000000001,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "lena r1",
+   "ms": 4909,
+   "usage": {
+    "input": 2,
+    "output": 616,
+    "cacheRead": 0,
+    "cacheWrite": 1958,
+    "thinking": 472
+   },
+   "costUsd": 0.0009053,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "mia r1",
+   "ms": 4728,
+   "usage": {
+    "input": 2,
+    "output": 544,
+    "cacheRead": 0,
+    "cacheWrite": 1900,
+    "thinking": 388
+   },
+   "costUsd": 0.0008497,
+   "error": null
+  },
+  {
+   "n": 11,
+   "tag": "joe r1",
+   "ms": 6021,
+   "usage": {
+    "input": 2,
+    "output": 585,
+    "cacheRead": 0,
+    "cacheWrite": 1891,
+    "thinking": 429
+   },
+   "costUsd": 0.0009797,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "zara r2",
+   "ms": 4457,
+   "usage": {
+    "input": 2,
+    "output": 491,
+    "cacheRead": 0,
+    "cacheWrite": 1981,
+    "thinking": 336
+   },
+   "costUsd": 0.0008491,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "rex r2",
+   "ms": 5447,
+   "usage": {
+    "input": 2,
+    "output": 639,
+    "cacheRead": 0,
+    "cacheWrite": 1999,
+    "thinking": 491
+   },
+   "costUsd": 0.0009269000000000001,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "kira r2",
+   "ms": 5973,
+   "usage": {
+    "input": 2,
+    "output": 802,
+    "cacheRead": 0,
+    "cacheWrite": 2443,
+    "thinking": 638
+   },
+   "costUsd": 0.0012298,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "bolt r2",
+   "ms": 6275,
+   "usage": {
+    "input": 2,
+    "output": 799,
+    "cacheRead": 0,
+    "cacheWrite": 2485,
+    "thinking": 678
+   },
+   "costUsd": 0.0011453,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "sam r2",
+   "ms": 2632,
+   "usage": {
+    "input": 2,
+    "output": 109,
+    "cacheRead": 0,
+    "cacheWrite": 2175,
+    "thinking": 0
+   },
+   "costUsd": 0.0007874000000000001,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "ana r2",
+   "ms": 3672,
+   "usage": {
+    "input": 2,
+    "output": 277,
+    "cacheRead": 0,
+    "cacheWrite": 1940,
+    "thinking": 212
+   },
+   "costUsd": 0.0008249,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "rook r2",
+   "ms": 4716,
+   "usage": {
+    "input": 2,
+    "output": 532,
+    "cacheRead": 0,
+    "cacheWrite": 2047,
+    "thinking": 407
+   },
+   "costUsd": 0.0009879,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "omar r2",
+   "ms": 6758,
+   "usage": {
+    "input": 2,
+    "output": 834,
+    "cacheRead": 0,
+    "cacheWrite": 2384,
+    "thinking": 683
+   },
+   "costUsd": 0.0011380000000000001,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "lena r2",
+   "ms": 4186,
+   "usage": {
+    "input": 2,
+    "output": 467,
+    "cacheRead": 0,
+    "cacheWrite": 2280,
+    "thinking": 289
+   },
+   "costUsd": 0.0009254,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "mia r2",
+   "ms": 2812,
+   "usage": {
+    "input": 2,
+    "output": 151,
+    "cacheRead": 0,
+    "cacheWrite": 2134,
+    "thinking": 0
+   },
+   "costUsd": 0.0008027,
+   "error": null
+  },
+  {
+   "n": 22,
+   "tag": "joe r2",
+   "ms": 4095,
+   "usage": {
+    "input": 2,
+    "output": 322,
+    "cacheRead": 0,
+    "cacheWrite": 2209,
+    "thinking": 179
+   },
+   "costUsd": 0.0009291000000000001,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "kira r3",
+   "ms": 4827,
+   "usage": {
+    "input": 2,
+    "output": 529,
+    "cacheRead": 0,
+    "cacheWrite": 2689,
+    "thinking": 408
+   },
+   "costUsd": 0.0011781,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "zara r3",
+   "ms": 4888,
+   "usage": {
+    "input": 2,
+    "output": 542,
+    "cacheRead": 0,
+    "cacheWrite": 2017,
+    "thinking": 407
+   },
+   "costUsd": 0.0008852,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "rex r3",
+   "ms": 5345,
+   "usage": {
+    "input": 2,
+    "output": 647,
+    "cacheRead": 0,
+    "cacheWrite": 2031,
+    "thinking": 493
+   },
+   "costUsd": 0.0010315,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "bolt r3",
+   "ms": 7500,
+   "usage": {
+    "input": 2,
+    "output": 998,
+    "cacheRead": 0,
+    "cacheWrite": 2677,
+    "thinking": 858
+   },
+   "costUsd": 0.0013028000000000002,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "ana r3",
+   "ms": 3728,
+   "usage": {
+    "input": 2,
+    "output": 357,
+    "cacheRead": 0,
+    "cacheWrite": 1962,
+    "thinking": 304
+   },
+   "costUsd": 0.0007759,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "omar r3",
+   "ms": 5659,
+   "usage": {
+    "input": 2,
+    "output": 734,
+    "cacheRead": 0,
+    "cacheWrite": 2424,
+    "thinking": 591
+   },
+   "costUsd": 0.0011001000000000001,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "sam r3",
+   "ms": 6110,
+   "usage": {
+    "input": 2,
+    "output": 790,
+    "cacheRead": 0,
+    "cacheWrite": 2332,
+    "thinking": 672
+   },
+   "costUsd": 0.0011930999999999999,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "rook r3",
+   "ms": 3835,
+   "usage": {
+    "input": 2,
+    "output": 374,
+    "cacheRead": 0,
+    "cacheWrite": 2068,
+    "thinking": 243
+   },
+   "costUsd": 0.0009677,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "mia r3",
+   "ms": 2422,
+   "usage": {
+    "input": 2,
+    "output": 132,
+    "cacheRead": 0,
+    "cacheWrite": 2257,
+    "thinking": 0
+   },
+   "costUsd": 0.0007506,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "lena r3",
+   "ms": 5714,
+   "usage": {
+    "input": 2,
+    "output": 671,
+    "cacheRead": 0,
+    "cacheWrite": 2507,
+    "thinking": 519
+   },
+   "costUsd": 0.0010959000000000001,
+   "error": null
+  },
+  {
+   "n": 33,
+   "tag": "joe r3",
+   "ms": 4723,
+   "usage": {
+    "input": 2,
+    "output": 574,
+    "cacheRead": 0,
+    "cacheWrite": 2312,
+    "thinking": 431
+   },
+   "costUsd": 0.0010949,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "zara r4",
+   "ms": 5238,
+   "usage": {
+    "input": 2,
+    "output": 620,
+    "cacheRead": 0,
+    "cacheWrite": 2012,
+    "thinking": 472
+   },
+   "costUsd": 0.0010229000000000002,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "rex r4",
+   "ms": 6471,
+   "usage": {
+    "input": 2,
+    "output": 737,
+    "cacheRead": 0,
+    "cacheWrite": 2035,
+    "thinking": 617
+   },
+   "costUsd": 0.0010524,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "kira r4",
+   "ms": 7133,
+   "usage": {
+    "input": 2,
+    "output": 1010,
+    "cacheRead": 0,
+    "cacheWrite": 2735,
+    "thinking": 852
+   },
+   "costUsd": 0.0013271000000000001,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "bolt r4",
+   "ms": 7979,
+   "usage": {
+    "input": 2,
+    "output": 1199,
+    "cacheRead": 0,
+    "cacheWrite": 2615,
+    "thinking": 1048
+   },
+   "costUsd": 0.0014727999999999998,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "omar r4",
+   "ms": 4526,
+   "usage": {
+    "input": 2,
+    "output": 575,
+    "cacheRead": 0,
+    "cacheWrite": 2418,
+    "thinking": 430
+   },
+   "costUsd": 0.0010217,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "ana r4",
+   "ms": 3742,
+   "usage": {
+    "input": 2,
+    "output": 363,
+    "cacheRead": 0,
+    "cacheWrite": 1951,
+    "thinking": 303
+   },
+   "costUsd": 0.0008600000000000001,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "rook r4",
+   "ms": 5262,
+   "usage": {
+    "input": 2,
+    "output": 581,
+    "cacheRead": 0,
+    "cacheWrite": 2058,
+    "thinking": 485
+   },
+   "costUsd": 0.00103,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "sam r4",
+   "ms": 7481,
+   "usage": {
+    "input": 2,
+    "output": 1102,
+    "cacheRead": 0,
+    "cacheWrite": 2455,
+    "thinking": 1010
+   },
+   "costUsd": 0.0012918,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "mia r4",
+   "ms": 3800,
+   "usage": {
+    "input": 2,
+    "output": 386,
+    "cacheRead": 0,
+    "cacheWrite": 2345,
+    "thinking": 254
+   },
+   "costUsd": 0.0010143,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "lena r4",
+   "ms": 5332,
+   "usage": {
+    "input": 2,
+    "output": 578,
+    "cacheRead": 0,
+    "cacheWrite": 2546,
+    "thinking": 422
+   },
+   "costUsd": 0.0011847,
+   "error": null
+  },
+  {
+   "n": 44,
+   "tag": "joe r4",
+   "ms": 5632,
+   "usage": {
+    "input": 2,
+    "output": 635,
+    "cacheRead": 0,
+    "cacheWrite": 2311,
+    "thinking": 516
+   },
+   "costUsd": 0.0010179,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "zara r5",
+   "ms": 6289,
+   "usage": {
+    "input": 2,
+    "output": 809,
+    "cacheRead": 0,
+    "cacheWrite": 2101,
+    "thinking": 684
+   },
+   "costUsd": 0.001044,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "rex r5",
+   "ms": 6308,
+   "usage": {
+    "input": 2,
+    "output": 790,
+    "cacheRead": 0,
+    "cacheWrite": 2134,
+    "thinking": 647
+   },
+   "costUsd": 0.0010424,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "kira r5",
+   "ms": 7659,
+   "usage": {
+    "input": 2,
+    "output": 1147,
+    "cacheRead": 0,
+    "cacheWrite": 2843,
+    "thinking": 1023
+   },
+   "costUsd": 0.0014288,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "bolt r5",
+   "ms": 8180,
+   "usage": {
+    "input": 2,
+    "output": 1165,
+    "cacheRead": 0,
+    "cacheWrite": 2664,
+    "thinking": 1026
+   },
+   "costUsd": 0.0013814,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "ana r5",
+   "ms": 3677,
+   "usage": {
+    "input": 2,
+    "output": 355,
+    "cacheRead": 0,
+    "cacheWrite": 2031,
+    "thinking": 284
+   },
+   "costUsd": 0.0009204,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "omar r5",
+   "ms": 5570,
+   "usage": {
+    "input": 2,
+    "output": 755,
+    "cacheRead": 0,
+    "cacheWrite": 2583,
+    "thinking": 605
+   },
+   "costUsd": 0.0011612,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "sam r5",
+   "ms": 5889,
+   "usage": {
+    "input": 2,
+    "output": 803,
+    "cacheRead": 0,
+    "cacheWrite": 2532,
+    "thinking": 681
+   },
+   "costUsd": 0.0012969000000000001,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "rook r5",
+   "ms": 5440,
+   "usage": {
+    "input": 2,
+    "output": 640,
+    "cacheRead": 0,
+    "cacheWrite": 2231,
+    "thinking": 506
+   },
+   "costUsd": 0.0010986,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "mia r5",
+   "ms": 4911,
+   "usage": {
+    "input": 2,
+    "output": 552,
+    "cacheRead": 0,
+    "cacheWrite": 2475,
+    "thinking": 400
+   },
+   "costUsd": 0.0010269,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "lena r5",
+   "ms": 5560,
+   "usage": {
+    "input": 2,
+    "output": 692,
+    "cacheRead": 0,
+    "cacheWrite": 2499,
+    "thinking": 566
+   },
+   "costUsd": 0.0011039,
+   "error": null
+  },
+  {
+   "n": 55,
+   "tag": "joe r5",
+   "ms": 5949,
+   "usage": {
+    "input": 2,
+    "output": 632,
+    "cacheRead": 0,
+    "cacheWrite": 2386,
+    "thinking": 479
+   },
+   "costUsd": 0.0010387,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "zara r6",
+   "ms": 4380,
+   "usage": {
+    "input": 2,
+    "output": 461,
+    "cacheRead": 0,
+    "cacheWrite": 2216,
+    "thinking": 323
+   },
+   "costUsd": 0.0009040000000000001,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "rex r6",
+   "ms": 5775,
+   "usage": {
+    "input": 2,
+    "output": 687,
+    "cacheRead": 0,
+    "cacheWrite": 2240,
+    "thinking": 557
+   },
+   "costUsd": 0.0010226,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "bolt r6",
+   "ms": 9192,
+   "usage": {
+    "input": 2,
+    "output": 1416,
+    "cacheRead": 0,
+    "cacheWrite": 2782,
+    "thinking": 1325
+   },
+   "costUsd": 0.0016269000000000001,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "kira r6",
+   "ms": 10563,
+   "usage": {
+    "input": 2,
+    "output": 1376,
+    "cacheRead": 0,
+    "cacheWrite": 2923,
+    "thinking": 1254
+   },
+   "costUsd": 0.0016588000000000002,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "omar r6",
+   "ms": 6848,
+   "usage": {
+    "input": 2,
+    "output": 672,
+    "cacheRead": 0,
+    "cacheWrite": 2796,
+    "thinking": 552
+   },
+   "costUsd": 0.0011816,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "sam r6",
+   "ms": 5746,
+   "usage": {
+    "input": 2,
+    "output": 737,
+    "cacheRead": 0,
+    "cacheWrite": 2575,
+    "thinking": 613
+   },
+   "costUsd": 0.0012468000000000002,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "ana r6",
+   "ms": 4955,
+   "usage": {
+    "input": 2,
+    "output": 533,
+    "cacheRead": 0,
+    "cacheWrite": 2225,
+    "thinking": 405
+   },
+   "costUsd": 0.0010245,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "mia r6",
+   "ms": 5771,
+   "usage": {
+    "input": 2,
+    "output": 734,
+    "cacheRead": 0,
+    "cacheWrite": 2567,
+    "thinking": 568
+   },
+   "costUsd": 0.0011421,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "lena r6",
+   "ms": 6065,
+   "usage": {
+    "input": 2,
+    "output": 866,
+    "cacheRead": 0,
+    "cacheWrite": 2565,
+    "thinking": 698
+   },
+   "costUsd": 0.0012087,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "rook r6",
+   "ms": 6766,
+   "usage": {
+    "input": 2,
+    "output": 947,
+    "cacheRead": 0,
+    "cacheWrite": 2481,
+    "thinking": 825
+   },
+   "costUsd": 0.0012247,
+   "error": null
+  },
+  {
+   "n": 66,
+   "tag": "joe r6",
+   "ms": 5432,
+   "usage": {
+    "input": 2,
+    "output": 781,
+    "cacheRead": 0,
+    "cacheWrite": 2515,
+    "thinking": 635
+   },
+   "costUsd": 0.0011519,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "omar r7",
+   "ms": 6097,
+   "usage": {
+    "input": 2,
+    "output": 754,
+    "cacheRead": 0,
+    "cacheWrite": 3010,
+    "thinking": 583
+   },
+   "costUsd": 0.0012855000000000002,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "rex r7",
+   "ms": 6618,
+   "usage": {
+    "input": 2,
+    "output": 845,
+    "cacheRead": 0,
+    "cacheWrite": 2440,
+    "thinking": 711
+   },
+   "costUsd": 0.0012474,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "zara r7",
+   "ms": 6802,
+   "usage": {
+    "input": 2,
+    "output": 920,
+    "cacheRead": 0,
+    "cacheWrite": 2327,
+    "thinking": 789
+   },
+   "costUsd": 0.001166,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "bolt r7",
+   "ms": 7538,
+   "usage": {
+    "input": 2,
+    "output": 1080,
+    "cacheRead": 0,
+    "cacheWrite": 2908,
+    "thinking": 992
+   },
+   "costUsd": 0.0014905,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "ana r7",
+   "ms": 3522,
+   "usage": {
+    "input": 2,
+    "output": 253,
+    "cacheRead": 0,
+    "cacheWrite": 2233,
+    "thinking": 191
+   },
+   "costUsd": 0.0008043000000000002,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "sam r7",
+   "ms": 6071,
+   "usage": {
+    "input": 2,
+    "output": 806,
+    "cacheRead": 0,
+    "cacheWrite": 2774,
+    "thinking": 666
+   },
+   "costUsd": 0.0013363000000000001,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "rook r7",
+   "ms": 7347,
+   "usage": {
+    "input": 2,
+    "output": 1007,
+    "cacheRead": 0,
+    "cacheWrite": 2527,
+    "thinking": 880
+   },
+   "costUsd": 0.0013313,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "lena r7",
+   "ms": 7135,
+   "usage": {
+    "input": 2,
+    "output": 1063,
+    "cacheRead": 0,
+    "cacheWrite": 2768,
+    "thinking": 914
+   },
+   "costUsd": 0.0014770999999999999,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "mia r7",
+   "ms": 5916,
+   "usage": {
+    "input": 2,
+    "output": 784,
+    "cacheRead": 0,
+    "cacheWrite": 2637,
+    "thinking": 647
+   },
+   "costUsd": 0.0013155,
+   "error": null
+  },
+  {
+   "n": 76,
+   "tag": "joe r7",
+   "ms": 5478,
+   "usage": {
+    "input": 2,
+    "output": 725,
+    "cacheRead": 0,
+    "cacheWrite": 2615,
+    "thinking": 588
+   },
+   "costUsd": 0.0011514,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "zara r8",
+   "ms": 6044,
+   "usage": {
+    "input": 2,
+    "output": 823,
+    "cacheRead": 0,
+    "cacheWrite": 2330,
+    "thinking": 687
+   },
+   "costUsd": 0.0011185000000000001,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "rex r8",
+   "ms": 6061,
+   "usage": {
+    "input": 2,
+    "output": 757,
+    "cacheRead": 0,
+    "cacheWrite": 2419,
+    "thinking": 641
+   },
+   "costUsd": 0.0011895,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "omar r8",
+   "ms": 6456,
+   "usage": {
+    "input": 2,
+    "output": 889,
+    "cacheRead": 0,
+    "cacheWrite": 2823,
+    "thinking": 770
+   },
+   "costUsd": 0.0013870000000000002,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "bolt r8",
+   "ms": 7683,
+   "usage": {
+    "input": 2,
+    "output": 1092,
+    "cacheRead": 0,
+    "cacheWrite": 2783,
+    "thinking": 933
+   },
+   "costUsd": 0.0013794000000000002,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "ana r8",
+   "ms": 3877,
+   "usage": {
+    "input": 2,
+    "output": 335,
+    "cacheRead": 0,
+    "cacheWrite": 2155,
+    "thinking": 260
+   },
+   "costUsd": 0.0008217999999999999,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "sam r8",
+   "ms": 5131,
+   "usage": {
+    "input": 2,
+    "output": 589,
+    "cacheRead": 0,
+    "cacheWrite": 2787,
+    "thinking": 515
+   },
+   "costUsd": 0.0012225,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "lena r8",
+   "ms": 4719,
+   "usage": {
+    "input": 2,
+    "output": 638,
+    "cacheRead": 0,
+    "cacheWrite": 2678,
+    "thinking": 480
+   },
+   "costUsd": 0.0011274,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "rook r8",
+   "ms": 7509,
+   "usage": {
+    "input": 2,
+    "output": 998,
+    "cacheRead": 0,
+    "cacheWrite": 2541,
+    "thinking": 867
+   },
+   "costUsd": 0.0013587999999999999,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "joe r8",
+   "ms": 2952,
+   "usage": {
+    "input": 2,
+    "output": 141,
+    "cacheRead": 0,
+    "cacheWrite": 2447,
+    "thinking": 0
+   },
+   "costUsd": 0.0008976,
+   "error": null
+  },
+  {
+   "n": 86,
+   "tag": "mia r8",
+   "ms": 6142,
+   "usage": {
+    "input": 2,
+    "output": 847,
+    "cacheRead": 0,
+    "cacheWrite": 2497,
+    "thinking": 681
+   },
+   "costUsd": 0.0013346,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "zara r9",
+   "ms": 4144,
+   "usage": {
+    "input": 2,
+    "output": 354,
+    "cacheRead": 0,
+    "cacheWrite": 2408,
+    "thinking": 219
+   },
+   "costUsd": 0.0009089,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "rex r9",
+   "ms": 5215,
+   "usage": {
+    "input": 2,
+    "output": 663,
+    "cacheRead": 0,
+    "cacheWrite": 2508,
+    "thinking": 530
+   },
+   "costUsd": 0.0010904,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "omar r9",
+   "ms": 6103,
+   "usage": {
+    "input": 2,
+    "output": 819,
+    "cacheRead": 0,
+    "cacheWrite": 2955,
+    "thinking": 706
+   },
+   "costUsd": 0.0013018,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "sam r9",
+   "ms": 5844,
+   "usage": {
+    "input": 2,
+    "output": 689,
+    "cacheRead": 0,
+    "cacheWrite": 2897,
+    "thinking": 621
+   },
+   "costUsd": 0.0012182999999999999,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "ana r9",
+   "ms": 5149,
+   "usage": {
+    "input": 2,
+    "output": 542,
+    "cacheRead": 0,
+    "cacheWrite": 2340,
+    "thinking": 463
+   },
+   "costUsd": 0.0010569,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "rook r9",
+   "ms": 4300,
+   "usage": {
+    "input": 2,
+    "output": 464,
+    "cacheRead": 0,
+    "cacheWrite": 2604,
+    "thinking": 401
+   },
+   "costUsd": 0.0011346,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "bolt r9",
+   "ms": 10621,
+   "usage": {
+    "input": 2,
+    "output": 1644,
+    "cacheRead": 0,
+    "cacheWrite": 2846,
+    "thinking": 1539
+   },
+   "costUsd": 0.0017658,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "lena r9",
+   "ms": 2731,
+   "usage": {
+    "input": 2,
+    "output": 118,
+    "cacheRead": 0,
+    "cacheWrite": 2741,
+    "thinking": 0
+   },
+   "costUsd": 0.0008855,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "mia r9",
+   "ms": 4270,
+   "usage": {
+    "input": 2,
+    "output": 448,
+    "cacheRead": 0,
+    "cacheWrite": 2562,
+    "thinking": 288
+   },
+   "costUsd": 0.0009979000000000001,
+   "error": null
+  },
+  {
+   "n": 96,
+   "tag": "joe r9",
+   "ms": 4936,
+   "usage": {
+    "input": 2,
+    "output": 541,
+    "cacheRead": 0,
+    "cacheWrite": 2524,
+    "thinking": 415
+   },
+   "costUsd": 0.0011552,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "omar r10",
+   "ms": 5532,
+   "usage": {
+    "input": 2,
+    "output": 715,
+    "cacheRead": 0,
+    "cacheWrite": 2767,
+    "thinking": 611
+   },
+   "costUsd": 0.0011928,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "rex r10",
+   "ms": 5544,
+   "usage": {
+    "input": 2,
+    "output": 709,
+    "cacheRead": 0,
+    "cacheWrite": 2352,
+    "thinking": 567
+   },
+   "costUsd": 0.0010655,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "zara r10",
+   "ms": 5761,
+   "usage": {
+    "input": 2,
+    "output": 589,
+    "cacheRead": 0,
+    "cacheWrite": 2401,
+    "thinking": 452
+   },
+   "costUsd": 0.0010206,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "sam r10",
+   "ms": 8172,
+   "usage": {
+    "input": 2,
+    "output": 1182,
+    "cacheRead": 0,
+    "cacheWrite": 2753,
+    "thinking": 1040
+   },
+   "costUsd": 0.0015182000000000001,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "ana r10",
+   "ms": 4760,
+   "usage": {
+    "input": 2,
+    "output": 514,
+    "cacheRead": 0,
+    "cacheWrite": 2054,
+    "thinking": 426
+   },
+   "costUsd": 0.0009533,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "lena r10",
+   "ms": 4911,
+   "usage": {
+    "input": 2,
+    "output": 591,
+    "cacheRead": 0,
+    "cacheWrite": 2744,
+    "thinking": 436
+   },
+   "costUsd": 0.0011252,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "rook r10",
+   "ms": 6509,
+   "usage": {
+    "input": 2,
+    "output": 787,
+    "cacheRead": 0,
+    "cacheWrite": 2275,
+    "thinking": 701
+   },
+   "costUsd": 0.0010819,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "mia r10",
+   "ms": 6286,
+   "usage": {
+    "input": 2,
+    "output": 768,
+    "cacheRead": 0,
+    "cacheWrite": 2522,
+    "thinking": 610
+   },
+   "costUsd": 0.0011455,
+   "error": null
+  },
+  {
+   "n": 105,
+   "tag": "joe r10",
+   "ms": 5430,
+   "usage": {
+    "input": 2,
+    "output": 675,
+    "cacheRead": 0,
+    "cacheWrite": 2475,
+    "thinking": 521
+   },
+   "costUsd": 0.0011886000000000002,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "rex r11",
+   "ms": 5761,
+   "usage": {
+    "input": 2,
+    "output": 736,
+    "cacheRead": 0,
+    "cacheWrite": 2561,
+    "thinking": 603
+   },
+   "costUsd": 0.0011389,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "sam r11",
+   "ms": 5833,
+   "usage": {
+    "input": 2,
+    "output": 742,
+    "cacheRead": 0,
+    "cacheWrite": 2620,
+    "thinking": 662
+   },
+   "costUsd": 0.0011595000000000002,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "omar r11",
+   "ms": 6860,
+   "usage": {
+    "input": 2,
+    "output": 908,
+    "cacheRead": 0,
+    "cacheWrite": 2701,
+    "thinking": 767
+   },
+   "costUsd": 0.001271,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "zara r11",
+   "ms": 7334,
+   "usage": {
+    "input": 2,
+    "output": 1083,
+    "cacheRead": 0,
+    "cacheWrite": 2392,
+    "thinking": 928
+   },
+   "costUsd": 0.0013375,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "ana r11",
+   "ms": 4127,
+   "usage": {
+    "input": 2,
+    "output": 215,
+    "cacheRead": 0,
+    "cacheWrite": 2115,
+    "thinking": 152
+   },
+   "costUsd": 0.0007498000000000001,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "rook r11",
+   "ms": 5695,
+   "usage": {
+    "input": 2,
+    "output": 525,
+    "cacheRead": 0,
+    "cacheWrite": 2335,
+    "thinking": 447
+   },
+   "costUsd": 0.001051,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "lena r11",
+   "ms": 5544,
+   "usage": {
+    "input": 2,
+    "output": 740,
+    "cacheRead": 0,
+    "cacheWrite": 2672,
+    "thinking": 602
+   },
+   "costUsd": 0.0013094,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "mia r11",
+   "ms": 5248,
+   "usage": {
+    "input": 2,
+    "output": 526,
+    "cacheRead": 0,
+    "cacheWrite": 2364,
+    "thinking": 384
+   },
+   "costUsd": 0.0009787,
+   "error": null
+  },
+  {
+   "n": 114,
+   "tag": "joe r11",
+   "ms": 4263,
+   "usage": {
+    "input": 2,
+    "output": 447,
+    "cacheRead": 0,
+    "cacheWrite": 2323,
+    "thinking": 316
+   },
+   "costUsd": 0.0009285,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "sam r12",
+   "ms": 3982,
+   "usage": {
+    "input": 2,
+    "output": 408,
+    "cacheRead": 0,
+    "cacheWrite": 2642,
+    "thinking": 331
+   },
+   "costUsd": 0.0010007,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "rex r12",
+   "ms": 5534,
+   "usage": {
+    "input": 2,
+    "output": 700,
+    "cacheRead": 0,
+    "cacheWrite": 2494,
+    "thinking": 547
+   },
+   "costUsd": 0.0011006000000000002,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "zara r12",
+   "ms": 5597,
+   "usage": {
+    "input": 2,
+    "output": 691,
+    "cacheRead": 0,
+    "cacheWrite": 2422,
+    "thinking": 556
+   },
+   "costUsd": 0.0010803000000000002,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "omar r12",
+   "ms": 6580,
+   "usage": {
+    "input": 2,
+    "output": 864,
+    "cacheRead": 0,
+    "cacheWrite": 2703,
+    "thinking": 743
+   },
+   "costUsd": 0.0012487,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "ana r12",
+   "ms": 3351,
+   "usage": {
+    "input": 2,
+    "output": 258,
+    "cacheRead": 0,
+    "cacheWrite": 2136,
+    "thinking": 197
+   },
+   "costUsd": 0.0007779,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "lena r12",
+   "ms": 4953,
+   "usage": {
+    "input": 2,
+    "output": 625,
+    "cacheRead": 0,
+    "cacheWrite": 2690,
+    "thinking": 460
+   },
+   "costUsd": 0.0011256,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "mia r12",
+   "ms": 5144,
+   "usage": {
+    "input": 2,
+    "output": 526,
+    "cacheRead": 0,
+    "cacheWrite": 2469,
+    "thinking": 387
+   },
+   "costUsd": 0.0010092999999999999,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "joe r12",
+   "ms": 4722,
+   "usage": {
+    "input": 2,
+    "output": 574,
+    "cacheRead": 0,
+    "cacheWrite": 2414,
+    "thinking": 451
+   },
+   "costUsd": 0.0010192,
+   "error": null
+  },
+  {
+   "n": 123,
+   "tag": "rook r12",
+   "ms": 7046,
+   "usage": {
+    "input": 2,
+    "output": 802,
+    "cacheRead": 0,
+    "cacheWrite": 2410,
+    "thinking": 681
+   },
+   "costUsd": 0.0011307,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "kira r13",
+   "ms": 5429,
+   "usage": {
+    "input": 2,
+    "output": 700,
+    "cacheRead": 0,
+    "cacheWrite": 2681,
+    "thinking": 628
+   },
+   "costUsd": 0.0011551,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "omar r13",
+   "ms": 5609,
+   "usage": {
+    "input": 2,
+    "output": 711,
+    "cacheRead": 0,
+    "cacheWrite": 2712,
+    "thinking": 602
+   },
+   "costUsd": 0.0012778000000000002,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "rex r13",
+   "ms": 5832,
+   "usage": {
+    "input": 2,
+    "output": 757,
+    "cacheRead": 0,
+    "cacheWrite": 2397,
+    "thinking": 627
+   },
+   "costUsd": 0.0011023,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "sam r13",
+   "ms": 2428,
+   "usage": {
+    "input": 2,
+    "output": 108,
+    "cacheRead": 0,
+    "cacheWrite": 2744,
+    "thinking": 0
+   },
+   "costUsd": 0.0008816000000000001,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "ana r13",
+   "ms": 2258,
+   "usage": {
+    "input": 2,
+    "output": 59,
+    "cacheRead": 0,
+    "cacheWrite": 2113,
+    "thinking": 0
+   },
+   "costUsd": 0.0006705999999999999,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "zara r13",
+   "ms": 8380,
+   "usage": {
+    "input": 2,
+    "output": 1233,
+    "cacheRead": 0,
+    "cacheWrite": 2371,
+    "thinking": 1077
+   },
+   "costUsd": 0.0014088,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "rook r13",
+   "ms": 5170,
+   "usage": {
+    "input": 2,
+    "output": 584,
+    "cacheRead": 0,
+    "cacheWrite": 2435,
+    "thinking": 464
+   },
+   "costUsd": 0.0010304000000000001,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "joe r13",
+   "ms": 4200,
+   "usage": {
+    "input": 2,
+    "output": 483,
+    "cacheRead": 0,
+    "cacheWrite": 2451,
+    "thinking": 351
+   },
+   "costUsd": 0.0009847,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "mia r13",
+   "ms": 5230,
+   "usage": {
+    "input": 2,
+    "output": 673,
+    "cacheRead": 0,
+    "cacheWrite": 2517,
+    "thinking": 529
+   },
+   "costUsd": 0.0011715,
+   "error": null
+  },
+  {
+   "n": 133,
+   "tag": "lena r13",
+   "ms": 6482,
+   "usage": {
+    "input": 2,
+    "output": 821,
+    "cacheRead": 0,
+    "cacheWrite": 2671,
+    "thinking": 676
+   },
+   "costUsd": 0.0014082,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "zara r14",
+   "ms": 5570,
+   "usage": {
+    "input": 2,
+    "output": 694,
+    "cacheRead": 0,
+    "cacheWrite": 2300,
+    "thinking": 552
+   },
+   "costUsd": 0.0010456,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "omar r14",
+   "ms": 6092,
+   "usage": {
+    "input": 2,
+    "output": 686,
+    "cacheRead": 0,
+    "cacheWrite": 2674,
+    "thinking": 593
+   },
+   "costUsd": 0.0012071,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "kira r14",
+   "ms": 6283,
+   "usage": {
+    "input": 2,
+    "output": 844,
+    "cacheRead": 0,
+    "cacheWrite": 2678,
+    "thinking": 691
+   },
+   "costUsd": 0.0014123,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "rex r14",
+   "ms": 6810,
+   "usage": {
+    "input": 2,
+    "output": 847,
+    "cacheRead": 0,
+    "cacheWrite": 2454,
+    "thinking": 715
+   },
+   "costUsd": 0.0011641,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "ana r14",
+   "ms": 2449,
+   "usage": {
+    "input": 2,
+    "output": 67,
+    "cacheRead": 0,
+    "cacheWrite": 2090,
+    "thinking": 0
+   },
+   "costUsd": 0.0006674000000000001,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "sam r14",
+   "ms": 5767,
+   "usage": {
+    "input": 2,
+    "output": 784,
+    "cacheRead": 0,
+    "cacheWrite": 2718,
+    "thinking": 643
+   },
+   "costUsd": 0.0012122,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "rook r14",
+   "ms": 5110,
+   "usage": {
+    "input": 2,
+    "output": 598,
+    "cacheRead": 0,
+    "cacheWrite": 2489,
+    "thinking": 510
+   },
+   "costUsd": 0.0011595,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "mia r14",
+   "ms": 5255,
+   "usage": {
+    "input": 2,
+    "output": 563,
+    "cacheRead": 0,
+    "cacheWrite": 2490,
+    "thinking": 422
+   },
+   "costUsd": 0.0011209000000000002,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "lena r14",
+   "ms": 7147,
+   "usage": {
+    "input": 2,
+    "output": 941,
+    "cacheRead": 0,
+    "cacheWrite": 2581,
+    "thinking": 793
+   },
+   "costUsd": 0.0012533,
+   "error": null
+  },
+  {
+   "n": 143,
+   "tag": "joe r14",
+   "ms": 3972,
+   "usage": {
+    "input": 2,
+    "output": 412,
+    "cacheRead": 0,
+    "cacheWrite": 2411,
+    "thinking": 274
+   },
+   "costUsd": 0.0009375000000000001,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "kira r15",
+   "ms": 5489,
+   "usage": {
+    "input": 2,
+    "output": 630,
+    "cacheRead": 0,
+    "cacheWrite": 2771,
+    "thinking": 557
+   },
+   "costUsd": 0.0011487,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "zara r15",
+   "ms": 5986,
+   "usage": {
+    "input": 2,
+    "output": 847,
+    "cacheRead": 0,
+    "cacheWrite": 2388,
+    "thinking": 704
+   },
+   "costUsd": 0.0011481,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "rex r15",
+   "ms": 6071,
+   "usage": {
+    "input": 2,
+    "output": 868,
+    "cacheRead": 0,
+    "cacheWrite": 2728,
+    "thinking": 735
+   },
+   "costUsd": 0.0013226000000000002,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "omar r15",
+   "ms": 7839,
+   "usage": {
+    "input": 2,
+    "output": 1054,
+    "cacheRead": 0,
+    "cacheWrite": 2784,
+    "thinking": 932
+   },
+   "costUsd": 0.0013678999999999998,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "ana r15",
+   "ms": 3148,
+   "usage": {
+    "input": 2,
+    "output": 234,
+    "cacheRead": 0,
+    "cacheWrite": 2170,
+    "thinking": 172
+   },
+   "costUsd": 0.0007764,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "sam r15",
+   "ms": 6814,
+   "usage": {
+    "input": 2,
+    "output": 809,
+    "cacheRead": 0,
+    "cacheWrite": 2722,
+    "thinking": 728
+   },
+   "costUsd": 0.0012247,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "lena r15",
+   "ms": 5040,
+   "usage": {
+    "input": 2,
+    "output": 607,
+    "cacheRead": 0,
+    "cacheWrite": 2673,
+    "thinking": 457
+   },
+   "costUsd": 0.0011966,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "rook r15",
+   "ms": 7032,
+   "usage": {
+    "input": 2,
+    "output": 900,
+    "cacheRead": 0,
+    "cacheWrite": 2536,
+    "thinking": 805
+   },
+   "costUsd": 0.0013093000000000002,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "mia r15",
+   "ms": 7443,
+   "usage": {
+    "input": 2,
+    "output": 1011,
+    "cacheRead": 0,
+    "cacheWrite": 2580,
+    "thinking": 869
+   },
+   "costUsd": 0.0013873,
+   "error": null
+  },
+  {
+   "n": 153,
+   "tag": "joe r15",
+   "ms": 4751,
+   "usage": {
+    "input": 2,
+    "output": 609,
+    "cacheRead": 0,
+    "cacheWrite": 2439,
+    "thinking": 463
+   },
+   "costUsd": 0.0010435000000000002,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "rex r16",
+   "ms": 5369,
+   "usage": {
+    "input": 2,
+    "output": 662,
+    "cacheRead": 0,
+    "cacheWrite": 2591,
+    "thinking": 527
+   },
+   "costUsd": 0.0011844,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "bolt r16",
+   "ms": 5528,
+   "usage": {
+    "input": 2,
+    "output": 688,
+    "cacheRead": 0,
+    "cacheWrite": 2453,
+    "thinking": 550
+   },
+   "costUsd": 0.0011648000000000001,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "zara r16",
+   "ms": 5704,
+   "usage": {
+    "input": 2,
+    "output": 689,
+    "cacheRead": 0,
+    "cacheWrite": 2454,
+    "thinking": 609
+   },
+   "costUsd": 0.0010891,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "kira r16",
+   "ms": 5993,
+   "usage": {
+    "input": 2,
+    "output": 680,
+    "cacheRead": 0,
+    "cacheWrite": 2662,
+    "thinking": 560
+   },
+   "costUsd": 0.0011398,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "ana r16",
+   "ms": 3705,
+   "usage": {
+    "input": 2,
+    "output": 274,
+    "cacheRead": 0,
+    "cacheWrite": 2117,
+    "thinking": 215
+   },
+   "costUsd": 0.0007799,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "sam r16",
+   "ms": 5144,
+   "usage": {
+    "input": 2,
+    "output": 580,
+    "cacheRead": 0,
+    "cacheWrite": 2592,
+    "thinking": 504
+   },
+   "costUsd": 0.0011405,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "rook r16",
+   "ms": 4776,
+   "usage": {
+    "input": 2,
+    "output": 535,
+    "cacheRead": 0,
+    "cacheWrite": 2443,
+    "thinking": 423
+   },
+   "costUsd": 0.0011335999999999998,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "omar r16",
+   "ms": 5767,
+   "usage": {
+    "input": 2,
+    "output": 788,
+    "cacheRead": 0,
+    "cacheWrite": 2716,
+    "thinking": 646
+   },
+   "costUsd": 0.0013236,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "joe r16",
+   "ms": 4370,
+   "usage": {
+    "input": 2,
+    "output": 455,
+    "cacheRead": 0,
+    "cacheWrite": 2399,
+    "thinking": 330
+   },
+   "costUsd": 0.0009551,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "lena r16",
+   "ms": 7160,
+   "usage": {
+    "input": 2,
+    "output": 1112,
+    "cacheRead": 0,
+    "cacheWrite": 2683,
+    "thinking": 949
+   },
+   "costUsd": 0.0015221000000000002,
+   "error": null
+  },
+  {
+   "n": 164,
+   "tag": "mia r16",
+   "ms": 6401,
+   "usage": {
+    "input": 2,
+    "output": 811,
+    "cacheRead": 0,
+    "cacheWrite": 2517,
+    "thinking": 638
+   },
+   "costUsd": 0.0012843000000000002,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "zara r17",
+   "ms": 4353,
+   "usage": {
+    "input": 2,
+    "output": 433,
+    "cacheRead": 0,
+    "cacheWrite": 2358,
+    "thinking": 342
+   },
+   "costUsd": 0.0009331999999999999,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "kira r17",
+   "ms": 5401,
+   "usage": {
+    "input": 2,
+    "output": 754,
+    "cacheRead": 0,
+    "cacheWrite": 2812,
+    "thinking": 630
+   },
+   "costUsd": 0.0013462,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "rex r17",
+   "ms": 6973,
+   "usage": {
+    "input": 2,
+    "output": 853,
+    "cacheRead": 0,
+    "cacheWrite": 2541,
+    "thinking": 709
+   },
+   "costUsd": 0.0011929,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "bolt r17",
+   "ms": 8885,
+   "usage": {
+    "input": 2,
+    "output": 1286,
+    "cacheRead": 0,
+    "cacheWrite": 2402,
+    "thinking": 1170
+   },
+   "costUsd": 0.0013616,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "ana r17",
+   "ms": 3485,
+   "usage": {
+    "input": 2,
+    "output": 342,
+    "cacheRead": 0,
+    "cacheWrite": 2163,
+    "thinking": 263
+   },
+   "costUsd": 0.0008279000000000001,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "sam r17",
+   "ms": 6072,
+   "usage": {
+    "input": 2,
+    "output": 874,
+    "cacheRead": 0,
+    "cacheWrite": 2551,
+    "thinking": 753
+   },
+   "costUsd": 0.0012088000000000001,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "omar r17",
+   "ms": 7643,
+   "usage": {
+    "input": 2,
+    "output": 1099,
+    "cacheRead": 0,
+    "cacheWrite": 2692,
+    "thinking": 956
+   },
+   "costUsd": 0.0015356999999999999,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "mia r17",
+   "ms": 4716,
+   "usage": {
+    "input": 2,
+    "output": 552,
+    "cacheRead": 0,
+    "cacheWrite": 2486,
+    "thinking": 404
+   },
+   "costUsd": 0.0012059000000000002,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "rook r17",
+   "ms": 7718,
+   "usage": {
+    "input": 2,
+    "output": 944,
+    "cacheRead": 0,
+    "cacheWrite": 2602,
+    "thinking": 853
+   },
+   "costUsd": 0.0013702000000000002,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "joe r17",
+   "ms": 4980,
+   "usage": {
+    "input": 2,
+    "output": 506,
+    "cacheRead": 0,
+    "cacheWrite": 2402,
+    "thinking": 363
+   },
+   "costUsd": 0.0011643,
+   "error": null
+  },
+  {
+   "n": 175,
+   "tag": "lena r17",
+   "ms": 7297,
+   "usage": {
+    "input": 2,
+    "output": 923,
+    "cacheRead": 0,
+    "cacheWrite": 2588,
+    "thinking": 783
+   },
+   "costUsd": 0.0013614,
+   "error": null
+  },
+  {
+   "n": 176,
+   "tag": "lena r17",
+   "ms": 5995,
+   "usage": {
+    "input": 2,
+    "output": 702,
+    "cacheRead": 0,
+    "cacheWrite": 2742,
+    "thinking": 565
+   },
+   "costUsd": 0.001313,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "kira r18",
+   "ms": 5039,
+   "usage": {
+    "input": 2,
+    "output": 646,
+    "cacheRead": 0,
+    "cacheWrite": 3051,
+    "thinking": 505
+   },
+   "costUsd": 0.0013259,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "bolt r18",
+   "ms": 6286,
+   "usage": {
+    "input": 2,
+    "output": 753,
+    "cacheRead": 0,
+    "cacheWrite": 2431,
+    "thinking": 687
+   },
+   "costUsd": 0.0011026,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "zara r18",
+   "ms": 6475,
+   "usage": {
+    "input": 2,
+    "output": 721,
+    "cacheRead": 0,
+    "cacheWrite": 2292,
+    "thinking": 612
+   },
+   "costUsd": 0.0010561000000000001,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "rex r18",
+   "ms": 6916,
+   "usage": {
+    "input": 2,
+    "output": 852,
+    "cacheRead": 0,
+    "cacheWrite": 2589,
+    "thinking": 704
+   },
+   "costUsd": 0.0012066,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "ana r18",
+   "ms": 3292,
+   "usage": {
+    "input": 2,
+    "output": 283,
+    "cacheRead": 0,
+    "cacheWrite": 2183,
+    "thinking": 222
+   },
+   "costUsd": 0.0009476,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "omar r18",
+   "ms": 5823,
+   "usage": {
+    "input": 2,
+    "output": 773,
+    "cacheRead": 0,
+    "cacheWrite": 2792,
+    "thinking": 640
+   },
+   "costUsd": 0.0012313,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "sam r18",
+   "ms": 4768,
+   "usage": {
+    "input": 2,
+    "output": 577,
+    "cacheRead": 0,
+    "cacheWrite": 2639,
+    "thinking": 500
+   },
+   "costUsd": 0.0010829000000000001,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "rook r18",
+   "ms": 4622,
+   "usage": {
+    "input": 2,
+    "output": 540,
+    "cacheRead": 0,
+    "cacheWrite": 2592,
+    "thinking": 475
+   },
+   "costUsd": 0.0010541,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "mia r18",
+   "ms": 4150,
+   "usage": {
+    "input": 2,
+    "output": 494,
+    "cacheRead": 0,
+    "cacheWrite": 2514,
+    "thinking": 373
+   },
+   "costUsd": 0.0010072,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "joe r18",
+   "ms": 6009,
+   "usage": {
+    "input": 2,
+    "output": 726,
+    "cacheRead": 0,
+    "cacheWrite": 2430,
+    "thinking": 600
+   },
+   "costUsd": 0.0012462,
+   "error": null
+  },
+  {
+   "n": 187,
+   "tag": "lena r18",
+   "ms": 7300,
+   "usage": {
+    "input": 2,
+    "output": 1079,
+    "cacheRead": 0,
+    "cacheWrite": 2594,
+    "thinking": 920
+   },
+   "costUsd": 0.0013241,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "bolt r19",
+   "ms": 5022,
+   "usage": {
+    "input": 2,
+    "output": 560,
+    "cacheRead": 0,
+    "cacheWrite": 2499,
+    "thinking": 495
+   },
+   "costUsd": 0.0010281,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "kira r19",
+   "ms": 5657,
+   "usage": {
+    "input": 2,
+    "output": 769,
+    "cacheRead": 0,
+    "cacheWrite": 2985,
+    "thinking": 695
+   },
+   "costUsd": 0.0013937,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "zara r19",
+   "ms": 6031,
+   "usage": {
+    "input": 2,
+    "output": 802,
+    "cacheRead": 0,
+    "cacheWrite": 2332,
+    "thinking": 655
+   },
+   "costUsd": 0.0011088,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "rex r19",
+   "ms": 6724,
+   "usage": {
+    "input": 2,
+    "output": 871,
+    "cacheRead": 0,
+    "cacheWrite": 2554,
+    "thinking": 736
+   },
+   "costUsd": 0.0012054,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "sam r19",
+   "ms": 5874,
+   "usage": {
+    "input": 2,
+    "output": 576,
+    "cacheRead": 0,
+    "cacheWrite": 2869,
+    "thinking": 466
+   },
+   "costUsd": 0.0011513,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "ana r19",
+   "ms": 5525,
+   "usage": {
+    "input": 2,
+    "output": 624,
+    "cacheRead": 0,
+    "cacheWrite": 2268,
+    "thinking": 552
+   },
+   "costUsd": 0.0010003,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "rook r19",
+   "ms": 5602,
+   "usage": {
+    "input": 2,
+    "output": 671,
+    "cacheRead": 0,
+    "cacheWrite": 2549,
+    "thinking": 560
+   },
+   "costUsd": 0.0011069,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "omar r19",
+   "ms": 10085,
+   "usage": {
+    "input": 2,
+    "output": 1487,
+    "cacheRead": 0,
+    "cacheWrite": 2850,
+    "thinking": 1363
+   },
+   "costUsd": 0.0017093000000000002,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "lena r19",
+   "ms": 5656,
+   "usage": {
+    "input": 2,
+    "output": 720,
+    "cacheRead": 0,
+    "cacheWrite": 2667,
+    "thinking": 581
+   },
+   "costUsd": 0.0012867,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "mia r19",
+   "ms": 5738,
+   "usage": {
+    "input": 2,
+    "output": 625,
+    "cacheRead": 0,
+    "cacheWrite": 2577,
+    "thinking": 489
+   },
+   "costUsd": 0.0008281,
+   "error": null
+  },
+  {
+   "n": 198,
+   "tag": "joe r19",
+   "ms": 5262,
+   "usage": {
+    "input": 2,
+    "output": 576,
+    "cacheRead": 0,
+    "cacheWrite": 2513,
+    "thinking": 451
+   },
+   "costUsd": 0.0010484000000000001,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "zara r20",
+   "ms": 4675,
+   "usage": {
+    "input": 2,
+    "output": 529,
+    "cacheRead": 0,
+    "cacheWrite": 2280,
+    "thinking": 398
+   },
+   "costUsd": 0.0009588,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "bolt r20",
+   "ms": 4926,
+   "usage": {
+    "input": 2,
+    "output": 465,
+    "cacheRead": 0,
+    "cacheWrite": 2445,
+    "thinking": 398
+   },
+   "costUsd": 0.0009635000000000001,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "kira r20",
+   "ms": 6929,
+   "usage": {
+    "input": 2,
+    "output": 956,
+    "cacheRead": 0,
+    "cacheWrite": 3043,
+    "thinking": 834
+   },
+   "costUsd": 0.0013919000000000002,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "rex r20",
+   "ms": 7571,
+   "usage": {
+    "input": 2,
+    "output": 1001,
+    "cacheRead": 0,
+    "cacheWrite": 2499,
+    "thinking": 872
+   },
+   "costUsd": 0.0012543,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "sam r20",
+   "ms": 5779,
+   "usage": {
+    "input": 2,
+    "output": 714,
+    "cacheRead": 0,
+    "cacheWrite": 2767,
+    "thinking": 615
+   },
+   "costUsd": 0.0012795,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "omar r20",
+   "ms": 6246,
+   "usage": {
+    "input": 2,
+    "output": 817,
+    "cacheRead": 0,
+    "cacheWrite": 2738,
+    "thinking": 675
+   },
+   "costUsd": 0.0012374,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "ana r20",
+   "ms": 5042,
+   "usage": {
+    "input": 2,
+    "output": 573,
+    "cacheRead": 0,
+    "cacheWrite": 2284,
+    "thinking": 513
+   },
+   "costUsd": 0.0009778,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "rook r20",
+   "ms": 6497,
+   "usage": {
+    "input": 2,
+    "output": 805,
+    "cacheRead": 0,
+    "cacheWrite": 2524,
+    "thinking": 695
+   },
+   "costUsd": 0.0011666,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "mia r20",
+   "ms": 5608,
+   "usage": {
+    "input": 2,
+    "output": 662,
+    "cacheRead": 0,
+    "cacheWrite": 2522,
+    "thinking": 538
+   },
+   "costUsd": 0.0012256,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "joe r20",
+   "ms": 5247,
+   "usage": {
+    "input": 2,
+    "output": 671,
+    "cacheRead": 0,
+    "cacheWrite": 2481,
+    "thinking": 530
+   },
+   "costUsd": 0.0011608,
+   "error": null
+  },
+  {
+   "n": 209,
+   "tag": "lena r20",
+   "ms": 7748,
+   "usage": {
+    "input": 2,
+    "output": 1082,
+    "cacheRead": 0,
+    "cacheWrite": 2630,
+    "thinking": 955
+   },
+   "costUsd": 0.0014757,
+   "error": null
+  }
+ ]
+}
