@@ -11,6 +11,8 @@ corruption, or does it just move it to whoever programs the AI?
 
 > Simulation, not prediction. Results show what this model implies, not what real countries would do.
 
+**Research project page:** [`site/index.html`](site/index.html) (static; open with `node dev-server.js`, then http://localhost:8765/site/index.html).
+
 ![AI Nation](docs/report/figures/app-overview.png)
 
 ## Research results (v0.3, November 2026)
