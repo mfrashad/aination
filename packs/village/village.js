@@ -105,6 +105,10 @@
 
     function natList() { var s = env.state(); return (s && Array.isArray(s.nations)) ? s.nations : []; }
     function nationOf(nid) { var ns = natList(); for (var i = 0; i < ns.length; i++) if (ns[i].id === nid) return ns[i]; return null; }
+    // the system a town's buildings show: with the structural_reform mod on, the reference system its economy is
+    // nearest to now (so homes, stalls and workshops convert as a reform lands); else its starting system.
+    // The lot layout (rows of blocks under a state-run start) stays as it was laid out.
+    function shownSys(n) { var s = env.state(), m = s && s.mods && s.mods.structural_reform, st = m && m[n.id]; return (st && st.nearest && st.nearest.id) || n.system; }
     function idxOf(nid) { var ns = natList(); for (var i = 0; i < ns.length; i++) if (ns[i].id === nid) return i; return 0; }
     function natColor(n, i) { return PM.nationColor ? PM.nationColor(n, i) : '#c8503a'; }
     function emblemOf(n) { return PM.emblemOf ? PM.emblemOf(n) : 'coin'; }
@@ -707,7 +711,8 @@
     }
     function updateTown(n, i, now, still) {
       var L = R.L, T = townState(n.id), life = lifeOf(n), lots = L.lots[n.id] || [], fields = L.fields[n.id] || [], first = !T.lotInit;
-      T.life = life; T.sys = n.system;
+      var sys = shownSys(n);
+      T.life = life; T.sys = sys;
       var want = Math.min(lots.length, life.homes);
       var hh = households(n, want);
       T.hh = hh;
@@ -728,11 +733,11 @@
         var st = T.lot[k] || (T.lot[k] = { s: 'empty', t0: 0, kind: null });
         step(st, k < want, 'home');
         if (k < want) {
-          var nk = houseKind(n.system, tierOf(hh[k] ? hh[k].wealth : 2, n.system), k);
+          var nk = houseKind(sys, tierOf(hh[k] ? hh[k].wealth : 2, sys), k);
           if (st.kind && st.kind !== nk && st.s === 'built' && !first && !still) { st.s = 'up'; st.t0 = now; st.from = st.kind; }
           st.kind = nk;
         }
-        if (!st.kind) st.kind = houseKind(n.system, 1, k);
+        if (!st.kind) st.kind = houseKind(sys, 1, k);
       });
       var wf = Math.min(fields.length, life.fields);
       fields.forEach(function (q, k) { var st = T.field[k] || (T.field[k] = { s: 'empty', t0: 0 }); step(st, k < wf, 'field'); });
@@ -829,13 +834,14 @@
         });
       });
       // market stalls and the well by the plaza, by system
-      var stalls = n.system === 'free_market' ? [[22, 66], [34, 70], [78, 72], [90, 67]] : n.system === 'central_planning' ? [] : n.system === 'cooperative' ? [[26, 67]] : [[24, 67], [88, 68]];
-      stalls.forEach(function (sp, k) { var x = P.x + sp[0], y = P.y + sp[1]; push(y, function () { cvs(g, VA.building('stall', { roof: k % 2 && n.system === 'free_market' ? C(['#e0a030', '#3aa0c8', '#c84a8a'][k % 3]) : roof, snow: snow, v: k }), x, y); }); });
+      var sys = shownSys(n);
+      var stalls = sys === 'free_market' ? [[22, 66], [34, 70], [78, 72], [90, 67]] : sys === 'central_planning' ? [] : sys === 'cooperative' ? [[26, 67]] : [[24, 67], [88, 68]];
+      stalls.forEach(function (sp, k) { var x = P.x + sp[0], y = P.y + sp[1]; push(y, function () { cvs(g, VA.building('stall', { roof: k % 2 && sys === 'free_market' ? C(['#e0a030', '#3aa0c8', '#c84a8a'][k % 3]) : roof, snow: snow, v: k }), x, y); }); });
       push(P.y + 60, function () { spr(g, 'prop.well', P.x + 33, P.y + 60); });
-      if (n.system === 'central_planning') push(P.y + 70, function () { spr(g, 'prop.crates', P.x + 88, P.y + 70); spr(g, 'prop.crates', P.x + 24, P.y + 70); });
+      if (sys === 'central_planning') push(P.y + 70, function () { spr(g, 'prop.crates', P.x + 88, P.y + 70); spr(g, 'prop.crates', P.x + 24, P.y + 70); });
       // extras: windmill + work buildings (by system), fed by jobs
       (L.extras[n.id] || []).forEach(function (q, k) {
-        var kind = q.kind === 'mill' ? 'windmill' : workKind(n.system, q.kind);
+        var kind = q.kind === 'mill' ? 'windmill' : workKind(sys, q.kind);
         if (!kind) return;
         var need = q.kind === 'mill' ? 8 : q.kind === 'work' ? 14 : 30;
         if (T.life && T.life.emp < need) return;
@@ -1293,11 +1299,23 @@
     R.closeUp = function (nid, what, ms) {
       var L = R.L; if (!L) return false;
       nid = nid || L.order[0]; var P = L.towns[nid]; if (!P) return false;
+      // what may also be { spot, dx, dy, z, inMs, outMs, labels, from: 'current' }: a named spot ('plaza', 'hall', 'work', 'farm', 'gate', 'forest', 'poorest'),
+      // shifted by dx/dy art px, at zoom z; this form eases in (inMs) instead of starting fully zoomed
+      var o = what && typeof what === 'object' && what.spot ? what : null; if (o) what = o.spot;
       var f = null;
       if (what && typeof what === 'object') f = { x: what.x, y: what.y };
       else if (what === 'farm') { var fl = L.fields[nid] || [], q = fl.filter(function (q) { return VA.fieldKind(q.v) === 'pasture'; })[0] || fl[0]; if (q) f = { x: q.x + 9, y: q.y + 2 }; }
       else if (what === 'gate') f = { x: P.x + PLACES['gate.out'][0], y: P.y + PLACES['gate.out'][1] };
-      R.cine = { nid: nid, t0: performance.now() - CINE_IN, hold: ms || 8000, focus: f };
+      else if (what === 'hall') f = { x: P.x + PLACES.hall[0], y: P.y + PLACES.hall[1] };
+      else if (what === 'work') { var ex = L.extras[nid] || [], wq = ex.filter(function (q) { return q.kind === 'work'; })[0] || ex.filter(function (q) { return q.kind !== 'mill'; })[0]; if (wq) f = { x: wq.x + 13, y: wq.y - 8 }; }
+      else if (what === 'forest' && L.commons) f = { x: L.commons.x, y: L.commons.y };
+      else if (what === 'poorest') { var TP = R.towns[nid], lp = TP && TP.hh && TP.hh.length ? (L.lots[nid] || [])[TP.hh.length - 1] : null; if (lp) f = { x: lp.x, y: lp.y - 8 }; }
+      // labels: the richest and poorest homes' "N DAYS" tags for the length of the shot
+      if (o && o.labels) R.labels.push({ nid: nid, t0: performance.now(), dur: (o.inMs || CINE_IN) + (ms || 8000) + (o.outMs || CINE_OUT) });
+      if (o && (o.dx || o.dy)) { if (!f) f = { x: P.cx, y: P.cy - 12 }; f = { x: f.x + (o.dx || 0), y: f.y + (o.dy || 0) }; }
+      R.cine = { nid: nid, t0: performance.now() - (o ? 0 : CINE_IN), hold: ms || 8000, focus: f,
+        z: o && o.z ? Math.max(1, Math.round(o.z)) : null, inMs: o && o.inMs, outMs: o && o.outMs,
+        from: o && o.from === 'current' && R.lastCam ? { z: R.lastCam.z, cx: R.lastCam.cx, cy: R.lastCam.cy } : null };
       R.closeReq = { nid: nid, what: what, until: performance.now() + (ms || 8000) };   // re-applied if the layout is rebuilt
       return true;
     };
@@ -1776,25 +1794,41 @@
     };
 
     // ---------------------------------------------------------------- camera
+    // the last camera used (centre in art px + zoom), so a close-up can move on from wherever the camera is
     function camera(L, now, still) {
+      var c = camera0(L, now, still);
+      R.lastCam = { z: c.z, cx: (L.devW / 2 - c.ox) / c.z, cy: (L.devH / 2 - c.oy) / c.z };
+      return c;
+    }
+    function camera0(L, now, still) {
       var base = { z: L.s, ox: L.ox, oy: L.oy };
       if (L.mode === 'pan') {
         var id0 = L.focus && L.towns[L.focus] ? L.focus : L.order[0], T0 = L.towns[id0];
         var cx = clamp(T0.cx, L.devW / 2 / L.s, L.w - L.devW / 2 / L.s), cy = clamp(T0.cy, L.devH / 2 / L.s, L.h - L.devH / 2 / L.s);
         base = { z: L.s, ox: Math.round(L.devW / 2 - cx * L.s), oy: Math.round(L.devH / 2 - cy * L.s) };
       }
+      // a held view (R.holdView): the resting camera sits on one town at a fixed whole-number zoom instead of the whole field
+      var hv = R.hold && L.towns[R.hold.nid] ? R.hold : null;
+      if (hv) {
+        var TH = L.towns[hv.nid], zh = hv.z, hcy = TH.cy - 12 - (L.story ? (R.hudH || 0) * L.dpr / 2 / zh : 0);
+        var hcx = clamp(TH.cx, L.devW / 2 / zh, Math.max(L.devW / 2 / zh, L.w - L.devW / 2 / zh)); hcy = clamp(hcy, L.devH / 2 / zh, Math.max(L.devH / 2 / zh, L.h - L.devH / 2 / zh));
+        base = { z: zh, ox: Math.round(L.devW / 2 - hcx * zh), oy: Math.round(L.devH / 2 - hcy * zh) };
+      }
       var cn = R.cine;
       if (!cn || still || !L.towns[cn.nid]) { R.cine = null; return base; }
-      var hold = cn.hold || CINE_HOLD, tt = now - cn.t0, total = CINE_IN + hold + CINE_OUT;
+      var cin = cn.inMs || CINE_IN, cout = cn.outMs || CINE_OUT;
+      var hold = cn.hold || CINE_HOLD, tt = now - cn.t0, total = cin + hold + cout;
       if (tt >= total) { R.cine = null; return base; }
       var P = L.towns[cn.nid];
       // the closest whole-number zoom that still shows the whole town core and its flag
-      var zt = Math.max(L.s + 1, Math.floor(Math.min(L.devW / 150, L.devH / 132)));
-      var e = tt < CINE_IN ? tt / CINE_IN : tt < CINE_IN + hold ? 1 : 1 - (tt - CINE_IN - hold) / CINE_OUT;
+      var bz = base.z || L.s, zt = cn.z ? Math.max(bz, cn.z) : Math.max(bz + 1, Math.floor(Math.min(L.devW / 150, L.devH / 132)));
+      var e = tt < cin ? tt / cin : tt < cin + hold ? 1 : 1 - (tt - cin - hold) / cout;
       e = ease(clamp(e, 0, 1));
       // smooth in-between zoom; whole numbers while holding, so the art stays crisp
-      var z = e >= 1 ? zt : L.s + (zt - L.s) * e;
-      var fcx = (L.devW / 2 - base.ox) / L.s, fcy = (L.devH / 2 - base.oy) / L.s;
+      // easing in from where the camera was (from: 'current'), else from the resting view; easing out always to the rest
+      var fr = cn.from && tt < cin ? cn.from : null, fz = fr ? fr.z : bz;
+      var z = e >= 1 ? zt : fz + (zt - fz) * e;
+      var fcx = fr ? fr.cx : (L.devW / 2 - base.ox) / bz, fcy = fr ? fr.cy : (L.devH / 2 - base.oy) / bz;
       var tcx = cn.focus ? cn.focus.x : P.cx, tcy = cn.focus ? cn.focus.y : P.cy - 12;
       // in Story mode the HUD covers the top of the frame: show the town a little lower
       if (L.story) tcy -= (R.hudH || 0) * L.dpr / 2 / zt;
@@ -1940,6 +1974,10 @@
 
     // geometry for tests, the recorder and tuning (CSS px at the whole-field camera)
     try { window.__pixDebug = function () { return R.debug(); }; } catch (e) { /* ignore */ }
+    // hold the resting camera on one town at a whole-number zoom (z), for single-town clips; holdView(null) frees it.
+    // Event close-ups still zoom in from there and come back to it.
+    R.holdView = function (nid, z) { R.hold = nid ? { nid: nid, z: Math.max(1, Math.round(z || 3)) } : null; return true; };
+    try { window.__pixHold = function (nid, z) { return R.holdView(nid, z); }; } catch (e) { /* ignore */ }
     R.debug = function () {
       var L = R.L; if (!L) return null;
       var d = L.dpr, f = function (x, y, w, h) { return [(L.ox + x * L.s) / d, (L.oy + y * L.s) / d, (L.ox + (x + w) * L.s) / d, (L.oy + (y + h) * L.s) / d]; };
