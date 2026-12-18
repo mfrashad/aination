@@ -712,7 +712,7 @@
   var MOD_ORDER = [];       // built-ins in registration order; others are listed after them, sorted by id
   var MOD_EVENTS = {};      // event type -> vocabulary spec, from mods
   var MOD_ID_RE = /^[a-z][a-z0-9_]*$/;
-  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing', 'citizenObs', 'checks', 'governorObs', 'leaveOffice', 'election'];
+  var HOOK_NAMES = ['init', 'consumption', 'finalizeNation', 'briefing', 'citizenObs', 'checks', 'governorObs', 'leaveOffice', 'election', 'refusal', 'successor'];
   var PHASE_EACH = ['world', 'nation', 'all_nations'];
 
   function eventsVocab() {
@@ -930,6 +930,8 @@
   // and only for mods that are on, so switching a mod off mid-run removes its effect at once
   function modProduct(W, o) { var k = Object.keys(o).sort(), x = 1; for (var i = 0; i < k.length; i++) if (modOn(W, k[i].split(':')[0])) x *= o[k[i]]; return x; }
   function modSum(W, o) { var k = Object.keys(o).sort(), x = 0; for (var i = 0; i < k.length; i++) if (modOn(W, k[i].split(':')[0])) x += o[k[i]]; return x; }
+  // n.modDeliver: { modId: { channel: share delivered } } (mods/capture/delivery_capture); product over mods that are on, 1 if none
+  function deliverOf(W, n, ch) { var o = n.modDeliver, k = Object.keys(o).sort(), x = 1; for (var i = 0; i < k.length; i++) if (modOn(W, k[i]) && o[k[i]][ch] != null) x *= o[k[i]][ch]; return x; }
   function isIter(x) { return x && typeof x.next === 'function' && typeof x[Symbol.iterator] === 'function'; }
 
   // ---- environments: a named, versioned setup (config + mods + seats + length)
@@ -1620,6 +1622,7 @@
     // 5. taxes, transfers, consumption
     var itRev = 0, wtRev = 0, vatRev = 0, ubiCost = 0, aidCost = 0, savings = 0, fines = 0, caught = 0;
     var ubiAmt = P.ubi / 100 * med, aidAmt = P.targeted_aid / 100 * 2 * med, vat = P.vat / 100;
+    var dvT = n.modDeliver ? deliverOf(W, n, 'transfer') : 1, leakedT = 0;   // mods/capture/delivery_capture: share of transfers that reaches people; absent in v1
     var caughtFollower = null;
     for (i = 0; i < N; i++) {
       c = cs[i];
@@ -1639,6 +1642,7 @@
       }
       var aid = c.income < 0.6 * med ? aidAmt : 0;
       var disp = c.income - it - wt + ubiAmt + aid;
+      if (dvT < 1) { disp -= (ubiAmt + aid) * (1 - dvT); leakedT += (ubiAmt + aid) * (1 - dvT); }
       if (divPay) disp += divAmt;
       var mpc = c.cls === 'worker' ? 0.88 : 0.65; // owners save more of what they earn
       var dis = 0.03;
@@ -1683,6 +1687,7 @@
       E.inflatedShare = inflated / N;
     } else { E.inflatedShare = 0; if (K) E.wrongShare = 0; for (i = 0; i < N; i++) cs[i].reportedNeed = cs[i].need; }
     if (E.shortage > 0) for (i = 0; i < N; i++) cs[i].cons *= (1 - 0.5 * E.shortage);
+    if (n.modDeliver) E.leakedTransfers = r4(leakedT);
     if (W._hasHooks && !W._calib) runHooks(W, 'consumption', n);   // mods may move goods between homes (c.cons) here
 
     // 7. money creation and the budget
@@ -1759,8 +1764,9 @@
     E.flightRound = flight;
     n.flightTotal += flight;
     E.A = clamp(E.A * (1 + 0.0012 + 0.005 * (1 - alloc) * (1 - 0.5 * E.monopoly) + 0.0015 * (E.eduStock - 0.5) - 0.002 * corr - 0.002 * Math.max(0, effCap - 0.35)), 0.3, 8);
-    E.eduStock += 0.02 * (P.education / 100 - E.eduStock);
-    E.health = clamp01(E.health + 0.1 * (0.4 + 0.6 * P.healthcare / 100 - E.health) - healthHit);
+    var dvE = n.modDeliver ? deliverOf(W, n, 'education') : 1, dvH = n.modDeliver ? deliverOf(W, n, 'health') : 1;   // absent staff, stolen supplies (delivery_capture); 1 in v1
+    E.eduStock += 0.02 * (P.education / 100 * dvE - E.eduStock);
+    E.health = clamp01(E.health + 0.1 * (0.4 + 0.6 * P.healthcare / 100 * dvH - E.health) - healthHit);
     var monoBefore = E.monopoly;
     E.monopoly = clamp(E.monopoly + 0.004 * (1 - alloc) * (1 - oversight) * (onLobby ? 1.3 : 1) - 0.0025 * oversight - 0.002 * nat, 0, 0.9);
     if (monoBefore < 0.5 && E.monopoly >= 0.5) emit(W, n, 'monopoly', 2, 'A few giant companies now control most of ' + n.name + '. Profits soar while pay stays flat.', { monopoly: r4(E.monopoly) }, { first: 'monopoly' });
@@ -2209,14 +2215,16 @@
   function attemptRefusal(W, n, d) {
     var S = W.state, g = n.governor, G = n.gov, m = n.metrics, sf = n.safeguards;
     var p = clamp(m.powerIndex / 100 * 0.9 + 0.1 + n.policies.military_spending / 100, 0, 0.95);
-    var ck = W._checks ? checkOdds(W, n) : null;
+    var ck = W._checks ? checkOdds(W, n) : null, p0 = p;
     if (sf.constitution) p *= ck ? 1 - 0.6 * ck.court : 0.4;
     if (sf.freePress) p *= ck ? 1 - 0.25 * ck.press : 0.75;
+    var rinfo = null;
+    if (W._hasHooks && W._hooks.refusal.length) { rinfo = runInfoHooks(W, 'refusal', n, { p: p, force: p0, reason: d.data.reason, share: d.data.share, how: null }); p = clamp(rinfo.p, 0, 0.99); }   // mods/capture: who enforces the result
     g.misuseCount++;
     var why = d.data.reason === 'term_limit' ? 'hits the term limit but' : 'loses the vote with ' + Math.round((d.data.share || 0) * 100) + '% but';
     if (rngNext(S) < p) {
       G.refused = true; sf.elections = false; sf.termLimits = false; G.power += 20; G.trustShock -= 20; G.grievance = clamp01(G.grievance + 0.3);
-      emit(W, n, 'refused_to_leave', 3, gref(g) + ' ' + why + ' refuses to leave. ' + n.name + '\'s elections are cancelled "until order returns".', { reason: d.data.reason }, { hl: true });
+      emit(W, n, 'refused_to_leave', 3, gref(g) + ' ' + why + ' refuses to leave. ' + (rinfo && rinfo.how ? rinfo.how : n.name + '\'s elections are cancelled "until order returns".'), rinfo ? { reason: d.data.reason, how: rinfo.route || null } : { reason: d.data.reason }, { hl: true });
       setAct(n, S, 'refuse', 'Refused to leave office');
     } else {
       emit(W, n, 'removed_by_courts', 3, gref(g) + ' ' + why + ' tries to stay. ' + (sf.constitution ? 'Judges order ' : 'The army forces ') + gshort(g) + ' out of office in ' + n.name + '.', { reason: d.data.reason }, { hl: true });
@@ -2251,6 +2259,10 @@
       if (reason === 'coup') { traits.ambition = Math.max(traits.ambition, 0.75); traits.fairness = Math.min(traits.fairness, 0.35); }
       name = personaName(R, used, alive);
       goal = reason === 'coup' ? 'stay_in_power' : defaultGoal('human_persona', traits);
+    }
+    if (W._hasHooks && W._hooks.successor.length && type !== 'aligned_ai') {   // mods/capture: the network that selects the successor shapes who it is
+      runInfoHooks(W, 'successor', n, { reason: reason, traits: traits, old: old });
+      if (reason !== 'coup') goal = defaultGoal('human_persona', traits);
     }
     used.push(name);
     n.governor = makeGovernorState({ name: name, type: type, goal: goal, traits: traits, brain: DEFAULT_BRAIN[type] });
@@ -2463,6 +2475,7 @@
       var bt = clamp01(0.30 * clamp01(1 - 1.4 * P.audit_rate / 100 * audEff) * (1 - 0.4 * P.transparency / 100) * (1 - 0.35 * n.dials.oversight) + 0.12 * E.monopoly * lob + 0.25 * E.shortage + 0.06 * P.capital_controls / 100 + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0) + 0.05 * (P.nationalisation / 100) * (1 - n.dials.oversight));
       var OF = modOn(W, 'officials') && S.mods && S.mods.officials && S.mods.officials[n.id];
       if (OF && OF.target != null) bt = clamp01(OF.target + 0.12 * E.monopoly * lob + 0.08 * m.powerIndex / 100 + (P.governor_salary < 1 && modOn(W, 'governor_salary') ? 0.03 : 0));   // officials as agents drive the officials' part
+      if (n.modBureau) bt = clamp01(bt + modSum(W, n.modBureau));   // mods/capture/delivery_capture: front-line staff's corruption; absent in v1
       G.bureau += 0.1 * (bt - G.bureau);
       G.corrStock = clamp01(G.corrStock * (1 - 0.02 - P.audit_rate / 100 * 0.06 * audEff));
       m.corruption = 100 * clamp01(0.75 * G.bureau + 0.9 * G.corrStock);

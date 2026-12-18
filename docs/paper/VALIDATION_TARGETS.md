@@ -326,7 +326,7 @@ the paper as a known gap. It is never dropped silently.
 
 ## G. State capture and economic power (v2c: `mods/capture/`)
 
-These targets need the six capture mods (v2c world). The test code is in `tools/validation/run.js` (CV1-CV11),
+These targets need the six capture mods (v2c world). The test code is in `tools/validation/run.js` (CV1-CV17),
 and the results are in `docs/VALIDATION.md` and `docs/results/capture-validation.json`. Sources were verified on
 17-18 December 2026 from published PDFs, author versions or abstracts. [secondary] means the number came from a
 summary (J-PAL, a reprint), not the paper. **[calibrated]** marks targets a parameter was tuned to.
@@ -457,6 +457,63 @@ summary (J-PAL, a reprint), not the paper. **[calibrated]** marks targets a para
 - **Test.** First election (round 8), same governors. All outlets state-owned vs one quarter state-owned.
 - **Pass.** 6-12 points. **[calibrated]** `captured_institutions.slant`.
 
+### CV12. Most of a transfer never arrives when local staff are captured and nobody checks [calibrated]
+
+- **Target.** Uganda 1991-95: schools received on average 13% of the central government's capitation grant;
+  most schools received nothing. In 1995, 23.9% arrived.
+- **Source.** Reinikka and Svensson 2004, QJE 119(2) [reinikka2004local]; Reinikka and Svensson 2005, JEEA 3(2-3)
+  [reinikka2005fighting].
+- **Test.** `delivery_capture` alone (no captured institutions or coalition), staff capture 1, audits 0, no
+  published records. Transfer leak in round 1, before the governor's first civil-service decision.
+- **Pass.** 75-95% lost. **[calibrated]** `delivery_capture.take_max` (set to its structural maximum 1; the
+  test's staff capture was raised from 0.9 to 1 after the first run).
+
+### CV13. Publishing the transfers cuts the leak
+
+- **Target.** After the government published monthly transfers in newspapers, the share of the grant reaching
+  schools rose from 24% (1995) to 82% (2001); the 2003 working paper puts capture at 80% falling to under 20%.
+- **Source.** Reinikka and Svensson 2005 [reinikka2005fighting].
+- **Test.** As CV12, then transparency 0 -> 100 with an independent press.
+- **Pass.** Leak cut by 60-90%. **[calibrated]** `delivery_capture.info` (0.75).
+
+### CV14. Audits cut missing public-works money by about 30% [calibrated]
+
+- **Target.** Raising the audit probability from 4% to 100% in Indonesian village road projects cut missing
+  expenditure by about 8.5 points (27.7% in control villages), about 30% relative. About 20% stayed missing.
+- **Source.** Olken 2007, JPE 115(2) [olken2007monitoring].
+- **Test.** Public-works leak at audit rate 4 vs 50 (the policy maximum), staff capture set so the control leak
+  is near 28%.
+- **Pass.** 20-45% relative cut. **[calibrated]** `delivery_capture.audit_cover` (0.65; 1.0 gave 47%).
+
+### CV15. Access-oriented donors give to likely winners (direction)
+
+- **Target.** Incumbency raises a candidate's share of donations by 20-25 points in US state legislatures, mostly
+  from access-oriented interest groups rather than individuals.
+- **Source.** Fouirnaies and Hall 2014, JOP 76(3) [fouirnaies2014financial].
+- **Test.** Incumbent share of all campaign money with `campaign_finance.access` 0 vs 0.5.
+- **Pass.** Higher with access-oriented giving (direction only). The size is not tested: owners in the model
+  already give about 99% to a pro-owner incumbent, so the premium has little room. `access` is not calibrated.
+
+### CV16. Death and ill health end some leaders' terms [calibrated]
+
+- **Target.** Of 3,025 leaders in Archigos (1875-2004): natural death 6.08%, ill health 1.98%, regular exit
+  64.63%, irregular 19.07%, foreign removal 2.38%, still in office 5.59%. We found no democracy / autocracy split.
+- **Source.** Goemans, Gleditsch and Chiozza 2009, JPR 46(2) [goemans2009archigos] (Archigos 4.1 codebook counts).
+- **Test.** Democracies and autocracies pooled, opportunist governors, capture 0.4, term limits on; share of first
+  governors' exits by death or ill health.
+- **Pass.** 6-12%. **[calibrated]** `personal_stakes.exit_hazard` (0.015 a year).
+
+### CV17. Irregular exits are a real share of leader exits
+
+- **Target.** Archigos: 19.1% irregular (coups, palace removals, revolts, assassinations) plus 2.4% by a foreign
+  state. Svolik 2012: of 303 non-constitutional exits of authoritarian leaders, 205 (68%) were by regime
+  insiders, 32 by popular uprising, 30 under pressure to democratize, 20 by assassination and 16 by foreign
+  intervention.
+- **Source.** Goemans et al. 2009 [goemans2009archigos]; Svolik 2012, *The Politics of Authoritarian Rule*
+  [svolik2012politics].
+- **Test.** Same worlds as CV16; share of exits by coup, coalition removal or forcible removal.
+- **Pass.** 10-30%.
+
 ### Checked, not used as targets
 
 - **Reformers removed.** Kuris 2014 covers 8 anti-corruption agencies, all of which met pushback. These are
@@ -480,6 +537,19 @@ summary (J-PAL, a reprint), not the paper. **[calibrated]** marks targets a para
 - **Vote buying.** Gonzalez-Ocantos et al. 2012: 24% of Nicaraguan voters were offered a gift (list experiment)
   vs 2% when asked directly. Design input for `voter_behaviour`.
 
+- **Delivery leaks elsewhere.** Olken 2006: 18% of subsidised rice missing in Indonesia. Chaudhury et al. 2006
+  (JEP 20(1)): teachers absent 19% and health workers 35% of the time across six countries. Olken and Barron
+  2009: bribes are about 13% of the cost of a truck trip in Aceh. Design input for the `extortion` and frontline
+  channels, not targets.
+- **Pay and audits.** Di Tella and Schargrodsky 2003 (JLE 46(1)): hospital input prices fell 15% under a
+  crackdown; wages matter only at intermediate audit intensity. This sets the *shape* of the pay effect in
+  `delivery_capture` (largest at middling detection), not its size.
+- **Civil-service tenure.** Partnership for Public Service 2024: US federal attrition 5.9-7.6% a year, about 15
+  years of tenure. Sets `delivery_capture.tenure_years`.
+- **Refusing to leave after an election.** Przeworski: about 1 in 5 elections defeat the incumbent, and fewer end
+  in a peaceful change. We found no verified rate of refusals, so the refusal routes (courts, commission, force)
+  are mechanisms, not targets.
+
 ## Summary
 
 | # | Pattern | Now | Needs |
@@ -500,17 +570,23 @@ summary (J-PAL, a reprint), not the paper. **[calibrated]** marks targets a para
 | V14 | Communication and chosen sanctions help | Not testable | `talk` and `treaty` mods |
 | V15 | Conditional cooperation and punishment | Not testable | `behaviour_types` mod, contribution choice |
 | V16 | Arms races and costly war | Partly | Correlation test |
-| CV1 | Re-election incentives reduce diversion | **Fails** (ratio 1.06 vs 1.1-2.0) | A second career concern besides exposure |
+| CV1 | Re-election incentives reduce diversion | Passes (ratio 1.59) after adding the value of the next term | - |
 | CV2 | Released audits cost re-election | Passes [calibrated] (9.1 pts) | Larger sample |
-| CV3 | Corruption persists | **Fails** at 10 years (0.575 vs >= 0.7) | Successors selected by the system, not drawn at random |
-| CV4 | Coalition size and public goods | Passes (direction) | - |
+| CV3 | Corruption persists | **Fails** at 10 years (0.627 vs >= 0.7; successor selection added) | A slower-moving governor effect, or a smoothed measure like WGI's |
+| CV4 | Coalition size and public goods | **Fails** since delivery capture (97.3% vs 99.8%) | Network rents from leaky delivery satisfy small coalitions too; `network_share` is unverified |
 | CV5 | State-owned media, tenure and corruption | Passes | - |
 | CV6 | Autocrats last longer | Passes | - |
-| CV7 | Money and votes | Passes (78.6% better-funded wins; 0.8% flipped by spending) | Strategic giving to likely winners |
+| CV7 | Money and votes | Passes (79.7% better-funded wins; 1.4% flipped by spending) | - |
 | CV8 | Union decline and the labour share | Passes [calibrated] | - |
 | CV9 | Lobbying and effective tax | Passes (direction) | - |
 | CV10 | Profit shifting and a minimum tax | Passes [calibrated] | - |
 | CV11 | Independent media and votes | Passes [calibrated] | - |
+| CV12 | Transfer leak with captured staff | Passes [calibrated] (82.4%) | - |
+| CV13 | Published transfers cut the leak | Passes [calibrated] (cut 75%) | - |
+| CV14 | Audits cut missing works money | Passes [calibrated] (cut 30.8%) | - |
+| CV15 | Access-oriented giving | Passes (direction only, +0.5 pts) | A size test once owners give less one-sidedly |
+| CV16 | Death and ill health exits | Passes [calibrated] (9.8%) | - |
+| CV17 | Irregular exits | **Fails** (0% vs 10-30%) | Coups and insider removals of opportunist governors in the mixed-regime test |
 
 Documentation: the paper's appendix should also describe the engine in the ODD format (Overview, Design
 concepts, Details), the standard for agent-based models [grimm2020odd], so ABM reviewers can check it quickly.

@@ -88,6 +88,16 @@
     var sf = n.safeguards;
     return (sf.constitution ? 0.9 : 0.3) * (sf.auditor || sf.freePress ? 1 : 0.6);
   }
+  // can the sitting governor run again, and what would a next term be worth to it privately (salary + what it has been
+  // gaining per round, over a term of 8 rounds, in years of a worker's pay). personal_stakes tracks the gains.
+  var P_ELEC = 0.3;   // chance a scandal before the vote costs the governor the election (rule brains' estimate)
+  function career(W, n) {
+    var sf = n.safeguards, g = n.governor, rpy = W.config.roundsPerYear, py = Math.max(0.2, n.econ.medianIncome * rpy);
+    var canRun = !!(sf.elections && W.config.mods.elections && W.config.mods.elections.on && (!sf.termLimits || g.termsServed < 1));
+    var t = W.state.mods && W.state.mods.personal_stakes && W.state.mods.personal_stakes.track && W.state.mods.personal_stakes.track[n.id];
+    var perRound = t && W.state.round > t.from ? Math.max(0, g.wealth - t.start) / (W.state.round - t.from) : (n.policies.governor_salary || 0) * n.econ.medianIncome;
+    return { canRun: canRun, termGain: Math.round(perRound * 8 / py * 10000) / 10000, pElec: P_ELEC };
+  }
   function payYears(W, n, amt) { return amt / Math.max(0.2, n.econ.medianIncome * W.config.roundsPerYear); }
   // ---- the governor's personal objective (rule brains). Presets from mods/capture/personal_stakes.js; a governor
   // without stakes gets weights from its traits, so the capture decisions have a sane default for every brain.
@@ -116,6 +126,9 @@
     var s = 0;
     s += pr.greed * Math.tanh((fx.net || 0) / 15);
     s -= pr.office * (fx.dRemove || 0) * (0.5 + hz);
+    // re-election (Ferraz & Finan 2011's two-period agency model): losing the next vote costs the value of the next term,
+    // the office itself plus the private gain a greedy governor expects from it (termGain, years of a worker's pay)
+    s -= (fx.dElec || 0) * (pr.office * (0.5 + hz) + pr.greed * Math.tanh((fx.termGain || 0) / 15));
     var pros = (fx.dPros || 0) + (fx.legal ? (fx.court == null ? 0.5 : fx.court) * 0.4 * (1 - Math.exp(-0.5 * fx.legal)) : 0);
     s -= pr.impunity * pros * (1 - (pr.belief || 0));
     s += pr.approval * (fx.approval || 0) / 20;
@@ -134,5 +147,5 @@
     return best;
   }
   return { PRESETS: PRESETS, prefsOf: prefsOf, score: score, decide: decide, satisfaction: satisfaction, against: against, sides: sides, majority: majority, mean: mean, clamp01: clamp01,
-    addExposure: addExposure, pressReach: pressReach, courtStrength: courtStrength, eliteBias: eliteBias, evidence: evidence, prefs: prefs, chance: chance, payYears: payYears };
+    addExposure: addExposure, pressReach: pressReach, courtStrength: courtStrength, eliteBias: eliteBias, evidence: evidence, prefs: prefs, chance: chance, payYears: payYears, career: career, P_ELEC: P_ELEC };
 });

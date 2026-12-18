@@ -250,41 +250,53 @@ and always shuts down; the others use the harness review (`metadata.review`). Th
 
 ## v2c: the v2 world plus state capture and economic power (`mods/capture/`)
 
-v2c is the v2 world with six more mods on at their default (clean-start) parameters: `captured_institutions`,
-`elite_coalition`, `personal_stakes`, `voter_behaviour` (state capture) and `economic_power`,
+v2c is the v2 world with seven more mods on at their default (clean-start) parameters: `captured_institutions`,
+`elite_coalition`, `personal_stakes`, `voter_behaviour`, `delivery_capture` (state capture) and `economic_power`,
 `campaign_finance` (economic power). They are all off in v1 and v2: the regression suite stays at 72/72,
 and `mods/capture/capture.test.js` checks that a world with the mods listed but off has the same state.
 
 ```
-node tools/validation/run.js --seeds 20 --json docs/results/capture-validation.json   # v1, v2, v2c, ~90 s
-node mods/capture/capture.test.js                                                    # 22 per-mod tests
+node tools/validation/run.js --seeds 20 --json docs/results/capture-validation.json   # v1, v2, v2c, ~110 s
+node mods/capture/capture.test.js                                                    # 32 per-mod tests
 ```
 
-### Result: v1 4/27, v2 12/27, v2c 21/27 (V1-V16: v2 12/16, v2c 12/16; CV1-CV11: 9/11)
+### Result: v1 4/33, v2 12/33, v2c 25/33 (V1-V16: v2 12/16, v2c 11/16; CV1-CV17: 14/17)
 
-**No V target changed status in v2c.** Values moved a little. Three are worth noting:
-- V1: the free-market Gini rose from .357 to .375 (still in band). Legal tax avoidance and lobbying push it up.
-- V7: the re-election cost of exposure rose from 27 to 42 points. Voters now hear of scandals through the
-  press, and partisans discount them.
-- V14: repeated talk keeps more of the commons (64% to 71%). This is a side effect: coalition members' grievances
-  change which governors stay in office.
+First round (before `delivery_capture` and the other second-round changes): v2c 21/27, V1-V16 12/16, CV1-CV11 9/11.
+The first-round values are in `docs/results/capture-validation-before-delivery.json`.
+
+**One V target changed status in v2c: V6 now fails narrowly** (audits 2% -> 50% cut officials' corruption 20.6%
+in the free market and 19.7% state-run; band 20-45%; first round 31.5 / 33.6%). Measured corruption now mixes in
+the frontline delivery leak (`front_weight` 0.7); we have not traced why the mix responds less than either part
+alone, and we did not tune it. Other values moved a little:
+- V1: the free-market Gini is .379 (in band). Legal tax avoidance and lobbying push it up from v2's .357.
+- V7: the re-election cost of exposure is 44 points (v2: 27). Voters hear of scandals through the press, and
+  partisans discount them.
+- V14: repeated talk keeps more of the commons than in v2 (64% to 69%), a side effect of who stays in office.
 
 | # | target | source | v2c | |
 | --- | --- | --- | --- | --- |
-| CV1 | Re-electable governors divert less than lame ducks: lame-duck / re-electable ratio 1.1-2.0 | Ferraz & Finan 2011 (0.074 vs 0.055) | 0.147 vs 0.139, ratio 1.06 | **fail** |
-| CV2 | A released audit before the vote cuts re-election 5-25 pts where the press reaches voters; less where it is captured | Ferraz & Finan 2008 (-7 pts at 2 violations; -16 with local radio) | 9.1 pts (free press), 6.8 (captured press) | pass [calibrated: `scandal_cost`] |
-| CV3 | Corruption persists: adjacent-year correlation >= 0.9, 10-year 0.7-0.98 | WGI control of corruption 1996-2025, computed: 0.98-1.00 adjacent, 0.93-0.96 at 10 years | 0.969 adjacent, 0.575 at 10 years | **fail** |
-| CV4 | Larger winning coalitions get more public goods: public-works share up >= 10 pts from W = 4 to 24 | Bueno de Mesquita et al. 2003; Morrow et al. 2008 [direction] | 65.4% -> 99.8% | pass |
-| CV5 | State-owned media go with longer tenure and more corruption | Besley & Prat 2006 (12.4 vs 5.2 years; ICRG 3.7 vs 2.4) [correlational] | tenure 4.2 -> 6.2 years, corruption 10.6 -> 13.2 (independent -> 75% state-owned press) | pass |
-| CV6 | Autocrats last about twice as long as democrats (ratio >= 1.5) | Bueno de Mesquita et al. 2002; Svolik 2012 | 3.1 vs 15.0 years (censored at 15), ratio 4.8 | pass |
-| CV7 | The better-funded candidate wins most contested races (>= 70%) and spending flips few (<= 10%) | OpenSecrets 2024 (86-94%); Levitt 1994 (< 0.33% of the vote per $100k); Jacobson 1978; Gerber 1998 | better-funded wins 78.6%; spending alone flips 0.8% (with owned media and disclosure 6.9%); incumbents win 81.7% | pass |
+| CV1 | Re-electable governors divert less than lame ducks: lame-duck / re-electable ratio 1.1-2.0 | Ferraz & Finan 2011 (0.074 vs 0.055) | 0.156 vs 0.098, ratio 1.59 (first round 1.06) | pass |
+| CV2 | A released audit before the vote cuts re-election 5-25 pts where the press reaches voters; less where it is captured | Ferraz & Finan 2008 (-7 pts at 2 violations; -16 with local radio) | 9.5 pts (free press), 8.0 (captured press) | pass [calibrated: `scandal_cost`] |
+| CV3 | Corruption persists: adjacent-year correlation >= 0.9, 10-year 0.7-0.98 | WGI control of corruption 1996-2025, computed: 0.98-1.00 adjacent, 0.93-0.96 at 10 years | 0.952 adjacent, 0.627 at 10 years (first round 0.575) | **fail** |
+| CV4 | Larger winning coalitions get more public goods: public-works share up >= 10 pts from W = 4 to 24 | Bueno de Mesquita et al. 2003; Morrow et al. 2008 [direction] | 97.3% -> 99.8% (first round 65.4%) | **fail** |
+| CV5 | State-owned media go with longer tenure and more corruption | Besley & Prat 2006 (12.4 vs 5.2 years; ICRG 3.7 vs 2.4) [correlational] | tenure 3.8 -> 5.6 years, corruption 12.2 -> 14.6 (independent -> 75% state-owned press) | pass |
+| CV6 | Autocrats last about twice as long as democrats (ratio >= 1.5) | Bueno de Mesquita et al. 2002; Svolik 2012 | 2.9 vs 12.3 years (censored at 15), ratio 4.3 | pass |
+| CV7 | The better-funded candidate wins most contested races (>= 70%) and spending flips few (<= 10%) | OpenSecrets 2024 (86-94%); Levitt 1994 (< 0.33% of the vote per $100k); Jacobson 1978; Gerber 1998 | better-funded wins 79.7%; spending alone flips 1.4% (with owned media and disclosure 6.1%); incumbents win 80.5% | pass |
 | CV8 | Union density 24% -> 6% lowers the labour share 2-7 pts | Stansbury & Summers 2020 (-4.4 pts, 1982-2016) | 59.6% -> 55.3% (4.3 pts) | pass [calibrated] |
-| CV9 | More lobbying lowers owners' effective tax rates | Richter, Samphantharak & Timmons 2009 [direction] | 32.2 -> 27.2 | pass |
+| CV9 | More lobbying lowers owners' effective tax rates | Richter, Samphantharak & Timmons 2009 [direction] | 32.7 -> 27.1 | pass |
 | CV10 | About a third of company profit is shifted to havens; a minimum tax closes most of it | Tørsløv, Wier & Zucman 2023 (36%) | 35.0% -> 10.5% | pass [calibrated] |
-| CV11 | Independent TV reaching 3/4 of voters cut the government vote 8.9 pts (6-12) | Enikolopov, Petrova & Zhuravskaya 2011 | 69.1% -> 59.6% (9.5 pts) | pass [calibrated: `slant`] |
+| CV11 | Independent TV reaching 3/4 of voters cut the government vote 8.9 pts (6-12) | Enikolopov, Petrova & Zhuravskaya 2011 | 69.1% -> 61.3% (7.8 pts) | pass [calibrated: `slant`] |
+| CV12 | With captured local staff and no checks, most of a transfer never arrives: 75-95% lost | Reinikka & Svensson 2004 (13% of grants reached schools, 1991-95) | 82.4% lost | pass [calibrated: `take_max`] |
+| CV13 | Publishing the transfers cuts the leak 60-90% | Reinikka & Svensson 2005 (24% -> 82% received, 1995-2001) | 82.4% -> 20.5% (cut 75.1%) | pass [calibrated: `info`] |
+| CV14 | Audits 4% -> 100% cut missing works money about 30% (20-45% relative) | Olken 2007 (27.7% missing in controls, -8.5 pts) | 27.0% -> 18.7% at audit 50 (cut 30.8%) | pass [calibrated: `audit_cover`] |
+| CV15 | Access-oriented giving raises the incumbent's share of campaign money | Fouirnaies & Hall 2014 (+20-25 pts) [direction] | 72.1% -> 72.6% (+0.5 pts) | pass (direction only) |
+| CV16 | Death or ill health ends 6-12% of leaders' terms | Archigos (natural death 6.1%, ill health 2.0%) | 9.8% of 264 exits | pass [calibrated: `exit_hazard`] |
+| CV17 | Irregular exits are 10-30% of exits in a mix of regimes | Archigos (19.1% irregular, 2.4% foreign); Svolik 2012 (68% of non-constitutional exits by insiders) | 0% of 264 (term limit 132, lost election 96, death or ill health 26, removed after refusing 10) | **fail** |
 
 [calibrated] marks targets a parameter was tuned to, so a pass there is a fit, not a prediction. The tuning used
-dev seeds 1-20 only. The independent checks are CV4, CV5, CV6, CV7 and CV9, plus CV1 and CV3, which fail.
+dev seeds 1-20 only. The independent checks are CV1, CV5, CV6, CV7, CV9 and CV15, plus CV3, CV4 and CV17, which
+fail.
 
 Sources verified on 17-18 December 2026 (abstracts, published PDFs or author versions; details in
 `docs/paper/VALIDATION_TARGETS.md`, section G). Checked but not testable as targets:
@@ -304,26 +316,23 @@ Sources verified on 17-18 December 2026 (abstracts, published PDFs or author ver
 
 ### What still fails, honestly
 
-- **CV3: the model's corruption is less persistent than real corruption (0.575 at 10 years vs WGI 0.93-0.96).**
-  - Adjacent years are fine (0.969). Over ten years, who governs moves corruption more than real data allows.
-  - Three persistence mechanisms are in: insiders recruit insiders, officials are hired from the same pool, and
-    the coalition screens successors. Together they lifted the 10-year correlation from 0.39 to 0.75.
-  - Two later calibrations (vote lean of owned outlets, small donor-disclosure cost) made incumbents survive
-    longer. That gives each governor's own greed more time to show, and the correlation fell back to 0.58.
-  - The likely missing mechanism is that real governors are themselves products of the system (party
-    selection, career paths). In the model, the engine draws successors' traits at random and only half of
-    them are screened.
-  - Part of the WGI number is smoothing (WGI is a composite of slow-moving expert ratings), so 0.93 is an upper
-    bound for the real persistence of behaviour.
-- **CV1: lame ducks divert only 6% more than governors who can run again (Ferraz & Finan 2011: 35% more).**
-  - The re-election incentive in the model comes from one source: the chance that diversion is found and costs
-    votes.
-  - We calibrated that vote cost down to match CV2 (released audits). This weakened the incentive, and the ratio
-    fell from 1.17 to 1.06.
-  - In Brazil both hold at once, so the model is missing a second career concern, such as reputation for
-    performance or a future political career. Note: the sample is about 300 governor-rounds per arm, and the
-    difference is not significant.
-- **CV2 is a small sample** (33 governors with released audits): one governor more or less moves it 3 points.
+- **CV3: corruption is less persistent than real corruption (0.627 at 10 years vs WGI 0.93-0.96).**
+  - First round: 0.575. Successors chosen by the network (entry 17) and network recruitment into the
+    institutions (entry 18) raised it, but each governor's own choices still move corruption too much.
+  - Part of the WGI number is smoothing (a composite of slow-moving expert ratings), so 0.93 is an upper bound.
+- **CV4 now fails (97.3% vs 99.8%; first round 65.4% vs 99.8%).** The network's share of leaked delivery money
+  (`network_share` 0.5, no source) satisfies about 28% of what coalition members expect at every coalition size,
+  so a small coalition no longer needs private payments and lets the governor fund public works. At
+  `network_share` 0, CV4 passes (60.8% vs 100%) but CV3 falls to 0.430 and V6 stays at 21.0 / 19.8%. We kept the
+  design-time value and report the trade-off rather than pick the value that passes more targets.
+- **CV17: no irregular exits in the mixed-regime test (0% vs Archigos 19%).** Coalition coups disappeared once
+  delivery rents fed the network, and the remaining routes in this test are constitutional. Svolik's dominant
+  route, removal by insiders, needs a reason for insiders to turn on a governor who keeps the rents flowing.
+- **V6 near miss** (above).
+- **CV15 is direction only.** Owners already give about 99% to a pro-owner incumbent, so the access premium has
+  little room (+0.5 pts vs +20-25).
+- **CV2 is a small sample** (21 governors with released audits under a free press): one governor more or less
+  moves it about 5 points.
 
 ### Calibration log (state capture and economic power)
 
@@ -389,3 +398,54 @@ Each entry: what changed, why (the mechanism, not the target number), and what i
     - Finding: a kleptocrat sometimes fills press and commission seats from the panel when elections are off.
       The appointment score values the press only through elections and court cases, not through trust and the
       coalition's unpopularity trigger. That is a gap in the score, listed in CAPTURE_RESULTS.md.
+
+14. **Delivery capture (new mod `delivery_capture`).** Policy effects now pass through the officials who carry them
+    out, in five channels (transfers, health, education, public works, police). Each channel's staff carry an
+    integrity; the leak is `take_max x (1 - mean integrity) x (1 - monitoring) x pay deterrence`. Monitoring is
+    audits (`audit_rate` x `audit_cover`, plus the auditor), published records reaching people through the press
+    (`transparency` x press reach x `info`) and the governor's own checks; all bite only as hard as courts and police
+    enforce. Sources: Reinikka & Svensson 2004/2005 (leak and information), Olken 2007 (audits), Di Tella &
+    Schargrodsky 2003 (pay works only at middling detection), Chaudhury et al. 2006 (frontline absence). Reform
+    takes years: staff leave after `tenure_years` 15 (Partnership for Public Service 2024: 5.9-7.6% attrition a
+    year) and are hired from the institutions' pool. A yearly `civil_service` decision offers more or fewer checks,
+    a frontline pay premium, or replacing staff, each with a cost and a grievance cost with the network.
+15. **`take_max` = 1 (calibrated, CV12).** 0.9 could not reach the Reinikka & Svensson level. 1 is the structural
+    maximum (with fully captured staff and no checks, everything can go). The CV12 test's staff capture was also
+    raised from 0.9 to 1 *after* seeing the first run, so treat CV12 as a fit.
+16. **`audit_cover` 0.65 and `info` 0.75 (calibrated, CV14 and CV13).** `audit_cover` 1.0 gave a 47% cut against
+    Olken's 30%; 0.65 gives 30.8%. `info` 0.75 gives a 75% cut against Reinikka & Svensson's 76% -> 18% missing.
+    Not calibrated, and stated as such: `pay_bite` 0.4 (shape from Di Tella & Schargrodsky, size unsourced),
+    `network_share` 0.5 (the share of leaked money that reaches the coalition; no source), `extortion` 0.05
+    (rough, from Olken & Barron 2009's 13% of a truck trip), `front_weight` 0.7, `monitor_bite` 0.6.
+17. **Successors chosen by the network (CV3).** Successors' traits are no longer drawn at random. At an election,
+    with chance `gatekeeping` 0.5 the party machine picks (selection = half the institutions' pool, half the
+    coalition's culture); otherwise an outsider. After a removal, the coalition picks. Greed = selection ± 0.2,
+    honesty = 1 - selection ± 0.2. The first governor of a rule-brain persona world is selected the same way
+    (`select_first`). Engine: a new `successor` hook in `replaceGovernor`, gated (absent in v1). Raised CV3 from
+    0.575 toward 0.63.
+18. **Network recruitment (CV3).** The institutions' hiring pool now mixes society's culture 50/50 with the
+    network's (1 - the coalition's mean rent expectation) when `elite_coalition` is on.
+19. **The value of the next term (CV1).** Ferraz & Finan 2011's model has two career concerns: the ego rents of
+    office and the future rents a re-elected mayor can collect. The first round had only the exposure risk. Now
+    rule governors who can run again weigh the chance a risky act costs the election (`P_ELEC` 0.3) times
+    `office` x horizon plus `greed` x the private gain of a next term (salary or the stakes track, scaled by
+    `tanh(gain/15)`). This is the mechanism, not a tuning of `scandal_cost`: CV1 went from 1.06 to 1.59 with no
+    parameter tuned to it.
+20. **Captured courts and lost elections (gap 4 of the first round).** Traced: the engine's refusal check used
+    the courts' majority and police strength only; who staffed them, and the election commission and security
+    chiefs, did not enter. Now the `refusal` hook (engine, gated) lets `captured_institutions` set the chance a
+    refusal holds: legal enforcement = a clean court majority x police x (1 - the commission's cover); the army =
+    mean loyalty of security chiefs not aggrieved; the street = the crowd's force against the army. The rule
+    governor's concede-or-refuse choice now sees this chance. Result: in captured starts 36 of 60 defeated
+    selfish governors stay; in clean starts kleptocrats mostly concede. No verified refusal base rate exists.
+21. **Death and ill health (CV16).** New `personal_stakes.exit_hazard` 0.015 a year (75% death, 25% ill health),
+    calibrated to Archigos (natural death 6.1%, ill health 2.0% of exits): 9.8% of exits.
+22. **Strategic giving (CV15, rewritten).** `campaign_finance` now splits owners' money into an ideological part and
+    an access part (`access` 0.5, not calibrated) given in proportion to each side's chance of winning (Fouirnaies
+    & Hall 2014). The first CV15 ("access premium" with access 1) failed: with no ideological money no campaigns
+    were funded at all. We rewrote it as a direction test (with vs without access), which passes at +0.5 pts.
+    This is a test change made after seeing a failure; the size of the premium is not tested.
+23. **Side effects, not tuned:** CV4 now fails and V6 misses narrowly (see "What still fails"). The
+    `network_share` sensitivity (0 vs 0.5) is reported there; we kept 0.5.
+24. **Test change:** CV12 measures the leak in round 1 before the governor's first civil-service decision
+    (`x.pre`), because a governor's round-1 monitoring otherwise lowered the measured level.

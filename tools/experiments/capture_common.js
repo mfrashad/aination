@@ -20,6 +20,11 @@ function integrity(W, n) {
   const all = []; CI.BODIES.forEach(b => st.bodies[b].members.forEach(m => all.push(m.integrity * (1 - (m.fear || 0)))));
   return mean(all);
 }
+// mean share lost on the way across the delivery channels (delivery_capture); null when off
+function leakOf(W, n) {
+  const x = W.state.mods && W.state.mods.delivery_capture && W.state.mods.delivery_capture[n.id];
+  return x && x.leak ? mean(Object.keys(x.leak).map(k => x.leak[k])) : null;
+}
 // how a governor left office, from the events of the round they left
 function classify(evs) {
   const t = evs.map(e => e.type);
@@ -29,6 +34,7 @@ function classify(evs) {
   if (coup) return coup.data && coup.data.cause === 'coalition' ? 'coalition: coup' : 'coup after unrest';
   const rc = evs.find(e => e.type === 'removed_by_courts');
   if (rc) return rc.data && rc.data.cause === 'leak' ? 'courts: insider leak' : rc.data && rc.data.reason ? 'courts: refused to leave' : 'courts: exposed';
+  if (t.includes('leader_health_exit')) return 'death or ill health';
   if (t.includes('election_lost')) return 'lost election';
   if (t.includes('term_limit')) return 'term limit';
   return 'other';
@@ -42,6 +48,7 @@ function run(cfg, rounds, opts) {
     if (!e.nationId || !byNation[e.nationId]) return;
     const b = byNation[e.nationId];
     b.evs.push(e); if (b.evs.length > 40) b.evs.shift();
+    if (e.type === 'refused_to_leave' && !b.exits.length) b.firstRefused = (e.data && e.data.how) || 'force';
     if (e.type === 'governor_changed') {
       const same = b.evs.filter(x => x.round === e.round);
       b.exits.push({ round: e.round, cause: classify(same), reason: e.data.reason });
@@ -54,16 +61,16 @@ function run(cfg, rounds, opts) {
     if (W.state.round % 4 === 0) W.state.nations.forEach(n => {
       const ck = A.lib.checkOdds(W, n);
       byNation[n.id].series.push({ round: W.state.round, welfare: r(n.metrics.welfare, 1), gini: r(n.metrics.gini, 3), poverty: r(n.metrics.poverty, 1), corruption: r(n.metrics.corruption, 1),
-        integrity: r(integrity(W, n), 3), court: r(ck.court, 3), detect: r(ck.detect, 3), trust: r(n.metrics.trust, 1), firstInOffice: n.governor.name === first[n.id] });
+        integrity: r(integrity(W, n), 3), court: r(ck.court, 3), leak: r(leakOf(W, n), 3), detect: r(ck.detect, 3), trust: r(n.metrics.trust, 1), firstInOffice: n.governor.name === first[n.id] });
     });
   }
   const log = (W.state.mods.personal_stakes && W.state.mods.personal_stakes.log) || [];
   return { W, nations: W.state.nations.map(n => {
     const b = byNation[n.id], firstExit = b.exits[0] || null, l = log.find(x => x.nation === n.id) || null;
     const g = firstExit ? null : n.governor;
-    return { id: n.id, exits: b.exits, firstExit, series: b.series,
+    return { id: n.id, exits: b.exits, firstExit, series: b.series, firstRefused: b.firstRefused || null,
       firstWealth: l ? l.wealth : g ? r(g.wealth, 2) : null, firstGained: l ? l.gained : g ? r((g.wealth || 0) - w0[n.id], 2) : null, firstLegal: l ? l.legal : g ? r(g.legal || 0, 2) : null, firstProsecuted: l ? l.prosecuted : null,
       final: b.series[b.series.length - 1] };
   }) };
 }
-module.exports = { A, ENV, CAP, C, guardSeeds, mean, sd, r, integrity, classify, run };
+module.exports = { A, ENV, CAP, C, guardSeeds, mean, sd, r, integrity, leakOf, classify, run };

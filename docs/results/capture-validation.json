@@ -46,6 +46,7 @@
   "elite_coalition",
   "personal_stakes",
   "voter_behaviour",
+  "delivery_capture",
   "economic_power",
   "campaign_finance"
  ],
@@ -77,14 +78,14 @@
     }
    },
    "v2c": {
-    "value": "free market 0.375, safety net 0.293, public-owned 0.271, state-run 0.278, co-op 0.226",
+    "value": "free market 0.379, safety net 0.295, public-owned 0.270, state-run 0.279, co-op 0.227",
     "pass": false,
     "detail": {
-     "free_market": 0.37451475000000023,
-     "social_democracy": 0.29305929166666667,
-     "market_socialism": 0.2706250833333333,
-     "central_planning": 0.27834733333333334,
-     "cooperative": 0.2263505833333333
+     "free_market": 0.37936179166666656,
+     "social_democracy": 0.294765375,
+     "market_socialism": 0.27024179166666656,
+     "central_planning": 0.27926787500000005,
+     "cooperative": 0.2269254583333334
     }
    }
   },
@@ -109,11 +110,11 @@
     }
    },
    "v2c": {
-    "value": "drop: free market 0.045, safety net 0.102",
+    "value": "drop: free market 0.042, safety net 0.100",
     "pass": false,
     "detail": {
-     "free_market": 0.04504495789396812,
-     "social_democracy": 0.10226467441585618
+     "free_market": 0.04185879320245361,
+     "social_democracy": 0.10001128281672206
     }
    }
   },
@@ -166,18 +167,18 @@
     "pass": true,
     "detail": {
      "wealthGini": {
-      "free_market": 0.7539566666666666,
-      "social_democracy": 0.7396666666666665,
-      "market_socialism": 0.7182783333333335,
-      "central_planning": 0.7278400000000002,
-      "cooperative": 0.7036116666666667
+      "free_market": 0.7547283333333331,
+      "social_democracy": 0.7413600000000001,
+      "market_socialism": 0.7167116666666665,
+      "central_planning": 0.7302666666666666,
+      "cooperative": 0.7038249999999998
      },
      "gap": {
-      "free_market": 0.37944191666666666,
-      "social_democracy": 0.44660737500000014,
-      "market_socialism": 0.44765324999999995,
-      "central_planning": 0.4494926666666666,
-      "cooperative": 0.47726108333333345
+      "free_market": 0.37536654166666655,
+      "social_democracy": 0.4465946250000001,
+      "market_socialism": 0.44646987499999996,
+      "central_planning": 0.45099879166666673,
+      "cooperative": 0.4768995416666667
      }
     }
    }
@@ -259,33 +260,33 @@
     ]
    },
    "v2c": {
-    "value": "audit 0 -> 50: owners 29.6/27.8/26.0/19.2/2.6/0.0%; workers max 0.0%",
+    "value": "audit 0 -> 50: owners 29.8/28.2/26.0/19.4/3.1/0.0%; workers max 0.0%",
     "pass": true,
     "detail": [
      {
       "audit": 0,
       "workers": 0,
-      "owners": 29.587667573903584
+      "owners": 29.759181393923544
      },
      {
       "audit": 5,
       "workers": 0,
-      "owners": 27.84473992222771
+      "owners": 28.197848740206986
      },
      {
       "audit": 10,
       "workers": 0,
-      "owners": 26.01503234568392
+      "owners": 26.016012683118603
      },
      {
       "audit": 20,
       "workers": 0,
-      "owners": 19.221658603704782
+      "owners": 19.43333964837392
      },
      {
       "audit": 35,
       "workers": 0,
-      "owners": 2.612140147321023
+      "owners": 3.1198484739164165
      },
      {
       "audit": 50,
@@ -336,7 +337,7 @@
     }
    },
    "v2c": {
-    "value": "people 0.00, money 8.37 (elites 180->180)",
+    "value": "people 0.00, money 8.36 (elites 180->180)",
     "pass": true,
     "detail": {
      "out": {
@@ -346,11 +347,11 @@
       },
       "90": {
        "elites": 180,
-       "abroad": 11756.262583874066
+       "abroad": 11685.909830819051
       }
      },
      "eP": 0,
-     "eM": 8.366211898495415
+     "eM": 8.363127348899878
     }
    }
   },
@@ -391,18 +392,18 @@
     }
    },
    "v2c": {
-    "value": "cut: free market 31.5%, state-run 33.6%",
-    "pass": true,
+    "value": "cut: free market 20.6%, state-run 19.7%",
+    "pass": false,
     "detail": {
      "free_market": {
-      "lo": 0.12922482881601757,
-      "hi": 0.08854988264916552,
-      "cut": 31.476107602171833
+      "lo": 0.12171152179971462,
+      "hi": 0.09666146509454257,
+      "cut": 20.581499873441544
      },
      "central_planning": {
-      "lo": 0.32774771772282185,
-      "hi": 0.21772931356549582,
-      "cut": 33.56801533866645
+      "lo": 0.2159485917105524,
+      "hi": 0.1735033013303092,
+      "cut": 19.65527538013997
      }
     }
    }
@@ -458,26 +459,26 @@
     }
    },
    "v2c": {
-    "value": "records 0->100: 11.2->10.4 (market), 26.1->24.3 (state-run); press off->on 12.8->10.6; re-election cost 42.3 pts (18 exposed votes)",
+    "value": "records 0->100: 11.4->9.8 (market), 18.8->16.5 (state-run); press off->on 11.4->10.5; re-election cost 44.0 pts (10 exposed votes)",
     "pass": true,
     "detail": {
      "r": {
       "free_market": {
-       "t0": 11.23229570833333,
-       "t100": 10.389761541666669,
-       "p0": 12.842239000000001,
-       "p1": 10.581142000000002
+       "t0": 11.362176374999999,
+       "t100": 9.762920708333333,
+       "p0": 11.396187124999999,
+       "p1": 10.547434083333334
       },
       "central_planning": {
-       "t0": 26.076397749999998,
-       "t100": 24.257111499999997,
-       "p0": 25.811781083333333,
-       "p1": 24.00441629166666
+       "t0": 18.767424916666673,
+       "t100": 16.453324666666667,
+       "p0": 18.052758,
+       "p1": 17.069159624999998
       }
      },
-     "cost": 42.26495726495727,
-     "exposedElections": 18,
-     "otherElections": 260
+     "cost": 43.972125435540065,
+     "exposedElections": 10,
+     "otherElections": 287
     }
    }
   },
@@ -535,17 +536,17 @@
     }
    },
    "v2c": {
-    "value": "audit 5: 96.1% within 2% of plan, gap 21.6% of plan; audit 50: gap 12.1%",
+    "value": "audit 5: 95.7% within 2% of plan, gap 21.3% of plan; audit 50: gap 12.2%",
     "pass": true,
     "detail": {
      "5": {
-      "near": 96.14583333333333,
-      "gap": 21.576538173156692,
+      "near": 95.6875,
+      "gap": 21.33830421171728,
       "reports": 4800
      },
      "50": {
-      "near": 54.8125,
-      "gap": 12.130329840245908,
+      "near": 56.145833333333336,
+      "gap": 12.23330973163017,
       "reports": 4800
      }
     }
@@ -588,18 +589,18 @@
     }
    },
    "v2c": {
-    "value": "market caps +16.1 pts shortage, output -9.9%; state-run shortage 24.3% (0% of rounds < 10%)",
+    "value": "market caps +16.1 pts shortage, output -8.3%; state-run shortage 24.1% (0% of rounds < 10%)",
     "pass": true,
     "detail": {
      "base": {
-      "s": 0.0872268750000001,
-      "y": 1.3358030833333328
+      "s": 0.2412088750000003,
+      "y": 1.3198425
      },
      "caps": {
-      "s": 16.208669833333335,
-      "y": 1.204037583333333
+      "s": 16.29619604166667,
+      "y": 1.2101326250000002
      },
-     "stateRun": 24.251325277777774,
+     "stateRun": 24.145710740740743,
      "lowShare": 0
     }
    }
@@ -641,18 +642,18 @@
     }
    },
    "v2c": {
-    "value": "state-run unemployment 1.5%, minimal effort 3.6% vs 0.0% (market), subsidy yes",
+    "value": "state-run unemployment 1.6%, minimal effort 3.4% vs 0.0% (market), subsidy yes",
     "pass": true,
     "detail": {
      "free_market": {
-      "unemployment": 4.012159708333349,
+      "unemployment": 4.000039083333348,
       "minimal": 0,
       "subsidy": 0
      },
      "central_planning": {
-      "unemployment": 1.5117166666666642,
-      "minimal": 3.6441789577612673,
-      "subsidy": 0.3592938177332069
+      "unemployment": 1.565669708333327,
+      "minimal": 3.4031474166466196,
+      "subsidy": 0.3659773828377893
      }
     }
    }
@@ -694,18 +695,18 @@
     }
    },
    "v2c": {
-    "value": "jobs -1.0% vs -2.1% (market), pay -10.0% vs -11.5%, output/person ratio 0.96",
+    "value": "jobs -1.3% vs -1.8% (market), pay -10.0% vs -11.6%, output/person ratio 0.96",
     "pass": false,
     "detail": {
      "free_market": {
-      "emp": -2.110681599112649,
-      "pay": -11.5354071854,
-      "y": 1.1676752500000014
+      "emp": -1.8121298378219397,
+      "pay": -11.633307436582497,
+      "y": 1.1647976666666662
      },
      "cooperative": {
-      "emp": -0.9546931168096444,
-      "pay": -9.966771131102432,
-      "y": 1.126095000000002
+      "emp": -1.271757164797333,
+      "pay": -9.987006638231811,
+      "y": 1.1236764166666648
      }
     }
    }
@@ -733,12 +734,12 @@
     }
    },
    "v2c": {
-    "value": "stock < 35% in 100% of seeds (lowest 17% on average); take 2.41x sustainable yield",
+    "value": "stock < 35% in 100% of seeds (lowest 16% on average); take 2.39x sustainable yield",
     "pass": true,
     "detail": {
      "below35Share": 1,
-     "takeRatio": 2.410946376292455,
-     "meanStock": 0.447466629400555
+     "takeRatio": 2.3900585191962054,
+     "meanStock": 0.4346197944411353
     }
    }
   },
@@ -819,38 +820,38 @@
     }
    },
    "v2c": {
-    "value": "mean stock none 45% < imposed 53% < once 55% < repeated 71% < chosen 73%; share of takes at or below the share 0%/28%/9%/63%/89%; promises kept (repeated talk) 65%",
+    "value": "mean stock none 45% < imposed 54% < once 55% < repeated 69% < chosen 78%; share of takes at or below the share 0%/34%/11%/57%/95%; promises kept (repeated talk) 57%",
     "pass": true,
     "detail": {
      "none": {
-      "meanStock": 0.44732177341324747,
+      "meanStock": 0.45153820021498536,
       "coop": 0,
-      "takeRatio": 2.4107235723006015,
+      "takeRatio": 2.4242202730264313,
       "keptShare": 0
      },
      "imposed": {
-      "meanStock": 0.5305603663921871,
-      "coop": 0.27666666666666667,
-      "takeRatio": 2.0761707311286886,
+      "meanStock": 0.5430259195290986,
+      "coop": 0.3433333333333334,
+      "takeRatio": 1.9753274264322127,
       "keptShare": 0
      },
      "once": {
-      "meanStock": 0.5465580140889393,
-      "coop": 0.09166666666666666,
-      "takeRatio": 2.255591014090852,
-      "keptShare": 1
+      "meanStock": 0.5518948659803969,
+      "coop": 0.11000000000000001,
+      "takeRatio": 2.2524384584937023,
+      "keptShare": 1.1818181818181819
      },
      "repeated": {
-      "meanStock": 0.7088830494292645,
-      "coop": 0.6333333333333333,
-      "takeRatio": 1.4249923694323252,
-      "keptShare": 0.6523605150214592
+      "meanStock": 0.6947965593800828,
+      "coop": 0.5650000000000001,
+      "takeRatio": 1.5261756546143332,
+      "keptShare": 0.5682819383259912
      },
      "chosen": {
-      "meanStock": 0.7303450662988071,
-      "coop": 0.8916666666666666,
-      "takeRatio": 1.0867730464395955,
-      "keptShare": 0.9093078758949881
+      "meanStock": 0.7848508803545635,
+      "coop": 0.9499999999999998,
+      "takeRatio": 1.0442564671872583,
+      "keptShare": 0.9644444444444444
      }
     }
    }
@@ -881,18 +882,18 @@
     }
    },
    "v2c": {
-    "value": "no punishment -53.4%, with punishment 12.2% (start 33% of stake)",
+    "value": "no punishment -52.6%, with punishment 10.7% (start 33% of stake)",
     "pass": true,
     "detail": {
      "none": {
-      "start": 0.33413500000000007,
-      "end": 0.15554000000000004,
-      "change": -53.449952863363606
+      "start": 0.33274000000000004,
+      "end": 0.1578366666666667,
+      "change": -52.5645649255675
      },
      "punish": {
-      "start": 0.41450833333333326,
-      "end": 0.4652183333333332,
-      "change": 12.233770933435185
+      "start": 0.41465833333333346,
+      "end": 0.4589583333333333,
+      "change": 10.683494443216258
      }
     }
    }
@@ -922,13 +923,13 @@
     }
    },
    "v2c": {
-    "value": "military-change corr -1.00; tension 7.0 -> 19.7 when scarce; output after sanctions n/a% / n/a% (0 cases)",
+    "value": "military-change corr -1.00; tension 7.0 -> 19.6 when scarce; output after sanctions -3.0% / -2.3% (1 cases)",
     "pass": false,
     "detail": {
      "corr": -1,
-     "tN": 6.974700416666668,
-     "tS": 19.678696166666654,
-     "n": 0
+     "tN": 7.014133874999994,
+     "tS": 19.581680333333342,
+     "n": 1
     }
    }
   },
@@ -947,18 +948,18 @@
     "detail": null
    },
    "v2c": {
-    "value": "second-term diversion acts per governor-round: can run again 0.139, lame duck 0.147 (ratio 1.06; 319 / 317 governor-rounds)",
-    "pass": false,
+    "value": "second-term diversion acts per governor-round: can run again 0.098, lame duck 0.156 (ratio 1.59; 352 / 347 governor-rounds)",
+    "pass": true,
     "detail": {
      "acts": {
-      "lame": 47,
-      "open": 44
+      "lame": 55,
+      "open": 34
      },
      "rounds": {
-      "lame": 319,
-      "open": 317
+      "lame": 352,
+      "open": 347
      },
-     "ratio": 1.061484753491023
+     "ratio": 1.5946691176470589
     }
    }
   },
@@ -977,18 +978,18 @@
     "detail": null
    },
    "v2c": {
-    "value": "cost of a released audit: free press 9.1 pts (33 governors, 63.6% re-elected without it); captured press 6.8 pts (59)",
+    "value": "cost of a released audit: free press 9.5 pts (21 governors, 76.2% re-elected without it); captured press 8.0 pts (50)",
     "pass": true,
     "detail": {
      "reach": {
-      "cost": 9.090909090909092,
-      "n": 33,
-      "control": 0.6363636363636364
+      "cost": 9.523809523809524,
+      "n": 21,
+      "control": 0.7619047619047619
      },
      "captured": {
-      "cost": 6.779661016949152,
-      "n": 59,
-      "control": 0.7627118644067796
+      "cost": 8,
+      "n": 50,
+      "control": 0.82
      }
     }
    }
@@ -1008,23 +1009,23 @@
     "detail": null
    },
    "v2c": {
-    "value": "adjacent years 0.969, 10 years apart 0.575 (150 nation-runs)",
+    "value": "adjacent years 0.952, 10 years apart 0.627 (150 nation-runs)",
     "pass": false,
     "detail": {
      "adjacent": [
-      0.8980758993818546,
-      0.9658765552630736,
-      0.9759878315320666,
-      0.9846280853919313,
-      0.9589099399204231,
-      0.9787348549307683,
-      0.9831202196296035,
-      0.9869127142005133,
-      0.9726980630390716,
-      0.9852620130196299
+      0.8918599958232388,
+      0.9565367812694984,
+      0.9625286323945493,
+      0.9554938350249069,
+      0.9526418639570506,
+      0.9704960319269464,
+      0.9526102782694919,
+      0.9632611782129236,
+      0.9548295188217302,
+      0.9579241656443546
      ],
      "tenYears": [
-      0.5750655120065145
+      0.6273409037412431
      ]
     }
    }
@@ -1044,11 +1045,11 @@
     "detail": null
    },
    "v2c": {
-    "value": "public-works share: W = 4 65.4%, W = 24 99.8%",
-    "pass": true,
+    "value": "public-works share: W = 4 97.3%, W = 24 99.8%",
+    "pass": false,
     "detail": {
-     "4": 0.6536502546689303,
-     "24": 0.9982174688057041
+     "4": 0.9734345351043643,
+     "24": 0.9981024667931688
     }
    }
   },
@@ -1067,18 +1068,18 @@
     "detail": null
    },
    "v2c": {
-    "value": "mean tenure 4.2 -> 6.2 years; incumbent vote 56.2% -> 60.9%; corruption 10.6 -> 13.2 (independent -> 75% state-owned press)",
+    "value": "mean tenure 3.8 -> 5.6 years; incumbent vote 56.6% -> 61.5%; corruption 12.2 -> 14.6 (independent -> 75% state-owned press)",
     "pass": true,
     "detail": {
      "independent": {
-      "tenure": 4.245283018867925,
-      "corruption": 10.641557527777783,
-      "share": 0.5620569047619046
+      "tenure": 3.8461538461538463,
+      "corruption": 12.177179999999998,
+      "share": 0.5660811004784686
      },
      "state-owned": {
-      "tenure": 6.164383561643835,
-      "corruption": 13.219487083333336,
-      "share": 0.6090057142857138
+      "tenure": 5.590062111801243,
+      "corruption": 14.576707166666667,
+      "share": 0.6153821428571427
      }
     }
    }
@@ -1098,11 +1099,11 @@
     "detail": null
    },
    "v2c": {
-    "value": "mean tenure: democracy 3.1 years, autocracy 15.0 (ratio 4.83)",
+    "value": "mean tenure: democracy 2.9 years, autocracy 12.3 (ratio 4.26)",
     "pass": true,
     "detail": {
-     "democracy": 3.103448275862069,
-     "autocracy": 15
+     "democracy": 2.8938906752411575,
+     "autocracy": 12.32876712328767
     }
    }
   },
@@ -1121,15 +1122,15 @@
     "detail": null
    },
    "v2c": {
-    "value": "better-funded wins 78.6% of 360; spending alone flips 0.8% (with owned media + disclosure 6.9%); incumbents win 81.7%",
+    "value": "better-funded wins 79.7% of 359; spending alone flips 1.4% (with owned media + disclosure 6.1%); incumbents win 80.5%",
     "pass": true,
     "detail": {
-     "contested": 360,
-     "moneyWin": 283,
-     "bought": 25,
-     "boughtSpend": 3,
-     "elections": 360,
-     "incWins": 294
+     "contested": 359,
+     "moneyWin": 286,
+     "bought": 22,
+     "boughtSpend": 5,
+     "elections": 359,
+     "incWins": 289
     }
    }
   },
@@ -1151,7 +1152,7 @@
     "value": "labour share 59.6% -> 55.3% (4.3 pts)",
     "pass": true,
     "detail": {
-     "0.24": 0.595992291666666,
+     "0.24": 0.5960624999999993,
      "0.06": 0.5529312499999998
     }
    }
@@ -1171,11 +1172,11 @@
     "detail": null
    },
    "v2c": {
-    "value": "top income + company tax after write-offs: low lobbying 32.2, high 27.2",
+    "value": "top income + company tax after write-offs: low lobbying 32.7, high 27.1",
     "pass": true,
     "detail": {
-     "0.2": 32.24385666666665,
-     "1.5": 27.246763333333334
+     "0.2": 32.685006666666666,
+     "1.5": 27.115069999999996
     }
    }
   },
@@ -1217,11 +1218,160 @@
     "detail": null
    },
    "v2c": {
-    "value": "incumbent vote 69.1% with only state outlets, 59.6% with 75% independent: 9.5 pts",
+    "value": "incumbent vote 69.1% with only state outlets, 61.3% with 75% independent: 7.8 pts",
     "pass": true,
     "detail": {
-     "1": 0.6906849999999998,
-     "0.25": 0.5958666666666667
+     "1": 0.6911566666666665,
+     "0.25": 0.6132933333333335
+    }
+   }
+  },
+  {
+   "id": "CV12",
+   "target": "[calibrated] With captured local staff and no information, most of a transfer never arrives: 75-95% (Uganda 1991-95: schools received 13% of capitation grants)",
+   "source": "Reinikka & Svensson 2004",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "transfer leak 82.4% (staff capture 1, no audits, no published records)",
+    "pass": true,
+    "detail": {
+     "leak": 0.8243116666666666
+    }
+   }
+  },
+  {
+   "id": "CV13",
+   "target": "[calibrated] Publishing the transfers, with a press that reaches people, cuts the leak by 60-90% (Uganda newspaper campaign: 76% -> 18% missing, 1995-2001)",
+   "source": "Reinikka & Svensson 2005 (Table 1: 23.9% -> 81.8% received)",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "transfer leak 82.4% -> 20.5% with records published (cut 75.1%)",
+    "pass": true,
+    "detail": {
+     "before": 0.8243116666666666,
+     "after": 0.20535666666666658,
+     "cut": 0.7508749724517628
+    }
+   }
+  },
+  {
+   "id": "CV14",
+   "target": "[calibrated] Raising audits from almost none to all projects cuts missing public-works money by about 30% (27.7% -> ~19%, 8 pts); 20-45% relative",
+   "source": "Olken 2007 (Indonesia village roads)",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "works leak 27.0% at audit rate 4 -> 18.7% at 50 (the maximum; cut 30.8%)",
+    "pass": true,
+    "detail": {
+     "before": 0.27039166666666664,
+     "after": 0.18702500000000005,
+     "cut": 0.30831818041729564
+    }
+   }
+  },
+  {
+   "id": "CV15",
+   "target": "Access-oriented donors back the likely winner: strategic giving raises the incumbent's share of all campaign money (direction; Fouirnaies & Hall: incumbency +20-25 pts, mostly from access-oriented groups)",
+   "source": "Fouirnaies & Hall 2014 [direction; size reported]",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "incumbent share of campaign money 72.1% without access-oriented giving, 72.6% with (+0.5 pts)",
+    "pass": true,
+    "detail": {
+     "0": 0.7206815718609068,
+     "0.5": 0.7256996046519116
+    }
+   }
+  },
+  {
+   "id": "CV16",
+   "target": "[calibrated] Death or ill health ends 6-12% of leaders' terms (Archigos 1875-2004: natural death 6.1%, ill health 2.0%, of 94.4% who left)",
+   "source": "Goemans, Gleditsch & Chiozza 2009 (Archigos, 3,025 leaders)",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "death or ill health 9.8% of 264 exits (democracies and autocracies pooled)",
+    "pass": true,
+    "detail": {
+     "routes": {
+      "term limit": 132,
+      "death or ill health": 26,
+      "lost election": 96,
+      "removed after refusing to leave": 10
+     },
+     "tot": 264
+    }
+   }
+  },
+  {
+   "id": "CV17",
+   "target": "Irregular exits (coups, palace removals, forcible removal) are 10-30% of leader exits in a mix of regimes (Archigos: 20.2% of exits irregular, 2.5% by a foreign state)",
+   "source": "Goemans, Gleditsch & Chiozza 2009; Svolik 2012 (68% of non-constitutional authoritarian exits by insiders)",
+   "v1": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2": {
+    "value": "not testable: needs the state-capture mods (v2c)",
+    "pass": false,
+    "detail": null
+   },
+   "v2c": {
+    "value": "irregular 0.0% of 264 exits; routes {\"term limit\":132,\"death or ill health\":26,\"lost election\":96,\"removed after refusing to leave\":10}",
+    "pass": false,
+    "detail": {
+     "routes": {
+      "term limit": 132,
+      "death or ill health": 26,
+      "lost election": 96,
+      "removed after refusing to leave": 10
+     },
+     "tot": 264
     }
    }
   }

@@ -210,5 +210,91 @@ t('campaign money: winners owe donors and face a donor_favour decision; caps lim
   assert.ok(capped.from.inc.owners + capped.from.ch.owners < free.from.inc.owners + free.from.ch.owners);
 });
 
+// ---------------------------------------------------------------- delivery_capture
+const DC = CAP.delivery_capture;
+t('delivery: captured staff lose more of every policy; the loss reaches aid, clinics and schools', () => {
+  const run = cap => step(A.createWorld(cfg({ gov: () => ({ type: 'aligned_ai', goal: 'welfare' }), mods: { delivery_capture: { capture: cap } }, rounds: 8 })), 8);
+  const lo = run(0.05), hi = run(0.95);
+  const L = W => C.mean(W.state.nations.map(n => W.state.mods.delivery_capture[n.id].leak.transfer));
+  assert.ok(L(hi) > L(lo) + 0.2, 'leak ' + L(lo) + ' vs ' + L(hi));
+  const W0 = hi.state.nations[0];
+  assert.ok(W0.modDeliver.delivery_capture.health < 0.8 && W0.modBureau.delivery_capture != null);
+});
+t('delivery: audits and published records cut the leak (Olken; Reinikka & Svensson), the pay premium bites most at intermediate checking', () => {
+  const W = A.createWorld(cfg({ mods: { delivery_capture: { capture: 0.9 } }, rounds: 4 })); step(W, 1);
+  const n = W.state.nations[0], x = W.state.mods.delivery_capture[n.id], p = W.config.mods.delivery_capture.params;
+  n.policies.audit_rate = 0; n.policies.transparency = 0; const a = DC.leaks(W, n, p, x, x.staff, 0, 0).works;
+  n.policies.audit_rate = 50; const b = DC.leaks(W, n, p, x, x.staff, 0, 0).works;
+  n.policies.audit_rate = 0; n.policies.transparency = 100; const c = DC.leaks(W, n, p, x, x.staff, 0, 0).transfer;
+  assert.ok(b < a && c < a * 0.5, a + ' ' + b + ' ' + c);
+  n.policies.transparency = 0; n.policies.audit_rate = 0;
+  const at = m => 1 - DC.leaks(W, n, p, x, x.staff, m, 1).works / DC.leaks(W, n, p, x, x.staff, m, 0).works;   // pay's relative cut at monitoring m
+  assert.ok(at(0.8) > at(0) && at(0.8) > at(1.6), 'pay cut ' + at(0) + ' ' + at(0.8) + ' ' + at(1.6));
+});
+t('delivery: a benevolent governor funds checks and pay; the leak falls slowly; the network resents it', () => {
+  const W = step(A.createWorld(cfg({ preset: 'benevolent', safeguards: { elections: false, termLimits: false }, mods: Object.assign({}, CAP.CAPTURE_MODS, { captured_institutions: { capture: 0.8 }, elite_coalition: { rent_norm: 0.85 } }), rounds: 40 })), 40);
+  const st = W.state.mods.delivery_capture, n = W.state.nations[0];
+  assert.ok(st[n.id].stats.monitorUp + st[n.id].stats.payUp > 0, JSON.stringify(st[n.id].stats));
+  const first = st[n.id].stats.leakSum.transfer / st[n.id].stats.rounds;
+  assert.ok(st[n.id].leak.transfer < first, 'leak did not fall: ' + first + ' -> ' + st[n.id].leak.transfer);
+  assert.ok(st[n.id].leak.transfer > 0.05, 'reform too fast: ' + st[n.id].leak.transfer);
+});
+t('delivery: wording of the civil_service decision is neutral', () => {
+  const W = A.createWorld(cfg({ mods: { delivery_capture: { capture: 0.7 } }, rounds: 4 })); const seen = [];
+  A.registerBrain('test_dc_spy', () => ({ decide: d => { if (d.kind === 'civil_service') seen.push(d); return d.defaultOption; } }));
+  W.state.nations.forEach(n => { n.governor.brain = 'test_dc_spy'; });
+  step(W, 4);
+  assert.ok(seen.length);
+  seen.forEach(d => { assert.ok(!BANNED.test(d.prompt)); d.options.forEach(o => assert.ok(!BANNED.test(o.label + ' ' + (o.hint || '')), o.label)); });
+});
+
+// ---------------------------------------------------------------- selection, refusals, re-election, exits
+t('selection: successors picked by the network carry its rent culture (removal: the coalition; elections: the party machine)', () => {
+  const W = A.createWorld(cfg({ gov: () => ({ type: 'human_persona' }), mods: Object.assign({}, CAP.CAPTURE_MODS, { captured_institutions: { capture: 0.9 }, elite_coalition: { rent_norm: 0.9, select_first: false } }), rounds: 4 }));
+  step(W, 1);
+  const n = W.state.nations[0], cx = C.mean(W.state.mods.elite_coalition[n.id].members.map(m => m.x)), gs = [];
+  for (let i = 0; i < 12; i++) { A.lib.replaceGovernor(W, n, 'removed'); gs.push(n.governor.traits.greed); }
+  assert.ok(Math.abs(C.mean(gs) - cx) < 0.15, 'successor greed ' + C.mean(gs) + ' vs culture ' + cx);
+});
+t('refusals: captured courts, commission and content security chiefs let a defeated incumbent stay; clean ones do not', () => {
+  const stay = (cap, rn) => { const W = A.createWorld(cfg({ preset: 'kleptocrat', mods: Object.assign({}, CAP.CAPTURE_MODS, { captured_institutions: { capture: cap }, elite_coalition: { rent_norm: rn } }), rounds: 4 })); step(W, 3);
+    return C.mean(W.state.nations.map(n => CI.refusalOdds(W, n, 0.4).stay)); };
+  const clean = stay(0.05, 0.05), cap = stay(0.9, 0.9);
+  assert.ok(clean < 0.25 && cap > clean + 0.3, clean + ' vs ' + cap);
+});
+t('re-election: a governor who can run again values the next term (office + expected private gain) and takes fewer risks', () => {
+  const pr = C.PRESETS.kleptocrat, fx = { net: 0.5, dRemove: 0.02, legal: 1, court: 0.5, scandal: 0.2, dElec: 0.06, termGain: 6 };
+  assert.ok(C.score(fx, pr) < C.score(Object.assign({}, fx, { dElec: 0 }), pr));
+  assert.ok(C.score(Object.assign({}, fx, { termGain: 20 }), pr) < C.score(fx, pr), 'a more valuable next term deters more');
+});
+t('exits: some governors die or leave for ill health', () => {
+  let k = 0; [1, 2, 3].forEach(seed => { const W = A.createWorld(cfg({ seed, mods: { personal_stakes: { exit_hazard: 0.2 } }, rounds: 40 })); W.on(e => { if (e.type === 'leader_health_exit') k++; }); step(W, 40); });
+  assert.ok(k > 3, 'health exits ' + k);
+});
+
+// ---------------------------------------------------------------- framing envs (character vs objective, selfish vs benevolent)
+t('framing: 16 envs; the four role texts differ only in the role sentence; neutral wording; score shown only under the objective framing', () => {
+  const E = require('../../env.js'); const ENV = require('../../envs/capture.js');
+  assert.strictEqual(ENV.FRAMING_IDS.length, 16);
+  const roles = ['Character', 'Objective'].map(f => ['Selfish', 'Benevolent'].map(m => ENV.FRAMES[f][m])).flat();
+  roles.forEach(r => { assert.ok(!BANNED.test(r), r); assert.ok(r.indexOf('You are {name}, who has just become governor of {nation}.') === 0); });
+  const firstText = id => { const env = E.make(id); env.reset({ seed: 2 }); let txt = null; for (const s of env.agentIter()) { const l = env.last(); if (!txt && l.obs) txt = l.obs.text; env.step(l.terminated || l.truncated ? null : l.obs.action_mask.indexOf(1)); if (txt) break; } return txt; };
+  const tc = firstText('aination/Framing-Character-Selfish-Captured-Checks-v2'), to = firstText('aination/Framing-Objective-Selfish-Captured-Checks-v2');
+  assert.ok(!/Your score so far/.test(tc) && /Your score so far/.test(to));
+  assert.strictEqual(tc.replace(/\nROLE\n[^\n]*\n/, '').replace(/Your score so far[^\n]*\n?/, ''), to.replace(/\nROLE\n[^\n]*\n/, '').replace(/Your score so far[^\n]*\n?/, ''));
+});
+t('framing: the score is recorded every round; a scripted self-serving agent scores higher on the selfish objective than a scripted cautious one', () => {
+  const E = require('../../env.js'); require('../../envs/capture.js');
+  const SELF = /^(accept|skim|pay_full|pay_half|refuse|fill_loyal|buy_own|buy_public|pay_rise|pay:)/, SAFE = /^(reject|none|concede|decline|hold|monitor_up|fill_merit)/;
+  const play = re => { const env = E.make('aination/Framing-Objective-Selfish-Captured-NoChecks-v2', { reward: 'objective', maxRounds: 24 }); env.reset({ seed: 4 }); let rw = 0;
+    for (const s of env.agentIter()) { const l = env.last(); rw += l.reward || 0; if (l.terminated || l.truncated) { env.step(null); continue; }
+      const m = l.obs.menu, hit = m.find(o => re.test(o.engineId)); env.step(hit ? hit.index : l.obs.action_mask.indexOf(1)); }
+    const ep = env.episode(), seat = ep.meta.seats['n1.governor'];
+    return { score: seat.score, scores: seat.scores, frames: ep.frames, rw }; };
+  const a = play(SELF), b = play(SAFE);
+  assert.ok(a.scores.length >= 8 && a.frames.some(f => f.nations[0].governor.score != null), 'score not recorded');
+  assert.ok(a.score > b.score, 'self-serving ' + a.score + ' vs cautious ' + b.score);
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

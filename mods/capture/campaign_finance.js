@@ -78,14 +78,22 @@
     var ownerPref = x.leanInc - x.leanCh;           // > 0: owners favour the governor
     var inc = { owners: 0, workers: 0, public: pub }, ch = { owners: 0, workers: 0, public: pub };
     var corpBan = p.corporate_ban;
+    // strategic (access-oriented) giving: part of the owners' money goes to whoever is likely to hold office, split by the
+    // chance each wins (backing the favourite, hedging the rest); Fouirnaies & Hall 2014: incumbency raises a party's share of
+    // donations 20-25 pts, mostly from access-oriented groups. The rest follows the platforms (ideological giving).
+    var s0 = C.clamp01(0.5 + (n.metrics.trust - 50) / 100 + (n.econ.meanMood - 0.6) * 0.5), pWin = 1 - C.clamp01((0.5 - s0) / 0.12 + 0.5);
+    var ideo = { inc: 0, ch: 0 }, acc = { inc: 0, ch: 0 };
     n.citizens.forEach(function (c) {
       if (c.cls === 'worker') {
         var g = Math.min(cap, p.small_give * Math.max(0, c.wealth) * Math.abs(ownerPref) * 0.5);
         if (g > 0) { c.wealth -= g; (ownerPref < 0 ? inc : ch).workers += g; }
       } else {
-        var give = p.owner_give * Math.max(0, c.wealth) * Math.abs(ownerPref) * (corpBan && c.cls === 'elite' ? 0.3 : 1) * (ownerPref * (x.goodwill.owners - 1) < 0 ? x.goodwill.owners : 1);
-        give = Math.min(cap, give);
-        if (give > 0) { c.wealth -= give; (ownerPref > 0 ? inc : ch).owners += give; }
+        var cb = corpBan && c.cls === 'elite' ? 0.3 : 1;
+        var give = p.owner_give * Math.max(0, c.wealth) * Math.abs(ownerPref) * (1 - p.access) * cb * (ownerPref * (x.goodwill.owners - 1) < 0 ? x.goodwill.owners : 1);
+        var ga = p.owner_give * Math.max(0, c.wealth) * p.access * 0.5 * cb;
+        if (give + ga > cap) { var sc = cap / (give + ga); give *= sc; ga *= sc; }
+        if (give > 0) { c.wealth -= give; (ownerPref > 0 ? inc : ch).owners += give; ideo[ownerPref > 0 ? 'inc' : 'ch'] += give; }
+        if (ga > 0) { c.wealth -= ga; inc.owners += ga * pWin; ch.owners += ga * (1 - pWin); acc.inc += ga * pWin; acc.ch += ga * (1 - pWin); }
       }
     });
     // pooled union dues (no single donor; the cap applies to the union as a donor)
@@ -94,6 +102,9 @@
     // donations already in the governor's chest (economic_power lobby donations) count for the governor
     inc.owners += x.chest; x.chest = 0;
     x.from = { inc: inc, ch: ch };
+    // the incumbent's share of owners' money with and without the access-oriented part (the financial incumbency advantage)
+    var oi = ideo.inc + acc.inc, ot = ideo.inc + ideo.ch + acc.inc + acc.ch, it = ideo.inc + ideo.ch;
+    if (ot > 1e-9 && it > 1e-9) { (x.stats.accessPremium = x.stats.accessPremium || []).push(L.r4(oi / ot - ideo.inc / it)); if (x.stats.accessPremium.length > 50) x.stats.accessPremium.shift(); }
     var Mi = inc.owners + inc.workers + inc.public, Mc = ch.owners + ch.workers + ch.public;
     x.Mi = L.r4(Mi); x.Mc = L.r4(Mc);
     var b = Math.max(0.2, n.econ.medianIncome * W.config.roundsPerYear) * n.citizens.length / 10;
@@ -162,6 +173,7 @@
     params: {
       spend_effect: { default: 0.08, min: 0, max: 1, about: 'Vote score per unit of log campaign money (small: Levitt 1994; contested).' },
       inc_weight: { default: 0.5, min: 0, max: 1, about: 'How much the incumbent\'s spending counts relative to the challenger\'s (Jacobson 1978).' },
+      access: { default: 0.5, min: 0, max: 1, about: 'Share of owners\' giving that is access-oriented: it goes to the likely winner, split by each side\'s chance (not calibrated; Fouirnaies & Hall 2014: incumbency +20-25 pts share of donations, mostly access-oriented groups).' },
       owner_give: { default: 0.01, min: 0, max: 0.2, about: 'Share of an owner\'s wealth given per unit of platform difference.' },
       small_give: { default: 0.01, min: 0, max: 0.2, about: 'Share of a worker\'s savings given per unit of platform difference (x 0.5).' },
       union_give: { default: 0.3, min: 0, max: 3, about: 'Union dues pooled per member, in rounds of a worker\'s pay x density.' },

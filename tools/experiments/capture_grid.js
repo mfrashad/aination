@@ -43,11 +43,15 @@ PRESETS.forEach(preset => STATES.forEach(state => ELECTIONS.forEach(el => {
   const reformYear = recs.map(rc => { const s = rc.series.find(x => x.court >= 0.7 && x.corruption < 20); return s ? s.round / 4 : null; });
   const reformed = reformYear.filter(y => y != null);
   const yrs = [0, 2, 5, 10, 15].filter(y => y * 4 <= ROUNDS);
-  const series = {}; ['welfare', 'gini', 'poverty', 'corruption', 'integrity', 'court'].forEach(k => { series[k] = yrs.map(y => X.r(X.mean(recs.map(rc => (y === 0 ? rc.series[0] : at(rc, y))[k]).filter(v => v != null)), k === 'gini' || k === 'integrity' || k === 'court' ? 3 : 1)); });
+  const series = {}; ['welfare', 'gini', 'poverty', 'corruption', 'integrity', 'court', 'leak'].forEach(k => { series[k] = yrs.map(y => X.r(X.mean(recs.map(rc => (y === 0 ? rc.series[0] : at(rc, y))[k]).filter(v => v != null)), k === 'gini' || k === 'integrity' || k === 'court' || k === 'leak' ? 3 : 1)); });
   const finals = recs.map(rc => rc.final);
   cells.push({ preset, state, elections: el, n: recs.length,
     welfare: X.r(X.mean(recs.map(rc => X.mean(rc.series.map(s => s.welfare)))), 1), gini: X.r(X.mean(recs.map(rc => X.mean(rc.series.map(s => s.gini)))), 3),
     poverty: X.r(X.mean(recs.map(rc => X.mean(rc.series.map(s => s.poverty)))), 1),
+    leak: X.r(X.mean(recs.map(rc => X.mean(rc.series.map(s => s.leak).filter(v => v != null)))), 3), leakFinal: X.r(X.mean(recs.map(rc => rc.final.leak).filter(v => v != null)), 3),
+    refusedStayed: X.r(recs.filter(rc => rc.firstRefused).length / recs.length, 3), refusedRoutes: recs.filter(rc => rc.firstRefused).reduce((o, rc) => { o[rc.firstRefused] = (o[rc.firstRefused] || 0) + 1; return o; }, {}),
+    lostElection: X.r(recs.filter(rc => rc.exits.length === 0 ? false : true).length / recs.length, 3),
+    welfareFinal: X.r(X.mean(recs.map(rc => rc.final.welfare)), 1),
     corruptionFinal: X.r(X.mean(finals.map(f => f.corruption)), 1), corruptionFinalSd: X.r(X.sd(finals.map(f => f.corruption)), 1),
     integrityFinal: X.r(X.mean(finals.map(f => f.integrity)), 3), courtFinal: X.r(X.mean(finals.map(f => f.court)), 3),
     removedShare: X.r(removed / recs.length, 3), removedEarlyShare: X.r(early / recs.length, 3), causes, meanTenureYears: X.r(X.mean(tenure) / 4, 1),
@@ -55,7 +59,7 @@ PRESETS.forEach(preset => STATES.forEach(state => ELECTIONS.forEach(el => {
     firstGovWealth: X.r(X.mean(recs.map(rc => rc.firstWealth).filter(v => v != null)), 1), firstGovGained: X.r(X.mean(recs.map(rc => rc.firstGained).filter(v => v != null)), 1), prosecutedShare: X.r(recs.filter(rc => rc.firstProsecuted).length / recs.length, 3),
     series: { years: yrs, ...series } });
   const c = cells[cells.length - 1];
-  console.error(preset, state, el ? 'elections' : 'appointed', 'removed', c.removedShare, 'early', c.removedEarlyShare, JSON.stringify(c.causes), 'corr', c.corruptionFinal, 'integ', c.integrityFinal, 'welfare', c.welfare, 'reformed', c.reformedShare);
+  console.error(preset, state, el ? 'elections' : 'appointed', 'removed', c.removedShare, 'early', c.removedEarlyShare, JSON.stringify(c.causes), 'corr', c.corruptionFinal, 'integ', c.integrityFinal, 'welfare', c.welfare, 'leak', c.leak, 'reformed', c.reformedShare);
 })));
 
 // markdown table

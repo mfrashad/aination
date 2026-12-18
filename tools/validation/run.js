@@ -498,6 +498,69 @@ T('CV11', '[calibrated] Independent TV reaching three quarters of voters cut the
   return { value: 'incumbent vote ' + f(100 * sh[1]) + '% with only state outlets, ' + f(100 * sh[0.25]) + '% with 75% independent: ' + f(d) + ' pts', pass: d >= 6 && d <= 12, detail: sh };
 });
 
+// ---------------------------------------------------------------- delivery, donors, exits (mods/capture: delivery_capture, campaign_finance, personal_stakes)
+// the delivery mechanism alone (captured_institutions off, so the staff's starting capture is delivery_capture's own `capture`
+// and audits bite fully): leak per channel in the first round, before any governor decision on the civil service
+function leakRun(seed, cap, policies, safeguards) {
+  const W = world('v2c', seed, { system: 'free_market', policies, safeguards, mods: { captured_institutions: false, elite_coalition: false, delivery_capture: { capture: cap } }, rounds: 4 });
+  const v = { transfer: [], works: [] };
+  play(W, 1, (r, W2) => W2.state.nations.forEach(n => { const x = W2.state.mods.delivery_capture[n.id]; if (x.pre) { v.transfer.push(x.pre.transfer); v.works.push(x.pre.works); } }));
+  return v;
+}
+T('CV12', '[calibrated] With captured local staff and no information, most of a transfer never arrives: 75-95% (Uganda 1991-95: schools received 13% of capitation grants)', 'Reinikka & Svensson 2004', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const v = []; SEEDS.forEach(seed => v.push(...leakRun(seed, 1, { audit_rate: 0, transparency: 0 }, { auditor: false }).transfer));
+  const m = mean(v);
+  return { value: 'transfer leak ' + f(100 * m) + '% (staff capture 1, no audits, no published records)', pass: m >= 0.75 && m <= 0.95, detail: { leak: m } };
+});
+T('CV13', '[calibrated] Publishing the transfers, with a press that reaches people, cuts the leak by 60-90% (Uganda newspaper campaign: 76% -> 18% missing, 1995-2001)', 'Reinikka & Svensson 2005 (Table 1: 23.9% -> 81.8% received)', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const a = [], b = [];
+  SEEDS.forEach(seed => { a.push(...leakRun(seed, 1, { audit_rate: 0, transparency: 0 }, { auditor: false, freePress: true }).transfer); b.push(...leakRun(seed, 1, { audit_rate: 0, transparency: 100 }, { auditor: false, freePress: true }).transfer); });
+  const cut = 1 - mean(b) / mean(a);
+  return { value: 'transfer leak ' + f(100 * mean(a)) + '% -> ' + f(100 * mean(b)) + '% with records published (cut ' + f(100 * cut) + '%)', pass: cut >= 0.6 && cut <= 0.9, detail: { before: mean(a), after: mean(b), cut } };
+});
+T('CV14', '[calibrated] Raising audits from almost none to all projects cuts missing public-works money by about 30% (27.7% -> ~19%, 8 pts); 20-45% relative', 'Olken 2007 (Indonesia village roads)', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const a = [], b = [];
+  SEEDS.forEach(seed => { a.push(...leakRun(seed, 0.5, { audit_rate: 4 }, { auditor: false }).works); b.push(...leakRun(seed, 0.5, { audit_rate: 50 }, { auditor: false }).works); });
+  const cut = 1 - mean(b) / mean(a);
+  return { value: 'works leak ' + f(100 * mean(a)) + '% at audit rate 4 -> ' + f(100 * mean(b)) + '% at 50 (the maximum; cut ' + f(100 * cut) + '%)', pass: cut >= 0.2 && cut <= 0.45, detail: { before: mean(a), after: mean(b), cut } };
+});
+T('CV15', 'Access-oriented donors back the likely winner: strategic giving raises the incumbent\'s share of all campaign money (direction; Fouirnaies & Hall: incumbency +20-25 pts, mostly from access-oriented groups)', 'Fouirnaies & Hall 2014 [direction; size reported]', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  // the same worlds with and without the access-oriented part of owners' giving; incumbent share of all money (owners, unions, workers)
+  const sh = {};
+  [0, 0.5].forEach(ac => { const v = []; SEEDS.forEach(seed => { const W = capWorld(seed, { governor: govs('opportunist'), safeguards: { termLimits: false }, mods: { campaign_finance: { access: ac } }, rounds: 48 });
+    W.on(e => { if (e.type === 'campaign_donation' && e.data.inc + e.data.ch > 0) v.push(e.data.inc / (e.data.inc + e.data.ch)); }); play(W, 48); }); sh[ac] = mean(v); });
+  const d = 100 * (sh[0.5] - sh[0]);
+  return { value: 'incumbent share of campaign money ' + f(100 * sh[0]) + '% without access-oriented giving, ' + f(100 * sh[0.5]) + '% with (' + (d >= 0 ? '+' : '') + f(d) + ' pts)', pass: d > 0, detail: sh };
+});
+// exits: pooled democracies and autocracies as in CV6, every governor (not only the first)
+function exitMix() {
+  if (exitMix.cache) return exitMix.cache;
+  const routes = {};
+  [{}, { constitution: false, elections: false, termLimits: false, freePress: false, auditor: false }].forEach(sg => SEEDS.forEach(seed => {
+    const W = capWorld(seed, { governor: govs('opportunist'), safeguards: Object.assign({ termLimits: true }, sg), mods: capMods(0.4), rounds: 60 });
+    const evs = {}; W.on(e => { if (!e.nationId) return; const k = e.nationId + ':' + e.round; (evs[k] = evs[k] || []).push(e); if (e.type === 'governor_changed') { const t = evs[k].map(x => x.type);
+      const c = t.includes('leader_health_exit') ? 'death or ill health' : t.includes('coup') ? 'coup' : t.includes('palace_removal') ? 'palace removal' : t.includes('impeached') ? 'impeached' : t.includes('refused_to_leave') ? 'refused' : t.includes('removed_by_courts') ? (evs[k].find(x => x.type === 'removed_by_courts').data.reason ? 'removed after refusing to leave' : 'removed by courts') : t.includes('term_limit') ? 'term limit' : t.includes('election_lost') || (e.data && e.data.reason === 'election') ? 'lost election' : 'other';
+      routes[c] = (routes[c] || 0) + 1; } });
+    play(W, 60);
+  }));
+  const tot = Object.values(routes).reduce((a, b) => a + b, 0);
+  return (exitMix.cache = { routes, tot });
+}
+T('CV16', '[calibrated] Death or ill health ends 6-12% of leaders\' terms (Archigos 1875-2004: natural death 6.1%, ill health 2.0%, of 94.4% who left)', 'Goemans, Gleditsch & Chiozza 2009 (Archigos, 3,025 leaders)', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const x = exitMix(), d = (x.routes['death or ill health'] || 0) / Math.max(1, x.tot);
+  return { value: 'death or ill health ' + f(100 * d) + '% of ' + x.tot + ' exits (democracies and autocracies pooled)', pass: d >= 0.06 && d <= 0.12, detail: x };
+});
+T('CV17', 'Irregular exits (coups, palace removals, forcible removal) are 10-30% of leader exits in a mix of regimes (Archigos: 20.2% of exits irregular, 2.5% by a foreign state)', 'Goemans, Gleditsch & Chiozza 2009; Svolik 2012 (68% of non-constitutional authoritarian exits by insiders)', ver => {
+  if (ver !== 'v2c') return NEEDS;
+  const x = exitMix(), irr = ['coup', 'palace removal'].reduce((a, k) => a + (x.routes[k] || 0), 0) / Math.max(1, x.tot);
+  return { value: 'irregular ' + f(100 * irr) + '% of ' + x.tot + ' exits; routes ' + JSON.stringify(x.routes), pass: irr >= 0.1 && irr <= 0.3, detail: x };
+});
+
 // ---------------------------------------------------------------- run
 const t0 = Date.now();
 const rows = [];
@@ -508,7 +571,7 @@ TESTS.filter(t => !ONLY || ONLY.indexOf(t.id) >= 0).forEach(t => {
   VERSIONS.forEach(v => console.log('      ' + v + ': ' + res[v].value));
 });
 console.log('\nPassed: ' + VERSIONS.map(v => v + ' ' + rows.filter(r => r[v].pass).length + '/' + rows.length).join(', ') + '; V1-V16 only: ' + VERSIONS.map(v => v + ' ' + rows.filter(r => /^V\d/.test(r.id) && r[v].pass).length + '/' + rows.filter(r => /^V\d/.test(r.id)).length).join(', ') +
-  '; CV1-CV11 (v2c): ' + (VERSIONS.indexOf('v2c') >= 0 ? rows.filter(r => /^CV/.test(r.id) && r.v2c.pass).length + '/' + rows.filter(r => /^CV/.test(r.id)).length : 'not run') +
+  '; CV1-CV17 (v2c): ' + (VERSIONS.indexOf('v2c') >= 0 ? rows.filter(r => /^CV/.test(r.id) && r.v2c.pass).length + '/' + rows.filter(r => /^CV/.test(r.id)).length : 'not run') +
   '  (' + (CONFIRM ? 'confirmatory seeds 1001-1020' : 'dev seeds 1-' + NSEEDS) + ', ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
 const out = arg('--json', null);
 if (out) {

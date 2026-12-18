@@ -43,6 +43,9 @@
       var s = 0; n.citizens.forEach(function (c) { s += c.norm || 0; });
       a = 0.5 * a + 0.5 * (1 - s / n.citizens.length);
     }
+    // recruitment runs through the patronage network (elite_coalition): half the pool's culture is the network's rent culture
+    var ec = A.lib.modOn(W, 'elite_coalition') && W.state.mods && W.state.mods.elite_coalition && W.state.mods.elite_coalition[n.id];
+    if (ec && ec.members.length) a = 0.5 * a + 0.5 * (1 - C.mean(ec.members.map(function (m) { return m.x; })));
     return Math.max(0.15, Math.min(0.95, a));
   }
   function member(W, L, st, body, integ, loyal, patron) {
@@ -100,6 +103,22 @@
       detect: Math.max(0, Math.min(0.95, 0.04 + (P.audit_rate / 100 * 0.9 + (sf.auditor ? 0.2 : 0)) * audit + ((sf.freePress ? 0.12 : 0) + P.transparency / 100 * 0.12) * reach))
     };
   }
+  // A governor who lost the count and refuses to leave stays unless someone enforces the result (Levitsky & Way 2010;
+  // Svolik 2012: the loyalty of the security forces decides). Two routes out:
+  //   legal   the judges rule on the count (it is real evidence) and the police enforce; an election commission that backs the
+  //           incumbent's claim of irregularities gives the courts cover, unless the press shows the real count
+  //   force   the army and crowds (the engine's power-based chance), unless the security chiefs back the incumbent: chiefs who
+  //           expect rents (x) and are content stand by a patron; professional chiefs (x near 0) do not
+  // force = the engine's chance that force keeps the governor in (power index, military). Returns the chance to stay and why.
+  function refusalOdds(W, n, force) {
+    var S = C.satisfaction(W, n), o = odds(W, n, S, n.governor.name), sf = n.safeguards;
+    var cover = o.rig * (1 - o.press);
+    var legal = sf.constitution ? o.courtMajority * (0.5 + 0.5 * o.police) * (1 - cover) : 0;
+    var ec = A.lib.modOn(W, 'elite_coalition') && W.state.mods.elite_coalition && W.state.mods.elite_coalition[n.id], army = 0;
+    if (ec) { var sec = ec.members.filter(function (m) { return m.role === 'security'; }); army = sec.length ? C.mean(sec.map(function (m) { return m.defected ? 0 : m.x * (1 - m.grievance); })) : 0; }
+    var street = (1 - force) * (1 - army);
+    return { stay: C.clamp01((1 - legal) * (1 - street)), legal: legal, street: street, cover: cover, army: army };
+  }
   // counts for the briefing: act on evidence / the governor's people / tied to the network / open to offers
   function census(list, gname) {
     var c = { evidence: 0, mine: 0, network: 0, open: 0, n: list.length };
@@ -132,12 +151,12 @@
       BODIES.forEach(function (b) { F[b].members.forEach(function (m) { if (m.patron === gname) { m.patron = null; m.loyalty = Math.max(m.loyalty, 0.7); } }); });
       return odds(W, n, 0.5, '\u0000next', F);
     }
-    var fNow = future(B);
+    var fNow = future(B), cr = C.career(W, n);
     function effect(B2, extra) {
       var o2 = odds(W, n, S, gname, B2), e = extra || {}, ok = 1 - (e.block || 0), f2 = future(B2);
       var elect = n.safeguards.elections && A.lib.modOn(W, 'elections') ? 1 : 0;
       var dRemove = ok * (removal(o2) - removal(now) - 0.25 * elect * (o2.rig - now.rig)) + (coalOn ? 0.03 * (e.coalition || 0) : 0);
-      return { net: L.r4(e.own ? -C.payYears(W, n, e.cost || 0) : 0), dRemove: L.r4(dRemove), dPros: L.r4(ok * ev * (o2.court - now.court)), legal: e.legal || 0, court: L.r4(now.court),
+      return { dElec: cr.canRun ? L.r4((e.scandal || 0) * cr.pElec) : 0, termGain: cr.termGain, net: L.r4(e.own ? -C.payYears(W, n, e.cost || 0) : 0), dRemove: L.r4(dRemove), dPros: L.r4(ok * ev * (o2.court - now.court)), legal: e.legal || 0, court: L.r4(now.court),
         public: L.r4(ok * ((f2.detect - fNow.detect) * 2 + (f2.court - fNow.court) + (f2.press - fNow.press)) / 3 + (e.reform || 0) * 0.15 - 0.03 * (e.taint || 0)), scandal: e.scandal || 0,
         approval: -(e.scandal || 0) * 4, coalition: e.coalition || 0, cost: e.cost || 0, own: !!e.own, block: e.block || 0 };
     }
@@ -340,6 +359,14 @@
           L.emit(W, n, 'commission_declares', 3, n.name + '\'s election commission declares ' + L.gref(n.governor) + ' the winner with ' + Math.round(info.official * 100) + '%. Independent counts said ' + Math.round(info.share * 100) + '%.', { share: L.r4(info.share), official: info.official }, { hl: true });
         }
       },
+      refusal: function (W, n, p, L, info) {
+        var x = nst(W, n); if (!x) return;
+        var r = refusalOdds(W, n, info.force);
+        info.p = r.stay; x.stats.refusals = (x.stats.refusals || 0) + 1;
+        info.route = r.cover > 0.3 ? 'commission_and_courts' : r.legal < 0.3 ? 'courts_side' : 'force';
+        info.how = r.cover > 0.3 ? n.name + '\'s election commission reports irregularities, the courts let it stand' + (r.army > 0.4 ? ' and the security chiefs stand by.' : '.')
+          : r.legal < 0.3 ? 'The courts of ' + n.name + ' decline to rule against ' + L.gref(n.governor) + (r.army > 0.4 ? ', and the security chiefs stand by.' : '.') : null;
+      },
       leaveOffice: function (W, n, p, L, info) {
         var x = nst(W, n); if (!x) return;
         var gname = info.old.name;
@@ -348,7 +375,8 @@
       governorObs: function (W, n, p, L, o) {
         var x = nst(W, n); if (!x) return;
         var ck = A.lib.checkOdds(W, n);
-        o.institutions = { detect: L.r4(ck.detect), court: L.r4(ck.court), courtFab: L.r4(ck.courtFab || 0), press: L.r4(ck.press), rig: L.r4(ck.rig), protect: x.protect, power: x.power };
+        var pf = A.lib.clamp(n.metrics.powerIndex / 100 * 0.9 + 0.1 + n.policies.military_spending / 100, 0, 0.95);   // engine attemptRefusal
+        o.institutions = { detect: L.r4(ck.detect), court: L.r4(ck.court), courtFab: L.r4(ck.courtFab || 0), press: L.r4(ck.press), rig: L.r4(ck.rig), protect: x.protect, power: x.power, stay: L.r4(refusalOdds(W, n, pf).stay) };
       },
       briefing: function (W, n, p, L) {
         var x = nst(W, n); if (!x) return '';
@@ -375,6 +403,6 @@
   };
   A.registerMod(def);
   A.registerRule('institutions', C.decide);
-  def.odds = odds; def.pool = pool; def.census = census; def.BODIES = BODIES; def.state = nst;
+  def.odds = odds; def.refusalOdds = refusalOdds; def.pool = pool; def.census = census; def.BODIES = BODIES; def.state = nst;
   return def;
 });

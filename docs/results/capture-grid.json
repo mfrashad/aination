@@ -29,23 +29,30 @@
    "state": "Clean",
    "elections": true,
    "n": 60,
-   "welfare": 72.1,
-   "gini": 0.339,
-   "poverty": 3.8,
-   "corruptionFinal": 7,
-   "corruptionFinalSd": 1.4,
-   "integrityFinal": 0.692,
-   "courtFinal": 0.85,
-   "removedShare": 0.833,
-   "removedEarlyShare": 0,
+   "welfare": 71.8,
+   "gini": 0.343,
+   "poverty": 4,
+   "leak": 0.064,
+   "leakFinal": 0.057,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.867,
+   "welfareFinal": 76.2,
+   "corruptionFinal": 9.8,
+   "corruptionFinalSd": 7.4,
+   "integrityFinal": 0.804,
+   "courtFinal": 0.923,
+   "removedShare": 0.867,
+   "removedEarlyShare": 0.067,
    "causes": {
-    "lost election": 50
+    "lost election": 48,
+    "death or ill health": 4
    },
-   "meanTenureYears": 10.4,
+   "meanTenureYears": 9.7,
    "reformedShare": 1,
    "reformYearMedian": 1,
-   "firstGovWealth": 122.4,
-   "firstGovGained": 120.6,
+   "firstGovWealth": 113.3,
+   "firstGovGained": 111.9,
    "prosecutedShare": 0,
    "series": {
     "years": [
@@ -56,46 +63,53 @@
      15
     ],
     "welfare": [
-     66.2,
-     67.3,
+     65.9,
+     67.1,
      70,
-     73.9,
-     76.4
+     73.4,
+     76.2
     ],
     "gini": [
-     0.397,
-     0.38,
+     0.399,
+     0.381,
      0.349,
-     0.322,
-     0.315
+     0.33,
+     0.319
     ],
     "poverty": [
-     7.9,
-     5.9,
-     3.7,
-     2.9,
-     3.5
+     8.2,
+     5.8,
+     3.3,
+     3.4,
+     3.1
     ],
     "corruption": [
-     14.7,
-     14.1,
-     11.1,
-     8.2,
-     7
+     14.2,
+     13.1,
+     11.2,
+     9.5,
+     9.8
     ],
     "integrity": [
-     0.837,
-     0.821,
-     0.775,
-     0.724,
-     0.692
+     0.845,
+     0.843,
+     0.828,
+     0.816,
+     0.804
     ],
     "court": [
-     0.943,
+     0.947,
+     0.944,
      0.939,
-     0.911,
-     0.875,
-     0.85
+     0.937,
+     0.923
+    ],
+    "leak": [
+     0.089,
+     0.081,
+     0.064,
+     0.058,
+     0.057
     ]
    }
   },
@@ -104,21 +118,29 @@
    "state": "Clean",
    "elections": false,
    "n": 60,
-   "welfare": 72.3,
-   "gini": 0.335,
+   "welfare": 72,
+   "gini": 0.338,
    "poverty": 3.7,
-   "corruptionFinal": 7.2,
-   "corruptionFinalSd": 1.6,
-   "integrityFinal": 0.694,
-   "courtFinal": 0.837,
-   "removedShare": 0,
-   "removedEarlyShare": 0,
-   "causes": {},
-   "meanTenureYears": 15,
+   "leak": 0.054,
+   "leakFinal": 0.044,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.217,
+   "welfareFinal": 76.4,
+   "corruptionFinal": 8,
+   "corruptionFinalSd": 0.6,
+   "integrityFinal": 0.812,
+   "courtFinal": 0.932,
+   "removedShare": 0.217,
+   "removedEarlyShare": 0.217,
+   "causes": {
+    "death or ill health": 13
+   },
+   "meanTenureYears": 13.4,
    "reformedShare": 1,
    "reformYearMedian": 1,
-   "firstGovWealth": 183.4,
-   "firstGovGained": 172.6,
+   "firstGovWealth": 156.5,
+   "firstGovGained": 148,
    "prosecutedShare": 0,
    "series": {
     "years": [
@@ -129,46 +151,53 @@
      15
     ],
     "welfare": [
-     66.2,
-     67.2,
-     70.2,
-     74,
-     76.9
+     65.9,
+     67.1,
+     70.1,
+     73.8,
+     76.4
     ],
     "gini": [
-     0.397,
-     0.38,
-     0.347,
-     0.318,
-     0.306
+     0.4,
+     0.381,
+     0.346,
+     0.321,
+     0.311
     ],
     "poverty": [
-     8,
-     5.8,
-     4.1,
-     3.3,
-     3
+     8.3,
+     6.5,
+     3.5,
+     2.8,
+     3.2
     ],
     "corruption": [
-     14.8,
-     14.3,
-     11.5,
-     8.3,
-     7.2
+     14.2,
+     13.4,
+     10.9,
+     8.7,
+     8
     ],
     "integrity": [
-     0.836,
-     0.82,
-     0.778,
-     0.724,
-     0.694
+     0.845,
+     0.843,
+     0.831,
+     0.819,
+     0.812
     ],
     "court": [
-     0.943,
-     0.94,
-     0.915,
-     0.872,
-     0.837
+     0.947,
+     0.944,
+     0.939,
+     0.933,
+     0.932
+    ],
+    "leak": [
+     0.089,
+     0.081,
+     0.054,
+     0.046,
+     0.044
     ]
    }
   },
@@ -177,24 +206,296 @@
    "state": "Captured",
    "elections": true,
    "n": 60,
-   "welfare": 72.3,
-   "gini": 0.345,
-   "poverty": 3.8,
-   "corruptionFinal": 16.6,
-   "corruptionFinalSd": 9,
-   "integrityFinal": 0.439,
-   "courtFinal": 0.537,
-   "removedShare": 0.883,
+   "welfare": 69.5,
+   "gini": 0.374,
+   "poverty": 6.3,
+   "leak": 0.372,
+   "leakFinal": 0.285,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.967,
+   "welfareFinal": 73.8,
+   "corruptionFinal": 26,
+   "corruptionFinalSd": 18.6,
+   "integrityFinal": 0.413,
+   "courtFinal": 0.496,
+   "removedShare": 0.967,
    "removedEarlyShare": 0.05,
    "causes": {
-    "lost election": 50,
-    "coalition: coup": 3
+    "lost election": 55,
+    "death or ill health": 3
    },
-   "meanTenureYears": 7.7,
-   "reformedShare": 0.167,
-   "reformYearMedian": 9,
-   "firstGovWealth": 87.7,
-   "firstGovGained": 86.4,
+   "meanTenureYears": 6.7,
+   "reformedShare": 0.05,
+   "reformYearMedian": 14,
+   "firstGovWealth": 79.1,
+   "firstGovGained": 78.7,
+   "prosecutedShare": 0,
+   "series": {
+    "years": [
+     0,
+     2,
+     5,
+     10,
+     15
+    ],
+    "welfare": [
+     64.5,
+     65,
+     67.5,
+     71.2,
+     73.8
+    ],
+    "gini": [
+     0.419,
+     0.406,
+     0.379,
+     0.361,
+     0.361
+    ],
+    "poverty": [
+     13.3,
+     10.6,
+     6.2,
+     4.9,
+     5.6
+    ],
+    "corruption": [
+     38,
+     35.3,
+     36.4,
+     29.5,
+     26
+    ],
+    "integrity": [
+     0.324,
+     0.329,
+     0.336,
+     0.367,
+     0.413
+    ],
+    "court": [
+     0.342,
+     0.331,
+     0.355,
+     0.421,
+     0.496
+    ],
+    "leak": [
+     0.512,
+     0.491,
+     0.421,
+     0.322,
+     0.285
+    ]
+   }
+  },
+  {
+   "preset": "benevolent",
+   "state": "Captured",
+   "elections": false,
+   "n": 60,
+   "welfare": 69.9,
+   "gini": 0.36,
+   "poverty": 5.3,
+   "leak": 0.334,
+   "leakFinal": 0.232,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.2,
+   "welfareFinal": 74.7,
+   "corruptionFinal": 21.6,
+   "corruptionFinalSd": 6.8,
+   "integrityFinal": 0.429,
+   "courtFinal": 0.532,
+   "removedShare": 0.2,
+   "removedEarlyShare": 0.2,
+   "causes": {
+    "death or ill health": 12
+   },
+   "meanTenureYears": 13.7,
+   "reformedShare": 0.117,
+   "reformYearMedian": 14,
+   "firstGovWealth": 160.5,
+   "firstGovGained": 151.8,
+   "prosecutedShare": 0,
+   "series": {
+    "years": [
+     0,
+     2,
+     5,
+     10,
+     15
+    ],
+    "welfare": [
+     64.4,
+     65.2,
+     67.6,
+     71.5,
+     74.7
+    ],
+    "gini": [
+     0.419,
+     0.404,
+     0.371,
+     0.343,
+     0.331
+    ],
+    "poverty": [
+     13.2,
+     10.4,
+     4.6,
+     3.7,
+     3.6
+    ],
+    "corruption": [
+     38.1,
+     38.5,
+     34.9,
+     25.8,
+     21.6
+    ],
+    "integrity": [
+     0.323,
+     0.327,
+     0.343,
+     0.381,
+     0.429
+    ],
+    "court": [
+     0.342,
+     0.333,
+     0.369,
+     0.448,
+     0.532
+    ],
+    "leak": [
+     0.512,
+     0.49,
+     0.392,
+     0.267,
+     0.232
+    ]
+   }
+  },
+  {
+   "preset": "opportunist",
+   "state": "Clean",
+   "elections": true,
+   "n": 60,
+   "welfare": 71,
+   "gini": 0.368,
+   "poverty": 6.9,
+   "leak": 0.101,
+   "leakFinal": 0.094,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.967,
+   "welfareFinal": 75.1,
+   "corruptionFinal": 11.3,
+   "corruptionFinalSd": 5.8,
+   "integrityFinal": 0.782,
+   "courtFinal": 0.895,
+   "removedShare": 0.967,
+   "removedEarlyShare": 0.15,
+   "causes": {
+    "lost election": 49,
+    "death or ill health": 9
+   },
+   "meanTenureYears": 8.2,
+   "reformedShare": 1,
+   "reformYearMedian": 1,
+   "firstGovWealth": 109.1,
+   "firstGovGained": 108.8,
+   "prosecutedShare": 0,
+   "series": {
+    "years": [
+     0,
+     2,
+     5,
+     10,
+     15
+    ],
+    "welfare": [
+     66,
+     67.4,
+     69,
+     72.4,
+     75.1
+    ],
+    "gini": [
+     0.403,
+     0.384,
+     0.375,
+     0.359,
+     0.356
+    ],
+    "poverty": [
+     10,
+     8.9,
+     7.9,
+     5.9,
+     5.9
+    ],
+    "corruption": [
+     14.2,
+     13.3,
+     12.2,
+     10.6,
+     11.3
+    ],
+    "integrity": [
+     0.845,
+     0.839,
+     0.82,
+     0.797,
+     0.782
+    ],
+    "court": [
+     0.948,
+     0.942,
+     0.923,
+     0.895,
+     0.895
+    ],
+    "leak": [
+     0.097,
+     0.099,
+     0.104,
+     0.103,
+     0.094
+    ]
+   }
+  },
+  {
+   "preset": "opportunist",
+   "state": "Clean",
+   "elections": false,
+   "n": 60,
+   "welfare": 70.5,
+   "gini": 0.373,
+   "poverty": 7,
+   "leak": 0.11,
+   "leakFinal": 0.108,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.3,
+   "welfareFinal": 74.4,
+   "corruptionFinal": 10.7,
+   "corruptionFinalSd": 2.4,
+   "integrityFinal": 0.77,
+   "courtFinal": 0.872,
+   "removedShare": 0.3,
+   "removedEarlyShare": 0.3,
+   "causes": {
+    "death or ill health": 13,
+    "courts: exposed": 5
+   },
+   "meanTenureYears": 12.9,
+   "reformedShare": 1,
+   "reformYearMedian": 1,
+   "firstGovWealth": 165.6,
+   "firstGovGained": 158,
    "prosecutedShare": 0.067,
    "series": {
     "years": [
@@ -205,271 +506,53 @@
      15
     ],
     "welfare": [
-     65.7,
-     67,
-     70.2,
-     74.3,
-     77.6
-    ],
-    "gini": [
-     0.399,
-     0.381,
-     0.35,
-     0.329,
-     0.323
-    ],
-    "poverty": [
-     7.4,
-     5.6,
-     3.4,
-     2.9,
-     3.2
-    ],
-    "corruption": [
-     36,
-     32.8,
-     31.3,
-     22.7,
-     16.6
-    ],
-    "integrity": [
-     0.331,
-     0.342,
-     0.362,
-     0.401,
-     0.439
-    ],
-    "court": [
-     0.375,
-     0.418,
-     0.511,
-     0.527,
-     0.537
-    ]
-   }
-  },
-  {
-   "preset": "benevolent",
-   "state": "Captured",
-   "elections": false,
-   "n": 60,
-   "welfare": 72,
-   "gini": 0.339,
-   "poverty": 3.9,
-   "corruptionFinal": 18.4,
-   "corruptionFinalSd": 8.1,
-   "integrityFinal": 0.438,
-   "courtFinal": 0.563,
-   "removedShare": 0.217,
-   "removedEarlyShare": 0.217,
-   "causes": {
-    "coalition: coup": 13
-   },
-   "meanTenureYears": 13.3,
-   "reformedShare": 0.133,
-   "reformYearMedian": 15,
-   "firstGovWealth": 160.6,
-   "firstGovGained": 152,
-   "prosecutedShare": 0,
-   "series": {
-    "years": [
-     0,
-     2,
-     5,
-     10,
-     15
-    ],
-    "welfare": [
-     65.6,
-     67,
-     70,
-     73.7,
-     76.9
-    ],
-    "gini": [
-     0.399,
-     0.381,
-     0.346,
-     0.324,
-     0.313
-    ],
-    "poverty": [
-     7.5,
-     5.4,
-     3.4,
-     3.4,
-     3.5
-    ],
-    "corruption": [
-     36,
-     35.7,
-     32.6,
-     24.5,
-     18.4
-    ],
-    "integrity": [
-     0.331,
-     0.342,
-     0.366,
-     0.404,
-     0.438
-    ],
-    "court": [
-     0.375,
-     0.449,
-     0.542,
-     0.567,
-     0.563
-    ]
-   }
-  },
-  {
-   "preset": "opportunist",
-   "state": "Clean",
-   "elections": true,
-   "n": 60,
-   "welfare": 71.5,
-   "gini": 0.365,
-   "poverty": 6.4,
-   "corruptionFinal": 7.3,
-   "corruptionFinalSd": 2.1,
-   "integrityFinal": 0.668,
-   "courtFinal": 0.787,
-   "removedShare": 0.95,
-   "removedEarlyShare": 0,
-   "causes": {
-    "lost election": 57
-   },
-   "meanTenureYears": 9.2,
-   "reformedShare": 1,
-   "reformYearMedian": 1,
-   "firstGovWealth": 115.7,
-   "firstGovGained": 115.1,
-   "prosecutedShare": 0,
-   "series": {
-    "years": [
-     0,
-     2,
-     5,
-     10,
-     15
-    ],
-    "welfare": [
-     66.1,
-     67.6,
-     69.3,
-     73.1,
-     76
-    ],
-    "gini": [
-     0.402,
-     0.384,
-     0.373,
-     0.356,
-     0.349
-    ],
-    "poverty": [
-     10.1,
-     8.2,
-     7.6,
-     5.3,
-     4
-    ],
-    "corruption": [
-     14.8,
-     14.3,
-     11.7,
-     8.3,
-     7.3
-    ],
-    "integrity": [
-     0.835,
-     0.821,
-     0.769,
-     0.706,
-     0.668
-    ],
-    "court": [
-     0.938,
-     0.92,
-     0.881,
-     0.807,
-     0.787
-    ]
-   }
-  },
-  {
-   "preset": "opportunist",
-   "state": "Clean",
-   "elections": false,
-   "n": 60,
-   "welfare": 71.1,
-   "gini": 0.37,
-   "poverty": 6.7,
-   "corruptionFinal": 8,
-   "corruptionFinalSd": 2.5,
-   "integrityFinal": 0.657,
-   "courtFinal": 0.741,
-   "removedShare": 0.05,
-   "removedEarlyShare": 0.05,
-   "causes": {
-    "courts: exposed": 3
-   },
-   "meanTenureYears": 14.5,
-   "reformedShare": 0.983,
-   "reformYearMedian": 1,
-   "firstGovWealth": 206.1,
-   "firstGovGained": 195.8,
-   "prosecutedShare": 0.017,
-   "series": {
-    "years": [
-     0,
-     2,
-     5,
-     10,
-     15
-    ],
-    "welfare": [
-     66,
-     67,
-     69.1,
-     72.6,
-     75.6
+     65.9,
+     66.7,
+     68.8,
+     71.7,
+     74.4
     ],
     "gini": [
      0.403,
-     0.394,
-     0.375,
-     0.361,
-     0.353
+     0.393,
+     0.376,
+     0.366,
+     0.36
     ],
     "poverty": [
-     10.3,
-     9.5,
-     6.9,
-     5.6,
-     4.2
+     10,
+     9.9,
+     7.5,
+     5.9,
+     5
     ],
     "corruption": [
-     16.2,
-     16.6,
-     12.9,
-     9.2,
-     8
+     15.1,
+     15.5,
+     13.7,
+     11.8,
+     10.7
     ],
     "integrity": [
-     0.833,
-     0.818,
-     0.756,
-     0.697,
-     0.657
+     0.845,
+     0.839,
+     0.815,
+     0.79,
+     0.77
     ],
     "court": [
+     0.949,
      0.938,
-     0.925,
-     0.844,
-     0.793,
-     0.741
+     0.917,
+     0.887,
+     0.872
+    ],
+    "leak": [
+     0.098,
+     0.1,
+     0.109,
+     0.117,
+     0.108
     ]
    }
   },
@@ -478,28 +561,37 @@
    "state": "Captured",
    "elections": true,
    "n": 60,
-   "welfare": 71,
-   "gini": 0.378,
-   "poverty": 6.9,
-   "corruptionFinal": 19.8,
-   "corruptionFinalSd": 13.3,
-   "integrityFinal": 0.389,
-   "courtFinal": 0.418,
-   "removedShare": 0.95,
-   "removedEarlyShare": 0.167,
-   "causes": {
-    "lost election": 47,
-    "courts: exposed": 1,
-    "coalition: coup": 7,
-    "courts: insider leak": 1,
-    "courts: refused to leave": 1
+   "welfare": 67.6,
+   "gini": 0.4,
+   "poverty": 11.3,
+   "leak": 0.479,
+   "leakFinal": 0.383,
+   "refusedStayed": 0.6,
+   "refusedRoutes": {
+    "courts_side": 13,
+    "commission_and_courts": 22,
+    "force": 1
    },
-   "meanTenureYears": 6.1,
-   "reformedShare": 0.067,
-   "reformYearMedian": 13,
-   "firstGovWealth": 84.1,
-   "firstGovGained": 83.6,
-   "prosecutedShare": 0.133,
+   "lostElection": 0.533,
+   "welfareFinal": 71.2,
+   "corruptionFinal": 35.9,
+   "corruptionFinalSd": 19.7,
+   "integrityFinal": 0.356,
+   "courtFinal": 0.319,
+   "removedShare": 0.533,
+   "removedEarlyShare": 0.5,
+   "causes": {
+    "courts: refused to leave": 18,
+    "death or ill health": 8,
+    "courts: exposed": 4,
+    "lost election": 2
+   },
+   "meanTenureYears": 10.5,
+   "reformedShare": 0,
+   "reformYearMedian": null,
+   "firstGovWealth": 143.8,
+   "firstGovGained": 138.7,
+   "prosecutedShare": 0.083,
    "series": {
     "years": [
      0,
@@ -509,46 +601,53 @@
      15
     ],
     "welfare": [
-     65.7,
-     67,
-     68.7,
-     72.4,
-     75.5
+     64.8,
+     65.5,
+     65.9,
+     68.5,
+     71.2
     ],
     "gini": [
-     0.404,
-     0.392,
-     0.385,
-     0.373,
-     0.368
+     0.418,
+     0.406,
+     0.405,
+     0.396,
+     0.391
     ],
     "poverty": [
-     9.4,
-     8.5,
-     7.9,
-     5.8,
-     5.8
+     14,
+     13.8,
+     13.4,
+     10.8,
+     9
     ],
     "corruption": [
-     38.7,
-     37,
-     34.8,
-     25.6,
-     19.8
+     40.3,
+     41.6,
+     44.5,
+     41,
+     35.9
     ],
     "integrity": [
-     0.326,
+     0.316,
+     0.313,
+     0.31,
      0.328,
-     0.333,
-     0.353,
-     0.389
+     0.356
     ],
     "court": [
-     0.366,
-     0.388,
-     0.399,
-     0.398,
-     0.418
+     0.305,
+     0.271,
+     0.259,
+     0.281,
+     0.319
+    ],
+    "leak": [
+     0.54,
+     0.542,
+     0.529,
+     0.46,
+     0.383
     ]
    }
   },
@@ -557,26 +656,31 @@
    "state": "Captured",
    "elections": false,
    "n": 60,
-   "welfare": 69.7,
-   "gini": 0.384,
-   "poverty": 7.8,
-   "corruptionFinal": 31.4,
-   "corruptionFinalSd": 21.6,
-   "integrityFinal": 0.367,
-   "courtFinal": 0.345,
-   "removedShare": 0.217,
-   "removedEarlyShare": 0.217,
+   "welfare": 66.9,
+   "gini": 0.403,
+   "poverty": 11.7,
+   "leak": 0.474,
+   "leakFinal": 0.379,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.2,
+   "welfareFinal": 69.9,
+   "corruptionFinal": 36.8,
+   "corruptionFinalSd": 15.7,
+   "integrityFinal": 0.356,
+   "courtFinal": 0.289,
+   "removedShare": 0.2,
+   "removedEarlyShare": 0.2,
    "causes": {
-    "courts: insider leak": 2,
-    "courts: exposed": 4,
-    "coalition: coup": 5,
-    "coup after unrest": 2
+    "death or ill health": 8,
+    "courts: exposed": 3,
+    "coup after unrest": 1
    },
-   "meanTenureYears": 13.5,
-   "reformedShare": 0.067,
-   "reformYearMedian": 14,
-   "firstGovWealth": 214.4,
-   "firstGovGained": 205.9,
+   "meanTenureYears": 13.7,
+   "reformedShare": 0,
+   "reformYearMedian": null,
+   "firstGovWealth": 221.8,
+   "firstGovGained": 213.1,
    "prosecutedShare": 0.017,
    "series": {
     "years": [
@@ -587,46 +691,53 @@
      15
     ],
     "welfare": [
-     65.7,
-     66.2,
+     64.8,
+     64.7,
+     66,
      67.5,
-     70.9,
-     73.8
+     69.9
     ],
     "gini": [
-     0.404,
+     0.419,
+     0.417,
+     0.405,
      0.4,
-     0.39,
-     0.378,
-     0.37
+     0.393
     ],
     "poverty": [
-     9.4,
-     10.5,
-     9.3,
-     7.2,
-     5.8
+     13.9,
+     14.3,
+     12,
+     10.8,
+     9.6
     ],
     "corruption": [
-     38.9,
-     41.6,
-     43.6,
-     36.2,
-     31.4
+     40.9,
+     42.6,
+     45.7,
+     43.8,
+     36.8
     ],
     "integrity": [
-     0.328,
-     0.335,
-     0.339,
-     0.347,
-     0.367
+     0.319,
+     0.324,
+     0.333,
+     0.34,
+     0.356
     ],
     "court": [
-     0.361,
-     0.405,
-     0.378,
-     0.35,
-     0.345
+     0.321,
+     0.279,
+     0.237,
+     0.264,
+     0.289
+    ],
+    "leak": [
+     0.54,
+     0.54,
+     0.516,
+     0.453,
+     0.379
     ]
    }
   },
@@ -635,26 +746,35 @@
    "state": "Clean",
    "elections": true,
    "n": 60,
-   "welfare": 70.5,
-   "gini": 0.386,
-   "poverty": 7.6,
-   "corruptionFinal": 13.8,
-   "corruptionFinalSd": 14.8,
-   "integrityFinal": 0.585,
-   "courtFinal": 0.7,
-   "removedShare": 0.85,
-   "removedEarlyShare": 0.7,
-   "causes": {
-    "courts: refused to leave": 40,
-    "lost election": 9,
-    "courts: exposed": 2
+   "welfare": 69.8,
+   "gini": 0.391,
+   "poverty": 8.4,
+   "leak": 0.12,
+   "leakFinal": 0.114,
+   "refusedStayed": 0.017,
+   "refusedRoutes": {
+    "force": 1
    },
-   "meanTenureYears": 7.3,
-   "reformedShare": 0.95,
+   "lostElection": 0.983,
+   "welfareFinal": 73.6,
+   "corruptionFinal": 14.6,
+   "corruptionFinalSd": 9,
+   "integrityFinal": 0.731,
+   "courtFinal": 0.863,
+   "removedShare": 0.983,
+   "removedEarlyShare": 0.183,
+   "causes": {
+    "lost election": 48,
+    "courts: exposed": 4,
+    "courts: refused to leave": 4,
+    "death or ill health": 3
+   },
+   "meanTenureYears": 5.9,
+   "reformedShare": 0.983,
    "reformYearMedian": 1,
-   "firstGovWealth": 125.2,
-   "firstGovGained": 123.6,
-   "prosecutedShare": 0.133,
+   "firstGovWealth": 76,
+   "firstGovGained": 75.8,
+   "prosecutedShare": 0.3,
    "series": {
     "years": [
      0,
@@ -664,46 +784,53 @@
      15
     ],
     "welfare": [
-     65.8,
-     67.1,
-     68.2,
-     72.1,
-     74.7
+     65.5,
+     66.7,
+     67.8,
+     71.1,
+     73.6
     ],
     "gini": [
-     0.407,
-     0.394,
-     0.397,
-     0.38,
-     0.374
+     0.41,
+     0.398,
+     0.4,
+     0.385,
+     0.381
     ],
     "poverty": [
+     11.1,
      10,
-     8.6,
-     8.7,
-     6.7,
-     6.2
+     9.7,
+     7.5,
+     7.1
     ],
     "corruption": [
-     17.4,
-     18.1,
-     17.8,
-     14.6,
-     13.8
+     16.4,
+     17,
+     18.5,
+     15.6,
+     14.6
     ],
     "integrity": [
-     0.828,
-     0.797,
-     0.719,
-     0.635,
-     0.585
+     0.837,
+     0.822,
+     0.785,
+     0.747,
+     0.731
     ],
     "court": [
-     0.935,
-     0.907,
-     0.82,
-     0.719,
-     0.7
+     0.942,
+     0.921,
+     0.9,
+     0.868,
+     0.863
+    ],
+    "leak": [
+     0.1,
+     0.106,
+     0.12,
+     0.13,
+     0.114
     ]
    }
   },
@@ -712,24 +839,125 @@
    "state": "Clean",
    "elections": false,
    "n": 60,
-   "welfare": 69,
-   "gini": 0.407,
-   "poverty": 9.7,
-   "corruptionFinal": 36.1,
-   "corruptionFinalSd": 23.5,
-   "integrityFinal": 0.476,
-   "courtFinal": 0.486,
-   "removedShare": 0.283,
-   "removedEarlyShare": 0.283,
+   "welfare": 68.4,
+   "gini": 0.412,
+   "poverty": 11.2,
+   "leak": 0.159,
+   "leakFinal": 0.216,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.333,
+   "welfareFinal": 70.6,
+   "corruptionFinal": 38.5,
+   "corruptionFinalSd": 26.8,
+   "integrityFinal": 0.629,
+   "courtFinal": 0.648,
+   "removedShare": 0.333,
+   "removedEarlyShare": 0.333,
    "causes": {
-    "coup after unrest": 1,
-    "courts: exposed": 16
+    "death or ill health": 11,
+    "courts: exposed": 9
    },
-   "meanTenureYears": 13.5,
+   "meanTenureYears": 13.2,
    "reformedShare": 0.833,
    "reformYearMedian": 1,
-   "firstGovWealth": 255.8,
-   "firstGovGained": 248.1,
+   "firstGovWealth": 233.7,
+   "firstGovGained": 226.4,
+   "prosecutedShare": 0.15,
+   "series": {
+    "years": [
+     0,
+     2,
+     5,
+     10,
+     15
+    ],
+    "welfare": [
+     65.5,
+     66,
+     67.4,
+     69.2,
+     70.6
+    ],
+    "gini": [
+     0.41,
+     0.407,
+     0.406,
+     0.415,
+     0.42
+    ],
+    "poverty": [
+     11.3,
+     11.1,
+     10.9,
+     11.9,
+     10.3
+    ],
+    "corruption": [
+     18.1,
+     19.7,
+     25.4,
+     33.7,
+     38.5
+    ],
+    "integrity": [
+     0.839,
+     0.823,
+     0.777,
+     0.696,
+     0.629
+    ],
+    "court": [
+     0.943,
+     0.913,
+     0.876,
+     0.763,
+     0.648
+    ],
+    "leak": [
+     0.1,
+     0.106,
+     0.131,
+     0.181,
+     0.216
+    ]
+   }
+  },
+  {
+   "preset": "kleptocrat",
+   "state": "Captured",
+   "elections": true,
+   "n": 60,
+   "welfare": 65.1,
+   "gini": 0.43,
+   "poverty": 14.7,
+   "leak": 0.578,
+   "leakFinal": 0.557,
+   "refusedStayed": 0.6,
+   "refusedRoutes": {
+    "commission_and_courts": 28,
+    "courts_side": 7,
+    "force": 1
+   },
+   "lostElection": 0.55,
+   "welfareFinal": 65.7,
+   "corruptionFinal": 62.5,
+   "corruptionFinalSd": 29.9,
+   "integrityFinal": 0.268,
+   "courtFinal": 0.204,
+   "removedShare": 0.55,
+   "removedEarlyShare": 0.55,
+   "causes": {
+    "courts: refused to leave": 18,
+    "courts: exposed": 5,
+    "death or ill health": 9,
+    "coup after unrest": 1
+   },
+   "meanTenureYears": 10.3,
+   "reformedShare": 0.017,
+   "reformYearMedian": 15,
+   "firstGovWealth": 196.9,
+   "firstGovGained": 191.9,
    "prosecutedShare": 0.1,
    "series": {
     "years": [
@@ -740,122 +968,53 @@
      15
     ],
     "welfare": [
-     65.8,
-     66.3,
-     67.8,
-     70.1,
-     71.9
-    ],
-    "gini": [
-     0.408,
-     0.404,
-     0.404,
-     0.408,
-     0.413
-    ],
-    "poverty": [
-     10.3,
-     9.6,
-     9.5,
-     9.5,
-     9.5
-    ],
-    "corruption": [
-     17.8,
-     21.9,
-     27.6,
-     34.1,
-     36.1
-    ],
-    "integrity": [
-     0.83,
-     0.797,
-     0.704,
-     0.583,
-     0.476
-    ],
-    "court": [
-     0.934,
-     0.899,
-     0.808,
-     0.643,
-     0.486
-    ]
-   }
-  },
-  {
-   "preset": "kleptocrat",
-   "state": "Captured",
-   "elections": true,
-   "n": 60,
-   "welfare": 68.7,
-   "gini": 0.401,
-   "poverty": 8.4,
-   "corruptionFinal": 42,
-   "corruptionFinalSd": 30.4,
-   "integrityFinal": 0.299,
-   "courtFinal": 0.307,
-   "removedShare": 0.75,
-   "removedEarlyShare": 0.75,
-   "causes": {
-    "courts: exposed": 3,
-    "courts: refused to leave": 42
-   },
-   "meanTenureYears": 7,
-   "reformedShare": 0.017,
-   "reformYearMedian": 15,
-   "firstGovWealth": 130.3,
-   "firstGovGained": 127.6,
-   "prosecutedShare": 0.2,
-   "series": {
-    "years": [
-     0,
-     2,
-     5,
-     10,
-     15
-    ],
-    "welfare": [
+     64.3,
+     65,
+     64.8,
      65.2,
-     66,
-     67,
-     70,
-     71.7
+     65.7
     ],
     "gini": [
-     0.408,
-     0.4,
-     0.405,
-     0.397,
-     0.4
+     0.425,
+     0.414,
+     0.425,
+     0.434,
+     0.441
     ],
     "poverty": [
-     9.9,
-     9.3,
-     9.3,
-     7.3,
-     7.9
+     14.9,
+     14.5,
+     15.1,
+     14.3,
+     14.7
     ],
     "corruption": [
-     41.9,
-     45.6,
-     45.6,
-     44.1,
-     42
+     42,
+     47.3,
+     56.2,
+     59.8,
+     62.5
     ],
     "integrity": [
      0.312,
      0.303,
-     0.295,
-     0.291,
-     0.299
+     0.281,
+     0.268,
+     0.268
     ],
     "court": [
      0.304,
-     0.307,
-     0.31,
-     0.294,
-     0.307
+     0.274,
+     0.24,
+     0.205,
+     0.204
+    ],
+    "leak": [
+     0.553,
+     0.56,
+     0.585,
+     0.585,
+     0.557
     ]
    }
   },
@@ -864,24 +1023,31 @@
    "state": "Captured",
    "elections": false,
    "n": 60,
-   "welfare": 66.9,
-   "gini": 0.419,
-   "poverty": 10.3,
-   "corruptionFinal": 76.9,
-   "corruptionFinalSd": 24.1,
-   "integrityFinal": 0.214,
-   "courtFinal": 0.157,
-   "removedShare": 0.067,
-   "removedEarlyShare": 0.067,
+   "welfare": 64.2,
+   "gini": 0.439,
+   "poverty": 16.5,
+   "leak": 0.616,
+   "leakFinal": 0.649,
+   "refusedStayed": 0,
+   "refusedRoutes": {},
+   "lostElection": 0.3,
+   "welfareFinal": 63.1,
+   "corruptionFinal": 80,
+   "corruptionFinalSd": 20.2,
+   "integrityFinal": 0.22,
+   "courtFinal": 0.14,
+   "removedShare": 0.3,
+   "removedEarlyShare": 0.3,
    "causes": {
-    "courts: exposed": 3,
-    "coup after unrest": 1
+    "courts: exposed": 6,
+    "death or ill health": 8,
+    "coup after unrest": 4
    },
-   "meanTenureYears": 14.5,
+   "meanTenureYears": 13.1,
    "reformedShare": 0,
    "reformYearMedian": null,
-   "firstGovWealth": 275.1,
-   "firstGovGained": 265,
+   "firstGovWealth": 249.5,
+   "firstGovGained": 241.9,
    "prosecutedShare": 0.017,
    "series": {
     "years": [
@@ -892,46 +1058,53 @@
      15
     ],
     "welfare": [
-     65.1,
-     65.1,
-     66.1,
-     67.4,
-     68.2
+     64.3,
+     63.9,
+     64.1,
+     64.6,
+     63.1
     ],
     "gini": [
-     0.409,
-     0.412,
-     0.413,
      0.424,
-     0.434
+     0.426,
+     0.432,
+     0.439,
+     0.46
     ],
     "poverty": [
-     10,
-     11.1,
-     10.3,
-     10.7,
-     10.5
+     14.5,
+     15.9,
+     16.8,
+     16.3,
+     18.9
     ],
     "corruption": [
-     43.5,
-     49.6,
-     60.3,
-     72.1,
-     76.9
+     47.4,
+     52.2,
+     64.9,
+     76.5,
+     80
     ],
     "integrity": [
-     0.319,
-     0.315,
-     0.286,
-     0.241,
-     0.214
+     0.314,
+     0.305,
+     0.282,
+     0.245,
+     0.22
     ],
     "court": [
-     0.279,
      0.269,
-     0.236,
-     0.189,
-     0.157
+     0.268,
+     0.217,
+     0.165,
+     0.14
+    ],
+    "leak": [
+     0.558,
+     0.566,
+     0.598,
+     0.633,
+     0.649
     ]
    }
   }

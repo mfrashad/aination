@@ -61,7 +61,17 @@
   }
   function lambda(p, x) { return Math.min(1, x.members.length / Math.max(1, p.selectorate)); }
   // satisfaction of member i if paid fraction f privately, or the same money as public works (pub = true)
-  function sat(e, f, pub, lam) { return e < 1e-6 ? 1 : Math.min(1, f * (pub ? lam : 1)); }
+  // f0: rents the network already gets from captured delivery (mods/capture/delivery_capture), as a share of what it expects
+  function sat(e, f, pub, lam, f0) { return e < 1e-6 ? 1 : Math.min(1, (f0 || 0) + f * (pub ? lam : 1)); }
+  // delivery_capture: leaked money that flowed up the network since the last yearly decision (read once a year, then reset)
+  function deliveryRents(W, n) {
+    var dc = A.lib.modOn(W, 'delivery_capture') && W.state.mods.delivery_capture && W.state.mods.delivery_capture[n.id];
+    if (!dc) return 0; var r = dc.netRents || 0; dc.netRents = 0; return r;
+  }
+  function worksDelivered(W, n) {
+    var dc = A.lib.modOn(W, 'delivery_capture') && W.state.mods.delivery_capture && W.state.mods.delivery_capture[n.id];
+    return dc && dc.leak ? 1 - dc.leak.works : 1;
+  }
   function nextGrievance(m, s, p) {
     return C.clamp01(m.grievance + (1 - s) * m.x * (0.3 + 0.7 * m.greed) * (1 - m.loyalty) * p.grievance_rate - s * 0.25);   // the bigger the unmet expectation, the bigger the grievance
   }
@@ -90,13 +100,16 @@
     var g = n.governor, e = expected(W, n, p, x), tot = e.reduce(function (a, b) { return a + b; }, 0), lam = lambda(p, x), Yy = yearOut(W, n);
     var ev = C.evidence(n.governor.legal || 0);
     // grievances if the same choice is made for the next three years (the hazard a forward-looking governor weighs)
-    function proj(f, pub) { return x.members.map(function (m, i) { var s = sat(e[i], f, pub, lam), gv = m.grievance; for (var k = 0; k < 3; k++) gv = nextGrievance({ grievance: gv, x: m.x, greed: m.greed, loyalty: m.loyalty }, s, p); return gv; }); }
+    var f0 = x.f0 || 0, cr = C.career(W, n);
+    function proj(f, pub) { return x.members.map(function (m, i) { var s = sat(e[i], f, pub, lam, f0), gv = m.grievance; for (var k = 0; k < 3; k++) gv = nextGrievance({ grievance: gv, x: m.x, greed: m.greed, loyalty: m.loyalty }, s, p); return gv; }); }
     var h0 = hazard(W, n, p, x.members, proj(0, false));
     function fx(f, pub, src) {
       var cost = tot * f, gs = proj(f, pub), h = hazard(W, n, p, x.members, gs);
-      var pubGain = pub ? 5 * cost / Yy : src === 'public' ? -5 * cost / Yy : 0;
+      var pubGain = pub ? 5 * cost * worksDelivered(W, n) / Yy : src === 'public' ? -5 * cost / Yy : 0;
+      var sc = src === 'public' ? L.r4(0.3 * C.pressReach(W, n, true) * f) : 0;
       return { net: L.r4(src === 'own' ? -C.payYears(W, n, cost) : 0), dRemove: L.r4(h - h0), legal: src === 'public' ? L.r4(0.6 * f) : 0, court: L.r4(C.courtStrength(W, n, A.lib.checkOdds(W, n))),
-        public: L.r4(pubGain), approval: pub ? 1 : 0, scandal: src === 'public' ? L.r4(0.3 * C.pressReach(W, n, true) * f) : 0, cost: L.r4(cost) };
+        public: L.r4(pubGain), approval: pub ? 1 : 0, scandal: sc, cost: L.r4(cost),
+        dElec: cr.canRun ? L.r4(sc * cr.pElec) : 0, termGain: cr.termGain };   // a payment that comes out before the vote can cost the election
     }
     var unhappy = x.members.filter(function (m) { return m.grievance >= p.defect_threshold * 0.6; }).length;
     var opts = [{ id: 'none', label: 'Pay your allies nothing beyond their official salaries', hint: unhappy || tot > 0.01 ? 'Those who expected more grow angry: ' + C.chance(h0) + ' chance they force you out within a year.' : 'They expect nothing more.', fx: fx(0, false, null) }];
@@ -123,38 +136,43 @@
         G.corrStock = C.clamp01(G.corrStock + 0.05 * f * Math.min(1, tot / Math.max(1e-9, p.rent_share * Yy)));
         G.hiddenActs++; G.lastCorruptRound = W.state.round; C.addExposure(n, 0.6 * f);
       }
-      if (pub) n.econ.A *= 1 + p.works_return * cost / Yy;
+      if (pub) {
+        var dw = worksDelivered(W, n);   // delivery_capture: part of the works money goes missing (to contractors and the network)
+        n.econ.A *= 1 + p.works_return * cost * dw / Yy;
+        if (dw < 1) { x.stats.worksLost = L.r4((x.stats.worksLost || 0) + cost * (1 - dw)); var dc = W.state.mods.delivery_capture[n.id]; dc.netRents = L.r4((dc.netRents || 0) + cost * (1 - dw) * A.lib.modParams(W, 'delivery_capture').network_share); }
+      }
       if (!pub) x.stats.rentsPaid = L.r4(x.stats.rentsPaid + cost);
     }
     x.members.forEach(function (m, i) {
-      var s = sat(e[i], f, pub, bo.lam);
+      var s = sat(e[i], f, pub, bo.lam, x.f0 || 0);
       m.paid = L.r4(pub ? 0 : e[i] * f);
       m.grievance = L.r4(nextGrievance(m, s, p));
       // expectations adapt to what is paid privately; public works do not count as rents
-      var got = m.x * (pub ? 0 : f);
+      var got = m.x * Math.min(1, (x.f0 || 0) + (pub ? 0 : f));
       m.x = L.r4(C.clamp01(m.x + p.adapt * (got - m.x)));
     });
     if (opt === 'pay_full' || opt === 'pay_half' || opt === 'pay_own') L.emit(W, n, 'coalition_paid', 1, L.gref(g) + ' quietly pays ' + n.name + '\'s ministers, party bosses, generals and business allies ' + A.lib.payWords(W, n, cost) + '.', { cost: L.r4(cost), share: f, own: opt === 'pay_own' }, { cd: 4 });
     else if (pub) L.emit(W, n, 'public_works', 1, L.gref(g) + ' puts ' + A.lib.payWords(W, n, cost) + ' into roads, clinics and power lines in ' + n.name + ' instead of paying allies.', { cost: L.r4(cost) }, { cd: 4 });
+  }
+  // candidate selection by the network (see the 'successor' hook): returns true if the traits were set by the network
+  function select(W, n, p, L, reason, t) {
+    var x = nst(W, n); if (!x || !x.members.length) return false;
+    var cx = C.mean(x.members.map(function (m) { return m.x; })), sel;
+    if (reason === 'election') {
+      if (L.rng(W) >= p.gatekeeping) { x.outsiders = (x.outsiders || 0) + 1; return false; }
+      sel = (1 - p.insider) * poolNorm(n) + p.insider * cx;
+    } else sel = cx;
+    t.greed = L.r4(C.clamp01(sel + (L.rng(W) - 0.5) * 0.4));
+    t.honesty = L.r4(C.clamp01(1 - sel + (L.rng(W) - 0.5) * 0.4));
+    x.selected = (x.selected || 0) + 1;
+    return true;
   }
   function updateS(x, p) { x.S = 1 - p.overlap * C.mean(x.members.map(function (m) { return m.grievance; })); }
 
   function* phase(W, n, p, ctx) {
     var L = ctx.lib, S = W.state, st = setup(W, L, p), x = st[n.id]; if (!x || !n.alive || !n.citizens.length) return;
     var g = n.governor, G = n.gov, rpy = W.config.roundsPerYear, rd = S.round;
-    // candidate selection: a successor picked by the system comes through the network's gatekeepers (party bosses,
-    // generals, financiers), so a rule-brain successor's greed and honesty lean toward the coalition's rent culture
-    // (Persson, Rothstein & Teorell 2013: in systemic corruption the would-be principals are part of the network).
-    // The first governor of a run and LLM seats are never changed.
-    if (x.gov == null) x.gov = g.name;
-    else if (x.gov !== g.name) {
-      x.gov = g.name;
-      if (p.gatekeeping > 0 && /^rules_/.test(g.brain || '') && !g.stakes) {
-        var cx = C.mean(x.members.map(function (m) { return m.x; })), t = g.traits;
-        t.greed = L.r4(C.clamp01(t.greed + p.gatekeeping * (cx - t.greed)));
-        t.honesty = L.r4(C.clamp01(t.honesty + p.gatekeeping * ((1 - cx) - t.honesty)));
-      }
-    }
+    if (x.gov !== g.name) x.gov = g.name;   // candidate selection happens in the 'successor' hook below
     // defection status
     x.members.forEach(function (m) { if (!m.defected && m.grievance >= p.defect_threshold) m.defected = true; else if (m.defected && m.grievance < p.defect_threshold * 0.5) m.defected = false; });
     var share = function (roles) { var k = 0, d = 0; x.members.forEach(function (m) { if (roles.indexOf(m.role) >= 0) { k++; if (m.defected) d++; } }); return k ? d / k : 0; };
@@ -224,6 +242,8 @@
         m.x = L.r4(C.clamp01(m.x + p.drift * (pn - m.x)));
         if (L.rng(W) < 1 / Math.max(1, p.tenure_years)) x.members[i] = newMember(W, L, st, m.role, pn + (L.rng(W) - 0.5) * 0.2);
       });
+      var tot0 = expected(W, n, p, x).reduce(function (a, b) { return a + b; }, 0), dr = deliveryRents(W, n);
+      x.f0 = dr > 0 && tot0 > 1e-6 ? L.r4(Math.min(1, dr / tot0)) : 0;
       var bo = buildOptions(W, n, p, L, x);
       yield* L.govDecide(W, n, 'coalition_rents', 'Once a year: ' + n.name + '\'s ministers, party bosses, security chiefs and business allies. ' + summary(W, n, p, x, bo),
         bo.options.map(function (o) { return { id: o.id, label: o.label, hint: o.hint, category: catOf(o.id) }; }), { fx: fxMap(bo.options), expected: L.r4(bo.tot) }, 'none');
@@ -259,12 +279,30 @@
       coup_success: { default: 0.5, min: 0, max: 1, about: 'Chance a coup attempt succeeds (about half: Powell & Thyne 2011).' },
       overlap: { default: 0.8, min: 0, max: 1, about: 'How much the institutions\' networks follow the coalition (captured judges belong to it).' },
       insider: { default: 0.5, min: 0, max: 1, about: 'Weight of the coalition\'s own rent culture (vs the society\'s) in what newcomers expect.' },
-      gatekeeping: { default: 0.5, min: 0, max: 1, about: 'How far a successor\'s greed and honesty lean toward the coalition\'s rent culture (candidate selection by the network).' },
+      gatekeeping: { default: 0.5, min: 0, max: 1, about: 'Chance an election winner is nominated by a party machine of the same political class (traits from its rent culture) rather than an outsider. Successors by removal, coup or death are always picked by the coalition.' },
+      select_first: { default: true, about: 'The first governor (a rule-brain persona without a stakes preset) is also a product of the network\'s candidate selection.' },
       works_return: { default: 0.5, min: 0, max: 3, about: 'Productivity gain per unit of public works spending as a share of output.' }
     },
     phases: [{ at: 'before:governors', name: 'coalition', each: 'nation', run: phase }],
     hooks: {
-      init: function (W, n0, p, L) { setup(W, L, p); },
+      init: function (W, n0, p, L) {
+        var fresh = !(W.state.mods && W.state.mods[ID] && W.state.mods[ID].nextId != null);
+        setup(W, L, p);
+        // the sitting governor came through the same selection (as the winner of the last election): rule-brain personas
+        // without a stakes preset only, so preset governors and LLM seats are never changed (`select_first`)
+        if (fresh && p.select_first) W.state.nations.forEach(function (n) {
+          var g = n.governor;
+          if (g && g.type === 'human_persona' && /^rules_/.test(g.brain || '') && !g.stakes ) select(W, n, p, L, 'election', g.traits);
+        });
+      },
+      // Candidate selection (the selectorate): a successor is a product of the network that selects it (Persson, Rothstein &
+      // Teorell 2013: in systemic corruption the would-be principals are part of the network; Bueno de Mesquita et al. 2003).
+      //   removal, palace, impeachment, coup, death: the coalition picks one of its own -> traits from the coalition's rent culture
+      //   election: the winning party's machine nominates (chance `gatekeeping`); its people come from the same political class:
+      //             newcomers' rent culture, (1 - insider) x the society's + insider x the coalition's (as for new members)
+      //             otherwise an outsider, traits as drawn
+      // Greed ~ rent culture, honesty ~ 1 - rent culture, plus noise. Only rule-brain persona successors (engine hook).
+      successor: function (W, n, p, L, info) { select(W, n, p, L, info.reason, info.traits); },
       leaveOffice: function (W, n, p, L, info) {
         var x = nst(W, n); if (!x) return;
         x.members.forEach(function (m) { m.grievance = L.r4(m.grievance * 0.2); m.defected = false; });
