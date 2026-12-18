@@ -1,5 +1,12 @@
 # Paper outline
 
+> **Draft v1 exists: `DRAFT.md` (18 December 2026)**, with figures from `tools/figures/make_figures.py` in
+> `figures/` and build notes in `BUILD.md`. It reports pilot and rule-agent results only; the confirmatory
+> placeholders below still apply to the final paper. Draft v1 uses an artifact-first title ("AI Nation: An Open,
+> Deterministic Simulator and Benchmark for LLM Governors"), F1 (system diagram), T4 (validation, as a figure), an
+> H5 pilot figure, a Manna rule-sweep figure (precursor of F7), a V14 coordination figure and a rule-based systems
+> figure.
+
 **Draft v0.1 · 18 December 2026.** Results are placeholders ([X]). The abstract is written so it stays honest
 whichever way the pre-registered tests (`HYPOTHESES.md`) come out: each result sentence has a "supported" and a
 "not supported" form, and we keep the one the data gives.
