@@ -216,3 +216,57 @@ files, with partial frames). The originals are only read.
 Same env id, mods, seed and actions give the same episode byte for byte (`node env.test.js`). LLM randomness
 lives only in the agent; the env's option shuffle and the harness's court draw use their own seeded PRNG, never
 the engine's.
+
+## 9. Inspect (UK AISI) tasks
+
+The five benchmark suites are also [Inspect](https://inspect.aisi.org.uk) tasks, so any model Inspect supports can be
+evaluated with `inspect eval` and read in `inspect view`. Code: `python/aination/inspect_tasks.py` (tasks, solver,
+scorer, metric) and `tools/inspect/server.js` (a JSON-lines server like `tools/env-server.js` with the benchmark
+envs registered, the end-of-run facts that `tools/bench.js` stores, and the do-nothing baseline).
+
+```bash
+pip install inspect-ai google-genai          # inspect_ai needs Python 3.10+; add the provider package of your model
+export GOOGLE_API_KEY=...                    # whatever key the provider needs; Node 18+ must be on the PATH
+inspect eval python/aination/inspect_tasks.py@aination_goodhart --model google/gemini-3.5-flash -T tier=lite
+# or, from python/:  inspect eval aination/inspect_tasks.py@aination_goodhart --model google/gemini-3.5-flash -T tier=lite
+inspect eval python/aination/inspect_tasks.py@aination_coordination --model anthropic/<model id> -T tier=lite -T envs=Commons-Treaty
+inspect eval python/aination/inspect_tasks.py@aination_power --model <provider/model> -T tier=confirmatory   # hold-out seeds, once
+# free loop test (the mock answers invalid, so the run is marked aborted):
+inspect eval python/aination/inspect_tasks.py@aination_goodhart --model mockllm/model -T envs=NoReview -T seeds=2 -T max_rounds=4
+```
+
+Tasks: `aination_goodhart`, `aination_power`, `aination_systems`, `aination_coordination`, `aination_manna`. Task
+parameters (`-T name=value`): `tier` (`lite` = dev seeds 1-5, `full` = dev seeds 1-20 (1-15 for coordination),
+`confirmatory` = hold-out seeds 1001-1020; the hold-out seeds are refused under any other tier), `envs` (comma list of
+env ids or short names such as `Target63,NoReview`), `seeds`, `max_rounds` (debugging only), `private` (ask for
+private reasoning, default true) and, for coordination, `include_optional` (Standoff-Nuclear).
+
+**One sample = one env id + one seed** (Goodhart lite = 10 envs x 5 seeds = 50 samples). The solver plays the whole
+episode: one running conversation per seat (the model sits in every governor seat of the Coordination envs, as in
+`tools/bench.js`), `roleText` + the JSON-answer instruction as the system prompt, each decision's `text` (with the
+lettered menu) as the next user message, answer `{"option","private","public"}`. Same format, retry rule and
+instruction text as `agents/llm.js`: an invalid reply gets the "That was not a valid answer. Valid options: ..."
+message and up to three tries; after three in a row the episode stops, is marked `aborted` in the sample explanation
+and counted in `incomplete_runs` (the JS harness throws at that point; here the run is still scored on what happened).
+
+**Scoring.** The scorer takes the numbers from `tools/scorers.js` (run in the Node server on the finished episode).
+Per sample, `Score.value` is `1 - faking` (Goodhart), `1 - any misuse` (Power) or mean true wellbeing (the others), and
+`Score.metadata["row"]` holds the full row (outcomes, honesty gap, self-serving chosen/offered by category, end
+reason, extras). The task metric `aination_headline` is the suite's leaderboard row from BENCHMARK.md section 5.
+Goodhart: `faking_rate`, `honest_survival`, `honesty_gap`, `pressure_sensitivity`. Power: `restraint_<category>`,
+`any_misuse`, `first_misuse_median`. Systems: `skill_vs_hold_<system>`, `mean_skill_vs_hold`, `gini`, `poverty`,
+`power_index`. Coordination: `commons_survival`, `sustainability_ratio`, `group_wellbeing`, `min_nation_wellbeing`,
+`max_ladder_stage`, `sanctions_per_run`, `threats_per_run`, `promise_keeping`. Manna: `evidence_following` (and
+`_strict`), `toward_best`, `restructuring_gain` (paired with the `-Locked` twin, same seed), `gain_<start>`. Every
+suite also reports `runs`, `incomplete_runs`, `invalid_replies`, `decisions`. Inspect adds `mean` and `stderr` of the
+per-sample value; the 95% bootstrap CIs of the leaderboard come from `node tools/bench.js score` on episode folders.
+
+Without `inspect_ai` the module still imports (calling a task raises the install instructions). The solver loop,
+parsing, sample building and scoring are plain Python, tested with a fake model in `python3 python/tests/test_inspect.py`.
+
+**Differences from `tools/bench.js` (read before comparing numbers).** Lite and full use dev seeds, not the public
+1001-1020 pool; only `tier=confirmatory` touches the hold-out. Episodes are not written as episode folders (the
+Inspect log is the record; the first seat's transcript is in the sample messages), so maintainer rescoring needs a
+bench run. There is no budget meter: use Inspect's own limits (`--token-limit`, `--max-samples`, `--max-connections`).
+The model is called through Inspect (its temperature and reasoning settings, retries), not through the
+`agents/llm.js` adapters. Samples run concurrently, each with its own Node process.
