@@ -13,6 +13,15 @@ For every page, report and question in this project. The reference is the narrat
 
 Read it out loud. If you would never say it, rewrite it.
 
+## Two versions
+
+The front page exists twice, with a switch at the top.
+
+- **Simple** (`site/index.html`) is for any adult, in any profession. One idea per section, no citations, no confidence intervals, and at most three numbers in a row. If something needs a caveat with a source, it goes into the detailed version and we link to it.
+- **Detailed** (`site/detailed.html`) is for researchers. It uses their terms (condition, seed, outcome, equivalence test), cites every claim, and has no jokes. The sentences still have to be clear.
+
+The two may never contradict each other. When a fact changes, change it in both.
+
 ## Words
 
 | Don't write | Write |

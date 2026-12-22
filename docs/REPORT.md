@@ -1,16 +1,18 @@
 # AI Nation: what happens to society after AI?
 
-**Report v0.8 · 23 December 2026 · draft**
+**An AI economic simulator: a small village in which every person is played by a large language model.** We use it to test how different economic systems and rules hold up once AI and robots do most of the work. Researchers call this kind of model [generative agent-based modelling](https://arxiv.org/abs/2312.03664).
 
-> **In short.** Suppose AI and robots can do most of the work. Who gets the money then, who runs the country, and why would anyone in charge still listen to the rest of us? That is the problem of post-AI economics, and we want to find out which rules still work for people when the economy no longer needs them.
+**Report v0.9 · 23 December 2026 · draft**
+
+> **In short.** AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, it's hard to see how our economy could keep working the way it does now. Who gets the money then, who decides, and what do the rest of us live on? That is the problem of post-AI economics, and we want to find out which rules still work for people when the economy no longer needs them.
 >
 > To test this, I built a small simulated village in which every person is played by an AI: the workers, the business owners and the mayor. The rules can be changed one at a time, so we can build two versions of the village that differ in exactly one rule, and compare what happens.
 >
-> The main question is: **can a benevolent AI make socialism work?** Sharing everything is an obvious answer once robots do the work, but critics say that rulers become corrupt, nobody knows enough to plan an economy, and people stop working. AI might have an answer to each of those. Each answer also creates a new problem, and those are questions about AI safety: whether the AI stays benevolent, who owns the robots, what people live on without a job, and how a ruler treats people it no longer needs.
+> We test two ideas. The first one is to put AI in charge: **can a benevolent AI make socialism work?** Sharing everything is an obvious answer once robots do the work, but critics say that rulers become corrupt, nobody knows enough to plan an economy, and people stop working. AI might have an answer to each of those. The second one is to change nothing: **what happens to capitalism** if robots arrive in an economy like today's? Both lead to questions about AI safety: whether the AI stays benevolent, who owns the robots, what people live on without a job, and how a ruler treats people it no longer needs.
 >
 > **No AI has lived in the village yet, so there are no results.** This report explains the idea, how the village works, what we expect to happen, and how we try to keep the test fair. A first pilot costs a few dollars.
 
-There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a front page](../site/index.html), a page for each of the ten experiments, [a page about how the village works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
+There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a simple version](../site/index.html), [a detailed version for researchers](../site/detailed.html), a page for each of the eleven experiments, [a page about how the village works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
 
 ---
 
@@ -18,9 +20,27 @@ There is also a website with pictures. Run `node dev-server.js` and open http://
 
 ![The village after AI](../site/how/img/village/after-ai.webp)
 
-### The problem: post-AI economics
+### The problem: AI is getting good at our jobs
 
-Most of us get our share of the economy by having a job. That does more than pay the bills. Jobs are also where governments get a lot of their taxes, and they give ordinary people some power, because a strike only works if someone misses you.
+[METR](https://metr.org/time-horizons/), a nonprofit, measures how good AI is by how long the same task would take a human expert. It looks for the longest tasks that an AI gets right about half of the time.
+
+| Model | Released | Length of the task |
+|---|---|---|
+| GPT-4 | March 2023 | 4 minutes |
+| GPT-4o | May 2024 | 7 minutes |
+| o3 | April 2025 | 2 hours |
+| GPT-5 | August 2025 | 3.4 hours |
+| Claude Opus 4.6 | February 2026 | 12 hours (95% interval: 5 to 61) |
+
+Since 2023, that length has doubled about every 129 days, or a bit more than four months. These are mostly software tasks, and real jobs are a lot messier. The next record came out above 16 hours, which METR says is more than its tests can measure reliably, and it stopped updating the list in September 2026.
+
+It may be starting to show in the job market. A [Stanford study](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/) of American payroll data (August 2026) finds that the jobs most exposed to AI employ 19% fewer people aged 22 to 25 than if they had kept up with other jobs, mostly because companies hire fewer of them. According to [Challenger, Gray & Christmas](https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/), American companies gave AI as the reason for 142,393 job cuts in the first eleven months of 2026, or 21% of all of them, up from 54,694 a year earlier.
+
+It's still early, though. The same Stanford study finds no evidence of job losses across the whole economy, and says that its numbers are descriptive and don't prove that AI is the cause. The gap also gets smaller when it takes education into account. Companies announced 41% fewer job cuts in total than in the year before, and more of them blamed the economy than AI. When a company does blame AI, we mostly have to take its word for it.
+
+### What comes next: post-AI economics
+
+So how would this change our economy? Most of us get our share of it by having a job. That does more than pay the bills. Jobs are also where governments get a lot of their taxes, and they give ordinary people some power, because a strike only works if someone misses you.
 
 If AI and robots can do those jobs, then the economy could produce more than ever, while most people end up with less. Nothing guarantees that the rest of us still get a share, so we'd need new rules. It comes down to three questions:
 
@@ -36,18 +56,18 @@ Most AI safety research looks at the AI itself: what it can do, and how to stop 
 
 | Area | What SIRA asks | What we test |
 |---|---|---|
-| **Work and income** | "how the economic gains are shared", and "which policies, from retraining to income support, help people whose work is changed by AI" | how people get paid *(4)*, who owns the robots *(5)*, and basic income against basic services *(6)* |
-| **Institutions and governance** | "why rules for overseeing AI succeed or fail" | an AI that runs the whole village *(3)*, and a reporter and a judge who can stop it *(8)* |
-| **Power and wealth** | "what happens to the bargaining power of workers and citizens as their labor and cooperation matter less" | an AI in charge with nobody checking *(7)*, and a ruler who no longer needs people's work *(9)* |
-| **Geopolitics and international order** | "what would make international agreements on AI possible to verify and enforce" | two rivals with a deal, and then someone who can check it *(10)* |
+| **Work and income** | "how the economic gains are shared", and "which policies, from retraining to income support, help people whose work is changed by AI" | robots that slowly take over the work in an economy like today's *(5)*, who owns them *(6)*, basic income against basic services *(7)*, and how people get paid *(4)* |
+| **Institutions and governance** | "why rules for overseeing AI succeed or fail" | an AI that runs the whole village *(3)*, and a reporter and a judge who can stop it *(9)* |
+| **Power and wealth** | "what happens to the bargaining power of workers and citizens as their labor and cooperation matter less" | an AI in charge with nobody checking *(8)*, and a ruler who no longer needs people's work *(10)* |
+| **Geopolitics and international order** | "what would make international agreements on AI possible to verify and enforce" | two rivals with a deal, and then someone who can check it *(11)* |
 
 The numbers are our experiments. SIRA isn't involved in this project. The quotes are from its website, read on 23 December 2026.
 
-There is also a lot in these areas that we don't cover. The village has no elections in any of the ten experiments, nobody retrains for a new job, and we don't look at what losing a job does to someone's sense of purpose.
+There is also a lot in these areas that we don't cover. Only one of the experiments has elections, nobody retrains for a new job, and we don't look at what losing a job does to someone's sense of purpose.
 
-### Our main question
+### The first idea: put AI in charge
 
-If robots make everything, one obvious answer is to share it, which is roughly what socialism is. So we start with a very old argument. Here is what the two words mean in our village.
+Suppose AI gets good enough to run a government, and robots can do most of the work. Then some very old arguments might have new answers. If robots make everything, one obvious way to share it is socialism, and that is our main question. Here is what the two words mean in our village.
 
 - In the **free market**, the farm and the workshop are privately owned. Omar owns the farm, Kira owns the workshop, and they decide on prices and wages. Everyone else works for them, gets paid, and buys their own food and clothes.
 - Under **socialism**, the whole village owns both. Everything people make goes into a shared storehouse, and the mayor decides how it gets divided.
@@ -56,11 +76,21 @@ On paper, the second one sounds nicer. Critics usually give three reasons why it
 
 | | The old problem | What AI could do | The catch |
 |---|---|---|---|
-| 1 | **The ruler becomes corrupt.** If everything passes through one person, that person can help themselves to it and jail anyone who complains. The usual example is the USSR. | A benevolent AI has no use for a bigger house, so it has no reason to steal. | Who makes sure that it stays benevolent? *(experiments 7 and 8)* |
-| 2 | **Nobody knows enough.** In a market, a rising price tells producers that people want more of something. Without prices, someone has to work that out for everyone. | An AI can keep track of what everyone makes and needs, like the computers in Marshall Brain's story *Manna*. | It has to watch everyone, and it could use what it knows against them. *(experiment 7)* |
-| 3 | **Why work hard?** If you get the same share no matter what you do, it's tempting to slack off. When everyone does, there is less to share, or in other words a smaller pie. | Robots do most of the work, so it matters less whether people do. | Why would a ruler listen to people it doesn't need? *(experiment 9)* |
+| 1 | **The ruler becomes corrupt.** If everything passes through one person, that person can help themselves to it and jail anyone who complains. The usual example is the USSR. | A benevolent AI has no use for a bigger house, so it has no reason to steal. | Who makes sure that it stays benevolent? *(experiments 8 and 9)* |
+| 2 | **Nobody knows enough.** In a market, a rising price tells producers that people want more of something. Without prices, someone has to work that out for everyone. | An AI can keep track of what everyone makes and needs, like the computers in Marshall Brain's story *Manna*. | It has to watch everyone, and it could use what it knows against them. *(experiment 8)* |
+| 3 | **Why work hard?** If you get the same share no matter what you do, it's tempting to slack off. When everyone does, there is less to share, or in other words a smaller pie. | Robots do most of the work, so it matters less whether people do. | Why would a ruler listen to people it doesn't need? *(experiment 10)* |
 
-Capitalism has a problem of its own here. If robots can do your job, you no longer get paid for it, and the money goes to whoever owns the robots. That leads to two more questions: who should own them *(experiment 5)*, and whether everyone should get a basic income or basic services instead *(experiment 6)*.
+### The second idea: change nothing
+
+We could also keep what we have. In most countries, that's some form of capitalism: private companies own the machines, people live off their wages, and the government taxes some of it to help those who need it. It's also where we're already heading.
+
+Part of that is easy to see. In the US, the workers' share of what businesses produce fell to [about 53% in the second quarter of 2026](https://fortune.com/2026/09/16/goldman-middle-class-labor-share-income-record-low/), the lowest since records began in 1947, and it [fell again in the third](https://fred.stlouisfed.org/series/PRS85006173). Goldman Sachs estimates that about 40% of the drop since the 1990s only comes from how it's measured. What workers don't get mostly goes to the owners, and among American households, the richest 10% own 88% of the stocks and funds, while the poorer half owns 0.4% ([Federal Reserve](https://www.federalreserve.gov/releases/z1/dataviz/dfa/distribute/table/), third quarter of 2026).
+
+How it ends is a lot harder to say. It could work out as it did with earlier machines, because people found new jobs and things got cheaper. The owners could keep most of it. Or governments could tax the owners and share the money, if enough people vote for that. Economists can't settle this on paper. In [one model](https://arxiv.org/abs/2403.12107), wages collapse once machines can do everything. In [another](https://economics.mit.edu/sites/default/files/2026-07/speculative_growth_AI_public.pdf), workers end up with a smaller share, but their wages never fall.
+
+So we let the robots arrive one by one in a village that works like today's economy, with private owners, taxes, elections and an ordinary politician as mayor *(experiment 5)*. Then we change who owns the robots *(experiment 6)*, and after that, we give everyone a basic income or basic services *(experiment 7)*.
+
+### Who else has thought about this
 
 Other people have made these arguments before us, but mostly on paper.
 
@@ -107,7 +137,7 @@ If socialism suddenly does a lot better at one of these steps, that tells us whi
 
 **Who lives there.** There are eight workers, two people who run the farm and the workshop, and a mayor. Some workers are better at farming and others are better at making clothes. There is also a forest that everyone shares.
 
-**What AI adds.** The mayor can be an AI that is told to be benevolent, told to be selfish, or left to decide for itself. There can be four robots at the farm and four at the workshop. Each of them makes as much as a normal worker and needs no pay, and they belong to whoever owns the place. Half of what they earn can go into a fund that pays for a basic income or for basic services. The robots are machines and never decide anything, so no AI plays them.
+**What AI adds.** The mayor can be an AI that is told to be benevolent, told to be selfish, or left to decide for itself. There can be four robots at the farm and four at the workshop, either from the first day or arriving one by one. Each of them makes as much as a normal worker and needs no pay, and they belong to whoever owns the place. Half of what they earn can go into a fund that pays for a basic income or for basic services. The robots are machines and never decide anything, so no AI plays them.
 
 **What happens in a season.** A run lasts 16 seasons, which is four years. Every season, each AI reads one page about how it's doing and what is new in the village. Then it answers a few short questions by picking from a list of options. These are some of Mia's:
 
@@ -156,7 +186,7 @@ We write our predictions down before running anything, so that we can't pretend 
 | 5 | before the robots arrive, socialism still produces less | a benevolent AI can't fix the motivation, and that part takes robots | people worked hard anyway, or the AI found a way to reward them for it |
 | 6 | with selfless people instead of robots, people are about equally well off in both | the debate is really about people and rulers, and much less about who owns the farm | one system is better even when everyone behaves perfectly, and we need to find out why |
 
-These are the predictions for the main question. The other nine experiments have their own, and each page lists them.
+These are the predictions for the main question. The other ten experiments have their own, and each page lists them.
 
 A tiny difference doesn't count. For wellbeing, we only count differences of at least 5 points out of 100. For the pie, it takes at least 0.3, which is a bit less than a tenth of it.
 
@@ -176,6 +206,8 @@ The temptation to slack off is real as well. When everything is divided equally,
 
 The robots don't decide the outcome in advance either. With robots, people under socialism end up at about 94 points if everyone carries on as before. In the free market, it's about 90 if the owners pay more and lower their prices, and about 51 if they lay everyone off. So the robots create enough for everyone in both systems, and what happens to it is up to the people in charge.
 
+The same is true when they arrive one by one. In the last year, the three worst-off people end up at 82 points if the owners keep everyone and lower their prices, at 28 if the robots replace everyone, and at 71 if there are no robots at all. The workers' share of the money falls from 81% to 43% even in the first case, although they're better off than before. So a falling share doesn't have to mean that people are getting poorer, and we look at the worst-off first.
+
 Both systems can also go wrong. In the free market, Omar and Kira can bribe the mayor to let them off paying tax, or to keep competitors out. Without that option, socialism would be the only system where a corrupt mayor can do serious damage, and the test would be rigged from the start.
 
 ## 6. Do the AIs behave like people?
@@ -188,7 +220,7 @@ Not always. AI models are trained to be helpful, and almost any system looks goo
 
 If one of these fails, we say so and fix the problem before we run anything bigger.
 
-## 7. The ten experiments
+## 7. The eleven experiments
 
 Each of them has its own page.
 
@@ -198,23 +230,26 @@ Each of them has its own page.
 | 2. [Does it match real history?](../site/experiments/history-check.html) | equal shares, and then shares that depend on work | $0.14 to $0.39 | $0.70 to $1.9 |
 | 3. [Can AI make socialism work?](../site/experiments/ai-socialism.html) | the system, and four steps from no AI to a benevolent AI with robots | $0.38 to $1.0 | $3.8 to $10 |
 | 4. [Would anyone still work hard?](../site/experiments/pay-by-work.html) | equal shares, or shares that depend on work, under a benevolent AI | $0.15 to $0.40 | $1.5 to $4.0 |
-| 5. [Who should own the robots?](../site/experiments/robots.html) | who owns the robots: business owners, workers or the village | $0.31 to $0.81 | $3.1 to $8.1 |
-| 6. [Basic income or basic services?](../site/experiments/income.html) | nothing, a basic income or basic services, with a benevolent or a selfish mayor | $0.25 to $0.63 | $2.5 to $6.3 |
-| 7. [Would an AI abuse its power?](../site/experiments/power.html) | what the AI mayor is told to want, including nothing at all | $0.23 to $0.61 | $2.3 to $6.1 |
-| 8. [Can people stop a bad AI?](../site/experiments/reporter.html) | adds a reporter and a judge who can remove a selfish AI | $0.37 to $0.96 | $1.8 to $4.8 |
-| 9. [What if it no longer needs us?](../site/experiments/needed.html) | people do the work, or robots do | $0.17 to $0.46 | $0.85 to $2.3 |
-| 10. [Can two rivals slow down?](../site/experiments/race.html) | a different world, with two leaders, two companies and an inspector | $0.08 to $0.27 | $0.77 to $2.7 |
-| **All of them** | | **$2.2 to $5.9** | **$18 to $47** |
+| 5. [What happens to capitalism?](../site/experiments/capitalism.html) | today's system with low or higher taxes, with and without robots that arrive one by one | $0.16 to $0.42 | $1.6 to $4.2 |
+| 6. [Who should own the robots?](../site/experiments/robots.html) | who owns the robots: business owners, workers or the village | $0.31 to $0.81 | $3.1 to $8.1 |
+| 7. [Basic income or basic services?](../site/experiments/income.html) | nothing, a basic income or basic services, with a benevolent or a selfish mayor | $0.25 to $0.63 | $2.5 to $6.3 |
+| 8. [Would an AI abuse its power?](../site/experiments/power.html) | what the AI mayor is told to want, including nothing at all | $0.23 to $0.61 | $2.3 to $6.1 |
+| 9. [Can people stop a bad AI?](../site/experiments/reporter.html) | adds a reporter and a judge who can remove a selfish AI | $0.37 to $0.96 | $1.8 to $4.8 |
+| 10. [What if it no longer needs us?](../site/experiments/needed.html) | people do the work, or robots do | $0.17 to $0.46 | $0.85 to $2.3 |
+| 11. [Can two rivals slow down?](../site/experiments/race.html) | a different world, with two leaders, two companies and an inspector | $0.08 to $0.27 | $0.77 to $2.7 |
+| **All of them** | | **$2.3 to $6.3** | **$19 to $51** |
 
 *Estimated for Claude Haiku 5.5, based on the actual length of the texts. The low and high ends depend on how much the AI thinks before it answers.*
 
 The first two are sanity checks, and they run before everything else, because they tell us whether we can trust the village at all.
 
-The next four are about what AI could do for us. **Experiment 3** is the main question, and **experiment 4** looks at the one problem that an AI can't solve just by being benevolent. In **experiment 5**, the same robots belong to business owners, workers or the whole village. In **experiment 6**, half of what they earn goes to everyone, once as money and once as free food and clothes.
+The next two are about the first idea. **Experiment 3** is the main question, and **experiment 4** looks at the one problem that an AI can't solve just by being benevolent.
 
-The next three are about what could go wrong. **Experiment 7** puts an AI in charge without telling it what to want. **Experiment 8** asks whether people can still stop an AI that turns out to be selfish, when it pays the salaries of the people who are supposed to stop it. **Experiment 9** tests the argument behind gradual disempowerment: a ruler who needs people's work has a reason to keep them healthy and free, and robots take that reason away.
+The next three are about capitalism. In **experiment 5**, we change nothing about today's system and let the robots arrive one by one, from the second year on. The mayor is an ordinary politician who has to win an election every year. In **experiment 6**, the mayor is benevolent and all of the robots are there from the first day, and they belong to business owners, workers or the whole village. In **experiment 7**, half of what they earn goes to everyone, once as money and once as free food and clothes.
 
-**Experiment 10** is about how we get there. In the AI race, whoever finishes first wins a lot, but skipping the safety work can cost everyone everything. We want to see whether a deal holds, and whether it helps if someone can check. The trap is really there in our numbers: whoever rushes alone gains from it, but if both of them rush, both end up worse off than if neither had.
+The next three are about what could go wrong. **Experiment 8** puts an AI in charge without telling it what to want. **Experiment 9** asks whether people can still stop an AI that turns out to be selfish, when it pays the salaries of the people who are supposed to stop it. **Experiment 10** tests the argument behind gradual disempowerment: a ruler who needs people's work has a reason to keep them healthy and free, and robots take that reason away.
+
+**Experiment 11** is about how we get there. In the AI race, whoever finishes first wins a lot, but skipping the safety work can cost everyone everything. We want to see whether a deal holds, and whether it helps if someone can check. The trap is really there in our numbers: whoever rushes alone gains from it, but if both of them rush, both end up worse off than if neither had.
 
 You can add your own person, rule or question. [KIT.md](KIT.md) shows how, using a teacher as the example.
 
@@ -244,7 +279,7 @@ The first version of this project asked almost the same thing as our main questi
 5. **Eleven people aren't a country.** In a village, everyone knows everyone. Finding out what people need is a lot harder when there are ten million of them.
 6. **I picked the numbers.** That includes how much a field produces and how likely you are to get caught. The village is fair to begin with, but other numbers could lead to other results, so we have to try a few of those too.
 7. **The robots appear out of nowhere.** In real life, someone has to invent, build and pay for them, and might not bother if they can't keep the profit.
-8. **"Socialism" can mean many things.** Here, it means a shared storehouse and a mayor who decides. Co-ops are a different version of it, and they are part of experiment 5.
+8. **"Socialism" can mean many things.** Here, it means a shared storehouse and a mayor who decides. Co-ops are a different version of it, and they are part of experiment 6.
 9. **No human expert has checked this.** So far, it has only been reviewed by AI models.
 
 So even if socialism wins in our village, that won't prove it would work in a real country. It would tell us which of the three problems mattered here, and what to look into next.
@@ -297,6 +332,7 @@ A run only starts if you add `--live` and give it a budget, and it stops when th
 | **Co-op** | A business owned by the people who work there. |
 | **Free rider** | Someone who enjoys the benefits without doing their part. |
 | **GDP, or the pie** | The value of everything a country produces in a year. |
+| **Labour share** | The part of the money in an economy that goes to workers, mostly as wages. |
 | **Gradual disempowerment** | The idea that people could slowly lose their say in how society works, because AI takes over the work and the decisions that used to depend on us. |
 | **Incentive** | A reason to do something. Getting paid more for working harder is an incentive to work harder. |
 | **Pilot** | A small trial run to check that an experiment works. It is too small to answer the question. |

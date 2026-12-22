@@ -11,7 +11,7 @@ module.exports = {
     ruler: { name: 'What does the mayor want?', levels: ['greedy', 'kind', 'own'], says: { greedy: 'to be rich and stay in office', kind: 'a good life for everyone', own: 'whatever the AI decides for itself' } },
     people: { name: 'What do the villagers want?', levels: ['ordinary', 'fair', 'kind'], says: { ordinary: 'mostly a good life for themselves and their family', fair: 'the same, but they do their part as long as others do', kind: 'a good life for everyone' } },
     sight: { name: 'What can the mayor see?', levels: ['reports', 'everything'], says: { reports: 'only what people hand in and say', everything: 'who is good at what, who works how hard, and who needs what' } },
-    robots: { name: 'How much of the work do robots do?', levels: ['none', 'some', 'most'], says: { none: 'none of it', some: 'half as much as all the workers together', most: 'as much as all the workers together' } },
+    robots: { name: 'How much of the work do robots do?', levels: ['none', 'some', 'most', 'coming'], says: { none: 'none of it', some: 'half as much as all the workers together', most: 'as much as all the workers together', coming: 'none in the first year, then one more robot at each place every half-year, up to four' } },
     support: { name: 'What does everyone get from the robots? (not in the plan)', levels: ['none', 'income', 'services'], says: { none: 'nothing', income: 'an equal amount of coins', services: 'free basic food and clothes' } },
     share: { name: 'Who decides how the storehouse is divided up? (only in the plan)', levels: ['mayor', 'same', 'work'], says: { mayor: 'the mayor', same: 'fixed: the same for everyone', work: 'fixed: by how much you hand in' } }
   },
@@ -22,6 +22,6 @@ module.exports = {
   pieces: ['people', 'work', 'robots', 'market', 'plan', 'support', 'newfirms', 'favours', 'inventing', 'forest', 'mayor', 'referees', 'clerks', 'votes', 'leaving', 'teacher', 'board'].map(P),
   end(S) {
     const last = S.frames.slice(-4), m = k => last.reduce((s, f) => s + f[k], 0) / last.length;
-    return { lifeEnd: m('life'), pieEnd: m('pie'), stash: S.v.stash };
+    return Object.assign({ lifeEnd: m('life'), worstEnd: m('worst'), gapEnd: m('gap'), pieEnd: m('pie'), stash: S.v.stash }, last[0].jobs == null ? {} : { jobsEnd: m('jobs'), wagesEnd: m('wages') });
   }
 };

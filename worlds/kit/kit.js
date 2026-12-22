@@ -147,7 +147,7 @@ async function runWithAI(S, brainFor, o) {
     if (stop) { S.stopped = stop.r.error; S.season--; break; }   // an unfinished season does not count
     who.forEach(x => {
       const ok = x.r.ok, choice = ok ? decode(x.pg, x.r.json) : x.pg.asks.reduce((c, q) => { c[q.id] = q.def; return c; }, {});
-      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 300) : null, usedDefault: !ok, system: S.season === 1 || (S.changeAt && S.season === S.changeAt.season) ? x.system : undefined, read: x.pg.text, raw: x.r.text });
+      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 300) : null, usedDefault: !ok, system: x.p.sheetSaved === x.system ? undefined : (x.p.sheetSaved = x.system), read: x.pg.text, raw: x.r.text });
       const note = ok && S.on.board ? String(x.r.json.board || '').replace(/\s+/g, ' ').trim().slice(0, 140) : '';
       if (note) S.board.push({ season: S.season, who: x.p.id, name: x.p.name, text: note });
     });

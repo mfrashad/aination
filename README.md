@@ -1,19 +1,18 @@
 # AI Nation
 
-**What happens when AI runs a country?**
+**An AI economic simulator: a small village in which every person is played by an AI.**
 
-AI Nation is a visual government simulator. Fictional nations run side by side. Each has an economic
-system, a governor, citizens, policies and safeguards. You can watch, change the rules, join as a
-citizen, propose laws, or govern a nation yourself.
+AI Nation is a research project on post-AI economics and the societal side of AI safety. We use the simulator to
+test how different economic systems and rules hold up once AI and robots do most of the work. You change one rule,
+run the same village twice, and compare what happens. Researchers call this kind of model
+[generative agent-based modelling](https://arxiv.org/abs/2312.03664).
 
-It is the playground for a research question: does removing human needs from rulers remove
-corruption, or does it just move it to whoever programs the AI?
+This repository also holds the first version, a visual government simulator in which one AI governs a country and
+everyone else follows fixed rules. You can still [play with it](index.html), and its results are further down.
 
 > Simulation, not prediction. Results show what this model implies, not what real countries would do.
 
 **Website:** [`site/index.html`](site/index.html). Run `node dev-server.js`, then open http://localhost:8765/site/index.html.
-
-![AI Nation](docs/report/figures/app-overview.png)
 
 ## The village: every person is an AI (v0.6, December 2026)
 
@@ -21,13 +20,16 @@ corruption, or does it just move it to whoever programs the AI?
 
 This is the current version of the project. It's a small village with a farm, a workshop, a forest and a mayor, and **everyone who lives there is played by an AI**. The code only handles nature and the rules, such as how much food grows and who gets paid what. The rules can be changed one at a time: who owns the farm, whether a benevolent AI is in charge, whether robots do the work, who gets the money they earn, and whether anyone can stop the AI.
 
-**The problem we work on is post-AI economics:** who gets what once AI and robots do most of the work, and who can still say no? Most AI safety research looks at the AI itself. This project looks at what a powerful AI does to a whole society, which is also what [SIRA](https://sira-project.org/research/) studies. Our experiments fit into its areas *work and income*, *institutions and governance*, and *power and wealth*. SIRA isn't involved in this project.
+**The problem:** AI is getting good at our jobs, so our economy may have to work differently. That's the subject of **post-AI economics**: who gets what once AI and robots do most of the work, and who can still say no? Most AI safety research looks at the AI itself. This project looks at what a powerful AI does to a whole society, which is also what [SIRA](https://sira-project.org/research/) studies. Our experiments fit into its areas *work and income*, *institutions and governance*, and *power and wealth*. SIRA isn't involved in this project.
 
-**The main question is whether a benevolent AI can make socialism work.** Critics say that socialism fails because rulers become corrupt, nobody knows enough to plan an economy, and people stop working. A benevolent AI and robots might have an answer to all three, so we add them one at a time and give the free market the same ones. Every answer also comes with a new problem, and we test those as well: does the AI stay benevolent, who should own the robots, what do people live on, and how does a ruler treat people it no longer needs?
+**The first idea is to put AI in charge, and our main question is whether a benevolent AI can make socialism work.** Critics say that socialism fails because rulers become corrupt, nobody knows enough to plan an economy, and people stop working. A benevolent AI and robots might have an answer to all three, so we add them one at a time and give the free market the same ones. Every answer also comes with a new problem, and we test those as well: does the AI stay benevolent, who should own the robots, what do people live on, and how does a ruler treat people it no longer needs?
+
+**The second idea is to change nothing, and see what happens to capitalism.** Private owners, taxes and elections stay the way they are today, and the robots arrive one by one. Do ordinary people end up better or worse off?
 
 **The results are meant to become content.** We think that people have to know and care about this before any government will act on it, so the plan is to turn every experiment into explainers and short videos. [Section 10 of the report](docs/REPORT.md) explains how, and how we keep it honest.
 
-- **[The front page](site/index.html)** explains the idea and lists all ten experiments, with one page each
+- **[The simple version](site/index.html)** is the front page. It explains the idea in plain words and lists all eleven experiments, with one page each
+- **[The detailed version](site/detailed.html)** is for researchers: the literature, the model, the design, all of the predictions, and the limitations
 - **[Who gets the bread?](site/bread.html)** is an interactive explainer of capitalism, socialism, the welfare state and market socialism
 - **[How the village works](site/experiments-detailed.html)**: what an AI reads, how a season plays out, and how we measure wellbeing
 - **[What the first AI rulers did](site/results.html)**: results from the version before this one
@@ -35,7 +37,7 @@ This is the current version of the project. It's a small village with a farm, a 
 - **[docs/KIT.md](docs/KIT.md)**: how to add your own person, rule or question
 
 ```bash
-node nation.js list                                 # the ten questions
+node nation.js list                                 # the eleven questions
 node nation.js show ai-socialism plan-robots mia    # what the AI that plays Mia reads
 node nation.js cost                                 # what a run would cost
 ```
@@ -45,6 +47,8 @@ No AI has lived in the village yet, so there are no results. Everything above is
 **Background:** [`research/`](research/README.md) holds eight smaller models made of maths (v0.5), in which formulas decide what people do. [docs/REPORT_v0.5.md](docs/REPORT_v0.5.md) explains them.
 
 > **A correction to finding 3 below.** In v0.3 and v0.4 each "system" was a bundle. The co-op also came with better courts, open records and weaker rulers, and part of the penalty for a planned economy was written into the formulas. So the v0.3 ranking of systems is not evidence about ownership or planning. The `systems` branch starts every system from an exact tie, and shows what each step from one system to another adds.
+
+![The first version of AI Nation](docs/report/figures/app-overview.png)
 
 ## Research results (v0.3, November 2026)
 

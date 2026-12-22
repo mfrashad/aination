@@ -17,7 +17,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const Kit = require('./worlds/kit/kit.js'), COST = require('./research/core/cost.js'), AN = require('./research/core/analyse.js'), { BANNED } = require('./research/core/drive.js'), P = require('./worlds/village/players.js');
 const Q = path.join(__dirname, 'questions'), OUT = process.env.NATION_RESULTS || path.join(Q, 'results'), WORLDS = { village: './worlds/village/village.js', pot: './worlds/pot/pot.js', race: './worlds/race/race.js' };
-const ORDER = ['human-check', 'history-check', 'ai-socialism', 'pay-by-work', 'robots', 'income', 'power', 'reporter', 'needed', 'race'];          // the same order as on the web pages
+const ORDER = ['human-check', 'history-check', 'ai-socialism', 'pay-by-work', 'capitalism', 'robots', 'income', 'power', 'reporter', 'needed', 'race'];          // the same order as on the web pages
 const ids = () => fs.readdirSync(Q).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99);
 const load = id => { if (ids().indexOf(id) < 0) throw new Error('No question "' + id + '". There are: ' + ids().join(', ')); return require(path.join(Q, id + '.js')); };
 const worldOf = q => require(WORLDS[q.world]);

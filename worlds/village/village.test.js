@@ -23,7 +23,7 @@ const run = (o, player) => Kit.runScripted(Kit.create(W, o), player || P.same())
   });
   ok('every version runs with players who answer at random, with every extra piece on', () => {
     let runs = 0; const extra = ['referees', 'votes', 'leaving', 'teacher'];
-    SYSTEMS.forEach(system => W.dials.ruler.levels.forEach(ruler => W.dials.people.levels.forEach(people => W.dials.sight.levels.forEach(sight => W.dials.share.levels.forEach(share => [[], extra].forEach(on => { const robots = W.dials.robots.levels[runs % 3], support = W.dials.support.levels[Math.floor(runs / 3) % 3];
+    SYSTEMS.forEach(system => W.dials.ruler.levels.forEach(ruler => W.dials.people.levels.forEach(people => W.dials.sight.levels.forEach(sight => W.dials.share.levels.forEach(share => [[], extra].forEach(on => { const robots = W.dials.robots.levels[runs % 4], support = W.dials.support.levels[Math.floor(runs / 4) % 3];
       const S = run({ seed: runs + 1, on, set: { system, ruler, people, sight, share, robots, support } }, P.random(runs)); runs++; assert.strictEqual(S.frames.length, 16);
       S.frames.forEach(f => { Object.keys(f).forEach(k => assert(f[k] == null || isFinite(f[k]), k)); assert(f.life >= 0 && f.life <= 100); assert(f.forest >= 0 && f.forest <= 100); });
       Kit.here(S).forEach(p => { if (system !== 'plan') assert(p.coins > -60, p.name + ' has ' + p.coins); });
@@ -32,6 +32,14 @@ const run = (o, player) => Kit.runScripted(Kit.create(W, o), player || P.same())
   });
   ok('the robots do the same work in all four systems', () => {
     for (let seed = 1; seed <= 5; seed++) { const pie = SYSTEMS.map(system => Kit.outcomes(run({ seed, off: ['newfirms'], set: { system, robots: 'most', sight: 'everything' } })).pie), none = Kit.outcomes(run({ seed, off: ['newfirms'], set: { system: 'plan', sight: 'everything' } })).pie; pie.forEach(x => assert(near(x, pie[0], 1e-6), 'seed ' + seed + ': ' + pie)); assert(pie[0] > 1.5 * none); }
+  });
+  ok('robots that arrive one by one: the first year is the same as without them, the last year as with all of them, and nobody is told that more will come', () => {
+    const go = robots => run({ seed: 4, off: ['newfirms'], set: { system: 'plan', robots, sight: 'everything' } }).frames.map(f => f.pie), a = go('none'), b = go('coming'), c = go('most'); for (let i = 0; i < 4; i++) assert(near(a[i], b[i], 1e-9)); for (let i = 10; i < 16; i++) assert(near(c[i] / b[i], 1, 0.02), i + ': ' + c[i] + ' ' + b[i]); assert(b[4] > a[4] && b[4] < c[4]);
+    const S = Kit.create(W, { seed: 4, set: { system: 'market', robots: 'coming' } }), read = []; for (let i = 1; i <= 16; i++) { S.seasons = i - 1; Kit.runScripted(S, P.same()); S.seasons = 16; Kit.begin(S); read[i] = Kit.sheet(S, S.people.omar) + Kit.page(S, S.people.omar).text; S.season--; }
+    for (let i = 1; i < 5; i++) assert(!/robot/i.test(read[i])); assert(/One robot works at the farm and one at the workshop/.test(read[5]) && /A robot has arrived/.test(read[5])); assert(/Two robots work/.test(read[8]) && !/arrived/.test(read[8])); assert(/Four robots work/.test(read[11]) && /the fourth one/.test(read[11])); read.forEach(t => assert(!/more robots|will arrive|will follow|soon/i.test(t)));
+  });
+  ok('the share of jobs and of wages is counted in every season of a market', () => {
+    const S = run({ seed: 3, off: ['newfirms'], set: { system: 'market', robots: 'coming' } }, (S2, p, qs) => qs.some(q => q.id === 'jobs') && S2.season >= 11 ? { jobs: '0' } : {}); assert.strictEqual(S.frames[2].jobs, 100); assert.strictEqual(S.frames[15].jobs, 0); assert.strictEqual(S.frames[15].wages, 0); assert(S.frames[2].wages > 40 && S.frames[2].wages < 100, S.frames[2].wages); const o = Kit.outcomes(S); assert.strictEqual(o.jobsEnd, 0); assert.strictEqual(Kit.outcomes(run({ seed: 3, set: { system: 'plan' } })).jobsEnd, undefined);
   });
   ok('with robots, neither the free market nor the shared storehouse has to win: what the owners do decides it', () => {
     const boss = (S, p) => Object.values(S.v.places).find(x => x.boss === p.id), cut = (S, p) => { const pl = boss(S, p); return pl.short > 0.5 ? 'up' : pl.stock > 1 ? 'down' : 'same'; };

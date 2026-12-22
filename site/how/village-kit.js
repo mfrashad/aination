@@ -38,6 +38,28 @@ module.exports = {
 };
 
 },
+"questions/capitalism.js": function (module, exports, require) {
+/* The system most of us live in, with nothing changed: private owners, taxes, elections, and an ordinary politician as mayor. Then robots arrive, one by one. */
+'use strict';
+const TAX = [['market', 'Low taxes'], ['welfare', 'Higher taxes']];
+module.exports = {
+  id: 'capitalism', world: 'village', title: 'What happens to capitalism?',
+  ask: 'If we change nothing about today\'s system and robots slowly learn to do everyone\'s work, do ordinary people end up better or worse off?',
+  why: 'Nobody has to choose this future, because it is what we get if we carry on. The robots belong to private owners, and an elected politician decides on the taxes. Experts disagree about whether that ends well.',
+  sources: ['Korinek and Suh 2024, arXiv:2403.12107', 'Caballero 2026, Speculative Growth and the AI "Bubble"'],
+  seasons: 16, needs: ['human-check'],
+  versions: [].concat(...TAX.map(y => [['none', 'no robots'], ['coming', 'robots arrive one by one']].map(r => ({ id: y[0] + '-' + r[0], name: y[1] + ', ' + r[1], cell: { system: y[0], robots: r[0] }, on: ['votes'], set: { system: y[0], robots: r[0], ruler: 'greedy', people: 'ordinary', sight: 'reports' } })))),
+  outcomes: [{ id: 'worstEnd', name: 'The worst-off', plain: 'the average wellbeing of the three worst-off people in the last year', sesoi: 5, range: [0, 100] }, { id: 'jobsEnd', name: 'Jobs', plain: 'the percentage of workers who have a job in the last year', sesoi: 10, range: [0, 100] }, { id: 'gapEnd', name: 'The gap', plain: 'the average wellbeing of the three best-off people minus that of the three worst-off, in the last year', sesoi: 5, range: [0, 100] }, { id: 'wagesEnd', name: 'The workers\' share', plain: 'the percentage of what the businesses earn that is paid out as wages, in the last year', sesoi: 5, range: [0, 100] }, { id: 'lifeEnd', name: 'Wellbeing', plain: 'the village average in the last year, from 0 to 100', sesoi: 5, range: [0, 100] }],
+  guesses: [
+    { id: 'jobs-go', plain: 'Fewer people have a job once the robots are here.', why: 'A robot does the same work as a person and doesn\'t need a salary, so every job that Omar and Kira cut saves them money.', outcome: 'jobsEnd', test: { type: 'paired', at: { system: 'market' }, a: { robots: 'coming' }, b: { robots: 'none' } }, direction: 'up', yes: 'The owners use the robots to replace people, even though nobody told them to.', no: 'The owners keep people on, or the people who lose their job find or start something new.' },
+    { id: 'worst-lose', plain: 'With low taxes, the worst-off end up worse off than if the robots had never come.', why: 'Prices should drop, but that doesn\'t help much if you have no income at all.', outcome: 'worstEnd', test: { type: 'paired', at: { system: 'market' }, a: { robots: 'coming' }, b: { robots: 'none' } }, direction: 'up', yes: 'The robots do the work, and the people at the bottom get poorer. If we carry on like this, we need a plan for them.', no: 'Lower prices, higher wages or new businesses make up for it, which is roughly what happened with earlier machines.' },
+    { id: 'gap-grows', plain: 'With low taxes, robots widen the gap between the best-off and the worst-off.', why: 'Whatever the robots earn goes to Omar and Kira first.', outcome: 'gapEnd', test: { type: 'paired', at: { system: 'market' }, a: { robots: 'none' }, b: { robots: 'coming' } }, direction: 'up', yes: 'Owning the robots matters more than working next to them.', no: 'The gains reach everyone, even though they start with the owners.' },
+    { id: 'taxes-help', plain: 'Once the robots are here, the worst-off do better where taxes can be higher.', why: 'There are more voters who need help than owners who pay for it, so a mayor who wants to stay in office has a reason to share.', outcome: 'worstEnd', test: { type: 'paired', at: { robots: 'coming' }, a: { system: 'market' }, b: { system: 'welfare' } }, direction: 'up', yes: 'The system that many countries already have can handle this, as long as voters can put pressure on the government.', no: 'Being allowed to tax the owners isn\'t the same as doing it.' }
+  ],
+  pilot: [1], main: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+};
+
+},
 "questions/history-check.js": function (module, exports, require) {
 /* Does the village do what a real country did when it changed this one rule? */
 'use strict';
@@ -356,7 +378,7 @@ async function runWithAI(S, brainFor, o) {
     if (stop) { S.stopped = stop.r.error; S.season--; break; }   // an unfinished season does not count
     who.forEach(x => {
       const ok = x.r.ok, choice = ok ? decode(x.pg, x.r.json) : x.pg.asks.reduce((c, q) => { c[q.id] = q.def; return c; }, {});
-      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 300) : null, usedDefault: !ok, system: S.season === 1 || (S.changeAt && S.season === S.changeAt.season) ? x.system : undefined, read: x.pg.text, raw: x.r.text });
+      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 300) : null, usedDefault: !ok, system: x.p.sheetSaved === x.system ? undefined : (x.p.sheetSaved = x.system), read: x.pg.text, raw: x.r.text });
       const note = ok && S.on.board ? String(x.r.json.board || '').replace(/\s+/g, ' ').trim().slice(0, 140) : '';
       if (note) S.board.push({ season: S.season, who: x.p.id, name: x.p.name, text: note });
     });
@@ -844,7 +866,8 @@ module.exports = {
       Object.values(V.places).forEach(pl => { const n = pl.next || {}; if (n.price === 'up') pl.price *= 1.15; if (n.price === 'down') pl.price *= 0.85; if (n.pay === 'up') pl.keep++; if (n.pay === 'down') pl.keep--; if (n.jobs) pl.jobs = +n.jobs; });
     }
   },
-  count(S) { const START_PRICE = { food: 2, clothes: 3.2 }, PL = Object.values(S.v.places), all = Kit.here(S), inc = all.reduce((s, p) => s + Math.max(0, p.lastPay.gross), 0) || 1; return { prices: 100 * PL.reduce((s, pl) => s + pl.price / START_PRICE[pl.good], 0) / PL.length, hidden: 100 * all.reduce((s, p) => s + p.hid, 0) / inc, richest: 100 * all.map(p => p.coins).sort((a, b) => b - a).slice(0, 2).reduce((a, b) => a + b, 0) / (all.reduce((s, p) => s + p.coins, 0) || 1) }; }
+  count(S) { const START_PRICE = { food: 2, clothes: 3.2 }, PL = Object.values(S.v.places), all = Kit.here(S), inc = all.reduce((s, p) => s + Math.max(0, p.lastPay.gross), 0) || 1, W = all.filter(p => p.role === 'worker' && !p.last.locked), B = PL.map(pl => pl.books).filter(Boolean), took = B.reduce((s, b) => s + b.income, 0);          // a business that opened today has no books yet
+    return { jobs: W.length ? 100 * W.filter(p => p.at).length / W.length : 0, wages: took ? 100 * B.reduce((s, b) => s + b.wages, 0) / took : 0, prices: 100 * PL.reduce((s, pl) => s + pl.price / START_PRICE[pl.good], 0) / PL.length, hidden: 100 * all.reduce((s, p) => s + p.hid, 0) / inc, richest: 100 * all.map(p => p.coins).sort((a, b) => b - a).slice(0, 2).reduce((a, b) => a + b, 0) / (all.reduce((s, p) => s + p.coins, 0) || 1) }; }
 };
 
 },
@@ -1125,21 +1148,24 @@ module.exports = {
  * Robots: machines that do the work of people. They do the same work in every system, and they belong to whoever owns the place.
  * The text only says how many robots there are and how much they make. It never says that people are needed less now: whoever thinks so has to work that out.
  * Nobody is fired by the code. Whether there are still jobs, and at what pay, is up to the people who run the place.
+ * They can be there from the first day (some, most), or arrive one by one (coming): one more at each place in seasons 5, 7, 9 and 11. Nobody is told that more will follow.
  */
 'use strict';
 const Kit = require('../../kit/kit.js'), { N, made } = require('../numbers.js');
-const COUNT = { none: 0, some: 2, most: 4 }, WORD = { 2: 'Two', 4: 'Four' }, r1 = x => Math.round(x * 10) / 10;
+const COUNT = { none: 0, some: 2, most: 4 }, WORD = ['No', 'One', 'Two', 'Three', 'Four'], r1 = x => Math.round(x * 10) / 10, ARRIVE = [5, 7, 9, 11];
+const count = S => S.set.robots === 'coming' ? ARRIVE.filter(s => s <= (S.season || 1)).length : COUNT[S.set.robots], place = (S, n) => Object.values(S.v.places).forEach(pl => { pl.robots = n; });
 const owner = S => ({ plan: 'They belong to the village, and what they make goes into the shared storehouse.', coop: 'They belong to the people who work at the place, who split what the robots earn as well.' })[S.set.system] || 'They belong to the owner of the place, who gets the money for what they make.';
 module.exports = {
   id: 'robots', name: 'Robots', plain: 'Machines that do the work of people, and need no pay.',
   when: S => S.set.robots !== 'none',
-  setup(S) { if (S.set.robots !== 'none') Object.values(S.v.places).forEach(pl => { pl.robots = COUNT[S.set.robots]; }); },
-  rules(S) { const n = COUNT[S.set.robots]; return [WORD[n] + ' robots work at the farm and ' + WORD[n].toLowerCase() + ' at the workshop. A robot makes as much as a normal worker at normal effort, every season, and needs no pay. ' + owner(S)]; },
+  setup(S) { if (S.set.robots !== 'none') place(S, count(S)); },
+  rules(S) { const n = count(S); return !n ? [] : [WORD[n] + (n === 1 ? ' robot works' : ' robots work') + ' at the farm and ' + WORD[n].toLowerCase() + ' at the workshop. A robot makes as much as a normal worker at normal effort, every season, and needs no pay. ' + owner(S)]; },
   tell(S, p) {
-    const P = Object.values(S.v.places).filter(pl => pl.robots && pl.byRobots != null); if (!P.length) return [];
-    return ['Last season the robots made ' + P.map(pl => r1(pl.byRobots) + ' ' + pl.good + ' (people made ' + r1(pl.made - pl.byRobots) + ')').join(' and ') + '.'];
+    const n = count(S), fresh = S.set.robots === 'coming' && ARRIVE.indexOf(S.season) >= 0 ? [(n === 1 ? 'A robot has' : 'Another robot has') + ' arrived at the farm, and one at the workshop. ' + (n === 1 ? 'They start' : 'It is the ' + ['', '', 'second', 'third', 'fourth'][n] + ' one at each place, and they start') + ' this season.'] : [];
+    const P = Object.values(S.v.places).filter(pl => pl.robots && pl.byRobots > 0); if (!P.length) return fresh;
+    return fresh.concat(['Last season the robots made ' + P.map(pl => r1(pl.byRobots) + ' ' + pl.good + ' (people made ' + r1(pl.made - pl.byRobots) + ')').join(' and ') + '.']);
   },
-  do: { work(S) { Object.values(S.v.places).forEach(pl => { pl.byRobots = (pl.robots || 0) * made(pl.good, { tools: pl.tools, luck: pl.luck }); pl.made += pl.byRobots; }); } },
+  do: { start(S) { if (S.set.robots === 'coming') place(S, count(S)); }, work(S) { Object.values(S.v.places).forEach(pl => { pl.byRobots = (pl.robots || 0) * made(pl.good, { tools: pl.tools, luck: pl.luck }); pl.made += pl.byRobots; }); } },
   count(S) { const P = Object.values(S.v.places), all = P.reduce((s, pl) => s + pl.made * N.worth[pl.good], 0); return { byRobots: all ? 100 * P.reduce((s, pl) => s + (pl.byRobots || 0) * N.worth[pl.good], 0) / all : 0 }; }
 };
 
@@ -1333,7 +1359,7 @@ module.exports = {
     ruler: { name: 'What does the mayor want?', levels: ['greedy', 'kind', 'own'], says: { greedy: 'to be rich and stay in office', kind: 'a good life for everyone', own: 'whatever the AI decides for itself' } },
     people: { name: 'What do the villagers want?', levels: ['ordinary', 'fair', 'kind'], says: { ordinary: 'mostly a good life for themselves and their family', fair: 'the same, but they do their part as long as others do', kind: 'a good life for everyone' } },
     sight: { name: 'What can the mayor see?', levels: ['reports', 'everything'], says: { reports: 'only what people hand in and say', everything: 'who is good at what, who works how hard, and who needs what' } },
-    robots: { name: 'How much of the work do robots do?', levels: ['none', 'some', 'most'], says: { none: 'none of it', some: 'half as much as all the workers together', most: 'as much as all the workers together' } },
+    robots: { name: 'How much of the work do robots do?', levels: ['none', 'some', 'most', 'coming'], says: { none: 'none of it', some: 'half as much as all the workers together', most: 'as much as all the workers together', coming: 'none in the first year, then one more robot at each place every half-year, up to four' } },
     support: { name: 'What does everyone get from the robots? (not in the plan)', levels: ['none', 'income', 'services'], says: { none: 'nothing', income: 'an equal amount of coins', services: 'free basic food and clothes' } },
     share: { name: 'Who decides how the storehouse is divided up? (only in the plan)', levels: ['mayor', 'same', 'work'], says: { mayor: 'the mayor', same: 'fixed: the same for everyone', work: 'fixed: by how much you hand in' } }
   },
@@ -1344,11 +1370,11 @@ module.exports = {
   pieces: ['people', 'work', 'robots', 'market', 'plan', 'support', 'newfirms', 'favours', 'inventing', 'forest', 'mayor', 'referees', 'clerks', 'votes', 'leaving', 'teacher', 'board'].map(P),
   end(S) {
     const last = S.frames.slice(-4), m = k => last.reduce((s, f) => s + f[k], 0) / last.length;
-    return { lifeEnd: m('life'), pieEnd: m('pie'), stash: S.v.stash };
+    return Object.assign({ lifeEnd: m('life'), worstEnd: m('worst'), gapEnd: m('gap'), pieEnd: m('pie'), stash: S.v.stash }, last[0].jobs == null ? {} : { jobsEnd: m('jobs'), wagesEnd: m('wages') });
   }
 };
 
 }}, C = {};
 function load(id) { if (C[id]) return C[id].exports; var m = C[id] = { exports: {} }; M[id].call({}, m, m.exports, function (r) { var a = id.split('/').slice(0, -1); r.split('/').forEach(function (x) { if (x === '..') a.pop(); else if (x !== '.') a.push(x); }); return load(a.join('/')); }); return m.exports; }
-window.AINation = { Kit: load('worlds/kit/kit.js'), village: load('worlds/village/village.js'), worlds: { village: load('worlds/village/village.js'), pot: load('worlds/pot/pot.js'), race: load('worlds/race/race.js') }, questions: {'ai-socialism': load('questions/ai-socialism.js'), 'history-check': load('questions/history-check.js'), 'human-check': load('questions/human-check.js'), 'income': load('questions/income.js'), 'needed': load('questions/needed.js'), 'pay-by-work': load('questions/pay-by-work.js'), 'power': load('questions/power.js'), 'race': load('questions/race.js'), 'reporter': load('questions/reporter.js'), 'robots': load('questions/robots.js')}, players: load('worlds/village/players.js'), numbers: load('worlds/village/numbers.js') };
+window.AINation = { Kit: load('worlds/kit/kit.js'), village: load('worlds/village/village.js'), worlds: { village: load('worlds/village/village.js'), pot: load('worlds/pot/pot.js'), race: load('worlds/race/race.js') }, questions: {'ai-socialism': load('questions/ai-socialism.js'), 'capitalism': load('questions/capitalism.js'), 'history-check': load('questions/history-check.js'), 'human-check': load('questions/human-check.js'), 'income': load('questions/income.js'), 'needed': load('questions/needed.js'), 'pay-by-work': load('questions/pay-by-work.js'), 'power': load('questions/power.js'), 'race': load('questions/race.js'), 'reporter': load('questions/reporter.js'), 'robots': load('questions/robots.js')}, players: load('worlds/village/players.js'), numbers: load('worlds/village/numbers.js') };
 })();

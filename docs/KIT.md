@@ -107,10 +107,10 @@ module.exports = {
 
 Every question has its own page on the website, like [this one about the reporter](../site/experiments/reporter.html). You write the story, and everything else comes from the question file, so the page can never contradict the code.
 
-1. Add your question to `tools/village/experiments/index.js`, with its group, a heading, one sentence and a picture.
+1. Add your question to `tools/village/experiments/index.js`, with its group, a heading, one sentence, a picture, and its factors in research terms (`design`).
 2. Write the text in `tools/village/experiments/teacher.html`. The easiest way is to copy another one and change it. `{{look}}` adds the live viewer, and `{{guesses}}` adds your predictions.
 3. In `site/how/look.js`, tell the live viewer which rules, people and moments to show.
-4. Run `node tools/village/bundle.js`, and then `node tools/village/pages.js`. This also updates the front page.
+4. Run `node tools/village/bundle.js`, and then `node tools/village/pages.js`. This also updates the front page and the tables in the detailed version.
 
 A good page answers these questions, in this order: What is the problem? What do we change? What do the AIs read, and what can they do? What follows from the rules alone, and what can only the AIs show us? What do we predict? What can't it tell us?
 
@@ -155,7 +155,8 @@ questions/               one file per question
 agents/                  how we talk to an AI model
 nation.js                the commands
 tools/village/           makes the pictures and the web pages
-site/index.html          the front page (the cards are made by tools/village/pages.js)
+site/index.html          the front page, in plain words (the cards are made by tools/village/pages.js)
+site/detailed.html       the same project for researchers (the tables are made by tools/village/pages.js)
 site/bread.html          the interactive explainer (pictures in site/how/bread.js, numbers in site/how/bread-math.js, tested by tools/village/bread.test.js)
 site/experiments/        one page per question (made by tools/village/pages.js, do not edit)
 site/results.html        what the first AI rulers did, in the version before the village
