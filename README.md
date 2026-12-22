@@ -29,6 +29,7 @@ This is the current version of the project. It's a small village with a farm, a 
 **The results are meant to become content.** We think that people have to know and care about this before any government will act on it, so the plan is to turn every experiment into explainers and short videos. [Section 10 of the report](docs/REPORT.md) explains how, and how we keep it honest.
 
 - **[The simple version](site/index.html)** is the front page. It explains the idea in plain words and lists all eleven experiments, with one page each
+- **[The medium version](site/medium.html)** tells the full story, still in plain words: the evidence, both ideas, why now, and what we do with the results
 - **[The detailed version](site/detailed.html)** is for researchers: the literature, the model, the design, all of the predictions, and the limitations
 - **[Who gets the bread?](site/bread.html)** is an interactive explainer of capitalism, socialism, the welfare state and market socialism
 - **[How the village works](site/experiments-detailed.html)**: what an AI reads, how a season plays out, and how we measure wellbeing

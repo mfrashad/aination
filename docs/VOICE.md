@@ -13,14 +13,15 @@ For every page, report and question in this project. The reference is the narrat
 
 Read it out loud. If you would never say it, rewrite it.
 
-## Two versions
+## Three versions
 
-The front page exists twice, with a switch at the top.
+The front page exists three times, with a switch at the top.
 
 - **Simple** (`site/index.html`) is for any adult, in any profession. One idea per section, no citations, no confidence intervals, and at most three numbers in a row. If something needs a caveat with a source, it goes into the detailed version and we link to it.
+- **Medium** (`site/medium.html`) is for the same people when they want the whole story. It still has plain words and some humour, but it can use real numbers with a link to the source, and it says what speaks against us. The start stays as short as in the simple version: three sentences, and no fact box. It doesn't use research terms.
 - **Detailed** (`site/detailed.html`) is for researchers. It uses their terms (condition, seed, outcome, equivalence test), cites every claim, and has no jokes. The sentences still have to be clear.
 
-The two may never contradict each other. When a fact changes, change it in both.
+They may never contradict each other. When a fact changes, change it in all three.
 
 ## Words
 

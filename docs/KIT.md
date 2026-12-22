@@ -156,7 +156,9 @@ agents/                  how we talk to an AI model
 nation.js                the commands
 tools/village/           makes the pictures and the web pages
 site/index.html          the front page, in plain words (the cards are made by tools/village/pages.js)
+site/medium.html         the full story, still in plain words (the same cards)
 site/detailed.html       the same project for researchers (the tables are made by tools/village/pages.js)
+site/how/guide.js        the progress bar and the floating table of contents (add data-toc="..." to a section to give it a shorter name there)
 site/bread.html          the interactive explainer (pictures in site/how/bread.js, numbers in site/how/bread-math.js, tested by tools/village/bread.test.js)
 site/experiments/        one page per question (made by tools/village/pages.js, do not edit)
 site/results.html        what the first AI rulers did, in the version before the village

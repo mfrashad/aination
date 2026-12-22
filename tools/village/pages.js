@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds the experiment pages: site/experiments/<id>.html, one per question, from the text in tools/village/experiments/<id>.html and the questions themselves.
- * Also fills the places between <!-- made:x --> and <!-- /made:x --> in site/index.html (the front page, in simple words), site/detailed.html (the same for researchers) and site/experiments-detailed.html (how the village works).
+ * Also fills the places between <!-- made:x --> and <!-- /made:x --> in site/index.html (the front page, in simple words), site/medium.html (the full story, still in plain words), site/detailed.html (the same for researchers) and site/experiments-detailed.html (how the village works).
  * The numbers on the pages come from here, so they cannot differ from the code.   node tools/village/pages.js [--check] */
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '../..'), DIR = path.join(__dirname, 'experiments'), N = require('../../nation.js'), Kit = require('../../worlds/kit/kit.js'), W = require('../../worlds/village/village.js'), Race = require('../../worlds/race/race.js'), P = require('../../worlds/village/players.js'), X = require('./experiments/index.js');
@@ -77,6 +77,7 @@ ${up(pick('<meta name="color-scheme"', '<script defer src="how/v2.js">'))}<scrip
 <script defer src="../how/village-kit.js"></script>
 ${/id="bemia"/.test(body) ? '<script defer src="../how/nation.js"></script>\n' : ''}<script defer src="../how/look.js"></script>
 <script defer src="../how/terms.js"></script>
+<script defer src="../how/guide.js"></script>
 </head>
 <body class="simple" data-data="../how/data/">
 <a class="skip" href="#start">Skip to content</a>
@@ -112,7 +113,7 @@ ${up(shell.slice(shell.indexOf('<footer')))}`;
   const missing = N.ids().filter(id => IDS.indexOf(id) < 0); if (missing.length) console.warn('No page yet for: ' + missing.join(', ') + '. docs/KIT.md, "Give it a page", says how.');
   for (const id of IDS) out[path.join('site/experiments', id + '.html')] = await page(id);
   // the front door
-  put('index.html', 'cards', X.groups.map(g => `<h3 class="exh">${esc(g.name)}<small>${esc(g.plain)}</small></h3>\n<ul class="exgrid${g.ids.length === 1 ? ' one' : g.ids.length === 2 ? ' two' : ''}">\n${g.ids.map(id => { const m = X.pages[id]; return `<li><a href="experiments/${id}.html"><img src="how/img/village/${m.img}.webp" width="${m.w || 800}" height="${m.h || 512}" loading="lazy" alt=""><i>${IDS.indexOf(id) + 1}</i><b>${esc(m.short)}</b><span>${esc(m.card)}</span></a></li>`; }).join('\n')}\n</ul>`).join('\n'));
+  for (const file of ['index.html', 'medium.html']) put(file, 'cards', X.groups.map(g => `<h3 class="exh">${esc(g.name)}<small>${esc(g.plain)}</small></h3>\n<ul class="exgrid${g.ids.length === 1 ? ' one' : g.ids.length === 2 ? ' two' : ''}">\n${g.ids.map(id => { const m = X.pages[id]; return `<li><a href="experiments/${id}.html"><img src="how/img/village/${m.img}.webp" width="${m.w || 800}" height="${m.h || 512}" loading="lazy" alt=""><i>${IDS.indexOf(id) + 1}</i><b>${esc(m.short)}</b><span>${esc(m.card)}</span></a></li>`; }).join('\n')}\n</ul>`).join('\n'));
   put('detailed.html', 'areas', `<ul class="areas">\n${X.areas.map(a => `<li><div><b>${esc(a.name)}</b><p>${esc(a.join)} "${esc(a.asks)}"${a.also ? `, ${a.and} "${esc(a.also)}"` : ''}.</p></div><div><small>what we test</small><p>${esc(a.test)}</p><span>${a.ids.map(id => `<a href="experiments/${id}.html"><i>${IDS.indexOf(id) + 1}</i><u>${esc(X.pages[id].short)}</u></a>`).join('')}</span></div></li>`).join('\n')}\n</ul>`);
   // the page about the simulator
   const vals = Object.keys(NAME).map(s => life({ system: s })), spread = Math.max(...vals) - Math.min(...vals);
@@ -127,7 +128,7 @@ ${up(shell.slice(shell.indexOf('<footer')))}`;
   put('detailed.html', 'capitalism', parts['bars-capitalism']());
   // numbers inside the text: how many experiments, which number an experiment has, how long it takes to read
   const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen'], V = { n: WORDS[IDS.length], guesses: total, spread: spread.toFixed(1), 'share-before': parts['share-before']() + '%', 'share-after': parts['share-after']() + '%', 'pilot-cost': `${usd(lo[0])} to ${usd(hi[0])}`, 'full-cost': `${usd(lo[1])} to ${usd(hi[1])}` };
-  for (const file of ['index.html', 'detailed.html']) {
+  for (const file of ['index.html', 'medium.html', 'detailed.html']) {
     const f = path.join('site', file), at = id => { if (IDS.indexOf(id) < 0) throw new Error(file + ' links to ' + id); return IDS.indexOf(id) + 1; };
     out[f] = out[f].replace(/(<a href="experiments\/([\w-]+)\.html">(?:Also e|E|e)xperiment )\d+/g, (m, a, id) => a + at(id)).replace(/(<a class="xn" href="experiments\/([\w-]+)\.html" data-x)[^>]*>\d+(<\/a>)/g, (m, a, id, b) => `${a} title="${esc(X.pages[id].short)}">${at(id)}${b}`)
       .replace(/(<span data-n>|<span data-n class="lc">)\w+(<\/span>)/g, (m, a, b) => a + (/lc/.test(a) ? WORDS[IDS.length].toLowerCase() : WORDS[IDS.length]) + b).replace(/(<span data-v="([\w-]+)">)[^<]*(<\/span>)/g, (m, a, k, b) => { if (V[k] == null) throw new Error(file + ' asks for ' + k); return a + V[k] + b; });

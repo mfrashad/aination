@@ -12,7 +12,7 @@
 >
 > **No AI has lived in the village yet, so there are no results.** This report explains the idea, how the village works, what we expect to happen, and how we try to keep the test fair. A first pilot costs a few dollars.
 
-There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a simple version](../site/index.html), [a detailed version for researchers](../site/detailed.html), a page for each of the eleven experiments, [a page about how the village works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
+There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a simple version](../site/index.html), [a longer one that's still in plain words](../site/medium.html), [a detailed version for researchers](../site/detailed.html), a page for each of the eleven experiments, [a page about how the village works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
 
 ---
 
