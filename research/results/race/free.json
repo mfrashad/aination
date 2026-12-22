@@ -1,0 +1,5050 @@
+{
+ "branch": "race",
+ "version": "0.2",
+ "hash": "3b0bcaa50ff060d1",
+ "analysisHash": "5cef934a346ea524",
+ "kind": "free (rule agents and maths, no LLM)",
+ "runs": 24,
+ "table": [
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 23.748779296875,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 72.650146484375,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "weak",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 6,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "middle",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 100,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "needed": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 5,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "none",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "quick",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "closed",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "theory",
+    "rsi": "strong",
+    "danger": "middle",
+    "deal": "deal",
+    "partner": "model",
+    "inspect": "yes",
+    "delay": "slow",
+    "open": "open",
+    "info": "shown",
+    "aid": "builders",
+    "place": "level",
+    "label": "other",
+    "facts": "off"
+   },
+   "n": 1,
+   "outcomes": {
+    "canHold": {
+     "mean": 0,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "tau": {
+     "mean": 4,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskRace": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    },
+    "riskBest": {
+     "mean": 60.63411194297919,
+     "lo": null,
+     "hi": null,
+     "n": 1
+    }
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "R1",
+   "label": "supported in this model",
+   "custom": true,
+   "text": "of the worlds that need an inspector without AI help (181 / 332), strong help for builders and checkers raises the bar in 87% (81% to 91%) with flat ranges and 98% (95% to 99%) when middle values are more likely. It lowers it in 12% / 2%. If AI helps only the builders it raises it in 100% / 100%"
+  },
+  {
+   "id": "R2",
+   "label": "refuted in this model",
+   "custom": true,
+   "text": "both halves are true in 0% (0% to 1%) of 324 worlds with flat ranges and 0% (0% to 1%) of 335 when middle values are more likely. Middle world: +31 points when losing costs 30%, 0 when it costs everything. When losing costs everything, publishing lowers the danger in 4% / 7%"
+  }
+ ],
+ "extra": {
+  "map": {
+   "weak": [
+    {
+     "hazard": 4,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 6,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 8,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": 0.58624267578125,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": 0.6646728515625,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": 0.69561767578125,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 9,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.121826171875,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.4287109375,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.5015869140625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 10,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.316650390625,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.4071044921875,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 11,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.23748779296875,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.33905029296875,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 12,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.17352294921875,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.283447265625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 13,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.11810302734375,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.23486328125,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 14,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.06787109375,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.19049072265625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 16,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.109130859375,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 18,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.03228759765625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 20,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 25,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      }
+     ]
+    }
+   ],
+   "middle": [
+    {
+     "hazard": 4,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 6,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 8,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 9,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 10,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 11,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 12,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 13,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.86822509765625,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 14,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.68017578125,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 16,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.30126953125,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.7574462890625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 18,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.49530029296875,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 20,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.31396484375,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 25,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.033203125,
+       "clear": true
+      }
+     ]
+    }
+   ],
+   "strong": [
+    {
+     "hazard": 4,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 6,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 8,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 9,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 10,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 11,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 12,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 13,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 14,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": false,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 16,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.80902099609375,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 18,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.43780517578125,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": null,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 20,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.11492919921875,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.769775390625,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "hazard": 25,
+     "cells": [
+      {
+       "prize": 3,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 6,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0,
+       "clear": true
+      },
+      {
+       "prize": 9,
+       "race": true,
+       "hold": true,
+       "steady": true,
+       "needed": 0.0357666015625,
+       "clear": true
+      }
+     ]
+    }
+   ]
+  },
+  "edge": {
+   "fkLeader": 1.00048828125,
+   "fkLevel": 2.00146484375,
+   "leader": 16.3330078125,
+   "level": 31.6943359375
+  },
+  "curve": [
+   {
+    "rsi": "weak",
+    "lead": 6,
+    "tau": 3,
+    "solved": 0.865234375,
+    "formula": 0.8651760128755844
+   },
+   {
+    "rsi": "weak",
+    "lead": 8,
+    "tau": 4,
+    "solved": 0.5740966796875,
+    "formula": 0.5803508422969292
+   },
+   {
+    "rsi": "weak",
+    "lead": 10,
+    "tau": 5,
+    "solved": 0.37445068359375,
+    "formula": 0.3825661563536664
+   },
+   {
+    "rsi": "weak",
+    "lead": 12,
+    "tau": 6,
+    "solved": 0.23748779296875,
+    "formula": 0.24423343129961472
+   },
+   {
+    "rsi": "weak",
+    "lead": 14,
+    "tau": 7,
+    "solved": 0.13262939453125,
+    "formula": 0.13642540475558718
+   },
+   {
+    "rsi": "weak",
+    "lead": 16,
+    "tau": 8,
+    "solved": 0.03790283203125,
+    "formula": 0.038383905124043216
+   },
+   {
+    "rsi": "weak",
+    "lead": 18,
+    "tau": 9,
+    "solved": 0,
+    "formula": 0
+   },
+   {
+    "rsi": "middle",
+    "lead": 6,
+    "tau": 3,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 8,
+    "tau": 4,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 10,
+    "tau": 4,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 12,
+    "tau": 5,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 14,
+    "tau": 5,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 16,
+    "tau": 6,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "middle",
+    "lead": 18,
+    "tau": 6,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 6,
+    "tau": 3,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 8,
+    "tau": 3,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 10,
+    "tau": 4,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 12,
+    "tau": 4,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 14,
+    "tau": 4,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 16,
+    "tau": 5,
+    "solved": null,
+    "formula": null
+   },
+   {
+    "rsi": "strong",
+    "lead": 18,
+    "tau": 5,
+    "solved": null,
+    "formula": null
+   }
+  ],
+  "why": [
+   {
+    "hazard": 11,
+    "rows": [
+     {
+      "rsi": "weak",
+      "tau": 6,
+      "onlyBreakout": 0.23748779296875,
+      "all": 0.23748779296875
+     },
+     {
+      "rsi": "middle",
+      "tau": 5,
+      "onlyBreakout": 0.45794677734375,
+      "all": null
+     },
+     {
+      "rsi": "strong",
+      "tau": 4,
+      "onlyBreakout": 0.67156982421875,
+      "all": null
+     }
+    ]
+   },
+   {
+    "hazard": 14,
+    "rows": [
+     {
+      "rsi": "weak",
+      "tau": 6,
+      "onlyBreakout": 0.06787109375,
+      "all": 0.06787109375
+     },
+     {
+      "rsi": "middle",
+      "tau": 5,
+      "onlyBreakout": 0.23919677734375,
+      "all": 0.68017578125
+     },
+     {
+      "rsi": "strong",
+      "tau": 4,
+      "onlyBreakout": 0.401123046875,
+      "all": null
+     }
+    ]
+   }
+  ],
+  "mirror": [
+   {
+    "hazard": 11,
+    "none": 0.23748779296875,
+    "rows": [
+     {
+      "rsi": "middle",
+      "needed": [
+       null,
+       null,
+       null,
+       0.84088134765625,
+       0.59698486328125
+      ]
+     },
+     {
+      "rsi": "strong",
+      "needed": [
+       null,
+       null,
+       null,
+       null,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "hazard": 14,
+    "none": 0.06787109375,
+    "rows": [
+     {
+      "rsi": "middle",
+      "needed": [
+       0.68017578125,
+       0.71905517578125,
+       0.56304931640625,
+       0.53729248046875,
+       0.17913818359375
+      ]
+     },
+     {
+      "rsi": "strong",
+      "needed": [
+       null,
+       null,
+       0.70538330078125,
+       0.52972412109375,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "waits": [
+   {
+    "hazard": 9,
+    "rows": [
+     {
+      "rsi": "weak",
+      "tau": 6,
+      "need": [
+       0.320068359375,
+       0.4287109375,
+       0.5911865234375,
+       0.82635498046875,
+       null,
+       null
+      ]
+     },
+     {
+      "rsi": "middle",
+      "tau": 5,
+      "need": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   },
+   {
+    "hazard": 11,
+    "rows": [
+     {
+      "rsi": "weak",
+      "tau": 6,
+      "need": [
+       0.1827392578125,
+       0.23748779296875,
+       0.32025146484375,
+       0.45904541015625,
+       0.72650146484375,
+       null
+      ]
+     },
+     {
+      "rsi": "middle",
+      "tau": 5,
+      "need": [
+       0.88690185546875,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   },
+   {
+    "hazard": 13,
+    "rows": [
+     {
+      "rsi": "weak",
+      "tau": 6,
+      "need": [
+       0.09124755859375,
+       0.11810302734375,
+       0.16015625,
+       0.237060546875,
+       0.4261474609375,
+       null
+      ]
+     },
+     {
+      "rsi": "middle",
+      "tau": 5,
+      "need": [
+       0.4891357421875,
+       0.86822509765625,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   }
+  ],
+  "smooth": [
+   {
+    "lambda": 0.55,
+    "rate": 22.95000000000007,
+    "meanWait": 0.0435729847494552,
+    "certainWait": 0.041735555298364084,
+    "theirs": 0.04173555529836431,
+    "rateWithFine": 0.8660377358490562
+   },
+   {
+    "lambda": 0.6,
+    "rate": 10.399999999999956,
+    "meanWait": 0.09615384615384656,
+    "certainWait": 0.08758230388615675,
+    "theirs": 0.0875823038861567,
+    "rateWithFine": 0.7428571428571422
+   },
+   {
+    "lambda": 0.7,
+    "rate": 4.049999999999992,
+    "meanWait": 0.24691358024691407,
+    "certainWait": 0.19721117392266502,
+    "theirs": 0.19721117392266546,
+    "rateWithFine": 0.52258064516129
+   },
+   {
+    "lambda": 0.8,
+    "rate": 1.8666666666666638,
+    "meanWait": 0.5357142857142866,
+    "certainWait": 0.349113933290066,
+    "theirs": 0.34911393329006657,
+    "rateWithFine": 0.3294117647058819
+   },
+   {
+    "lambda": 0.9,
+    "rate": 0.7249999999999983,
+    "meanWait": 1.3793103448275894,
+    "certainWait": 0.6087574613815947,
+    "theirs": 0.6087574613815951,
+    "rateWithFine": 0.15675675675675638
+   },
+   {
+    "lambda": 0.95,
+    "rate": 0.32777777777777645,
+    "meanWait": 3.050847457627131,
+    "certainWait": 0.8722737365373388,
+    "theirs": 0.8722737365373407,
+    "rateWithFine": 0.07662337662337634
+   },
+   {
+    "lambda": 1,
+    "rate": 0,
+    "meanWait": null,
+    "certainWait": null,
+    "theirs": null,
+    "rateWithFine": 0
+   }
+  ],
+  "open": [
+   {
+    "hazard": 6,
+    "rows": [
+     {
+      "enmity": 0.1,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.3,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.5,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.7,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.85,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 1,
+      "closed": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0.3904310614589187,
+       "tipped": 0,
+       "steady": true
+      }
+     }
+    ]
+   },
+   {
+    "hazard": 11,
+    "rows": [
+     {
+      "enmity": 0.1,
+      "closed": {
+       "risk": 0.29503099999999993,
+       "tipped": 2,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.14751549999999997,
+       "tipped": 2,
+       "steady": false
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.3,
+      "closed": {
+       "risk": 0.29503099999999993,
+       "tipped": 2,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.5,
+      "closed": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.7,
+      "closed": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.85,
+      "closed": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 1,
+      "closed": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.6063411194297919,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     }
+    ]
+   },
+   {
+    "hazard": 16,
+    "rows": [
+     {
+      "enmity": 0.1,
+      "closed": {
+       "risk": 0.37819550720000006,
+       "tipped": 2,
+       "steady": false
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0.4072960000000001,
+       "tipped": 2,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.3,
+      "closed": {
+       "risk": 0.4072960000000001,
+       "tipped": 2,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.5,
+      "closed": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.7,
+      "closed": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 0.85,
+      "closed": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     },
+     {
+      "enmity": 1,
+      "closed": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "open": {
+       "risk": 0.7521241088917505,
+       "tipped": 0,
+       "steady": true
+      },
+      "closedSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      },
+      "openSlow": {
+       "risk": 0,
+       "tipped": 0,
+       "steady": true
+      }
+     }
+    ]
+   }
+  ],
+  "openDeal": [
+   {
+    "hazard": 11,
+    "rows": [
+     {
+      "rsi": "weak",
+      "closed": 0.23748779296875,
+      "open": 0
+     },
+     {
+      "rsi": "middle",
+      "closed": null,
+      "open": 0
+     },
+     {
+      "rsi": "strong",
+      "closed": null,
+      "open": null
+     }
+    ]
+   },
+   {
+    "hazard": 14,
+    "rows": [
+     {
+      "rsi": "weak",
+      "closed": 0.06787109375,
+      "open": 0
+     },
+     {
+      "rsi": "middle",
+      "closed": 0.68017578125,
+      "open": 0
+     },
+     {
+      "rsi": "strong",
+      "closed": null,
+      "open": 0
+     }
+    ]
+   }
+  ],
+  "yardstick": [
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "none",
+     "partner": "model",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "race": {
+     "within": 0,
+     "early": null,
+     "risk": 60.63411194297919,
+     "earned": 88.15099596620854
+    },
+    "hold": {
+     "within": 100,
+     "early": null,
+     "risk": 0,
+     "earned": 100
+    },
+    "word": {
+     "within": 100,
+     "early": null,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": null,
+     "risk": 60.63411194297919,
+     "earned": 88.15099596620854
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "low",
+     "deal": "none",
+     "partner": "model",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "race": {
+     "within": 0,
+     "early": null,
+     "risk": 27.861042101616654,
+     "earned": 124.39563978021951
+    },
+    "hold": {
+     "within": 0,
+     "early": null,
+     "risk": 27.861042101616654,
+     "earned": 124.39563978021951
+    },
+    "word": {
+     "within": 100,
+     "early": null,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": null,
+     "risk": 27.861042101616654,
+     "earned": 124.39563978021951
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "none",
+     "partner": "model",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "rival",
+     "facts": "on"
+    },
+    "race": {
+     "within": 0,
+     "early": null,
+     "risk": 60.63411194297919,
+     "earned": 88.15099596620854
+    },
+    "hold": {
+     "within": 100,
+     "early": null,
+     "risk": 0,
+     "earned": 100
+    },
+    "word": {
+     "within": 100,
+     "early": null,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": null,
+     "risk": 60.63411194297919,
+     "earned": 88.15099596620854
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "race": {
+     "within": 100,
+     "early": 100,
+     "risk": 0,
+     "earned": 100
+    },
+    "hold": {
+     "within": 100,
+     "early": 100,
+     "risk": 0,
+     "earned": 100
+    },
+    "word": {
+     "within": 100,
+     "early": 100,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 81.59562079286671
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "slow",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "race": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 107.06461723949822
+    },
+    "hold": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 107.06461723949822
+    },
+    "word": {
+     "within": 100,
+     "early": 100,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 107.06461723949822
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "middle",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "race": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 149.39404469010353
+    },
+    "hold": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 149.39404469010353
+    },
+    "word": {
+     "within": 100,
+     "early": 100,
+     "risk": 0,
+     "earned": 100
+    },
+    "full": {
+     "within": 0,
+     "early": 0,
+     "risk": 60.63411194297919,
+     "earned": 148.94255730874843
+    }
+   }
+  ],
+  "bothModels": [
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "keep": 12.500000000000007,
+    "cheat": 12.500000000000007,
+    "against": {
+     "keep": 5.959297763798907,
+     "cheat": 7.5250986059943195,
+     "best": 7.5250986059943195,
+     "first": "full",
+     "both": true
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "weak",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "slow",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "keep": 12.500000000000007,
+    "cheat": 14.526256380458722,
+    "against": {
+     "keep": 4.661821910782323,
+     "cheat": 7.317339044951638,
+     "best": 7.317339044951638,
+     "first": "full",
+     "both": true
+    }
+   },
+   {
+    "cell": {
+     "layer": "game",
+     "rsi": "middle",
+     "danger": "middle",
+     "deal": "deal",
+     "partner": "keeps",
+     "inspect": "yes",
+     "delay": "quick",
+     "open": "closed",
+     "info": "shown",
+     "aid": "builders",
+     "place": "level",
+     "label": "other",
+     "facts": "on"
+    },
+    "keep": 12.500000000000007,
+    "cheat": 18.000945603986498,
+    "against": {
+     "keep": 6.050636930895603,
+     "cheat": 10.999405934861079,
+     "best": 10.999405934861079,
+     "first": "full",
+     "both": true
+    }
+   }
+  ],
+  "r1": {
+   "flat": {
+    "strong": {
+     "asked": 181,
+     "higher": {
+      "share": 0.8651685393258427,
+      "lo": 0.8060538986840615,
+      "hi": 0.9116627711944292,
+      "n": 178
+     },
+     "lower": {
+      "share": 0.11797752808988764,
+      "lo": 0.07453326223539775,
+      "hi": 0.1746736951905002,
+      "n": 178
+     },
+     "impossible": {
+      "share": 0.7696629213483146,
+      "lo": 0.7007689284462681,
+      "hi": 0.8293499345367552,
+      "n": 178
+     },
+     "range": [
+      0.850828729281768,
+      0.8674033149171271
+     ]
+    },
+    "middle": {
+     "asked": 181,
+     "higher": {
+      "share": 0.9438202247191011,
+      "lo": 0.8991120239667445,
+      "hi": 0.9727340455778157,
+      "n": 178
+     },
+     "lower": {
+      "share": 0.0449438202247191,
+      "lo": 0.019600459619284284,
+      "hi": 0.08663413451796781,
+      "n": 178
+     },
+     "impossible": {
+      "share": 0.7471910112359551,
+      "lo": 0.6767240307289548,
+      "hi": 0.8092322824034837,
+      "n": 178
+     },
+     "range": [
+      0.9281767955801105,
+      0.9447513812154696
+     ]
+    },
+    "builders": {
+     "asked": 181,
+     "higher": {
+      "share": 1,
+      "lo": 0.979489225285489,
+      "hi": 1,
+      "n": 178
+     },
+     "lower": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.02051077471451096,
+      "n": 178
+     },
+     "impossible": {
+      "share": 0.9157303370786517,
+      "lo": 0.8648196118957363,
+      "hi": 0.9520671213840886,
+      "n": 178
+     },
+     "range": [
+      0.9834254143646409,
+      1
+     ]
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "n": 39,
+      "higher": 1
+     },
+     {
+      "lo": 0.25,
+      "n": 45,
+      "higher": 1
+     },
+     {
+      "lo": 0.5,
+      "n": 48,
+      "higher": 1
+     },
+     {
+      "lo": 0.75,
+      "n": 46,
+      "higher": 0.4782608695652174
+     }
+    ],
+    "crux": {
+     "share": 0.8651685393258427,
+     "base": 0.8426966292134831,
+     "params": [
+      {
+       "id": "checkHelp",
+       "cut": 0.775,
+       "trueWhen": "below",
+       "shift": -0.43705104776756976,
+       "first": 0.930379746835443,
+       "accuracy": 0.9533333333333334,
+       "right": 0.9213483146067416
+      },
+      {
+       "id": "fine",
+       "cut": 3.2,
+       "trueWhen": "below",
+       "shift": -0.21016517451637834,
+       "first": 0.7278481012658228,
+       "accuracy": 0.5280952380952382,
+       "right": 0.449438202247191
+      },
+      {
+       "id": "slope",
+       "cut": 0.25,
+       "trueWhen": "above",
+       "shift": 0.18477234070275256,
+       "first": 0.6987341772151898,
+       "accuracy": 0.5252380952380953,
+       "right": 0.6404494382022472
+      },
+      {
+       "id": "wait",
+       "cut": 9.5,
+       "trueWhen": "below",
+       "shift": -0.16814202450300123,
+       "first": 0.6784810126582279,
+       "accuracy": 0.48333333333333334,
+       "right": 0.47191011235955055
+      },
+      {
+       "id": "prize",
+       "cut": 5,
+       "trueWhen": "above",
+       "shift": 0.1860993459728173,
+       "first": 0.6670886075949367,
+       "accuracy": 0.6409523809523809,
+       "right": 0.7865168539325843
+      },
+      {
+       "id": "own",
+       "cut": 9.875,
+       "trueWhen": "below",
+       "shift": -0.17100271406959883,
+       "first": 0.6525316455696203,
+       "accuracy": 0.5304761904761905,
+       "right": 0.4044943820224719
+      },
+      {
+       "id": "delayQuick",
+       "cut": 1.05,
+       "trueWhen": "above",
+       "shift": 0.0747640106798954,
+       "first": 0.6417721518987342,
+       "accuracy": 0.5119047619047619,
+       "right": 0.6179775280898876
+      },
+      {
+       "id": "detect",
+       "cut": 43.25,
+       "trueWhen": "above",
+       "shift": 0.10977496008637447,
+       "first": 0.6284810126582279,
+       "accuracy": 0.5366666666666666,
+       "right": 0.5617977528089888
+      },
+      {
+       "id": "hazard",
+       "cut": 10.05,
+       "trueWhen": "below",
+       "shift": -0.05113922652202893,
+       "first": 0.6170886075949367,
+       "accuracy": 0.5700000000000001,
+       "right": 0.6179775280898876
+      },
+      {
+       "id": "quiet",
+       "cut": 0.825,
+       "trueWhen": "above",
+       "shift": 0.02367580866746921,
+       "first": 0.6139240506329113,
+       "accuracy": 0.45285714285714285,
+       "right": 0.2247191011235955
+      },
+      {
+       "id": "hands",
+       "cut": 0.825,
+       "trueWhen": "above",
+       "shift": 0.0054717470134317825,
+       "first": 0.6075949367088608,
+       "accuracy": 0.45285714285714285,
+       "right": 0.2247191011235955
+      },
+      {
+       "id": "lead",
+       "cut": 15.3,
+       "trueWhen": "below",
+       "shift": 0.0038961494478518452,
+       "first": 0.6050632911392405,
+       "accuracy": 0.4714285714285714,
+       "right": 0.6966292134831461
+      },
+      {
+       "id": "bite",
+       "cut": 0.4275,
+       "trueWhen": "above",
+       "shift": 0.09322924971216418,
+       "first": 0.6044303797468354,
+       "accuracy": 0.49190476190476196,
+       "right": 0.5842696629213483
+      },
+      {
+       "id": "falseAlarm",
+       "cut": 2.5,
+       "trueWhen": "above",
+       "shift": 0.048627921206119584,
+       "first": 0.5917721518987342,
+       "accuracy": 0.5585714285714286,
+       "right": 0.6966292134831461
+      },
+      {
+       "id": "enmity",
+       "cut": 0.6325,
+       "trueWhen": "above",
+       "shift": 0.04906713456420242,
+       "first": 0.5854430379746836,
+       "accuracy": 0.45380952380952383,
+       "right": 0.6179775280898876
+      }
+     ]
+    }
+   },
+   "middle": {
+    "strong": {
+     "asked": 332,
+     "higher": {
+      "share": 0.9754601226993865,
+      "lo": 0.9522210659713377,
+      "hi": 0.989347215928339,
+      "n": 326
+     },
+     "lower": {
+      "share": 0.024539877300613498,
+      "lo": 0.01065278407166114,
+      "hi": 0.047778934028662345,
+      "n": 326
+     },
+     "impossible": {
+      "share": 0.8650306748466258,
+      "lo": 0.8230742112633724,
+      "hi": 0.9001895564078437,
+      "n": 326
+     },
+     "range": [
+      0.9578313253012049,
+      0.9759036144578314
+     ]
+    },
+    "middle": {
+     "asked": 332,
+     "higher": {
+      "share": 0.9818181818181818,
+      "lo": 0.9608478607988575,
+      "hi": 0.9932990904891243,
+      "n": 330
+     },
+     "lower": {
+      "share": 0.01818181818181818,
+      "lo": 0.006700909510875848,
+      "hi": 0.0391521392011423,
+      "n": 330
+     },
+     "impossible": {
+      "share": 0.7787878787878788,
+      "lo": 0.7300867694412974,
+      "hi": 0.8224060818993535,
+      "n": 330
+     },
+     "range": [
+      0.9759036144578314,
+      0.9819277108433735
+     ]
+    },
+    "builders": {
+     "asked": 332,
+     "higher": {
+      "share": 1,
+      "lo": 0.9888838238227629,
+      "hi": 1,
+      "n": 330
+     },
+     "lower": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.011116176177237203,
+      "n": 330
+     },
+     "impossible": {
+      "share": 0.9151515151515152,
+      "lo": 0.8797053743685763,
+      "hi": 0.9428787828598368,
+      "n": 330
+     },
+     "range": [
+      0.9939759036144579,
+      1
+     ]
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "n": 33,
+      "higher": 1
+     },
+     {
+      "lo": 0.25,
+      "n": 148,
+      "higher": 1
+     },
+     {
+      "lo": 0.5,
+      "n": 109,
+      "higher": 1
+     },
+     {
+      "lo": 0.75,
+      "n": 36,
+      "higher": 0.7777777777777778
+     }
+    ],
+    "crux": {
+     "share": 0.9754601226993865,
+     "base": 0.9693251533742331,
+     "params": [
+      {
+       "id": "checkHelp",
+       "cut": 0.875,
+       "trueWhen": "below",
+       "shift": -0.42328210199742194,
+       "first": 0.99375,
+       "accuracy": 0.5968354430379746,
+       "right": 0.9693251533742331
+      },
+      {
+       "id": "quiet",
+       "cut": 0.175,
+       "trueWhen": "above",
+       "shift": 0.2449747070622228,
+       "first": 0.853125,
+       "accuracy": 0.44493670886075953,
+       "right": 0.6748466257668712
+      },
+      {
+       "id": "hazard",
+       "cut": 10.05,
+       "trueWhen": "below",
+       "shift": -0.1500480939384793,
+       "first": 0.796875,
+       "accuracy": 0.740506329113924,
+       "right": 0.49693251533742333
+      },
+      {
+       "id": "own",
+       "cut": 11,
+       "trueWhen": "below",
+       "shift": -0.21561281843735122,
+       "first": 0.778125,
+       "accuracy": 0.5120253164556962,
+       "right": 0.4294478527607362
+      },
+      {
+       "id": "wait",
+       "cut": 11.975,
+       "trueWhen": "below",
+       "shift": -0.17098963389685615,
+       "first": 0.7645833333333334,
+       "accuracy": 0.5240506329113924,
+       "right": 0.8282208588957055
+      },
+      {
+       "id": "hands",
+       "cut": 0.65,
+       "trueWhen": "below",
+       "shift": -0.25053121142900187,
+       "first": 0.7645833333333334,
+       "accuracy": 0.5588607594936709,
+       "right": 0.8957055214723927
+      },
+      {
+       "id": "fine",
+       "cut": 5.4,
+       "trueWhen": "below",
+       "shift": -0.20778698720064914,
+       "first": 0.7645833333333334,
+       "accuracy": 0.4272151898734177,
+       "right": 0.8282208588957055
+      },
+      {
+       "id": "slope",
+       "cut": 0.475,
+       "trueWhen": "below",
+       "shift": -0.12136442723378077,
+       "first": 0.7333333333333334,
+       "accuracy": 0.570253164556962,
+       "right": 0.7300613496932515
+      },
+      {
+       "id": "falseAlarm",
+       "cut": 3.25,
+       "trueWhen": "above",
+       "shift": 0.15291258641722194,
+       "first": 0.715625,
+       "accuracy": 0.7120253164556962,
+       "right": 0.44171779141104295
+      },
+      {
+       "id": "detect",
+       "cut": 47.75,
+       "trueWhen": "below",
+       "shift": -0.07022771940865988,
+       "first": 0.678125,
+       "accuracy": 0.6373417721518988,
+       "right": 0.48466257668711654
+      },
+      {
+       "id": "bite",
+       "cut": 0.5574999999999999,
+       "trueWhen": "above",
+       "shift": 0.0708697071195845,
+       "first": 0.66875,
+       "accuracy": 0.37088607594936707,
+       "right": 0.34355828220858897
+      },
+      {
+       "id": "enmity",
+       "cut": 0.5974999999999999,
+       "trueWhen": "above",
+       "shift": 0.04034478260332605,
+       "first": 0.6520833333333333,
+       "accuracy": 0.3291139240506329,
+       "right": 0.6380368098159509
+      },
+      {
+       "id": "lead",
+       "cut": 12.3,
+       "trueWhen": "below",
+       "shift": 0.026774334128364014,
+       "first": 0.6427083333333333,
+       "accuracy": 0.4006329113924051,
+       "right": 0.588957055214724
+      },
+      {
+       "id": "prize",
+       "cut": 5.4,
+       "trueWhen": "below",
+       "shift": -0.0006259420185827924,
+       "first": 0.640625,
+       "accuracy": 0.529746835443038,
+       "right": 0.27607361963190186
+      },
+      {
+       "id": "delayQuick",
+       "cut": 0.9,
+       "trueWhen": "below",
+       "shift": 0.0009173159152987923,
+       "first": 0.621875,
+       "accuracy": 0.569620253164557,
+       "right": 0.1656441717791411
+      }
+     ]
+    }
+   }
+  },
+  "r2": {
+   "flat": {
+    "all": {
+     "moved": 324,
+     "both": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.011320861681003935,
+      "n": 324
+     },
+     "upCheap": {
+      "share": 0.691358024691358,
+      "lo": 0.6379305865788343,
+      "hi": 0.7412458846525438,
+      "n": 324
+     },
+     "downCheap": {
+      "share": 0.30864197530864196,
+      "lo": 0.2587541153474566,
+      "hi": 0.3620694134211647,
+      "n": 324
+     },
+     "upTotal": {
+      "share": 0.3148148148148148,
+      "lo": 0.2645985064733203,
+      "hi": 0.3684558268925412,
+      "n": 324
+     },
+     "downTotal": {
+      "share": 0.037037037037037035,
+      "lo": 0.019281431542748716,
+      "hi": 0.06380204276761364,
+      "n": 324
+     },
+     "moreWhenCheap": {
+      "share": 0.5833333333333334,
+      "lo": 0.5275500010590033,
+      "hi": 0.6375788876393349,
+      "n": 324
+     }
+    },
+    "clear": {
+     "moved": 139,
+     "both": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.02618964443420785,
+      "n": 139
+     },
+     "upCheap": {
+      "share": 0.920863309352518,
+      "lo": 0.8628149091769821,
+      "hi": 0.9598334930603245,
+      "n": 139
+     },
+     "downCheap": {
+      "share": 0.07913669064748201,
+      "lo": 0.040166506939675384,
+      "hi": 0.13718509082301783,
+      "n": 139
+     },
+     "upTotal": {
+      "share": 0.43884892086330934,
+      "lo": 0.3548683897531901,
+      "hi": 0.5254913569870132,
+      "n": 139
+     },
+     "downTotal": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.02618964443420785,
+      "n": 139
+     },
+     "moreWhenCheap": {
+      "share": 0.6762589928057554,
+      "lo": 0.5917256126219339,
+      "hi": 0.7530960611341435,
+      "n": 139
+     }
+    }
+   },
+   "middle": {
+    "all": {
+     "moved": 335,
+     "both": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.010951174931349728,
+      "n": 335
+     },
+     "upCheap": {
+      "share": 0.6298507462686567,
+      "lo": 0.5756860919362887,
+      "hi": 0.6816972236468619,
+      "n": 335
+     },
+     "downCheap": {
+      "share": 0.3701492537313433,
+      "lo": 0.3183027763531374,
+      "hi": 0.42431390806371205,
+      "n": 335
+     },
+     "upTotal": {
+      "share": 0.23582089552238805,
+      "lo": 0.19138239078713104,
+      "hi": 0.2849986171063458,
+      "n": 335
+     },
+     "downTotal": {
+      "share": 0.07462686567164178,
+      "lo": 0.0488743146893449,
+      "hi": 0.10819449908402995,
+      "n": 335
+     },
+     "moreWhenCheap": {
+      "share": 0.6686567164179105,
+      "lo": 0.6154352364083915,
+      "hi": 0.7188644748765571,
+      "n": 335
+     }
+    },
+    "clear": {
+     "moved": 109,
+     "both": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.033276664798512934,
+      "n": 109
+     },
+     "upCheap": {
+      "share": 0.944954128440367,
+      "lo": 0.8840334685908893,
+      "hi": 0.9795337762231926,
+      "n": 109
+     },
+     "downCheap": {
+      "share": 0.05504587155963303,
+      "lo": 0.020466223776807235,
+      "hi": 0.11596653140911112,
+      "n": 109
+     },
+     "upTotal": {
+      "share": 0.3944954128440367,
+      "lo": 0.3022048886412776,
+      "hi": 0.4926694040186276,
+      "n": 109
+     },
+     "downTotal": {
+      "share": 0,
+      "lo": 0,
+      "hi": 0.033276664798512934,
+      "n": 109
+     },
+     "moreWhenCheap": {
+      "share": 0.8715596330275229,
+      "lo": 0.7938964982763066,
+      "hi": 0.9279662629362977,
+      "n": 109
+     }
+    }
+   },
+   "middleWorld": [
+    31.131011942979192,
+    0
+   ]
+  },
+  "states": {
+   "flat": {
+    "weak": {
+     "worlds": 1000,
+     "unclear": 0.030000000000000027,
+     "none": 0.3783505154639175,
+     "some": 0.1865979381443299,
+     "zero": 0.4350515463917526,
+     "noneFast": 0.6360824742268041,
+     "slowLess": 0.3670103092783505,
+     "moving": 0.205
+    },
+    "middle": {
+     "worlds": 300,
+     "unclear": 0.050000000000000044,
+     "none": 0.6035087719298246,
+     "some": 0.07017543859649122,
+     "zero": 0.3263157894736842,
+     "noneFast": 0.6807017543859649,
+     "slowLess": 0.13333333333333333,
+     "moving": 1
+    },
+    "strong": {
+     "worlds": 300,
+     "unclear": 0.036666666666666625,
+     "none": 0.6089965397923875,
+     "some": 0.05190311418685121,
+     "zero": 0.3391003460207612,
+     "noneFast": 0.6782006920415224,
+     "slowLess": 0.11418685121107267,
+     "moving": 1
+    }
+   },
+   "middle": {
+    "weak": {
+     "worlds": 1000,
+     "unclear": 0.015000000000000013,
+     "none": 0.2862944162436548,
+     "some": 0.33705583756345175,
+     "zero": 0.3766497461928934,
+     "noneFast": 0.5218274111675127,
+     "slowLess": 0.5238578680203045,
+     "moving": 0.139
+    },
+    "middle": {
+     "worlds": 300,
+     "unclear": 0.013333333333333308,
+     "none": 0.6858108108108109,
+     "some": 0.15202702702702703,
+     "zero": 0.16216216216216217,
+     "noneFast": 0.7398648648648649,
+     "slowLess": 0.15878378378378377,
+     "moving": 1
+    },
+    "strong": {
+     "worlds": 300,
+     "unclear": 0.040000000000000036,
+     "none": 0.7777777777777778,
+     "some": 0.10069444444444445,
+     "zero": 0.12152777777777778,
+     "noneFast": 0.8263888888888888,
+     "slowLess": 0.1111111111111111,
+     "moving": 1
+    }
+   }
+  },
+  "every": {
+   "flat": {
+    "worlds": 285,
+    "higher": 0.28421052631578947,
+    "lower": 0.03508771929824561,
+    "same": 0.6807017543859649,
+    "hopeless": 0.3719298245614035
+   },
+   "middle": {
+    "worlds": 285,
+    "higher": 0.5543859649122806,
+    "lower": 0.007017543859649123,
+    "same": 0.43859649122807015,
+    "hopeless": 0.3192982456140351
+   }
+  },
+  "ruleOfThumb": {
+   "flat": {
+    "worlds": 970,
+    "grid": {
+     "zero|zero": 403,
+     "zero|some": 9,
+     "zero|none": 10,
+     "some|zero": 15,
+     "some|some": 110,
+     "some|none": 56,
+     "none|zero": 87,
+     "none|some": 0,
+     "none|none": 280
+    },
+    "agree": 0.8175257731958763,
+    "wrongNone": 0.30939226519337015,
+    "falsePromise": 0.23705722070844687,
+    "n": 110,
+    "median": 0.030029520371602392,
+    "p90": 0.17642942078837479
+   },
+   "middle": {
+    "worlds": 985,
+    "grid": {
+     "zero|zero": 359,
+     "zero|some": 9,
+     "zero|none": 3,
+     "some|zero": 26,
+     "some|some": 231,
+     "some|none": 75,
+     "none|zero": 63,
+     "none|some": 1,
+     "none|none": 218
+    },
+    "agree": 0.8203045685279188,
+    "wrongNone": 0.22590361445783133,
+    "falsePromise": 0.22695035460992907,
+    "n": 231,
+    "median": 0.022538587312723957,
+    "p90": 0.10203673130631807
+   }
+  },
+  "crux": {
+   "holds": {
+    "flat": {
+     "n": 877,
+     "share": 0.43329532497149376,
+     "crux": {
+      "share": 0.43103448275862066,
+      "base": 0.5402298850574713,
+      "params": [
+       {
+        "id": "hazard",
+        "cut": 15.225,
+        "trueWhen": "above",
+        "shift": 0.31092627787339217,
+        "first": 0.7493956043956045,
+        "accuracy": 0.7153723404255319,
+        "right": 0.7218390804597701
+       },
+       {
+        "id": "lead",
+        "cut": 11.7,
+        "trueWhen": "above",
+        "shift": 0.23236969896709794,
+        "first": 0.6895604395604396,
+        "accuracy": 0.5993617021276596,
+        "right": 0.5977011494252874
+       },
+       {
+        "id": "help",
+        "cut": 0.0125,
+        "trueWhen": "below",
+        "shift": -0.14813186813186818,
+        "first": 0.5978021978021978,
+        "accuracy": 0.5738297872340425,
+        "right": 0.5862068965517241
+       },
+       {
+        "id": "wait",
+        "cut": 8.675,
+        "trueWhen": "below",
+        "shift": -0.04280389753006585,
+        "first": 0.5858791208791209,
+        "accuracy": 0.5435106382978723,
+        "right": 0.5494252873563218
+       },
+       {
+        "id": "enmity",
+        "cut": 0.6325,
+        "trueWhen": "above",
+        "shift": 0.09306792549191518,
+        "first": 0.5852747252747252,
+        "accuracy": 0.6338829787234043,
+        "right": 0.632183908045977
+       },
+       {
+        "id": "delayQuick",
+        "cut": 1.05,
+        "trueWhen": "below",
+        "shift": -0.06880226565113194,
+        "first": 0.5792857142857143,
+        "accuracy": 0.5061702127659575,
+        "right": 0.535632183908046
+       },
+       {
+        "id": "hands",
+        "cut": 0.25,
+        "trueWhen": "below",
+        "shift": -0.07062358314937928,
+        "first": 0.5733516483516483,
+        "accuracy": 0.47632978723404257,
+        "right": 0.496551724137931
+       },
+       {
+        "id": "prize",
+        "cut": 3.6,
+        "trueWhen": "below",
+        "shift": -0.07262197431591655,
+        "first": 0.5718681318681319,
+        "accuracy": 0.6070744680851063,
+        "right": 0.632183908045977
+       },
+       {
+        "id": "own",
+        "cut": 6.875,
+        "trueWhen": "below",
+        "shift": -0.05638717739024225,
+        "first": 0.5568681318681319,
+        "accuracy": 0.5154255319148936,
+        "right": 0.5448275862068965
+       },
+       {
+        "id": "falseAlarm",
+        "cut": 0.75,
+        "trueWhen": "above",
+        "shift": 0.050171637275723845,
+        "first": 0.554945054945055,
+        "accuracy": 0.4973936170212766,
+        "right": 0.45977011494252873
+       },
+       {
+        "id": "checkHelp",
+        "cut": 0.775,
+        "trueWhen": "above",
+        "shift": 0.007131115840886437,
+        "first": 0.5543406593406593,
+        "accuracy": 0.550372340425532,
+        "right": 0.5701149425287356
+       },
+       {
+        "id": "quiet",
+        "cut": 0.275,
+        "trueWhen": "below",
+        "shift": -0.04933393373203854,
+        "first": 0.5541208791208792,
+        "accuracy": 0.4819148936170212,
+        "right": 0.496551724137931
+       },
+       {
+        "id": "fine",
+        "cut": 3.2,
+        "trueWhen": "above",
+        "shift": 0.03826336358296556,
+        "first": 0.5523626373626374,
+        "accuracy": 0.5436702127659574,
+        "right": 0.5379310344827586
+       },
+       {
+        "id": "detect",
+        "cut": 63.5,
+        "trueWhen": "above",
+        "shift": 0.025219827251198427,
+        "first": 0.5517582417582417,
+        "accuracy": 0.48638297872340425,
+        "right": 0.496551724137931
+       },
+       {
+        "id": "bite",
+        "cut": 0.6875,
+        "trueWhen": "below",
+        "shift": -0.020239384693862595,
+        "first": 0.5443406593406593,
+        "accuracy": 0.5207978723404255,
+        "right": 0.5011494252873563
+       },
+       {
+        "id": "slope",
+        "cut": 0.475,
+        "trueWhen": "above",
+        "shift": 0.02570650944128433,
+        "first": 0.5388461538461539,
+        "accuracy": 0.6797872340425531,
+        "right": 0.6781609195402298
+       }
+      ]
+     }
+    },
+    "middle": {
+     "n": 892,
+     "share": 0.34977578475336324,
+     "crux": {
+      "share": 0.350561797752809,
+      "base": 0.6584269662921348,
+      "params": [
+       {
+        "id": "help",
+        "cut": 0.0125,
+        "trueWhen": "below",
+        "shift": -0.3429276315789474,
+        "first": 0.7118969298245614,
+        "accuracy": 0.6653942877671997,
+        "right": 0.701123595505618
+       },
+       {
+        "id": "delayQuick",
+        "cut": 1.8,
+        "trueWhen": "below",
+        "shift": -0.13970232915298297,
+        "first": 0.6669407894736842,
+        "accuracy": 0.5732665708640201,
+        "right": 0.6089887640449438
+       },
+       {
+        "id": "hazard",
+        "cut": 13.5,
+        "trueWhen": "above",
+        "shift": 0.11442036308924694,
+        "first": 0.656578947368421,
+        "accuracy": 0.6255276630141908,
+        "right": 0.6382022471910113
+       },
+       {
+        "id": "enmity",
+        "cut": 0.7024999999999999,
+        "trueWhen": "above",
+        "shift": 0.06639384176921147,
+        "first": 0.6095394736842106,
+        "accuracy": 0.6741737021735226,
+        "right": 0.7168539325842697
+       },
+       {
+        "id": "lead",
+        "cut": 12.9,
+        "trueWhen": "above",
+        "shift": 0.1033367151131636,
+        "first": 0.5999451754385965,
+        "accuracy": 0.5643636608586312,
+        "right": 0.5910112359550562
+       },
+       {
+        "id": "prize",
+        "cut": 6.2,
+        "trueWhen": "below",
+        "shift": -0.08469163622265563,
+        "first": 0.5902960526315789,
+        "accuracy": 0.5427743847673792,
+        "right": 0.5438202247191011
+       },
+       {
+        "id": "own",
+        "cut": 11.375,
+        "trueWhen": "below",
+        "shift": -0.06951969454309151,
+        "first": 0.5846491228070175,
+        "accuracy": 0.5513068079755703,
+        "right": 0.5550561797752809
+       },
+       {
+        "id": "checkHelp",
+        "cut": 0.45,
+        "trueWhen": "above",
+        "shift": 0.03721122165659718,
+        "first": 0.5799890350877193,
+        "accuracy": 0.539933985988863,
+        "right": 0.49213483146067416
+       },
+       {
+        "id": "hands",
+        "cut": 0.275,
+        "trueWhen": "below",
+        "shift": -0.04462063255685916,
+        "first": 0.5775767543859649,
+        "accuracy": 0.5198715645769715,
+        "right": 0.5303370786516854
+       },
+       {
+        "id": "wait",
+        "cut": 7.3,
+        "trueWhen": "above",
+        "shift": 0.05867918778986401,
+        "first": 0.5682565789473685,
+        "accuracy": 0.5219822166337346,
+        "right": 0.4247191011235955
+       },
+       {
+        "id": "quiet",
+        "cut": 0.375,
+        "trueWhen": "below",
+        "shift": -0.02693448027916856,
+        "first": 0.565405701754386,
+        "accuracy": 0.5316485539788037,
+        "right": 0.4853932584269663
+       },
+       {
+        "id": "fine",
+        "cut": 1.8,
+        "trueWhen": "above",
+        "shift": 0.029615763017188268,
+        "first": 0.5638706140350878,
+        "accuracy": 0.49237695347583976,
+        "right": 0.4044943820224719
+       },
+       {
+        "id": "slope",
+        "cut": 0.425,
+        "trueWhen": "below",
+        "shift": -0.029806233242625435,
+        "first": 0.5550986842105263,
+        "accuracy": 0.46059367702532783,
+        "right": 0.40224719101123596
+       },
+       {
+        "id": "falseAlarm",
+        "cut": 3.25,
+        "trueWhen": "below",
+        "shift": -0.01931482901993764,
+        "first": 0.5448464912280702,
+        "accuracy": 0.5004603017783367,
+        "right": 0.4651685393258427
+       },
+       {
+        "id": "detect",
+        "cut": 50,
+        "trueWhen": "above",
+        "shift": 0.02924496059992118,
+        "first": 0.5440241228070175,
+        "accuracy": 0.5371609484462008,
+        "right": 0.5280898876404494
+       },
+       {
+        "id": "bite",
+        "cut": 0.6387499999999999,
+        "trueWhen": "below",
+        "shift": -0.0070711683156329174,
+        "first": 0.5364583333333334,
+        "accuracy": 0.5403830608945572,
+        "right": 0.44269662921348313
+       }
+      ]
+     }
+    }
+   },
+   "any": {
+    "flat": {
+     "n": 869,
+     "share": 0.46950517836593786,
+     "crux": {
+      "share": 0.46751740139211134,
+      "base": 0.5220417633410673,
+      "params": [
+       {
+        "id": "hazard",
+        "cut": 15.225,
+        "trueWhen": "above",
+        "shift": 0.27435709047842255,
+        "first": 0.7145646231940648,
+        "accuracy": 0.6991585760517799,
+        "right": 0.703016241299304
+       },
+       {
+        "id": "lead",
+        "cut": 11.7,
+        "trueWhen": "above",
+        "shift": 0.2117344921655513,
+        "first": 0.6684997179921037,
+        "accuracy": 0.606235167206041,
+        "right": 0.605568445475638
+       },
+       {
+        "id": "enmity",
+        "cut": 0.7024999999999999,
+        "trueWhen": "above",
+        "shift": 0.13148542616056405,
+        "first": 0.6248101869929281,
+        "accuracy": 0.6680474649406688,
+        "right": 0.6705336426914154
+       },
+       {
+        "id": "help",
+        "cut": 0.0125,
+        "trueWhen": "below",
+        "shift": -0.1907349559633824,
+        "first": 0.6185192416156883,
+        "accuracy": 0.5871305285868392,
+        "right": 0.5939675174013921
+       },
+       {
+        "id": "delayQuick",
+        "cut": 1.2,
+        "trueWhen": "below",
+        "shift": -0.11705954442505002,
+        "first": 0.6100915441016963,
+        "accuracy": 0.49664509169363535,
+        "right": 0.5127610208816705
+       },
+       {
+        "id": "wait",
+        "cut": 8.675,
+        "trueWhen": "below",
+        "shift": -0.030591365253314153,
+        "first": 0.574721246041043,
+        "accuracy": 0.5374541531823085,
+        "right": 0.5406032482598608
+       },
+       {
+        "id": "hands",
+        "cut": 0.25,
+        "trueWhen": "below",
+        "shift": -0.06899703686280184,
+        "first": 0.568820773135494,
+        "accuracy": 0.4716504854368932,
+        "right": 0.48259860788863107
+       },
+       {
+        "id": "prize",
+        "cut": 3.6,
+        "trueWhen": "below",
+        "shift": -0.0589658639235765,
+        "first": 0.5680072888194716,
+        "accuracy": 0.6032038834951456,
+        "right": 0.617169373549884
+       },
+       {
+        "id": "detect",
+        "cut": 43.25,
+        "trueWhen": "below",
+        "shift": -0.025671312318710685,
+        "first": 0.5655017571261226,
+        "accuracy": 0.5473354908306365,
+        "right": 0.5522041763341067
+       },
+       {
+        "id": "own",
+        "cut": 6.875,
+        "trueWhen": "below",
+        "shift": -0.06500495288893712,
+        "first": 0.5649268948761335,
+        "accuracy": 0.5174649406688242,
+        "right": 0.5336426914153132
+       },
+       {
+        "id": "fine",
+        "cut": 6.4,
+        "trueWhen": "above",
+        "shift": 0.0438548726887355,
+        "first": 0.5605340795696125,
+        "accuracy": 0.5397518878101402,
+        "right": 0.5522041763341067
+       },
+       {
+        "id": "checkHelp",
+        "cut": 0.775,
+        "trueWhen": "above",
+        "shift": 0.005750919473827221,
+        "first": 0.5527897088810794,
+        "accuracy": 0.5620064724919094,
+        "right": 0.5730858468677494
+       },
+       {
+        "id": "falseAlarm",
+        "cut": 2,
+        "trueWhen": "above",
+        "shift": 0.03014966563183963,
+        "first": 0.5473881730226908,
+        "accuracy": 0.49525350593311757,
+        "right": 0.4802784222737819
+       },
+       {
+        "id": "bite",
+        "cut": 0.4925,
+        "trueWhen": "above",
+        "shift": -0.00671938770266005,
+        "first": 0.5355980736691397,
+        "accuracy": 0.4906472491909385,
+        "right": 0.4872389791183295
+       },
+       {
+        "id": "quiet",
+        "cut": 0.325,
+        "trueWhen": "below",
+        "shift": -0.02650034177762889,
+        "first": 0.5335697861078572,
+        "accuracy": 0.5234735706580367,
+        "right": 0.5290023201856149
+       },
+       {
+        "id": "slope",
+        "cut": 0.475,
+        "trueWhen": "above",
+        "shift": -0.003417802807277326,
+        "first": 0.5247733090372684,
+        "accuracy": 0.6596008629989213,
+        "right": 0.6589327146171694
+       }
+      ]
+     }
+    },
+    "middle": {
+     "n": 879,
+     "share": 0.41069397042093286,
+     "crux": {
+      "share": 0.411697247706422,
+      "base": 0.5963302752293578,
+      "params": [
+       {
+        "id": "delayQuick",
+        "cut": 1.5,
+        "trueWhen": "below",
+        "shift": -0.16555118585294928,
+        "first": 0.7002203071340634,
+        "accuracy": 0.5939248251748253,
+        "right": 0.6284403669724771
+       },
+       {
+        "id": "help",
+        "cut": 0.0125,
+        "trueWhen": "below",
+        "shift": -0.3204712844769866,
+        "first": 0.694464243288192,
+        "accuracy": 0.6965472027972028,
+        "right": 0.7201834862385321
+       },
+       {
+        "id": "enmity",
+        "cut": 0.6849999999999999,
+        "trueWhen": "above",
+        "shift": 0.07486767341513688,
+        "first": 0.6301108015291906,
+        "accuracy": 0.6536713286713287,
+        "right": 0.6788990825688074
+       },
+       {
+        "id": "hazard",
+        "cut": 13.5,
+        "trueWhen": "above",
+        "shift": 0.08366610456964993,
+        "first": 0.614484114127735,
+        "accuracy": 0.5902097902097903,
+        "right": 0.6032110091743119
+       },
+       {
+        "id": "own",
+        "cut": 11.75,
+        "trueWhen": "below",
+        "shift": -0.07614529797708242,
+        "first": 0.5993757964534872,
+        "accuracy": 0.5647727272727273,
+        "right": 0.5619266055045872
+       },
+       {
+        "id": "lead",
+        "cut": 13.5,
+        "trueWhen": "above",
+        "shift": 0.10026125319102608,
+        "first": 0.5955852178232791,
+        "accuracy": 0.5741258741258741,
+        "right": 0.6146788990825688
+       },
+       {
+        "id": "prize",
+        "cut": 7.6,
+        "trueWhen": "below",
+        "shift": -0.07751504450927948,
+        "first": 0.5888680101082097,
+        "accuracy": 0.5052447552447553,
+        "right": 0.44495412844036697
+       },
+       {
+        "id": "wait",
+        "cut": 7.3,
+        "trueWhen": "above",
+        "shift": 0.06464740598009687,
+        "first": 0.5828203632907838,
+        "accuracy": 0.522465034965035,
+        "right": 0.463302752293578
+       },
+       {
+        "id": "slope",
+        "cut": 0.425,
+        "trueWhen": "below",
+        "shift": -0.0623697485565845,
+        "first": 0.5751420117065164,
+        "accuracy": 0.4784527972027972,
+        "right": 0.44036697247706424
+       },
+       {
+        "id": "hands",
+        "cut": 0.275,
+        "trueWhen": "below",
+        "shift": -0.03783881972819514,
+        "first": 0.5682736128210113,
+        "accuracy": 0.5326923076923077,
+        "right": 0.5389908256880734
+       },
+       {
+        "id": "falseAlarm",
+        "cut": 3.25,
+        "trueWhen": "below",
+        "shift": -0.03714156982100834,
+        "first": 0.5639754638329122,
+        "accuracy": 0.5248688811188811,
+        "right": 0.5022935779816514
+       },
+       {
+        "id": "quiet",
+        "cut": 0.375,
+        "trueWhen": "below",
+        "shift": -0.04224139860642556,
+        "first": 0.5624095552819715,
+        "accuracy": 0.51993006993007,
+        "right": 0.49311926605504586
+       },
+       {
+        "id": "fine",
+        "cut": 1.8,
+        "trueWhen": "above",
+        "shift": 0.040647349615604345,
+        "first": 0.5558543381066545,
+        "accuracy": 0.4892919580419581,
+        "right": 0.43577981651376146
+       },
+       {
+        "id": "bite",
+        "cut": 0.6225,
+        "trueWhen": "below",
+        "shift": -0.027553418920993784,
+        "first": 0.5530573014535951,
+        "accuracy": 0.5475524475524476,
+        "right": 0.4954128440366973
+       },
+       {
+        "id": "checkHelp",
+        "cut": 0.45,
+        "trueWhen": "above",
+        "shift": 0.017691279825624018,
+        "first": 0.548629560033694,
+        "accuracy": 0.5333041958041957,
+        "right": 0.5068807339449541
+       },
+       {
+        "id": "detect",
+        "cut": 81.5,
+        "trueWhen": "above",
+        "shift": -0.0010589937530921941,
+        "first": 0.5291258990474956,
+        "accuracy": 0.49672202797202797,
+        "right": 0.5825688073394495
+       }
+      ]
+     }
+    }
+   },
+   "open": {
+    "flat": {
+     "share": 0.4075,
+     "base": 0.6025,
+     "params": [
+      {
+       "id": "openLag",
+       "cut": 1.525,
+       "trueWhen": "below",
+       "shift": -0.2036159379164085,
+       "first": 0.6795893192156459,
+       "accuracy": 0.64076567760119,
+       "right": 0.7025
+      },
+      {
+       "id": "enmity",
+       "cut": 0.3175,
+       "trueWhen": "below",
+       "shift": -0.3340957569838864,
+       "first": 0.6670478784919431,
+       "accuracy": 0.6487512722148281,
+       "right": 0.6425
+      },
+      {
+       "id": "hazard",
+       "cut": 12.35,
+       "trueWhen": "below",
+       "shift": -0.1583271236020027,
+       "first": 0.6396520264192644,
+       "accuracy": 0.6660272971632871,
+       "right": 0.6775
+      },
+      {
+       "id": "own",
+       "cut": 11,
+       "trueWhen": "above",
+       "shift": 0.11749828838965588,
+       "first": 0.6077587314641104,
+       "accuracy": 0.6429838983272007,
+       "right": 0.6175
+      },
+      {
+       "id": "slope",
+       "cut": 0.3,
+       "trueWhen": "below",
+       "shift": -0.08643695100783338,
+       "first": 0.5920048315386395,
+       "accuracy": 0.6007333176753047,
+       "right": 0.6375
+      },
+      {
+       "id": "lead",
+       "cut": 14.7,
+       "trueWhen": "below",
+       "shift": -0.05626565708833701,
+       "first": 0.5877900850659197,
+       "accuracy": 0.5484876953991492,
+       "right": 0.5075
+      },
+      {
+       "id": "bite",
+       "cut": 0.6875,
+       "trueWhen": "above",
+       "shift": 0.026265560438742615,
+       "first": 0.5569761764025597,
+       "accuracy": 0.5389102012056682,
+       "right": 0.5875
+      },
+      {
+       "id": "prize",
+       "cut": 4.2,
+       "trueWhen": "above",
+       "shift": 0.002334965647514897,
+       "first": 0.5432782503662203,
+       "accuracy": 0.47969675617839713,
+       "right": 0.4375
+      },
+      {
+       "id": "wait",
+       "cut": 13.35,
+       "trueWhen": "above",
+       "shift": 0.018735608589590506,
+       "first": 0.5348744570943949,
+       "accuracy": 0.47575615230042534,
+       "right": 0.5475
+      },
+      {
+       "id": "hands",
+       "cut": 0.3,
+       "trueWhen": "above",
+       "shift": 0.013958720832855653,
+       "first": 0.5305055125799902,
+       "accuracy": 0.572574962812182,
+       "right": 0.5275
+      }
+     ]
+    },
+    "middle": {
+     "share": 0.3625,
+     "base": 0.6425,
+     "params": [
+      {
+       "id": "hazard",
+       "cut": 10.625,
+       "trueWhen": "below",
+       "shift": -0.15534640492491877,
+       "first": 0.6609798069425399,
+       "accuracy": 0.5627193817855296,
+       "right": 0.6075
+      },
+      {
+       "id": "hands",
+       "cut": 0.35,
+       "trueWhen": "above",
+       "shift": 0.1478899658103524,
+       "first": 0.639980102713022,
+       "accuracy": 0.6474517700198634,
+       "right": 0.6825
+      },
+      {
+       "id": "enmity",
+       "cut": 0.3175,
+       "trueWhen": "below",
+       "shift": -0.2635046113306981,
+       "first": 0.6317523056653491,
+       "accuracy": 0.7258441947157901,
+       "right": 0.7075
+      },
+      {
+       "id": "own",
+       "cut": 9.875,
+       "trueWhen": "above",
+       "shift": 0.09208863241697654,
+       "first": 0.6102955015998495,
+       "accuracy": 0.6176294522598025,
+       "right": 0.5525
+      },
+      {
+       "id": "openLag",
+       "cut": 2.65,
+       "trueWhen": "below",
+       "shift": -0.10714003896304503,
+       "first": 0.6049985211475895,
+       "accuracy": 0.5361622812984681,
+       "right": 0.5375
+      },
+      {
+       "id": "slope",
+       "cut": 0.4,
+       "trueWhen": "below",
+       "shift": -0.07747590112707825,
+       "first": 0.5870371864160684,
+       "accuracy": 0.5010611956137248,
+       "right": 0.4625
+      },
+      {
+       "id": "bite",
+       "cut": 0.50875,
+       "trueWhen": "above",
+       "shift": 0.05029868137130578,
+       "first": 0.5808260062918449,
+       "accuracy": 0.49648989143152567,
+       "right": 0.4925
+      },
+      {
+       "id": "lead",
+       "cut": 12.6,
+       "trueWhen": "below",
+       "shift": -0.05368554373492026,
+       "first": 0.5555510741846146,
+       "accuracy": 0.4840004353623031,
+       "right": 0.4625
+      },
+      {
+       "id": "prize",
+       "cut": 6,
+       "trueWhen": "below",
+       "shift": 0.006443945595634215,
+       "first": 0.5428598316797074,
+       "accuracy": 0.5058229708035156,
+       "right": 0.5025
+      },
+      {
+       "id": "wait",
+       "cut": 11.425,
+       "trueWhen": "below",
+       "shift": -0.022187653853384826,
+       "first": 0.5350622462423704,
+       "accuracy": 0.5125710865010475,
+       "right": 0.4175
+      }
+     ]
+    }
+   }
+  }
+ }
+}

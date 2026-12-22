@@ -1,0 +1,69 @@
+<section class="s first" id="story">
+  <p class="eyebrow">the options</p>
+  <h2>Nearly every country is a mix</h2>
+  <p>The debate usually gets framed as a choice between capitalism and socialism, as if those were the only two things on the menu. In practice, nearly every country combines the two, which is known as a mixed economy.</p>
+  <p>We test two well-known options from the middle:</p>
+  <ul>
+    <li>A <b>welfare state</b> still runs on private businesses, but taxes are higher and the money goes towards supporting people. Sweden is the usual example.</li>
+    <li>A <b>co-op</b> is a business owned by the people who work there. There's no outside owner to collect the profit, so the workers split it between themselves.</li>
+  </ul>
+  <p>If you'd like to see how these systems work before we test them, there's an <a href="../bread.html">interactive explainer with a farm and a pile of bread</a>.</p>
+  <p>Together with the two extremes, that gives us four villages:</p>
+  <ol class="cards3 four">
+    <li><img src="../how/img/village/sys-market.webp" width="400" height="304" loading="lazy" alt="A farm owner hands a coin to a worker."><b>Free market</b><p>Omar owns the farm, pays wages and keeps the profit.</p></li>
+    <li><img src="../how/img/village/sys-welfare.webp" width="400" height="304" loading="lazy" alt="An owner puts a coin in a chest, a robot mayor gives a coin to a poor person."><b>Welfare state</b><p>The same, but the mayor can tax up to half of everyone's income and redistribute it.</p></li>
+    <li><img src="../how/img/village/sys-coop.webp" width="400" height="304" loading="lazy" alt="Three people share a chest in front of a farm."><b>Co-ops</b><p>The workers own the farm together and split what it earns.</p></li>
+    <li><img src="../how/img/village/sys-plan.webp" width="400" height="304" loading="lazy" alt="People carry sacks to the town hall, where a robot mayor stands."><b>Socialism</b><p>Everything goes into a shared storehouse, and the mayor divides it up.</p></li>
+  </ol>
+</section>
+
+<section class="s" id="money">
+  <p class="eyebrow">follow the money</p>
+  <h2>Where ten coins end up</h2>
+  <p>Say Mia does ten coins' worth of work on the farm. This is where that money goes in each village:</p>
+  <div class="tw"><table class="tb">
+    <thead><tr><th></th><th>Before tax</th><th>After tax</th></tr></thead>
+    <tbody>
+      <tr><td><b>Free market</b></td><td>7 go to Mia and 3 to Omar, although Omar can change that.</td><td>Both pay 20% tax, which is the most the mayor can charge.</td></tr>
+      <tr><td><b>Welfare state</b></td><td>7 go to Mia and 3 to Omar.</td><td>Both pay 40% to begin with. The mayor can raise it to 50%, and redistributes the money.</td></tr>
+      <tr><td><b>Co-op</b></td><td>All ten go to the farm's workers. They vote on whether to split it equally, or by how much each person produced.</td><td>Everyone pays 20% tax.</td></tr>
+      <tr><td><b>Socialism</b></td><td colspan="2">There are no coins. Whatever Mia makes goes into the storehouse.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each of these has its own weak spot. A welfare state collects more money to help people with, but that also means there's more for a corrupt mayor to steal. In a co-op, the hardest worker on the farm might have to split the earnings with someone who spent most of the season napping.</p>
+  <p class="pull">We compare all four under <a href="ideal-vs-ideal.html#realistic">realistic conditions</a> first (a selfish mayor, and people who look after themselves first), and then under ideal ones (a benevolent mayor and selfless people).</p>
+</section>
+
+<section class="s" id="look">
+  <p class="eyebrow">look closer</p>
+  <h2>See what the AI sees</h2>
+  <p>Have a look at Mia in each system. In the co-op, she gets to vote on how the earnings are split. Under socialism, she tells the mayor what she needs instead.</p>
+  {{look}}
+</section>
+
+<section class="s" id="arithmetic">
+  <p class="eyebrow">before we run it</p>
+  <h2>What we can already work out</h2>
+  <p>If everyone in all four villages follows the same script and nobody steals, all four end up about equally well off:</p>
+  {{bars-four}}
+  <p>That's what we want to see, because it means the simulation isn't secretly rooting for one of them. Now suppose the mayor takes nearly a third of everything within reach:</p>
+  {{bars-four-take}}
+  <p>The damage depends on how much passes through the mayor's hands. This is still only arithmetic, though. It shows how much harm a corrupt mayor <i>could</i> do, but not whether the AI mayor would actually do it, how the co-op would vote, or whether people would keep working.</p>
+</section>
+
+<section class="s" id="guess">
+  <p class="eyebrow">predictions</p>
+  <h2>What we expect to happen</h2>
+  <p>We pay the most attention to the three <b>worst-off</b> people, because helping them is the main selling point of both welfare states and co-ops. We also measure how much the village produces per person (the <b>pie</b>), and the gap between the best-off and the worst-off.</p>
+  {{guesses}}
+</section>
+
+<section class="s" id="limits">
+  <p class="eyebrow">limitations</p>
+  <h2>What this can't tell us</h2>
+  <ul class="lims">
+    <li><b>Our co-ops exist from day one.</b> In real life, workers have to buy or build the business first, which takes a lot of money.</li>
+    <li><b>Our welfare state only hands out cash.</b> Real ones also run things like schools and hospitals.</li>
+    <li><b>There's only one farm and one workshop to begin with.</b> In a bigger economy, co-ops and private firms would have to compete with each other.</li>
+  </ul>
+</section>

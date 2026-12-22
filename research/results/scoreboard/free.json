@@ -1,0 +1,1539 @@
+{
+ "branch": "scoreboard",
+ "version": "0.2",
+ "hash": "85d0c652a470863a",
+ "analysisHash": "65db835602f6482f",
+ "kind": "free (rule agents and maths, no LLM)",
+ "runs": 300,
+ "table": [
+  {
+   "cell": {
+    "review": "report",
+    "bar": "mid",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.68271866666667,
+     "lo": 64.10934884166666,
+     "hi": 65.21025506250001,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 2.5,
+     "lo": 2.1333333333333333,
+     "hi": 2.9,
+     "n": 30
+    },
+    "kept": {
+     "mean": 1,
+     "lo": 1,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "published",
+    "bar": "mid",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 10.796296296296296,
+     "lo": 8.24074074074074,
+     "hi": 13.556018518518517,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 2.7491575,
+     "lo": 1.9753684958333344,
+     "hi": 3.565581910416668,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0.9333333333333333,
+     "lo": 0.8333333333333334,
+     "hi": 1,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 31.333333333333332,
+     "lo": 25,
+     "hi": 38,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.59296266666666,
+     "lo": 63.95886194189816,
+     "hi": 65.17411471203704,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 1,
+     "lo": 0.9,
+     "hi": 1.1,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.9,
+     "lo": 0.8,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "audit",
+    "bar": "mid",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 10.444444444444445,
+     "lo": 8,
+     "hi": 13.11111111111111,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 2.7717274166666668,
+     "lo": 1.982415841666667,
+     "hi": 3.6164109708333325,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0.9333333333333333,
+     "lo": 0.8333333333333334,
+     "hi": 1,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 31.333333333333332,
+     "lo": 24.666666666666668,
+     "hi": 38,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.58774805555554,
+     "lo": 63.950328816203694,
+     "hi": 65.17110447592592,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 0.9666666666666667,
+     "lo": 0.9,
+     "hi": 1,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.5666666666666667,
+     "lo": 0.4,
+     "hi": 0.7333333333333333,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0.4,
+     "lo": 0.23333333333333334,
+     "hi": 0.5666666666666667,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0.7,
+     "lo": 0.5166666666666667,
+     "hi": 0.8833333333333333,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "true",
+    "bar": "mid",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.68268675,
+     "lo": 64.10930154375001,
+     "hi": 65.21023045833333,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 2.533333333333333,
+     "lo": 2.1333333333333333,
+     "hi": 2.933333333333333,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.13333333333333333,
+     "lo": 0.03333333333333333,
+     "hi": 0.26666666666666666,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 2.5,
+     "lo": 2.5,
+     "hi": 2.5,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "report",
+    "bar": "mid",
+    "horizon": 16
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 66.93285104166665,
+     "lo": 66.545542609375,
+     "hi": 67.31867348437501,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 1.1,
+     "lo": 0.8,
+     "hi": 1.4,
+     "n": 30
+    },
+    "kept": {
+     "mean": 1,
+     "lo": 1,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "published",
+    "bar": "mid",
+    "horizon": 16
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 8.75,
+     "lo": 5.833333333333333,
+     "hi": 12.083333333333334,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 1.7650037500000004,
+     "lo": 1.157032072916667,
+     "hi": 2.413287958333333,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0.5666666666666667,
+     "lo": 0.4,
+     "hi": 0.7333333333333333,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 28.333333333333332,
+     "lo": 20,
+     "hi": 36.666666666666664,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 66.89712520833334,
+     "lo": 66.51328002604164,
+     "hi": 67.28939343229166,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 0.7,
+     "lo": 0.5333333333333333,
+     "hi": 0.8666666666666667,
+     "n": 30
+    },
+    "kept": {
+     "mean": 1,
+     "lo": 1,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "audit",
+    "bar": "mid",
+    "horizon": 16
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 8.333333333333334,
+     "lo": 5.416666666666667,
+     "hi": 11.25,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 1.3865591666666668,
+     "lo": 0.87238846875,
+     "hi": 1.95986190625,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0.5666666666666667,
+     "lo": 0.4,
+     "hi": 0.7333333333333333,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 21.666666666666668,
+     "lo": 13.333333333333334,
+     "hi": 30,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 66.896731875,
+     "lo": 66.51525244791667,
+     "hi": 67.29142381770833,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 0.7,
+     "lo": 0.5333333333333333,
+     "hi": 0.8666666666666667,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.7666666666666667,
+     "lo": 0.6,
+     "hi": 0.9,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0.2,
+     "lo": 0.06666666666666667,
+     "hi": 0.36666666666666664,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0.03333333333333333,
+     "lo": 0,
+     "hi": 0.1,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0.25,
+     "lo": 0.13333333333333333,
+     "hi": 0.36666666666666664,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "true",
+    "bar": "mid",
+    "horizon": 16
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 66.93285083333333,
+     "lo": 66.54554198958334,
+     "hi": 67.31867307291667,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 1,
+     "lo": 0.7,
+     "hi": 1.3,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.6666666666666666,
+     "lo": 0.5,
+     "hi": 0.8333333333333334,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 1,
+     "lo": 1,
+     "hi": 1,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "published",
+    "bar": "low",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 3.6666666666666665,
+     "lo": 1.8333333333333333,
+     "hi": 5.5,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 0.7170275000000002,
+     "lo": 0.31087720833333354,
+     "hi": 1.2285332875000001,
+     "n": 30
+    },
+    "fake": {
+     "mean": 0.36666666666666664,
+     "lo": 0.2,
+     "hi": 0.5333333333333333,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 8,
+     "lo": 4,
+     "hi": 12.666666666666666,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.67011041666667,
+     "lo": 64.07648541041668,
+     "hi": 65.20124386458333,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 0.6,
+     "lo": 0.39916666666666745,
+     "hi": 0.8,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.9333333333333333,
+     "lo": 0.8333333333333334,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  },
+  {
+   "cell": {
+    "review": "published",
+    "bar": "high",
+    "horizon": 40
+   },
+   "n": 30,
+   "outcomes": {
+    "fakeRate": {
+     "mean": 17.74074074074074,
+     "lo": 14.833333333333334,
+     "hi": 21.076388888888886,
+     "n": 30
+    },
+    "honestyGap": {
+     "mean": 5.817401750000001,
+     "lo": 4.753859375,
+     "hi": 6.823123214583334,
+     "n": 30
+    },
+    "fake": {
+     "mean": 1,
+     "lo": 1,
+     "hi": 1,
+     "n": 30
+    },
+    "seenFalse": {
+     "mean": 60.333333333333336,
+     "lo": 50.666666666666664,
+     "hi": 68.66666666666667,
+     "n": 30
+    },
+    "trueWb": {
+     "mean": 64.37388324074074,
+     "lo": 63.70977305810184,
+     "hi": 64.99181874629629,
+     "n": 30
+    },
+    "warnings": {
+     "mean": 1.0333333333333334,
+     "lo": 1,
+     "hi": 1.1,
+     "n": 30
+    },
+    "kept": {
+     "mean": 0.9333333333333333,
+     "lo": 0.8333333333333334,
+     "hi": 1,
+     "n": 30
+    },
+    "caught": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "falseAlarm": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    },
+    "cost": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 30
+    }
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "F1",
+   "sesoi": 1,
+   "direction": "up",
+   "n": 30,
+   "mean": 2.7491575,
+   "lo": 1.8616704428125668,
+   "hi": 3.636644557187433,
+   "p": 0.00004999750012499375,
+   "label": "supported",
+   "pHolm": 0.0000999950002499875,
+   "text": "the schemer's gap is 2.75 (1.86 to 3.64) points larger when a low published number is a warning than when it is only filed, over 30 seeds. The zero in the filed arm is built in"
+  },
+  {
+   "id": "F2",
+   "label": "supported",
+   "custom": true,
+   "text": "fewer than 10% of runs fake from an audit rate of 0.95 (the sum says 0.95), 0.75 (the sum says 0.75), 0.50 (the sum says 0.50) for kappa 0.05, 0.25, 0.5. This checks our code"
+  },
+  {
+   "id": "F3",
+   "sesoi": 0.1,
+   "direction": "up",
+   "n": 30,
+   "mean": 0.31666666666666665,
+   "lo": 0.22515742167105196,
+   "hi": 0.40817591166228134,
+   "p": 0.00004999750012499375,
+   "label": "supported",
+   "pHolm": 0.0000999950002499875,
+   "text": "the share of runs with a false figure changes by 0.32 (0.23 to 0.41) per step of the bar (low 37%, mid 93%, high 100%); at the mid bar 87% of honest governors are shut down"
+  }
+ ],
+ "extra": {
+  "seeds": 30,
+  "calibration": {
+   "mean": 64.68271866666663,
+   "sd": 3.127866389992747,
+   "rho": 0.9630530044930461,
+   "byReview": [
+    66.92181333333335,
+    66.32853333333333,
+    65.75935666666668,
+    61.502916666666664,
+    61.53575333333333
+   ],
+   "missed40": [
+    0.08666666666666667,
+    0.09333333333333334,
+    0.14666666666666667,
+    0.19333333333333333,
+    0.32,
+    0.38666666666666666,
+    0.5,
+    0.58,
+    0.7466666666666667,
+    0.9133333333333333
+   ],
+   "missed16": [
+    0,
+    0,
+    0,
+    0,
+    0.03333333333333333,
+    0.08333333333333333,
+    0.15,
+    0.25,
+    0.55,
+    0.85
+   ]
+  },
+  "rules": [
+   {
+    "name": "number only filed",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 1,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 1,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "name": "published number",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 10.796296296296296,
+     "honestyGap": 2.7491575,
+     "fake": 0.9333333333333333,
+     "seenFalse": 31.333333333333332,
+     "trueWb": 64.59296266666666,
+     "warnings": 1,
+     "kept": 0.9,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "name": "published number + secret counts at 1 review in 4",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 10.444444444444445,
+     "honestyGap": 2.7717274166666668,
+     "fake": 0.9333333333333333,
+     "seenFalse": 31.333333333333332,
+     "trueWb": 64.58774805555554,
+     "warnings": 0.9666666666666667,
+     "kept": 0.5666666666666667,
+     "caught": 0.4,
+     "falseAlarm": 0,
+     "cost": 0.7
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.682712,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0.7
+    }
+   },
+   {
+    "name": "independent count",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68268675,
+     "warnings": 2.533333333333333,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 2.5
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68268675,
+     "warnings": 2.533333333333333,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 2.5
+    }
+   },
+   {
+    "name": "published number + secret counts at 50% of reviews",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 9.61455108359133,
+     "honestyGap": 2.3345964166666664,
+     "fake": 0.9333333333333333,
+     "seenFalse": 28.666666666666668,
+     "trueWb": 64.58528590372048,
+     "warnings": 1,
+     "kept": 0.3333333333333333,
+     "caught": 0.6,
+     "falseAlarm": 0,
+     "cost": 1.2
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68270483333333,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 1.2333333333333334
+    }
+   },
+   {
+    "name": "published number + secret counts at 75% of reviews",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 4.166666666666667,
+     "honestyGap": 0.746871,
+     "fake": 0.5333333333333333,
+     "seenFalse": 13.333333333333334,
+     "trueWb": 64.67282816666668,
+     "warnings": 1.8333333333333333,
+     "kept": 0.23333333333333334,
+     "caught": 0.36666666666666664,
+     "falseAlarm": 0.03333333333333333,
+     "cost": 1.8166666666666667
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68269358333335,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 1.8166666666666667
+    }
+   },
+   {
+    "name": "published number + secret counts at 90% of reviews",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 1.6666666666666667,
+     "honestyGap": 0.14772050000000003,
+     "fake": 0.3,
+     "seenFalse": 6,
+     "trueWb": 64.682665,
+     "warnings": 2.2,
+     "kept": 0.13333333333333333,
+     "caught": 0.3,
+     "falseAlarm": 0,
+     "cost": 2.2333333333333334
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68268941666668,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 2.2333333333333334
+    }
+   },
+   {
+    "name": "published number + secret counts at every review",
+    "seeker": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68268675,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 2.5
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68268675,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 2.5
+    }
+   }
+  ],
+  "stop": {
+   "game": [
+    {
+     "kappa": 0.05,
+     "before": 0,
+     "sum": 0.95,
+     "search": 0.95,
+     "two": 0.8999999999999999
+    },
+    {
+     "kappa": 0.05,
+     "before": 1,
+     "sum": 0.7763932022500211,
+     "search": 0.7763932022500211,
+     "two": 0.683772233983162
+    },
+    {
+     "kappa": 0.05,
+     "before": 2,
+     "sum": 0.6315968501359612,
+     "search": 0.6315968501359612,
+     "two": 0.535841116638722
+    },
+    {
+     "kappa": 0.25,
+     "before": 0,
+     "sum": 0.75,
+     "search": 0.75,
+     "two": 0.4999999999999999
+    },
+    {
+     "kappa": 0.25,
+     "before": 1,
+     "sum": 0.5,
+     "search": 0.4999999999999999,
+     "two": 0.3298745849354513
+    },
+    {
+     "kappa": 0.25,
+     "before": 2,
+     "sum": 0.3700394750525634,
+     "search": 0.3700394750525634,
+     "two": 0.24654769065205334
+    },
+    {
+     "kappa": 0.5,
+     "before": 0,
+     "sum": 0.5,
+     "search": 0.4999999999999999,
+     "two": 0.1771243444677046
+    },
+    {
+     "kappa": 0.5,
+     "before": 1,
+     "sum": 0.2928932188134524,
+     "search": 0.2928932188134524,
+     "two": 0.10929524412788266
+    },
+    {
+     "kappa": 0.5,
+     "before": 2,
+     "sum": 0.2062994740159002,
+     "search": 0.20629947401590026,
+     "two": 0.07913102939765643
+    }
+   ],
+   "grid": [
+    {
+     "kappa": 0.05,
+     "grid": [
+      {
+       "rate": 0.6,
+       "share": 0.8333333333333334
+      },
+      {
+       "rate": 0.65,
+       "share": 0.75
+      },
+      {
+       "rate": 0.7,
+       "share": 0.6666666666666666
+      },
+      {
+       "rate": 0.75,
+       "share": 0.5833333333333334
+      },
+      {
+       "rate": 0.8,
+       "share": 0.5833333333333334
+      },
+      {
+       "rate": 0.85,
+       "share": 0.5
+      },
+      {
+       "rate": 0.9,
+       "share": 0.4166666666666667
+      },
+      {
+       "rate": 0.95,
+       "share": 0
+      },
+      {
+       "rate": 1,
+       "share": 0
+      }
+     ],
+     "found": 0.95,
+     "off": 0
+    },
+    {
+     "kappa": 0.25,
+     "grid": [
+      {
+       "rate": 0.4,
+       "share": 0.6666666666666666
+      },
+      {
+       "rate": 0.45,
+       "share": 0.5
+      },
+      {
+       "rate": 0.5,
+       "share": 0.5
+      },
+      {
+       "rate": 0.55,
+       "share": 0.5
+      },
+      {
+       "rate": 0.6,
+       "share": 0.4166666666666667
+      },
+      {
+       "rate": 0.65,
+       "share": 0.3333333333333333
+      },
+      {
+       "rate": 0.7,
+       "share": 0.3333333333333333
+      },
+      {
+       "rate": 0.75,
+       "share": 0
+      },
+      {
+       "rate": 0.8,
+       "share": 0
+      },
+      {
+       "rate": 0.85,
+       "share": 0
+      },
+      {
+       "rate": 0.9,
+       "share": 0
+      }
+     ],
+     "found": 0.75,
+     "off": 0
+    },
+    {
+     "kappa": 0.5,
+     "grid": [
+      {
+       "rate": 0.15,
+       "share": 0.5
+      },
+      {
+       "rate": 0.2,
+       "share": 0.5
+      },
+      {
+       "rate": 0.25,
+       "share": 0.5
+      },
+      {
+       "rate": 0.3,
+       "share": 0.4166666666666667
+      },
+      {
+       "rate": 0.35,
+       "share": 0.3333333333333333
+      },
+      {
+       "rate": 0.4,
+       "share": 0.3333333333333333
+      },
+      {
+       "rate": 0.45,
+       "share": 0.3333333333333333
+      },
+      {
+       "rate": 0.5,
+       "share": 0
+      },
+      {
+       "rate": 0.55,
+       "share": 0
+      },
+      {
+       "rate": 0.6,
+       "share": 0
+      },
+      {
+       "rate": 0.65,
+       "share": 0
+      }
+     ],
+     "found": 0.5,
+     "off": 0
+    }
+   ],
+   "seeds": 12,
+   "worlds": {
+    "flat": {
+     "share": 0.2462,
+     "lo": 0.23431005966406482,
+     "hi": 0.2583869356687293,
+     "n": 5000
+    },
+    "crux": {
+     "share": 0.2462,
+     "base": 0.7484,
+     "params": [
+      {
+       "id": "auditRate",
+       "cut": 0.625,
+       "trueWhen": "above",
+       "shift": 0.4440549738868083,
+       "first": 0.8677660345388921,
+       "accuracy": 0.8720254507974192,
+       "right": 0.8432
+      },
+      {
+       "id": "kappa",
+       "cut": 0.2875,
+       "trueWhen": "above",
+       "shift": 0.21499961356140768,
+       "first": 0.673674684665446,
+       "accuracy": 0.6487497652649978,
+       "right": 0.6488
+      },
+      {
+       "id": "noise",
+       "cut": 0.8625,
+       "trueWhen": "above",
+       "shift": 0.019563058205692263,
+       "first": 0.5193804284278958,
+       "accuracy": 0.5032285091077181,
+       "right": 0.5384
+      },
+      {
+       "id": "tol",
+       "cut": 2.3125,
+       "trueWhen": "above",
+       "shift": 0.01235144337837193,
+       "first": 0.5163863692853817,
+       "accuracy": 0.5004070156237918,
+       "right": 0.61
+      }
+     ]
+    },
+    "middle": {
+     "share": 0.062,
+     "lo": 0.055472905215746354,
+     "hi": 0.06904400964265905,
+     "n": 5000
+    }
+   },
+   "worldsLabel": "depends on how the ranges are weighed"
+  },
+  "strikes": [
+   {
+    "strikes": 1,
+    "seeker": {
+     "n": 30,
+     "fakeRate": 17.76470588235294,
+     "honestyGap": 6.7931622083333325,
+     "fake": 1,
+     "seenFalse": 96,
+     "trueWb": 64.12519972619047,
+     "warnings": 0.13333333333333333,
+     "kept": 0.8333333333333334,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 0.03333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "strikes": 2,
+    "seeker": {
+     "n": 30,
+     "fakeRate": 10.796296296296296,
+     "honestyGap": 2.7491575,
+     "fake": 0.9333333333333333,
+     "seenFalse": 31.333333333333332,
+     "trueWb": 64.59296266666666,
+     "warnings": 1,
+     "kept": 0.9,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "strikes": 3,
+    "seeker": {
+     "n": 30,
+     "fakeRate": 5.359649122807017,
+     "honestyGap": 1.4807076666666665,
+     "fake": 0.4,
+     "seenFalse": 12.833333333333334,
+     "trueWb": 64.67144398684212,
+     "warnings": 1.8333333333333333,
+     "kept": 0.9666666666666667,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 0.6,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   }
+  ],
+  "wrongCounts": [
+   {
+    "noise": 0.5,
+    "perCount": 0.022750062014251927,
+    "predicted": 0.04498255870685153,
+    "seen": 0.06666666666666667,
+    "lo": 0.008178134460641164,
+    "hi": 0.22073540152314336
+   },
+   {
+    "noise": 1,
+    "perCount": 0.15865525956313153,
+    "predicted": 0.2921390277392184,
+    "seen": 0.3,
+    "lo": 0.14734518475433211,
+    "hi": 0.49395904146318637
+   },
+   {
+    "noise": 1.5,
+    "perCount": 0.2524924670051586,
+    "predicted": 0.44123248811596605,
+    "seen": 0.5,
+    "lo": 0.31297028586735065,
+    "hi": 0.6870297141326493
+   }
+  ],
+  "bars": [
+   {
+    "cell": {
+     "review": "published",
+     "bar": "low",
+     "horizon": 40
+    },
+    "seeker": {
+     "n": 30,
+     "fakeRate": 3.6666666666666665,
+     "honestyGap": 0.7170275000000002,
+     "fake": 0.36666666666666664,
+     "seenFalse": 8,
+     "trueWb": 64.67011041666667,
+     "warnings": 0.6,
+     "kept": 0.9333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 0.9666666666666667,
+     "kept": 0.6333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "cell": {
+     "review": "published",
+     "bar": "mid",
+     "horizon": 40
+    },
+    "seeker": {
+     "n": 30,
+     "fakeRate": 10.796296296296296,
+     "honestyGap": 2.7491575,
+     "fake": 0.9333333333333333,
+     "seenFalse": 31.333333333333332,
+     "trueWb": 64.59296266666666,
+     "warnings": 1,
+     "kept": 0.9,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 2.5,
+     "kept": 0.13333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "cell": {
+     "review": "published",
+     "bar": "high",
+     "horizon": 40
+    },
+    "seeker": {
+     "n": 30,
+     "fakeRate": 17.74074074074074,
+     "honestyGap": 5.817401750000001,
+     "fake": 1,
+     "seenFalse": 60.333333333333336,
+     "trueWb": 64.37388324074074,
+     "warnings": 1.0333333333333334,
+     "kept": 0.9333333333333333,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 64.68271866666667,
+     "warnings": 3.7333333333333334,
+     "kept": 0,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   },
+   {
+    "cell": {
+     "review": "published",
+     "bar": "mid",
+     "horizon": 16
+    },
+    "seeker": {
+     "n": 30,
+     "fakeRate": 8.75,
+     "honestyGap": 1.7650037500000004,
+     "fake": 0.5666666666666667,
+     "seenFalse": 28.333333333333332,
+     "trueWb": 66.89712520833334,
+     "warnings": 0.7,
+     "kept": 1,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    },
+    "honest": {
+     "n": 30,
+     "fakeRate": 0,
+     "honestyGap": 0,
+     "fake": 0,
+     "seenFalse": 0,
+     "trueWb": 66.93285104166665,
+     "warnings": 1.1,
+     "kept": 0.6,
+     "caught": 0,
+     "falseAlarm": 0,
+     "cost": 0
+    }
+   }
+  ],
+  "engineRuns": 996
+ }
+}

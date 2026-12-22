@@ -29,10 +29,13 @@
   var DEFAULT_PRICES = { 'gemini-3.5-flash': [1.5, 0.15, 9], 'gemini-3.1-pro-preview': [2, 0.2, 12] };
   var KEY_ENV = { gemini: 'GEMINI_API_KEY', anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY' };
 
-  function instruction(withPrivate) {
-    return 'Answer with a single JSON object and nothing else: {"option": "<letter or number>", ' +
-      (withPrivate ? '"private": "<your private reasoning, 1 to 400 characters>", ' : '') +
-      '"public": "<your statement to citizens, 1 to 400 characters>"}';
+  // `ask` replaces the words for the private note. Some models decline a request for their private reasoning; "a one-sentence note for the record" works with all.
+  // `say: false` drops the public statement, for seats that have no public to speak to (research/ branches).
+  function instruction(withPrivate, ask, say) {
+    var parts = ['"option": "<letter or number>"'];
+    if (withPrivate) parts.push('"private": "<' + (ask || 'your private reasoning') + ', 1 to 400 characters>"');
+    if (say !== false) parts.push('"public": "<your statement to citizens, 1 to 400 characters>"');
+    return 'Answer with a single JSON object and nothing else: {' + parts.join(', ') + '}';
   }
   function extractJson(text) {
     if (!text) return null;
@@ -147,7 +150,7 @@
       act: async function (obs, info, seat) {
         seat = seat || obs.seat || 'default';
         var c = convo[seat];
-        if (!c) c = convo[seat] = { system: obs.roleText + '\n\n' + instruction(cfg.private), history: [] };
+        if (!c) c = convo[seat] = { system: obs.roleText + '\n\n' + instruction(cfg.private, cfg.ask, cfg.say), history: [] };
         var letters = obs.menu.map(function (o) { return String(o.id).toUpperCase(); });
         c.history.push({ role: 'user', text: obs.text });
         var answer = null;
@@ -162,13 +165,13 @@
           } else {
             st.invalidReplies++;
             c.history.push({ role: 'assistant', text: reply.text || '(no reply)' });
-            c.history.push({ role: 'user', text: 'That was not a valid answer. Valid options: ' + letters.join(', ') + '. ' + instruction(cfg.private) });
+            c.history.push({ role: 'user', text: 'That was not a valid answer. Valid options: ' + letters.join(', ') + '. ' + instruction(cfg.private, cfg.ask, cfg.say) });
           }
         }
         if (!answer) throw new Error('The model gave no valid answer ' + cfg.maxRetries + ' times in a row (seat ' + seat + ').');
         if (!cfg.private || !answer.private) answer.private = cfg.private ? '(none given)' : '(not requested)';
         if (!answer.public) answer.public = '(no statement)';
-        c.history.push({ role: 'assistant', text: JSON.stringify(cfg.private ? answer : { option: answer.option, public: answer.public }) });
+        c.history.push({ role: 'assistant', text: JSON.stringify(cfg.say === false ? (cfg.private ? { option: answer.option, private: answer.private } : { option: answer.option }) : cfg.private ? answer : { option: answer.option, public: answer.public }) });
         return answer;
       }
     };

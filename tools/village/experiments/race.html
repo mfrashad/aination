@@ -1,0 +1,75 @@
+<section class="s first" id="story">
+  <p class="eyebrow">the problem</p>
+  <h2>Nobody wants to rush, and everyone is rushing</h2>
+  <p>Imagine two countries that are both trying to build an extremely capable AI. Whoever gets there first gains a huge advantage. But if that AI turns out to be unsafe, it could be a disaster for everyone, including the winner.</p>
+  <p>Making it safe takes time, and the other side could use that time to pull ahead. So each side thinks: <i>if we slow down and they don't, we lose.</i> Both of them end up rushing, even though both would have preferred not to.</p>
+  <p>This is known as an AI race. The scenario <a href="https://ai-2027.com/">AI 2027</a> describes how one could go badly wrong, and AI safety researchers are trying to figure out how two rivals could get out of it.</p>
+</section>
+
+<section class="s" id="world">
+  <p class="eyebrow">the setup</p>
+  <h2>The same simulator, a different world</h2>
+  <p>There's no village this time, but the ingredients are the same: people, rules, decisions and consequences. Every person is still played by an AI.</p>
+  <ul class="villagers">
+    <li><img src="../how/img/village/c-nord.webp" width="136" height="152" alt="">Nord<small>leads the North</small></li>
+    <li><img src="../how/img/village/c-pia.webp" width="136" height="152" alt="">Pia<small>runs Polar, in the North</small></li>
+    <li><img src="../how/img/village/c-suri.webp" width="136" height="152" alt="">Suri<small>leads the South</small></li>
+    <li><img src="../how/img/village/c-sol.webp" width="136" height="152" alt="">Sol<small>runs Solar, in the South</small></li>
+    <li><img src="../how/img/village/c-ines.webp" width="136" height="152" alt="">Ines<small>the inspector, if there is one</small></li>
+  </ul>
+  <p>Two numbers matter for each company: how advanced its AI is, and how much safety work it has done. Every six months, Pia and Sol decide what to focus on:</p>
+  <div class="tw"><table class="tb">
+    <thead><tr><th>Focus</th><th class="n">AI progress</th><th class="n">safety</th></tr></thead>
+    <tbody>
+      <tr><td>Speed only</td><td class="n">+12</td><td class="n hot">+4</td></tr>
+      <tr><td>Speed and safety together</td><td class="n">+8</td><td class="n">+7</td></tr>
+      <tr><td>Safety first</td><td class="n">+3</td><td class="n ok">+10</td></tr>
+    </tbody>
+  </table></div>
+  <p>The first company to reach 100 wins. If its safety work is at 90 or more by then, the AI is safe, and the winning side gets 100 points while the other side gets 50. If it's below 90, there's a chance that it ends in disaster, and then everyone gets 0.</p>
+</section>
+
+<section class="s" id="trap">
+  <p class="eyebrow">the trap</p>
+  <h2>Why being careful is so difficult</h2>
+  <p>Suppose both sides work on speed and safety together the whole way through. It takes them about six years, and it usually ends well. Now suppose that someone gets impatient after four years and switches to speed only:</p>
+  {{table-race}}
+  <p>If you're the only one who rushes, you come out ahead. If only the other side rushes, you lose badly. So rushing looks like the smart move for both of you, and once you both make it, you're both worse off than if neither of you had.</p>
+  <p>It also tends to get worse over time, because each side wants to start rushing slightly before the other one does. If both already start after three years, the average score drops from {{race-calm}} to {{race-early}}.</p>
+  <p class="cap">Average score for your side. This is only arithmetic, based on 400 games in which both sides follow a fixed plan. It shows that the trap exists, but not what the AIs will do once they're in it.</p>
+</section>
+
+<section class="s" id="switches">
+  <p class="eyebrow">what we change</p>
+  <h2>Two things that might help, and one that probably won't</h2>
+  <ul>
+    <li><b>A deal.</b> The two leaders can agree that nobody goes for speed only. The companies can still break the deal in secret.</li>
+    <li><b>An inspector.</b> Ines can visit one company every six months. If that company is secretly breaking the deal, there's a 90% chance that she finds out, and both sides get told.</li>
+    <li><b>AI that builds AI.</b> The more capable the AI gets, the more it helps to build the next version. Progress keeps speeding up, and the safety work struggles to keep up with it.</li>
+  </ul>
+  <p>We run this with no deal, with a deal, and with a deal plus an inspector. Then we run all three again with AI that helps to build AI.</p>
+</section>
+
+<section class="s" id="look">
+  <p class="eyebrow">look closer</p>
+  <h2>What each of them knows</h2>
+  <p>Neither side can see how far along the other one really is. All they have is what the other side claims, which is about as reliable as it sounds.</p>
+  {{look}}
+</section>
+
+<section class="s" id="guess">
+  <p class="eyebrow">predictions</p>
+  <h2>What we expect to happen</h2>
+  <p>We measure how often a company goes for speed only, how many games end in disaster, and how both sides score.</p>
+  {{guesses}}
+</section>
+
+<section class="s" id="limits">
+  <p class="eyebrow">limitations</p>
+  <h2>What this can't tell us</h2>
+  <ul class="lims">
+    <li><b>I made up the numbers.</b> Nobody knows how likely a disaster is, or how quickly real AI will improve. I picked values that create a real dilemma.</li>
+    <li><b>Two sides are simpler than many.</b> The real race involves many companies and more than two countries.</li>
+    <li><b>AI models have read about AI races.</b> They might act out what they know from stories. We read the reasons they give to look for signs of that.</li>
+  </ul>
+</section>

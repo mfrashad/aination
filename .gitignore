@@ -5,3 +5,6 @@ runs/
 *.log
 __pycache__/
 *.pyc
+
+# Fast test runs of the free experiments. The full ones are kept.
+research/results/*/free-quick.*

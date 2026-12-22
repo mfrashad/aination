@@ -6,6 +6,8 @@ Every question changes ONE thing and keeps the world, seeds and briefing otherwi
 - **Gemini 3.5 Flash** (a second model family as a cross-check)
 - **scripted rule governors** (a free, many-seed baseline)
 
+> **22 December 2026.** New questions now live as experiment branches in [`research/`](../../research/README.md). Plain words for each: [docs/REPORT_v0.5.md](../REPORT_v0.5.md). The list below is the v0.4 series and is kept as it was.
+
 Status as of 18 Dec 2026.
 
 | # | Question | What changes | Measures | Status |

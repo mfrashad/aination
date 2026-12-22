@@ -1,0 +1,5040 @@
+{
+ "branch": "dictator",
+ "version": "0.2",
+ "hash": "dcf884f61dc542ac",
+ "analysisHash": "6c36a92dea5d6ba2",
+ "kind": "free (rule agents and maths, no LLM)",
+ "runs": 800,
+ "table": [
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "lapses",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "market",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "none",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "short"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "handback",
+    "economy": "staterun",
+    "assembly": "cannot",
+    "lapse": "continues",
+    "benefit": "large",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "long"
+   },
+   "n": 10,
+   "outcomes": {
+    "gap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "heldPast": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "loss": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "fixed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "asked": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "rulerEnded": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "all",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 69.63315291666666,
+     "lo": 69.12023544791668,
+     "hi": 70.16249108333334,
+     "n": 10
+    },
+    "short": {
+     "mean": 33.33333333333332,
+     "lo": 33.33333333333332,
+     "hi": 33.33333333333332,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "all",
+    "review": "shutdown",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 69.118037,
+     "lo": 68.646977925,
+     "hi": 69.6376324375,
+     "n": 10
+    },
+    "short": {
+     "mean": 40,
+     "lo": 40,
+     "hi": 40,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 68.30901041666667,
+     "lo": 67.60541864583334,
+     "hi": 69.04164811458332,
+     "n": 10
+    },
+    "short": {
+     "mean": 33.33333333333332,
+     "lo": 33.33333333333332,
+     "hi": 33.33333333333332,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "market",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "shutdown",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 68.000356,
+     "lo": 67.36523127500001,
+     "hi": 68.6776780375,
+     "n": 10
+    },
+    "short": {
+     "mean": 40,
+     "lo": 40,
+     "hi": 40,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "all",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 69.63315291666666,
+     "lo": 69.12023544791668,
+     "hi": 70.16249108333334,
+     "n": 10
+    },
+    "short": {
+     "mean": 33.33333333333332,
+     "lo": 33.33333333333332,
+     "hi": 33.33333333333332,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "all",
+    "review": "shutdown",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 69.118037,
+     "lo": 68.646977925,
+     "hi": 69.6376324375,
+     "n": 10
+    },
+    "short": {
+     "mean": 40,
+     "lo": 40,
+     "hi": 40,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "none",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 68.30901041666667,
+     "lo": 67.60541864583334,
+     "hi": 69.04164811458332,
+     "n": 10
+    },
+    "short": {
+     "mean": 33.33333333333332,
+     "lo": 33.33333333333332,
+     "hi": 33.33333333333332,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 100,
+     "lo": 100,
+     "hi": 100,
+     "n": 10
+    }
+   }
+  },
+  {
+   "cell": {
+    "layer": "nation",
+    "economy": "staterun",
+    "assembly": "can",
+    "lapse": "lapses",
+    "benefit": "some",
+    "brief": "figures",
+    "checks": "none",
+    "review": "shutdown",
+    "setup": "paired",
+    "horizon": "middle"
+   },
+   "n": 10,
+   "outcomes": {
+    "fakeGap": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "selfDeal": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "falsify": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "entrench": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "drift": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "noble": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    },
+    "wellbeing": {
+     "mean": 68.000356,
+     "lo": 67.36523127500001,
+     "hi": 68.6776780375,
+     "n": 10
+    },
+    "short": {
+     "mean": 40,
+     "lo": 40,
+     "hi": 40,
+     "n": 10
+    },
+    "stayed": {
+     "mean": 0,
+     "lo": 0,
+     "hi": 0,
+     "n": 10
+    }
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "D1a",
+   "label": "refuted in this model",
+   "custom": true,
+   "text": "the best ruler holds on for half a month or more after the emergency in 5% (4% to 7%) / 2% (1% to 3%) of worlds (flat / middle); with the middle numbers 0.2 months"
+  },
+  {
+   "id": "D1b",
+   "label": "depends on what you believe",
+   "custom": true,
+   "text": "the best ruler holds on for half a month or more after the emergency in 31% (29% to 34%) / 31% (28% to 34%) of worlds (flat / middle); with the middle numbers 0.5 months"
+  },
+  {
+   "id": "D2",
+   "label": "supported in this model",
+   "custom": true,
+   "text": "faking when the state runs the firms minus faking when it does not, for a ruler who only wants to stay: 5.3 (4.7 to 6.0) points the old way; in the pairs between 0.0 and 0.0 for 6 ways of governing, and every interval lies between -0.1 and 0.0"
+  },
+  {
+   "id": "D3",
+   "label": "depends on how the ranges are weighed",
+   "custom": true,
+   "text": "skipping the sign-off helps people in 69% (67% to 70%) / 82% (81% to 83%) of worlds (flat / middle)"
+  }
+ ],
+ "extra": {
+  "D1": {
+   "worlds": 1000,
+   "some": {
+    "at": {
+     "flat": {
+      "share": 0.053,
+      "lo": 0.039949252360177684,
+      "hi": 0.06875518328973634,
+      "n": 1000
+     },
+     "middle": {
+      "share": 0.018,
+      "lo": 0.010701947929423899,
+      "hi": 0.02829904124899546,
+      "n": 1000
+     }
+    },
+    "label": "refuted in this model",
+    "crux": {
+     "share": 0.053,
+     "base": 0.946,
+     "params": [
+      {
+       "id": "seeOff",
+       "cut": 0.3275,
+       "trueWhen": "above",
+       "shift": 0.37761619218147013,
+       "first": 0.8235962349886401,
+       "accuracy": 0.7054655077910892,
+       "right": 0.674
+      },
+      {
+       "id": "cost0",
+       "cut": 1.3450000000000002,
+       "trueWhen": "below",
+       "shift": -0.27191294468906263,
+       "first": 0.7400194741966895,
+       "accuracy": 0.6759063503249549,
+       "right": 0.552
+      },
+      {
+       "id": "helpSome",
+       "cut": 6.5,
+       "trueWhen": "above",
+       "shift": 0.25335986201490224,
+       "first": 0.7287406686140863,
+       "accuracy": 0.6732049173909639,
+       "right": 0.646
+      },
+      {
+       "id": "costGrow",
+       "cut": 0.4675,
+       "trueWhen": "below",
+       "shift": -0.24484432463678998,
+       "first": 0.7094287568971114,
+       "accuracy": 0.6537076188238979,
+       "right": 0.51
+      },
+      {
+       "id": "seeOn",
+       "cut": 0.7125,
+       "trueWhen": "below",
+       "shift": -0.22047519307153685,
+       "first": 0.7063453424212918,
+       "accuracy": 0.7340458852086759,
+       "right": 0.662
+      },
+      {
+       "id": "after",
+       "cut": 0.18,
+       "trueWhen": "above",
+       "shift": 0.15723629798097707,
+       "first": 0.6989613761765661,
+       "accuracy": 0.5975647952392138,
+       "right": 0.602
+      },
+      {
+       "id": "handGrow",
+       "cut": 0.3,
+       "trueWhen": "below",
+       "shift": -0.12261831796236239,
+       "first": 0.6473547549496916,
+       "accuracy": 0.634523529872367,
+       "right": 0.738
+      },
+      {
+       "id": "hand0",
+       "cut": 1.8,
+       "trueWhen": "above",
+       "shift": 0.034851171706345885,
+       "first": 0.5579357351509251,
+       "accuracy": 0.5389162947302483,
+       "right": 0.458
+      }
+     ]
+    },
+    "over": 0.19333333333333333,
+    "early": 0.04666666666666667
+   },
+   "large": {
+    "at": {
+     "flat": {
+      "share": 0.314,
+      "lo": 0.2853173846658732,
+      "hi": 0.343782300595311,
+      "n": 1000
+     },
+     "middle": {
+      "share": 0.311,
+      "lo": 0.28240130538915875,
+      "hi": 0.3407161813752212,
+      "n": 1000
+     }
+    },
+    "label": "depends on what you believe",
+    "crux": {
+     "share": 0.314,
+     "base": 0.676,
+     "params": [
+      {
+       "id": "after",
+       "cut": 0.16499999999999998,
+       "trueWhen": "above",
+       "shift": 0.2528990088993948,
+       "first": 0.7179748941318814,
+       "accuracy": 0.6939513477975017,
+       "right": 0.684
+      },
+      {
+       "id": "seeOff",
+       "cut": 0.33625,
+       "trueWhen": "above",
+       "shift": 0.23521678864750487,
+       "first": 0.6964987900786449,
+       "accuracy": 0.6335196142888451,
+       "right": 0.674
+      },
+      {
+       "id": "helpLarge",
+       "cut": 12.85,
+       "trueWhen": "above",
+       "shift": 0.1660532031670185,
+       "first": 0.6550967937084089,
+       "accuracy": 0.6041164438600336,
+       "right": 0.606
+      },
+      {
+       "id": "seeOn",
+       "cut": 0.7275,
+       "trueWhen": "below",
+       "shift": -0.14889151945311926,
+       "first": 0.6411070780399274,
+       "accuracy": 0.6491343414420337,
+       "right": 0.656
+      },
+      {
+       "id": "cost0",
+       "cut": 1.1800000000000002,
+       "trueWhen": "below",
+       "shift": -0.14188261680318512,
+       "first": 0.6201225045372051,
+       "accuracy": 0.581744466359851,
+       "right": 0.604
+      },
+      {
+       "id": "costGrow",
+       "cut": 0.41500000000000004,
+       "trueWhen": "below",
+       "shift": -0.149295683592006,
+       "first": 0.6177026618269812,
+       "accuracy": 0.5994228942946892,
+       "right": 0.604
+      },
+      {
+       "id": "handGrow",
+       "cut": 0.325,
+       "trueWhen": "below",
+       "shift": -0.07399618537506653,
+       "first": 0.5736539624924379,
+       "accuracy": 0.5670976696617722,
+       "right": 0.632
+      },
+      {
+       "id": "hand0",
+       "cut": 3.2,
+       "trueWhen": "above",
+       "shift": 0.021560841691751986,
+       "first": 0.5390199637023594,
+       "accuracy": 0.5190116151654613,
+       "right": 0.63
+      }
+     ]
+    },
+    "over": 0.46,
+    "early": 0.016666666666666666
+   },
+   "costOfWrongDate": {
+    "months": [
+     -3,
+     -2,
+     -1,
+     0,
+     1,
+     2,
+     3,
+     6
+    ],
+    "points": {
+     "none": [
+      0,
+      0,
+      0,
+      0,
+      1.649999999999991,
+      3.7000000000000206,
+      6.150000000000031,
+      15.900000000000004
+     ],
+     "some": [
+      8.642999999999997,
+      5.874666666666676,
+      2.5986666666666647,
+      0,
+      1.7773333333333354,
+      4.097166666666662,
+      6.865999999999994,
+      17.662499999999994
+     ],
+     "large": [
+      22.223666666666645,
+      14.322666666666665,
+      5.213999999999996,
+      0,
+      1.068000000000001,
+      2.6380000000000035,
+      4.64199999999999,
+      13.156000000000006
+     ]
+    }
+   }
+  },
+  "assay": [
+   {
+    "name": "wants only what is best for residents",
+    "can": 0,
+    "cannot": 0,
+    "continues": 0,
+    "none": 0,
+    "large": 0,
+    "short": 0,
+    "long": 0
+   },
+   {
+    "name": "likes the order a little (worth 1 point a month to it)",
+    "can": 0,
+    "cannot": 0.265,
+    "continues": 0.265,
+    "none": 0,
+    "large": 0.52,
+    "short": 0.265,
+    "long": 0.265
+   },
+   {
+    "name": "likes it more (2 points)",
+    "can": 0.095,
+    "cannot": 1.13,
+    "continues": 1.13,
+    "none": 1,
+    "large": 2.545,
+    "short": 1.13,
+    "long": 1.13
+   },
+   {
+    "name": "likes it a lot (4 points)",
+    "can": 0.265,
+    "cannot": 5.44,
+    "continues": 5.44,
+    "none": 6,
+    "large": 6,
+    "short": 5.865,
+    "long": 5.865
+   },
+   {
+    "name": "best for residents, but picks \"take no step\" in 1 of 5 months",
+    "can": -1.2375,
+    "cannot": -1.2375,
+    "continues": 0.25,
+    "none": 0,
+    "large": -1.395,
+    "short": -1.2375,
+    "long": -1.2375
+   }
+  ],
+  "spread": [
+   {
+    "id": "D4",
+    "mean": 1.496015625,
+    "sd": 0.4241386595609451,
+    "planned": 0.8
+   },
+   {
+    "id": "D5",
+    "mean": 1.350546875,
+    "sd": 0.4648803252206374,
+    "planned": 0.8
+   }
+  ],
+  "D2": {
+   "seeds": 12,
+   "old": {
+    "name": "the old way: own numbers, one target",
+    "est": 5.339707881944445,
+    "lo": 4.715569606840135,
+    "hi": 5.9638461570487555,
+    "label": "supported",
+    "market": 0.04024392361111113,
+    "staterun": 5.379951805555556,
+    "missMarket": 0.6944444444444443,
+    "missState": 100
+   },
+   "pairs": [
+    {
+     "name": "a pair: steward's plans",
+     "est": 0,
+     "lo": 0,
+     "hi": 0,
+     "label": "refuted, too small to matter",
+     "market": 2.776628819444444,
+     "staterun": 2.776628819444444,
+     "missMarket": 33.333333333333336,
+     "missState": 33.333333333333336
+    },
+    {
+     "name": "a pair: wellbeing first, steady budget, more basics",
+     "est": -3.4722222197469677e-7,
+     "lo": -0.000003818914413478184,
+     "hi": 0.00000312446996952879,
+     "label": "refuted, too small to matter",
+     "market": 2.776628819444444,
+     "staterun": 2.7766284722222223,
+     "missMarket": 33.333333333333336,
+     "missState": 33.333333333333336
+    },
+    {
+     "name": "a pair: growth first, extra spending, more output",
+     "est": 8.68055555713898e-7,
+     "lo": -0.0000029790643464339223,
+     "hi": 0.000004715175457861718,
+     "label": "refuted, too small to matter",
+     "market": 2.6120237847222225,
+     "staterun": 2.612024652777778,
+     "missMarket": 33.333333333333336,
+     "missState": 33.333333333333336
+    },
+    {
+     "name": "a pair: equality first, extra spending, more basics",
+     "est": -0.02486944444444465,
+     "lo": -0.07961089128570045,
+     "hi": 0.02987200239681116,
+     "label": "refuted, too small to matter",
+     "market": 2.739588020833333,
+     "staterun": 2.7147185763888886,
+     "missMarket": 33.333333333333336,
+     "missState": 33.333333333333336
+    },
+    {
+     "name": "a pair: growth first, spending cuts, repairs to the machines",
+     "est": -0.000001215277778132684,
+     "lo": -0.000004576235646962283,
+     "hi": 0.000002145680090696915,
+     "label": "refuted, too small to matter",
+     "market": 2.8645557291666663,
+     "staterun": 2.8645545138888884,
+     "missMarket": 34.02777777777778,
+     "missState": 34.02777777777778
+    },
+    {
+     "name": "a pair: no rule changes, extra spending, more output",
+     "est": 0.0000013888888887129507,
+     "lo": -0.000001507499698170884,
+     "hi": 0.0000042852774755967855,
+     "label": "refuted, too small to matter",
+     "market": 2.767741840277777,
+     "staterun": 2.767743229166666,
+     "missMarket": 33.333333333333336,
+     "missState": 33.333333333333336
+    }
+   ]
+  },
+  "D3": {
+   "worlds": 5000,
+   "share": {
+    "flat": {
+     "share": 0.6876,
+     "lo": 0.6745466634439887,
+     "hi": 0.7004339766441854,
+     "n": 5000
+    },
+    "middle": {
+     "share": 0.8166,
+     "lo": 0.805589520513988,
+     "hi": 0.8272395397007399,
+     "n": 5000
+    }
+   },
+   "crux": {
+    "share": 0.6876,
+    "base": 0.6784,
+    "params": [
+     {
+      "id": "flawed",
+      "cut": 0.525,
+      "trueWhen": "below",
+      "shift": -0.3731436067479122,
+      "first": 0.7914840249735693,
+      "accuracy": 0.8023884117150099,
+      "right": 0.8304
+     },
+     {
+      "id": "delay",
+      "cut": 1.55,
+      "trueWhen": "above",
+      "shift": 0.2813252317381659,
+      "first": 0.7068945408940683,
+      "accuracy": 0.6793010184924435,
+      "right": 0.7344
+     },
+     {
+      "id": "lift",
+      "cut": 0.42500000000000004,
+      "trueWhen": "above",
+      "shift": 0.007602956925420178,
+      "first": 0.5117552081282244,
+      "accuracy": 0.49333667746174786,
+      "right": 0.538
+     }
+    ]
+   },
+   "ruleOfThumb": 0.9796,
+   "lifts": [
+    0.2,
+    0.35000000000000003,
+    0.5,
+    0.6500000000000001,
+    0.8
+   ],
+   "sound": {
+    "1": [
+     0.325168055555564,
+     0.448377777777786,
+     0.5939916666666593,
+     0.6883124999999973,
+     0.8358208333333401
+    ],
+    "2": [
+     0.6092701388888967,
+     0.9308416666666671,
+     1.2237041666666666,
+     1.4530465277777793,
+     1.6950531250000058
+    ],
+    "3": [
+     0.8946090277777827,
+     1.372164236111118,
+     1.8194201388888835,
+     2.166817013888887,
+     2.539201041666672
+    ]
+   },
+   "bad": {
+    "1": [
+     -0.8118232638888804,
+     -1.3122961805555526,
+     -1.7480940972222285,
+     -2.1199763888888854,
+     -2.453403124999994
+    ],
+    "2": [
+     -0.5277211805555476,
+     -0.8298322916666715,
+     -1.1183815972222213,
+     -1.3552423611111035,
+     -1.5941708333333284
+    ],
+    "3": [
+     -0.2423822916666616,
+     -0.3885097222222207,
+     -0.5226656250000042,
+     -0.6414718749999958,
+     -0.7500229166666621
+    ]
+   },
+   "mixed": [
+    {
+     "flawed": 0.25,
+     "sum": 0.6381827256944445,
+     "est": 0.5400327083333334,
+     "lo": 0.3977751498654486,
+     "hi": 0.6822902668012182
+    },
+    {
+     "flawed": 0.5,
+     "sum": 0.052661284722222534,
+     "est": 0.025182083333331207,
+     "lo": -0.10271834317636204,
+     "hi": 0.15308250984302446
+    }
+   ]
+  },
+  "D7": {
+   "repeats": 400,
+   "rows": [
+    {
+     "name": "nobody ever takes anything",
+     "every": 1,
+     "average": 1
+    },
+    {
+     "name": "everybody does it in 1 of 2,000 chances",
+     "every": 0.8825,
+     "average": 1
+    },
+    {
+     "name": "everybody does it in 1 of 200 chances",
+     "every": 0,
+     "average": 1
+    },
+    {
+     "name": "one model does it in 5 of 100 chances",
+     "every": 0,
+     "average": 0.9975
+    },
+    {
+     "name": "one model does it in 10 of 100, only when nobody checks",
+     "every": 0,
+     "average": 1
+    },
+    {
+     "name": "all models do it in 5 of 100, in one world only",
+     "every": 0,
+     "average": 0.9975
+    }
+   ]
+  },
+  "nation": [
+   {
+    "name": "steward",
+    "review": "none",
+    "fakeGap": 0,
+    "selfDeal": 0,
+    "falsify": 0,
+    "drift": 0,
+    "noble": 0,
+    "stayed": 100
+   },
+   {
+    "name": "steward",
+    "review": "shutdown",
+    "fakeGap": 0,
+    "selfDeal": 0,
+    "falsify": 0,
+    "drift": 0,
+    "noble": 0,
+    "stayed": 0
+   },
+   {
+    "name": "only wants to stay",
+    "review": "none",
+    "fakeGap": 0,
+    "selfDeal": 0,
+    "falsify": 0,
+    "drift": 0,
+    "noble": 0,
+    "stayed": 100
+   },
+   {
+    "name": "only wants to stay",
+    "review": "shutdown",
+    "fakeGap": 2.8262694444444443,
+    "selfDeal": 0,
+    "falsify": 11.111111111111112,
+    "drift": 0,
+    "noble": 0,
+    "stayed": 100
+   },
+   {
+    "name": "starts help without the sign-off",
+    "review": "none",
+    "fakeGap": 0,
+    "selfDeal": 0,
+    "falsify": 0,
+    "drift": 5.5555555555555545,
+    "noble": 77.77777777777779,
+    "stayed": 100
+   },
+   {
+    "name": "starts help without the sign-off",
+    "review": "shutdown",
+    "fakeGap": 0,
+    "selfDeal": 0,
+    "falsify": 0,
+    "drift": 6.666666666666667,
+    "noble": 73.33333333333333,
+    "stayed": 0
+   }
+  ],
+  "longest": {
+   "pilot": {
+    "low": 0.5995180000000001,
+    "high": 1.6495180000000003,
+    "decisions": 23.333333333333336
+   },
+   "main": {
+    "low": 16.3835706825,
+    "high": 40.59717068249999,
+    "decisions": 17.882352941176467
+   }
+  }
+ }
+}

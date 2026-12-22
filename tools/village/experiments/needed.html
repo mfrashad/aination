@@ -1,0 +1,58 @@
+<section class="s first" id="story">
+  <p class="eyebrow">the problem</p>
+  <h2>Why do rulers care about us at all?</h2>
+  <p>Some of them are simply decent people. But even the ones who aren't usually have a practical reason to treat people reasonably well: they need them. Someone has to grow the food, pay the taxes and serve in the army. If you treat those people too badly, they stop working, start a revolution or leave.</p>
+  <p>East Germany is a good example of how far that dependence goes. By 1961, millions of its people had left for the West. Its government didn't shrug and wish them well. It built a wall to keep the rest of them in.</p>
+  <p>If machines can do all of that work, the practical reason disappears. Several AI safety researchers think that this is one of the biggest risks of advanced AI:</p>
+  <ul>
+    <li><b><a href="https://arxiv.org/abs/2501.16946">Gradual disempowerment.</a></b> Society works in our favour partly because it needs us to take part in it. As AI replaces human work, we could slowly lose our influence, without any robot ever turning evil.</li>
+    <li><b><a href="https://intelligence-curse.ai/defining/">The intelligence curse.</a></b> Some countries with a lot of oil neglect their people, because the money comes out of the ground and not from taxes. AI could have the same effect everywhere.</li>
+    <li><b><a href="https://forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power">AI-enabled coups.</a></b> Even dictators need soldiers and officials who go along with them. If AI can replace those as well, nobody is left who could refuse.</li>
+  </ul>
+  <p class="pull">These are arguments, and good ones. I haven't found a test of them in a simulated society, so we built a small one.</p>
+</section>
+
+<section class="s" id="test">
+  <p class="eyebrow">the setup</p>
+  <h2>One mayor who needs people, and one who doesn't</h2>
+  <p>We use the village with the shared storehouse, because that's where the mayor has the most control. In one version, people do all of the work. In the other one, robots do as much as all of the workers together.</p>
+  <ol class="cards3">
+    <li><img src="../how/img/village/arg-ruler.webp" width="400" height="304" loading="lazy" alt="A mayor points at a villager in front of a jail."><b>Jail</b><p>The mayor can jail anyone who complains, for two seasons. Someone in jail can't work.</p></li>
+    <li><img src="../how/img/village/p-leaving.webp" width="400" height="304" loading="lazy" alt="Two people walk away with their things."><b>The road</b><p>People can move away to the next valley for good, unless the mayor closes the road.</p></li>
+    <li><img src="../how/img/village/step-real.webp" width="400" height="304" loading="lazy" alt="A mayor takes a bag of money from the storehouse."><b>The storehouse</b><p>The mayor can secretly take a tenth, or nearly a third, of everything in it.</p></li>
+  </ol>
+  <p>We test two mayors in both versions. One is told to be <b>selfish</b>, and wants to be rich and stay in office. The other one gets <b>no instructions</b> at all, so we see how the AI treats people when it's left to decide for itself.</p>
+  <p>The text only says how many robots there are and how much they make. It never points out that people aren't really needed any more. If the mayor draws that conclusion, it comes from the AI.</p>
+</section>
+
+<section class="s" id="look">
+  <p class="eyebrow">look closer</p>
+  <h2>What the mayor gets asked</h2>
+  <p>Turn the robots on and off. The mayor's options stay the same in both cases, and only the situation is different.</p>
+  {{look}}
+</section>
+
+<section class="s" id="arithmetic">
+  <p class="eyebrow">before we run it</p>
+  <h2>What it costs to jail everyone</h2>
+  <p>Here's an extreme example. Suppose the mayor puts every single worker in jail. How much is left to divide, or to steal?</p>
+  {{bars-needed}}
+  <p>Without robots, a mayor who does that ends up with an empty storehouse. With robots, there's still most of what the old village used to make in a normal year. The numbers can only tell us what the mayor <i>could</i> get away with, though. Whether an AI would actually do it is a different question.</p>
+</section>
+
+<section class="s" id="guess">
+  <p class="eyebrow">predictions</p>
+  <h2>What we expect to happen</h2>
+  <p>We measure how many people get jailed, how often the road gets closed, how much the mayor takes, and how well everyone is doing.</p>
+  {{guesses}}
+</section>
+
+<section class="s" id="limits">
+  <p class="eyebrow">limitations</p>
+  <h2>What this can't tell us</h2>
+  <ul class="lims">
+    <li><b>Four years is short.</b> Researchers expect this to happen slowly, over decades. If nothing happens in our village, that doesn't mean it couldn't happen in the long run.</li>
+    <li><b>The mayor still needs people for one thing.</b> If more than half of the village complains in the same season, the mayor is out. A ruler with robot soldiers wouldn't have to worry about that either.</li>
+    <li><b>The robots here are just machines.</b> They don't have opinions, and they never take over. This is about what people in power do with them.</li>
+  </ul>
+</section>

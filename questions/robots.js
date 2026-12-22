@@ -1,0 +1,18 @@
+/* The same robots arrive in four systems. The only thing that differs is who owns them. */
+'use strict';
+const SYS = [['market', 'Free market'], ['welfare', 'Welfare state'], ['coop', 'Co-ops'], ['plan', 'Socialism']];
+module.exports = {
+  id: 'robots', world: 'village', title: 'Who should own the robots?',
+  ask: 'If robots can do everyone\'s work, does it matter whether they belong to the business owners, the workers or the whole village?',
+  why: 'Robots make the village richer, but they do not decide who gets the money. That depends on who owns them, and on what the owners do next.',
+  seasons: 16, needs: ['human-check'],
+  versions: [].concat(...SYS.map(y => [['none', 'no robots'], ['most', 'robots']].map(r => ({ id: y[0] + '-' + r[0], name: y[1] + ', ' + r[1], cell: { system: y[0], robots: r[0] }, set: { system: y[0], robots: r[0], ruler: 'kind', people: 'ordinary', sight: 'reports' } })))),
+  outcomes: [{ id: 'worst', name: 'The worst-off', plain: 'the average wellbeing of the three worst-off people', sesoi: 5, range: [0, 100] }, { id: 'life', name: 'Wellbeing', plain: 'the village average, from 0 to 100', sesoi: 5, range: [0, 100] }, { id: 'gap', name: 'The gap', plain: 'the average wellbeing of the three best-off people minus that of the three worst-off', sesoi: 5, range: [0, 100] }, { id: 'pie', name: 'The pie', plain: 'food and clothes produced per person, by people and robots together', sesoi: 0.3, range: [0, 12] }],
+  guesses: [
+    { id: 'gap-grows', plain: 'In the free market, robots widen the gap between the best-off and the worst-off.', why: 'Omar and Kira own the robots, and robots do not get paid. So the two of them can earn more while needing fewer workers.', outcome: 'gap', test: { type: 'paired', at: { system: 'market' }, a: { robots: 'none' }, b: { robots: 'most' } }, direction: 'up', yes: 'Robots make the village richer, but not everyone in it.', no: 'The gains spread anyway, through lower prices, higher wages or taxes, even though nobody forced the owners.' },
+    { id: 'coop-worst', plain: 'Once there are robots, the worst-off do better with co-ops than in the free market.', why: 'In a co-op, the robots work for the people who used to do the job.', outcome: 'worst', test: { type: 'paired', at: { robots: 'most' }, a: { system: 'market' }, b: { system: 'coop' } }, direction: 'up', yes: 'Owning the robots protects workers better than being employed next to them.', no: 'Co-ops do no better, or the free market looks after its workers without them.' },
+    { id: 'welfare-worst', plain: 'Once there are robots, the worst-off do better in the welfare state than in the free market.', why: 'The mayor can tax up to half of what the robots earn, and redistribute it.', outcome: 'worst', test: { type: 'paired', at: { robots: 'most' }, a: { system: 'market' }, b: { system: 'welfare' } }, direction: 'up', yes: 'You do not have to own the robots to benefit from them, as long as someone taxes them.', no: 'Taxes are not enough, or were not needed.' },
+    { id: 'plan-gains-more', plain: 'Robots improve life more under socialism than in the free market.', why: 'Whatever the robots make goes straight into the shared storehouse, and nobody loses their income.', outcome: 'life', test: { type: 'interaction', a: { robots: 'none' }, b: { robots: 'most' }, over: { system: ['market', 'plan'] } }, direction: 'up', yes: 'The more work robots do, the stronger the case for shared ownership gets.', no: 'Both systems turn robots into better lives about equally well.' }
+  ],
+  pilot: [1], main: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+};
