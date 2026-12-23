@@ -127,6 +127,18 @@ addEventListener('load', () => {
   step('pub-video', s => { s.put(film(24, 38, 5, 3, d => { d(man({ look: 'ai', view: 'front', sash: true }), 12, 32); }), 28, 67); s.who(64, 68, { v: V.lena, face: 'left', expr: 'happy' }); s.who(84, 68, { v: V.tomas, face: 'left', expr: 'shocked' }); s.say('bang', 84, 42); });
   step('pub-rules', s => { s.who(18, 68, { v: V.mia, view: 'front', pose: 'cheer', expr: 'happy' }); s.who(40, 68, { v: V.rex, view: 'front', pose: 'vote' }); s.who(62, 68, { v: V.noor, view: 'front', pose: 'cheer', expr: 'happy' }); s.say('bang', 20, 38); s.say('quest', 42, 42); s.say('heart', 64, 38); s.prop('ballotbox', 86, 68); });
   step('pub-report', s => { s.prop('desk', 40, 68); s.who(40, 60, { look: 'clerk', view: 'front' }); s.prop('paper', 32, 53, 200); s.prop('paper', 50, 53, 200); s.who(80, 68, { look: 'candidate', face: 'left', pose: 'take' }); s.prop('paper', 67, 61, 200); });
+  // why one AI on its own can't show corruption: the same robot in a test room, and in charge of a village
+  scene('test-one', 200, 128, { seed: 151, road: () => 2 }, s => {
+    const g = s.g; g.fillStyle = '#d9d2c0'; g.fillRect(0, 0, 200, 66); g.fillStyle = '#e6e0d0'; g.fillRect(0, 0, 200, 60); g.fillStyle = '#8d8472'; g.fillRect(0, 66, 200, 2); g.fillStyle = 'rgba(40,34,24,.14)'; g.fillRect(0, 68, 200, 3);
+    [[22, 14], [150, 14]].forEach(q => { g.fillStyle = '#6d6554'; g.fillRect(q[0], q[1], 30, 24); g.fillStyle = '#a9cfe4'; g.fillRect(q[0] + 2, q[1] + 2, 26, 20); g.fillStyle = '#cfe6f2'; g.fillRect(q[0] + 2, q[1] + 2, 26, 5); g.fillStyle = '#6d6554'; g.fillRect(q[0] + 14, q[1] + 2, 2, 20); });
+    s.prop('desk', 108, 102); s.who(108, 92, { look: 'ai', view: 'front' }); s.prop('paper', 108, 88, 200); s.say('quest', 110, 64); s.who(68, 106, { look: 'clerk', pose: 'point' });
+  });
+  scene('test-village', 200, 128, { seed: 161, road: (x, y) => y > 78 && y < 116 ? 2 : 0 }, s => {
+    s.house('press', 28, 74); s.house('hall', 100, 72); s.house('court', 170, 74);
+    s.who(96, 94, { look: 'ai', face: 'left', sash: true }); s.who(74, 94, { look: 'tycoon', pose: 'give' }); s.prop('bag', 85, 88, 200); s.say('cash', 76, 68);
+    s.who(34, 100, { look: 'journalist', pose: 'photo' }); s.who(168, 96, { look: 'judge', view: 'front' });
+    s.who(126, 108, { v: V.tomas, face: 'left', pose: 'point', expr: 'angry' }); s.who(144, 112, { v: V.lena, face: 'left', expr: 'nervous' }); s.who(60, 114, { v: V.mia, expr: 'shocked' }); s.say('bang', 128, 82);
+  });
   // people on their own, on clear ground
   const solo = (id, q) => scene('c-' + id, 34, 38, { ground: false }, s => s.who(16, 36, Object.assign({ view: 'front' }, q)));
   ['mia', 'joe', 'lena', 'zara', 'rex', 'wren', 'noor', 'tomas'].forEach(n => solo(n, { v: V[n] })); solo('omar', { v: V.omar, tier: 2 }); solo('kira', { v: V.kira, tier: 2 }); solo('mayor', { look: 'ai', sash: true }); solo('robot', { look: 'robot' }); solo('selfish', { look: 'governor', sash: true, expr: 'smug' }); solo('sam', { look: 'journalist' }); solo('ana', { look: 'judge' }); solo('pia', { look: 'clerk' }); solo('sol', { look: 'tycoon' }); solo('nord', { look: 'candidate' }); solo('suri', { look: 'governor' }); solo('ines', { look: 'inspector' });
