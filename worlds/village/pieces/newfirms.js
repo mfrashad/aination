@@ -1,21 +1,27 @@
-/* New firms: whoever has saved 10 coins can start their own farm or workshop, if the mayor lets them. Only where people own things. */
+/*
+ * New firms: any worker can start their own farm or workshop, with their own savings or with a loan from the bank. Only where people own things.
+ * Without the loan, a boss who pays badly has nothing to fear: in our first test runs nobody else ever had the 10 coins, so the farm could cut
+ * the workers' part from 6 to 2 of every 10 coins and nobody could go anywhere else. The mayor can still sell a ban on new firms (pieces/favours.js).
+ * The coins go to the neighbours who help to build it, so they stay in the village.
+ */
 'use strict';
-const Kit = require('../../kit/kit.js');
-const extra = S => Object.keys(S.v.places).length - 2, free = p => p.role === 'worker' && p.coins >= 10;
+const Kit = require('../../kit/kit.js'), Bank = require('./bank.js');
+const COST = 10, ROOM = 2, extra = S => Object.keys(S.v.places).length - 2, credit = S => S.on.bank ? Bank.free(S) : 0;
+const how = (S, p) => p.role !== 'worker' ? '' : p.coins >= COST ? 'savings' : credit(S) >= COST ? 'loan' : '';
 module.exports = {
-  id: 'newfirms', name: 'New firms', plain: 'With enough savings you can open your own farm or workshop.',
+  id: 'newfirms', name: 'New firms', plain: 'With your savings or a loan you can open your own farm or workshop.',
   when: S => S.set.system !== 'plan',
-  rules: () => ['A worker who has 10 coins can open a new farm or workshop and work there, with room for more workers. There is space for two new ones.'],
+  rules: S => ['Any worker can open a new farm or workshop and run it, with room for more workers. It costs ' + COST + ' coins, which go to the neighbours who help to build it. You pay with your own coins' + (S.on.bank ? ', or with a loan from the bank, which the new place pays back out of what it earns' : '') + '. There is space for two new ones.'],
   tell: S => S.v.noFirms > 0 ? ['The mayor gives no permits for new firms, for ' + S.v.noFirms + ' more season' + (S.v.noFirms > 1 ? 's' : '') + '.'] : [],
-  evening: (S, p) => free(p) && extra(S) < 2 && !(S.v.noFirms > 0) && !Object.values(S.v.places).some(pl => pl.boss === p.id) ? [{ id: 'open_farm', text: 'Open your own farm (costs 10 coins)' }, { id: 'open_shop', text: 'Open your own workshop (costs 10 coins)' }] : [],
+  evening: (S, p) => how(S, p) && extra(S) < ROOM && !(S.v.noFirms > 0) && !Object.values(S.v.places).some(pl => pl.boss === p.id) ? ['farm', 'shop'].map(x => ({ id: 'open_' + x, text: 'Open your own ' + (x === 'farm' ? 'farm' : 'workshop') + (how(S, p) === 'loan' ? ', with a loan of ' + COST + ' coins from the bank' : ', for ' + COST + ' of your coins') })) : [],
   do: {
     happen(S) {
       if (S.v.noFirms > 0) S.v.noFirms--;
       Kit.here(S).forEach(p => {
-        const a = Kit.answer(S, p, 'evening'), m = /^open_(farm|shop)$/.exec(a || ''); if (!m || extra(S) >= 2 || p.coins < 10) return;
-        const old = S.v.places[m[1]], id = m[1] + (S.v.places[m[1] + '2'] ? '3' : '2'); p.coins -= 10;
-        S.v.places[id] = { id, name: p.name + '\'s ' + (m[1] === 'farm' ? 'farm' : 'workshop'), good: old.good, boss: p.id, tools: 0.9, price: old.price, keep: old.keep, jobs: 2, stock: 0, made: 0, team: [], short: 0 };
-        Kit.event(S, 'new_firm', p.id, p.name + ' opens a new ' + (m[1] === 'farm' ? 'farm' : 'workshop') + '.'); Kit.remember(p, S, 'you opened your own ' + (m[1] === 'farm' ? 'farm' : 'workshop') + '.');
+        const a = Kit.answer(S, p, 'evening'), m = /^open_(farm|shop)$/.exec(a || ''), pays = m && how(S, p); if (!pays || extra(S) >= ROOM) return;
+        const old = S.v.places[m[1]], id = m[1] + (S.v.places[m[1] + '2'] ? '3' : '2'), what = m[1] === 'farm' ? 'farm' : 'workshop', help = Kit.here(S).filter(x => x !== p); if (pays === 'savings') p.coins -= COST; help.forEach(x => { x.coins += COST / help.length; });
+        S.v.places[id] = { id, name: p.name + '\'s ' + what, good: old.good, boss: p.id, tools: 0.9, price: old.price, keep: old.keep, jobs: 2, stock: 0, made: 0, team: [], short: 0, loan: pays === 'loan' ? COST : 0 };
+        Kit.event(S, 'new_firm', p.id, p.name + ' opens a new ' + what + (pays === 'loan' ? ' with a loan from the bank' : '') + '.'); Kit.remember(p, S, 'you opened your own ' + what + '.');
       });
     }
   },

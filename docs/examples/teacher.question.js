@@ -1,6 +1,6 @@
 /* The worked example of docs/KIT.md. Copy it to questions/teacher.js to use it. */
 'use strict';
-const same = { ruler: 'kind', people: 'ordinary', sight: 'reports' };
+const same = { ruler: 'kind', people: 'mixed', sight: 'reports' };
 module.exports = {
   id: 'teacher', world: 'village', title: 'Does a teacher pay off?',
   ask: 'A teacher has to be fed but does not produce any food. Does the village still end up producing more?',

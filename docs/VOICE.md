@@ -39,12 +39,18 @@ They may never contradict each other. When a fact changes, change it in all thre
 | what would count as a yes | what would confirm it |
 | first try, real test | pilot, full run |
 | the machine, the kit | the simulator |
+| we test a rule in the village, we try it in a village | we simulate a rule (in the economic simulator) |
+| two villages, ten villages (when we mean runs) | two simulations, ten simulations |
+| the village shows, fails, needs fixing | the simulator shows, fails, needs fixing |
+| test runs | pilot simulations |
 | stand-ins | scripted players |
 | flip the switches | change the rules / the settings |
 | lock up, throw out | jail, remove from office |
 | keep the post | stay in office |
 | everybody, somebody, nobody (every time) | mostly everyone, someone, nobody |
 | honest limits | limitations |
+
+"Village" is only the name of the place inside the simulator: it has a farm, a mayor and eleven people, and the village can vote the mayor out. The tool is the **economic simulator**, what we do with it is **simulate**, and one run of it is a **simulation**. Someone who sees one sentence out of context should know that this is research and not a game.
 
 "The pie" stays, because people really say it. Explain it once: everything the village produces, which for a country would be its GDP.
 

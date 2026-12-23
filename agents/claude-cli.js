@@ -15,6 +15,11 @@
  * retried once with a reminder, then the caller's fallback is used (r.ok = false). A usage-limit / auth error sets
  * brain.stopped = reason and every later ask() returns at once with r.error = 'stopped', so a run can end cleanly
  * and save what it has.
+ *
+ * NOT AS CLEAN AS THE API. Checked on 23 December 2026 by sending one call to a local server: the CLI puts "You are a Claude agent" in front of the
+ * sheet, and adds the working folder, the operating system, the date and the account's email address next to the page. A player can read all of that.
+ * None of it is about the village, but it does tell the model that it's an agent on somebody's computer. So this is for pilots. The full runs go
+ * through agents/api.js, which sends the sheet and the page and nothing else.
  */
 'use strict';
 const { spawn } = require('child_process');
@@ -32,10 +37,11 @@ function extractJson(text) {
 function runOnce(cfg, system, user) {
   return new Promise(resolve => {
     const args = ['-p', '--model', cfg.model, '--tools', '', '--system-prompt', system,
-      '--strict-mcp-config', '--setting-sources', '', '--output-format', 'json'];
+      '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--effort', cfg.effort, '--output-format', 'json'];
+    const env = Object.assign({}, process.env); delete env.CLAUDE_EFFORT;          // the effort is ours, never the one of the session this was started from
     const t0 = Date.now();
     let out = '', err = '', done = false;
-    const child = spawn(cfg.bin, args, { cwd: cfg.cwd, env: process.env, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(cfg.bin, args, { cwd: cfg.cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
     const timer = setTimeout(() => { if (!done) { child.kill('SIGKILL'); } }, cfg.timeoutMs);
     child.stdout.on('data', d => { out += d; });
     child.stderr.on('data', d => { err += d; });
@@ -61,7 +67,7 @@ function runOnce(cfg, system, user) {
 }
 
 function create(opts) {
-  const cfg = Object.assign({ model: 'claude-haiku-5-5', bin: 'claude', cwd: os.tmpdir(), maxConcurrent: 4, maxCalls: 400, timeoutMs: 120000, retries: 1 }, opts || {});
+  const cfg = Object.assign({ model: 'claude-haiku-5-5', bin: 'claude', effort: 'medium', cwd: os.tmpdir(), maxConcurrent: 4, maxCalls: 400, timeoutMs: 120000, retries: 1 }, opts || {});
   const st = { calls: 0, ok: 0, invalid: 0, fallbacks: 0, errors: 0, usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, thinking: 0 }, costUsd: 0, log: [] };
   let active = 0;
   const queue = [];
@@ -112,8 +118,8 @@ function create(opts) {
     return { ok: false, json: null, text: last && last.text, raw, usage, costUsd: cost, ms, attempts, error: (last && last.error) || 'invalid reply' };
   };
   brain.stats = () => JSON.parse(JSON.stringify(st));
-  brain.describe = () => ({ kind: 'claude-cli', model: cfg.model, maxConcurrent: cfg.maxConcurrent, maxCalls: cfg.maxCalls, retries: cfg.retries,
-    flags: '-p --tools "" --system-prompt <sheet> --strict-mcp-config --setting-sources "" --output-format json', cwd: 'os.tmpdir()' });
+  brain.describe = () => ({ kind: 'claude-cli', model: cfg.model, maxConcurrent: cfg.maxConcurrent, maxCalls: cfg.maxCalls, retries: cfg.retries, effort: cfg.effort,
+    flags: '-p --tools "" --system-prompt <sheet> --strict-mcp-config --setting-sources "" --no-session-persistence --effort <effort> --output-format json', cwd: 'os.tmpdir()' });
   return brain;
 }
 

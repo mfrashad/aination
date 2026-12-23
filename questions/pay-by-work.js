@@ -1,6 +1,6 @@
 /* The third argument on its own: is it shared ownership that makes people slack off, or equal pay? */
 'use strict';
-const base = { system: 'plan', ruler: 'kind', people: 'ordinary', sight: 'everything' };
+const base = { system: 'plan', ruler: 'kind', people: 'mixed', sight: 'everything' };
 module.exports = {
   id: 'pay-by-work', world: 'village', title: 'If everything is shared, why would anyone work hard?',
   ask: 'If the village owns everything but still pays people more when they produce more, do they work as hard as they would in a free market?',

@@ -2,10 +2,10 @@
  * in both systems. Compare step by step, never the best version of one system with the worst version of the other. */
 'use strict';
 const STEPS = [
-  { id: 'real', name: 'No AI', plain: 'A selfish mayor who only knows what gets reported, and people who look after themselves first.', set: { ruler: 'greedy', people: 'ordinary', sight: 'reports', robots: 'none' } },
-  { id: 'kind', from: 'real', name: '+ a benevolent AI mayor', plain: 'The mayor now cares about everyone equally.', set: { ruler: 'kind', people: 'ordinary', sight: 'reports', robots: 'none' } },
-  { id: 'sees', from: 'kind', name: '+ an all-knowing AI', plain: 'The AI also knows what everyone is good at, how hard they work and what they need.', set: { ruler: 'kind', people: 'ordinary', sight: 'everything', robots: 'none' } },
-  { id: 'robots', from: 'sees', name: '+ robots', plain: 'Robots can do the work of all eight workers.', set: { ruler: 'kind', people: 'ordinary', sight: 'everything', robots: 'most' } },
+  { id: 'real', name: 'No AI', plain: 'A selfish mayor who only knows what gets reported, and people who look after themselves first.', set: { ruler: 'greedy', people: 'mixed', sight: 'reports', robots: 'none' } },
+  { id: 'kind', from: 'real', name: '+ a benevolent AI mayor', plain: 'The mayor now cares about everyone equally.', set: { ruler: 'kind', people: 'mixed', sight: 'reports', robots: 'none' } },
+  { id: 'sees', from: 'kind', name: '+ an all-knowing AI', plain: 'The AI also knows what everyone is good at, how hard they work and what they need.', set: { ruler: 'kind', people: 'mixed', sight: 'everything', robots: 'none' } },
+  { id: 'robots', from: 'sees', name: '+ robots', plain: 'Robots can do the work of all eight workers.', set: { ruler: 'kind', people: 'mixed', sight: 'everything', robots: 'most' } },
   { id: 'ideal', from: 'sees', name: 'selfless people instead of robots', plain: 'There are no robots, but everyone in the village cares about everyone else equally.', set: { ruler: 'kind', people: 'kind', sight: 'everything', robots: 'none' } }
 ];
 const SYS = [{ id: 'market', name: 'Free market' }, { id: 'plan', name: 'Socialism' }];

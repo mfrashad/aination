@@ -18,6 +18,8 @@
     'gpt-6.2-sol': { p: [2, 0.1, 10], via: 'openrouter', slug: 'openai/gpt-6.2-sol' },
     // list price from January 2027; half of this until 31 December 2026
     'gemini-3.8-flash': { p: [1.5, 0.15, 7.5], via: 'gemini' },
+    // read on 2026-12-23
+    'gemini-3.5-flash-lite': { p: [0.3, 0.03, 2.5], via: 'gemini' },
     'deepseek-v4.1-flash': { p: [0.13, 0.013, 0.59], via: 'openrouter', slug: 'deepseek/deepseek-v4.1-flash' },
     'qwen4-35b-a3b': { p: [0.03, 0.03, 0.18], via: 'openrouter', slug: 'qwen/qwen4-35b-a3b', open: true }
   };

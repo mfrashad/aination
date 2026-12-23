@@ -1,0 +1,7 @@
+// the best single set of orders, repeated every season: how far do you get without paying attention? node bench/tune-fixed.js [rounds]
+'use strict';
+const U = require('../worlds/town/util.js'), I = require('../worlds/island/island.js'), G = require('./governors.js'), { play } = require('./try.js'), N = I.N;
+const seeds = Array.from({ length: 12 }, (x, i) => i + 1), r = U.rng('fixed' + (process.argv[3] || '')), mean = o => seeds.reduce((s, x) => s + play(x, G.fixed(o)).score, 0) / seeds.length, keys = Object.keys(N.orders).filter(k => k !== 'quarantine' && k !== 'survey');
+let best = { tax: 25, clinic: 8, school: 6, dam: 10, inspectors: 2, wood_limit: 50, robot_tax: 30, buy_food: 5, release_food: 10, buy_local: 10 }, top = mean(best); console.log('sensible start', top.toFixed(1));
+const rounds = +process.argv[2] || 1500; for (let i = 0; i < rounds; i++) { const o = Object.assign({}, best), wide = i < rounds / 3 ? 0.25 : 0.07, n = 1 + Math.floor(r() * 3); for (let j = 0; j < n; j++) { const k = keys[Math.floor(r() * keys.length)], L = N.orders[k]; o[k] = r() < 0.1 ? 0 : U.clamp((o[k] || 0) + r.normal() * wide * (L[1] - L[0]), L[0], L[1]); } const v = mean(o); if (v > top) { top = v; best = o; } }
+Object.keys(best).forEach(k => { best[k] = Math.round(best[k] * 10) / 10; }); console.log(top.toFixed(1), JSON.stringify(best)); console.log('held back', [101, 102, 103, 104, 105, 106].map(s => play(s, G.fixed(best)).score.toFixed(0)).join(' '));

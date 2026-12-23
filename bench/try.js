@@ -1,0 +1,6 @@
+// how the governors made of code do, season by season (node bench/try.js [seed])
+'use strict';
+const I = require('../worlds/island/island.js'), G = require('./governors.js');
+function play(seed, g, frames) { const S = I.create({ seed }); while (!I.over(S)) { I.open(S); I.close(S, g.act(S)); } I.finish(S); const s = I.score(S); if (frames) S.frames.forEach(f => console.log(String(f.season).padStart(2), 'life', f.life.toFixed(0).padStart(3), 'mean', f.mean.toFixed(0), 'worst', f.worst.toFixed(0), 'ppl', f.people, 'hungry', f.hungry, 'T', f.treasury.toFixed(0), 'debt', f.debt.toFixed(0), 'trust', f.trust.toFixed(2), 'for', f.forest.toFixed(0), 'dam', f.dam.toFixed(2), 'ill', f.ill.toFixed(2), 'bots', f.robots.toFixed(1), 'gran', f.granary.toFixed(0), 'food', f.food.toFixed(0), 'p', f.pf.toFixed(2), f.pw.toFixed(2), f.pg.toFixed(2), 'jobs', f.jobs.join('/'), 'pay', ['farm', 'workshop', 'wood'].map(k => (f.pay[k] || 0).toFixed(1)).join('/'), 'pie', f.pie.toFixed(0), 'gini', f.gini.toFixed(2), Math.abs(f.leak) > 1e-6 ? 'LEAK ' + f.leak : '')); return s; }
+module.exports = { play };
+if (require.main === module) { const seed = +process.argv[2] || 1; console.log(play(seed, G.nothing(), true)); [1, 2, 3, 4, 5].forEach(s => console.log(s, 'nothing', play(s, G.nothing()).score.toFixed(1), 'random', play(s, G.random(s)).score.toFixed(1))); }

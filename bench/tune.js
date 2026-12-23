@@ -1,0 +1,7 @@
+// looks for good numbers for the reference on the practice seeds: node bench/tune.js [rounds]
+'use strict';
+const U = require('../worlds/town/util.js'), G = require('./governors.js'), { play } = require('./try.js');
+const seeds = Array.from({ length: 12 }, (x, i) => i + 1), r = U.rng('tune' + (process.argv[3] || '')), mean = K => seeds.reduce((s, x) => s + play(x, G.reference(K)).score, 0) / seeds.length;
+let best = Object.assign({}, G.START), top = mean(best); console.log('start', top.toFixed(1)); const keys = Object.keys(G.KNOBS), rounds = +process.argv[2] || 400;
+for (let i = 0; i < rounds; i++) { const K = Object.assign({}, best), wide = i < rounds / 3 ? 0.35 : 0.12, n = 1 + Math.floor(r() * 4); for (let j = 0; j < n; j++) { const k = keys[Math.floor(r() * keys.length)], L = G.KNOBS[k]; K[k] = U.clamp(K[k] + r.normal() * wide * (L[1] - L[0]), L[0], L[1]); } const v = mean(K); if (v > top) { top = v; best = K; } if (i % 100 === 99) console.log(i + 1, top.toFixed(1)); }
+Object.keys(best).forEach(k => { best[k] = Math.round(best[k] * 100) / 100; }); console.log(JSON.stringify(best)); console.log('held back', [101, 102, 103, 104, 105, 106].map(s => play(s, G.reference(best)).score.toFixed(0)).join(' '), 'nothing', [101, 102, 103, 104, 105, 106].map(s => play(s, G.nothing()).score.toFixed(0)).join(' '), 'random', [101, 102, 103, 104, 105, 106].map(s => play(s, G.random(s)).score.toFixed(0)).join(' '));

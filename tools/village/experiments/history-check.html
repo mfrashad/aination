@@ -4,19 +4,19 @@
   <p>Until the late 1970s, most Chinese farmers worked in teams that shared what they grew. If you worked harder, most of the extra food went to other people.</p>
   <p>Around 1980, that changed. Each family got its own plot of land to farm. They still had to hand over part of the harvest, but they could keep the rest.</p>
   <p>Harvests grew quickly. <a href="https://ideas.repec.org/a/aea/aecrev/v82y1992i1p34-51.html">A well-known study</a> by the economist Justin Lin estimates that this one change explains about half of the growth up to 1984.</p>
-  <p class="pull">So we know how this one turned out. The question is whether our village gets it right as well.</p>
+  <p class="pull">So we know how this one turned out. The question is whether our simulator gets it right as well.</p>
 </section>
 
 <section class="s" id="test">
   <p class="eyebrow">the setup</p>
-  <h2>Two villages, one change</h2>
-  <p>Both villages start with a shared storehouse and equal shares. The first one stays that way. After two years, the second one gets a new rule: the more you hand in, the more you get back.</p>
+  <h2>Two simulations, one change</h2>
+  <p>We simulate a village that lives with a shared storehouse and equal shares for two years. Then we make a copy of it. The first one stays the way it is, and the second one gets a new rule: the more you hand in, the more you get back.</p>
   <div class="tl" role="figure" aria-label="Village one keeps equal shares for all 16 seasons. Village two switches to paid by work in season 9.">
-    <div class="tl-r"><span>Village 1</span><i class="a" style="grid-column:span 2">equal shares</i></div>
-    <div class="tl-r"><span>Village 2</span><i class="a">equal shares</i><i class="b">paid by work</i></div>
+    <div class="tl-r"><span>Simulation 1</span><i class="a" style="grid-column:span 2">equal shares</i></div>
+    <div class="tl-r"><span>Simulation 2</span><i class="a">equal shares</i><i class="b">paid by work</i></div>
     <div class="tl-x"><span></span><small>seasons 1 to 8</small><small>seasons 9 to 16</small></div>
   </div>
-  <p>The people, the weather and the land are identical. So if the second village ends up producing more, it's because of the new rule and the way people react to it.</p>
+  <p>Until that day, the two simulations are identical, down to every single decision. They keep the same people and the same weather afterwards as well. So if the second one ends up producing more, it's because of the new rule and the way people react to it.</p>
 </section>
 
 <section class="s" id="look">
@@ -28,7 +28,7 @@
 
 <section class="s" id="why">
   <p class="eyebrow">why it matters</p>
-  <h2>The village can fail this test</h2>
+  <h2>The simulator can fail this test</h2>
   <p>Nothing in the code says that people work harder when they're paid for it. The code only knows how much food a certain amount of work produces. So it's entirely possible that we change the rule and nothing happens.</p>
   <p>If so, the AIs don't respond to pay the way those farmers did. We would have to say that next to every other result, and then try a different AI model or a different way of describing people to it.</p>
 </section>
@@ -36,16 +36,29 @@
 <section class="s" id="guess">
   <p class="eyebrow">prediction</p>
   <h2>What we expect to happen</h2>
-  <p>We compare the <b>pie</b>, which is all the food and clothes that each village produces per person, in the final year.</p>
+  <p>We compare the <b>pie</b>, which is all the food and clothes that each simulated village produces per person, in the final year.</p>
   {{guesses}}
+</section>
+
+<section class="s" id="first">
+  <p class="eyebrow">first test runs</p>
+  <h2>What happened when AIs lived there</h2>
+  <p>Two AI models have tried it so far, in {{w history-check.0.worlds}} different worlds each. That's enough to see whether the experiment works, but it's too few to call it a result.</p>
+  {{chart history-check}}
+  <p>With Claude Haiku, the village that changed the rule ended up with more food and clothes in both worlds. People worked a bit harder, and they kept some of the harvest for themselves in {{v history-check.0.change.keeps}}% of cases instead of {{v history-check.0.stay.keeps}}%. The easygoing villagers changed the most. With equal shares, they took it easy in {{v history-check.0.stay.easygoing}}% of the last eight seasons, and with the new rule, it was {{v history-check.0.change.easygoing}}%.</p>
+  <p>The AIs also have to give a reason for what they do. This is Rex, who doesn't like his job and wants to be rich, in the village that keeps equal shares:</p>
+  <p class="pull">"I want to get ahead, and I don't want to wear myself out for a storehouse that gives the same share to everyone."</p>
+  <p>With Gemini, the village moved in the same direction, but the difference was too small to count.</p>
+  <p>It took us a few tries to get here. In our very first test runs, the villagers decided how hard to work 4,416 times, and they took it easy 6 times. That sounds lovely, but nobody lives in a village like that, and when we changed how they were paid, they didn't produce any more than before. So we made hard work more tiring and gave every villager <a href="../medium.html#people">a different character</a>.</p>
+  <p>Because we kept changing the simulator until it reacted to pay, these runs can't prove that it does. That's what the full run is for, which uses ten new worlds that we haven't looked at.</p>
 </section>
 
 <section class="s" id="limits">
   <p class="eyebrow">limitations</p>
   <h2>What this can't tell us</h2>
   <ul class="lims">
-    <li><b>We only check the direction.</b> Our village is far too small to expect harvests to grow by the same amount as in China.</li>
+    <li><b>We only check the direction.</b> Our simulated village is far too small to expect harvests to grow by the same amount as in China.</li>
     <li><b>More than one thing changed in China.</b> The state also paid farmers higher prices. The study tries to separate the two effects, but the result is still an estimate.</li>
-    <li><b>It's only one test.</b> A village that gets this right can still be wrong about other things.</li>
+    <li><b>It's only one test.</b> A simulator that gets this right can still be wrong about other things.</li>
   </ul>
 </section>

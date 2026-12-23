@@ -1,0 +1,1805 @@
+{
+ "from": "Concordia Island, examples/concordia_island/personas/populations/brecksville_ohio, google-deepmind/concordia at 82d836e (Apache-2.0). Shortened by us: only the fields below were kept, in their selection order.",
+ "people": [
+  {
+   "name": "Olivia Welch",
+   "age": 31,
+   "economic_class": "middle",
+   "personality": "Olivia Welch is energetic, outgoing, and known for remembering the names of all her regulars.",
+   "traits": {
+    "openness": 2.88,
+    "conscientiousness": 1.9,
+    "extraversion": 1.03,
+    "agreeableness": 1.6,
+    "neuroticism": 4.24,
+    "locus_of_control": 0.13,
+    "social_trust": 0.34,
+    "religiosity": 0.45,
+    "technology_attitude": 0.45,
+    "community_orientation": 0.28
+   }
+  },
+  {
+   "name": "Jon Huang",
+   "age": 34,
+   "economic_class": "middle",
+   "personality": "Serious and dedicated, he takes great pride in his educational role.",
+   "traits": {
+    "openness": 1.43,
+    "conscientiousness": 3.1,
+    "extraversion": 4.83,
+    "agreeableness": 1.69,
+    "neuroticism": 4.4,
+    "locus_of_control": 0.49,
+    "social_trust": 0.92,
+    "religiosity": 0.37,
+    "technology_attitude": 0.03,
+    "community_orientation": 0.87
+   }
+  },
+  {
+   "name": "Shirley Williams",
+   "age": 40,
+   "economic_class": "upper_middle",
+   "personality": "Inspirational and steady, Shirley Williams is dedicated to her students' success.",
+   "traits": {
+    "openness": 2.57,
+    "conscientiousness": 2.54,
+    "extraversion": 4.27,
+    "agreeableness": 3.36,
+    "neuroticism": 2.15,
+    "locus_of_control": 0.56,
+    "social_trust": 0.21,
+    "religiosity": 0.35,
+    "technology_attitude": 0.13,
+    "community_orientation": 0.66
+   }
+  },
+  {
+   "name": "Tara Lee",
+   "age": 56,
+   "economic_class": "upper_middle",
+   "personality": "Logical and composed, highly valued for her technical expertise.",
+   "traits": {
+    "openness": 2.0,
+    "conscientiousness": 1.33,
+    "extraversion": 1.22,
+    "agreeableness": 4.85,
+    "neuroticism": 3.9,
+    "locus_of_control": 0.82,
+    "social_trust": 0.29,
+    "religiosity": 0.78,
+    "technology_attitude": 0.86,
+    "community_orientation": 0.79
+   }
+  },
+  {
+   "name": "Allison Lee",
+   "age": 39,
+   "economic_class": "upper_middle",
+   "personality": "Patient and attentive, Allison Lee provides comfort and clarity to families in the clinic.",
+   "traits": {
+    "openness": 3.06,
+    "conscientiousness": 1.77,
+    "extraversion": 2.72,
+    "agreeableness": 4.51,
+    "neuroticism": 3.41,
+    "locus_of_control": 0.14,
+    "social_trust": 0.2,
+    "religiosity": 0.52,
+    "technology_attitude": 0.26,
+    "community_orientation": 0.02
+   }
+  },
+  {
+   "name": "Jesus Diaz",
+   "age": 21,
+   "economic_class": "middle",
+   "personality": "Outgoing and energetic, he is passionate about sports and youth activities.",
+   "traits": {
+    "openness": 3.15,
+    "conscientiousness": 2.85,
+    "extraversion": 1.88,
+    "agreeableness": 1.9,
+    "neuroticism": 3.47,
+    "locus_of_control": 0.45,
+    "social_trust": 0.47,
+    "religiosity": 0.13,
+    "technology_attitude": 0.78,
+    "community_orientation": 0.79
+   }
+  },
+  {
+   "name": "Arturo Hernandez",
+   "age": 64,
+   "economic_class": "upper_middle",
+   "personality": "Warm and inclusive, he treats every visitor like family.",
+   "traits": {
+    "openness": 2.55,
+    "conscientiousness": 1.19,
+    "extraversion": 4.87,
+    "agreeableness": 1.48,
+    "neuroticism": 3.65,
+    "locus_of_control": 0.24,
+    "social_trust": 0.08,
+    "religiosity": 0.0,
+    "technology_attitude": 0.76,
+    "community_orientation": 0.48
+   }
+  },
+  {
+   "name": "Monica Hess",
+   "age": 55,
+   "economic_class": "lower_middle",
+   "personality": "Gracious and community-minded, she often organizes charity events at the market.",
+   "traits": {
+    "openness": 4.07,
+    "conscientiousness": 3.38,
+    "extraversion": 3.46,
+    "agreeableness": 2.48,
+    "neuroticism": 1.04,
+    "locus_of_control": 0.8,
+    "social_trust": 0.48,
+    "religiosity": 0.74,
+    "technology_attitude": 0.59,
+    "community_orientation": 0.36
+   }
+  },
+  {
+   "name": "Gary Mcdonald",
+   "age": 27,
+   "economic_class": "lower_middle",
+   "personality": "Outgoing and energetic, he excels at managing the bustling kitchen during peak hours.",
+   "traits": {
+    "openness": 2.86,
+    "conscientiousness": 4.65,
+    "extraversion": 1.33,
+    "agreeableness": 1.54,
+    "neuroticism": 1.5,
+    "locus_of_control": 0.46,
+    "social_trust": 0.51,
+    "religiosity": 0.11,
+    "technology_attitude": 0.1,
+    "community_orientation": 0.12
+   }
+  },
+  {
+   "name": "Jose Gonzalez",
+   "age": 44,
+   "economic_class": "lower_middle",
+   "personality": "Laid-back and friendly, he is known for being a calming presence during busy shifts.",
+   "traits": {
+    "openness": 4.2,
+    "conscientiousness": 4.97,
+    "extraversion": 1.19,
+    "agreeableness": 4.68,
+    "neuroticism": 1.88,
+    "locus_of_control": 0.34,
+    "social_trust": 0.64,
+    "religiosity": 0.44,
+    "technology_attitude": 0.38,
+    "community_orientation": 0.32
+   }
+  },
+  {
+   "name": "Christopher Cameron",
+   "age": 59,
+   "economic_class": "upper_middle",
+   "personality": "Reserved and observant, he prefers a quiet environment to get his work done.",
+   "traits": {
+    "openness": 4.9,
+    "conscientiousness": 4.21,
+    "extraversion": 1.64,
+    "agreeableness": 4.97,
+    "neuroticism": 2.61,
+    "locus_of_control": 0.73,
+    "social_trust": 0.0,
+    "religiosity": 0.9,
+    "technology_attitude": 0.61,
+    "community_orientation": 0.18
+   }
+  },
+  {
+   "name": "Rachel Harper",
+   "age": 52,
+   "economic_class": "lower_middle",
+   "personality": "Practical and matter-of-fact, she is the most efficient worker at the mall.",
+   "traits": {
+    "openness": 4.52,
+    "conscientiousness": 3.98,
+    "extraversion": 4.03,
+    "agreeableness": 2.95,
+    "neuroticism": 2.05,
+    "locus_of_control": 0.51,
+    "social_trust": 0.36,
+    "religiosity": 0.47,
+    "technology_attitude": 0.0,
+    "community_orientation": 0.45
+   }
+  },
+  {
+   "name": "Jacqueline Zhao",
+   "age": 29,
+   "economic_class": "middle",
+   "personality": "Intelligent and patient, she is deeply committed to mentoring the next generation.",
+   "traits": {
+    "openness": 1.33,
+    "conscientiousness": 4.39,
+    "extraversion": 4.03,
+    "agreeableness": 2.3,
+    "neuroticism": 3.79,
+    "locus_of_control": 0.28,
+    "social_trust": 0.3,
+    "religiosity": 0.62,
+    "technology_attitude": 0.47,
+    "community_orientation": 0.3
+   }
+  },
+  {
+   "name": "Lauren Kelly",
+   "age": 41,
+   "economic_class": "upper_middle",
+   "personality": "Analytical and reserved, Lauren Kelly possesses a keen eye for fiscal trends.",
+   "traits": {
+    "openness": 4.86,
+    "conscientiousness": 4.03,
+    "extraversion": 3.49,
+    "agreeableness": 4.0,
+    "neuroticism": 3.94,
+    "locus_of_control": 0.58,
+    "social_trust": 0.99,
+    "religiosity": 0.44,
+    "technology_attitude": 0.55,
+    "community_orientation": 0.96
+   }
+  },
+  {
+   "name": "Martha Rivera",
+   "age": 57,
+   "economic_class": "middle",
+   "personality": "Organized and empathetic, a true problem solver in the office.",
+   "traits": {
+    "openness": 2.46,
+    "conscientiousness": 3.51,
+    "extraversion": 1.61,
+    "agreeableness": 4.64,
+    "neuroticism": 4.08,
+    "locus_of_control": 0.98,
+    "social_trust": 0.82,
+    "religiosity": 0.79,
+    "technology_attitude": 0.77,
+    "community_orientation": 0.29
+   }
+  },
+  {
+   "name": "John Horton",
+   "age": 40,
+   "economic_class": "lower_middle",
+   "personality": "Patient and encouraging, he is a dedicated advocate for his students.",
+   "traits": {
+    "openness": 3.75,
+    "conscientiousness": 4.99,
+    "extraversion": 3.06,
+    "agreeableness": 1.2,
+    "neuroticism": 2.59,
+    "locus_of_control": 0.61,
+    "social_trust": 0.72,
+    "religiosity": 0.18,
+    "technology_attitude": 0.21,
+    "community_orientation": 0.92
+   }
+  },
+  {
+   "name": "Neil Hoang",
+   "age": 48,
+   "economic_class": "lower_middle",
+   "personality": "Disciplined and stern, he is highly respected by his colleagues.",
+   "traits": {
+    "openness": 1.14,
+    "conscientiousness": 2.45,
+    "extraversion": 3.78,
+    "agreeableness": 4.42,
+    "neuroticism": 1.03,
+    "locus_of_control": 0.58,
+    "social_trust": 0.03,
+    "religiosity": 0.3,
+    "technology_attitude": 0.34,
+    "community_orientation": 0.13
+   }
+  },
+  {
+   "name": "Andrea Rosales",
+   "age": 49,
+   "economic_class": "lower_middle",
+   "personality": "Warm and hardworking, she is known for her exceptional customer service.",
+   "traits": {
+    "openness": 4.02,
+    "conscientiousness": 3.01,
+    "extraversion": 4.99,
+    "agreeableness": 4.89,
+    "neuroticism": 2.73,
+    "locus_of_control": 0.64,
+    "social_trust": 0.58,
+    "religiosity": 0.86,
+    "technology_attitude": 0.43,
+    "community_orientation": 0.02
+   }
+  },
+  {
+   "name": "Michael Zhang",
+   "age": 33,
+   "economic_class": "lower_middle",
+   "personality": "Collaborative and creative, he enjoys the social aspect of his work.",
+   "traits": {
+    "openness": 1.51,
+    "conscientiousness": 1.07,
+    "extraversion": 1.46,
+    "agreeableness": 4.66,
+    "neuroticism": 1.35,
+    "locus_of_control": 0.18,
+    "social_trust": 0.08,
+    "religiosity": 0.16,
+    "technology_attitude": 0.8,
+    "community_orientation": 0.37
+   }
+  },
+  {
+   "name": "Ezra Nichols",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Ezra Nichols is curious and tech-savvy, always looking for a new challenge.",
+   "traits": {
+    "openness": 3.7,
+    "conscientiousness": 3.22,
+    "extraversion": 4.11,
+    "agreeableness": 1.56,
+    "neuroticism": 4.65,
+    "locus_of_control": 0.26,
+    "social_trust": 0.46,
+    "religiosity": 0.08,
+    "technology_attitude": 0.18,
+    "community_orientation": 0.39
+   }
+  },
+  {
+   "name": "Jeff Dorsey",
+   "age": 25,
+   "economic_class": "middle",
+   "personality": "Technical and efficient, he ensures that office systems run perfectly.",
+   "traits": {
+    "openness": 3.64,
+    "conscientiousness": 2.15,
+    "extraversion": 1.11,
+    "agreeableness": 3.94,
+    "neuroticism": 3.76,
+    "locus_of_control": 0.33,
+    "social_trust": 0.69,
+    "religiosity": 0.54,
+    "technology_attitude": 0.66,
+    "community_orientation": 0.74
+   }
+  },
+  {
+   "name": "Patrick Cox",
+   "age": 57,
+   "economic_class": "lower_middle",
+   "personality": "Gracious and humble, he values deep conversations over small talk.",
+   "traits": {
+    "openness": 4.06,
+    "conscientiousness": 3.53,
+    "extraversion": 1.89,
+    "agreeableness": 3.33,
+    "neuroticism": 2.31,
+    "locus_of_control": 0.43,
+    "social_trust": 0.01,
+    "religiosity": 0.69,
+    "technology_attitude": 0.12,
+    "community_orientation": 0.76
+   }
+  },
+  {
+   "name": "Franklin Le",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Ambitious and organized, he is constantly learning new aspects of the hospitality industry.",
+   "traits": {
+    "openness": 2.33,
+    "conscientiousness": 2.15,
+    "extraversion": 3.36,
+    "agreeableness": 1.61,
+    "neuroticism": 2.92,
+    "locus_of_control": 0.05,
+    "social_trust": 0.49,
+    "religiosity": 0.68,
+    "technology_attitude": 0.14,
+    "community_orientation": 0.54
+   }
+  },
+  {
+   "name": "Jeremiah Collins",
+   "age": 48,
+   "economic_class": "elite",
+   "personality": "Creative and energetic, he is passionate about cultural programming.",
+   "traits": {
+    "openness": 3.2,
+    "conscientiousness": 2.73,
+    "extraversion": 2.42,
+    "agreeableness": 3.49,
+    "neuroticism": 4.78,
+    "locus_of_control": 0.11,
+    "social_trust": 0.59,
+    "religiosity": 0.26,
+    "technology_attitude": 0.24,
+    "community_orientation": 0.58
+   }
+  },
+  {
+   "name": "Levi Vo",
+   "age": 70,
+   "economic_class": "upper",
+   "personality": "Deeply compassionate and wise, Levi Vo is a calming presence in the clinic.",
+   "traits": {
+    "openness": 1.15,
+    "conscientiousness": 2.7,
+    "extraversion": 4.64,
+    "agreeableness": 2.22,
+    "neuroticism": 4.23,
+    "locus_of_control": 0.43,
+    "social_trust": 0.83,
+    "religiosity": 0.58,
+    "technology_attitude": 0.38,
+    "community_orientation": 0.8
+   }
+  },
+  {
+   "name": "Jessica Mitchell",
+   "age": 42,
+   "economic_class": "lower_middle",
+   "personality": "Steady and reliable, she takes pride in maintaining a well-stocked inventory.",
+   "traits": {
+    "openness": 3.64,
+    "conscientiousness": 4.1,
+    "extraversion": 1.6,
+    "agreeableness": 4.12,
+    "neuroticism": 1.82,
+    "locus_of_control": 0.25,
+    "social_trust": 0.77,
+    "religiosity": 0.14,
+    "technology_attitude": 0.74,
+    "community_orientation": 0.45
+   }
+  },
+  {
+   "name": "Laura Wise",
+   "age": 57,
+   "economic_class": "middle",
+   "personality": "Technologically adept and professional, she enjoys tackling complex systems architecture.",
+   "traits": {
+    "openness": 4.0,
+    "conscientiousness": 2.34,
+    "extraversion": 3.0,
+    "agreeableness": 4.33,
+    "neuroticism": 1.77,
+    "locus_of_control": 0.66,
+    "social_trust": 0.59,
+    "religiosity": 0.03,
+    "technology_attitude": 0.5,
+    "community_orientation": 0.62
+   }
+  },
+  {
+   "name": "Julia Hicks",
+   "age": 32,
+   "economic_class": "upper_middle",
+   "personality": "Warm and community-minded, she creates inclusive spaces wherever she goes.",
+   "traits": {
+    "openness": 2.48,
+    "conscientiousness": 2.73,
+    "extraversion": 1.4,
+    "agreeableness": 1.66,
+    "neuroticism": 1.05,
+    "locus_of_control": 0.7,
+    "social_trust": 0.75,
+    "religiosity": 0.52,
+    "technology_attitude": 1.0,
+    "community_orientation": 0.88
+   }
+  },
+  {
+   "name": "Gianna Patel",
+   "age": 45,
+   "economic_class": "upper_middle",
+   "personality": "Warm and community-oriented, she thrives on bringing people together.",
+   "traits": {
+    "openness": 2.83,
+    "conscientiousness": 3.65,
+    "extraversion": 1.17,
+    "agreeableness": 3.42,
+    "neuroticism": 2.55,
+    "locus_of_control": 0.32,
+    "social_trust": 0.61,
+    "religiosity": 0.98,
+    "technology_attitude": 0.21,
+    "community_orientation": 0.49
+   }
+  },
+  {
+   "name": "Noah Huerta",
+   "age": 48,
+   "economic_class": "lower_middle",
+   "personality": "Steady and reliable, he is a familiar face to everyone who visits the shopping center.",
+   "traits": {
+    "openness": 1.2,
+    "conscientiousness": 1.34,
+    "extraversion": 2.31,
+    "agreeableness": 1.99,
+    "neuroticism": 4.45,
+    "locus_of_control": 0.92,
+    "social_trust": 0.69,
+    "religiosity": 0.48,
+    "technology_attitude": 0.77,
+    "community_orientation": 0.22
+   }
+  },
+  {
+   "name": "Lisa Cheng",
+   "age": 45,
+   "economic_class": "lower_middle",
+   "personality": "Engaging and supportive, she is a natural leader within the school district.",
+   "traits": {
+    "openness": 4.37,
+    "conscientiousness": 3.44,
+    "extraversion": 2.9,
+    "agreeableness": 3.28,
+    "neuroticism": 4.75,
+    "locus_of_control": 0.36,
+    "social_trust": 0.74,
+    "religiosity": 0.32,
+    "technology_attitude": 0.72,
+    "community_orientation": 0.15
+   }
+  },
+  {
+   "name": "Tina Brooks",
+   "age": 39,
+   "economic_class": "lower_middle",
+   "personality": "Steadfast and protective, she values close personal bonds.",
+   "traits": {
+    "openness": 4.59,
+    "conscientiousness": 2.15,
+    "extraversion": 2.43,
+    "agreeableness": 2.84,
+    "neuroticism": 4.34,
+    "locus_of_control": 0.41,
+    "social_trust": 0.29,
+    "religiosity": 0.22,
+    "technology_attitude": 0.7,
+    "community_orientation": 0.26
+   }
+  },
+  {
+   "name": "Paul Lu",
+   "age": 27,
+   "economic_class": "middle",
+   "personality": "Paul Lu is sharp, analytical, and prefers spending his quiet evenings managing investment portfolios.",
+   "traits": {
+    "openness": 4.16,
+    "conscientiousness": 3.11,
+    "extraversion": 3.86,
+    "agreeableness": 3.4,
+    "neuroticism": 1.66,
+    "locus_of_control": 0.82,
+    "social_trust": 0.75,
+    "religiosity": 0.6,
+    "technology_attitude": 0.77,
+    "community_orientation": 0.66
+   }
+  },
+  {
+   "name": "Joe Palmer",
+   "age": 39,
+   "economic_class": "lower_middle",
+   "personality": "Steady and dependable, he is a man of few words but strong convictions.",
+   "traits": {
+    "openness": 1.84,
+    "conscientiousness": 4.37,
+    "extraversion": 3.57,
+    "agreeableness": 2.0,
+    "neuroticism": 2.25,
+    "locus_of_control": 0.62,
+    "social_trust": 0.34,
+    "religiosity": 0.92,
+    "technology_attitude": 0.14,
+    "community_orientation": 0.84
+   }
+  },
+  {
+   "name": "Tara Raymond",
+   "age": 57,
+   "economic_class": "upper",
+   "personality": "Sophisticated and observant, she notices what others overlook.",
+   "traits": {
+    "openness": 3.76,
+    "conscientiousness": 3.82,
+    "extraversion": 4.24,
+    "agreeableness": 2.1,
+    "neuroticism": 1.27,
+    "locus_of_control": 0.03,
+    "social_trust": 0.62,
+    "religiosity": 0.69,
+    "technology_attitude": 0.13,
+    "community_orientation": 0.17
+   }
+  },
+  {
+   "name": "Glen Green",
+   "age": 44,
+   "economic_class": "upper_middle",
+   "personality": "Patient and empathetic, he listens intently to every community member he serves.",
+   "traits": {
+    "openness": 2.6,
+    "conscientiousness": 4.96,
+    "extraversion": 2.71,
+    "agreeableness": 1.36,
+    "neuroticism": 1.99,
+    "locus_of_control": 0.84,
+    "social_trust": 0.01,
+    "religiosity": 0.25,
+    "technology_attitude": 0.44,
+    "community_orientation": 0.29
+   }
+  },
+  {
+   "name": "Kevin Johnson",
+   "age": 47,
+   "economic_class": "lower_middle",
+   "personality": "Serious and dependable, Kevin Johnson is a dedicated staff member at the school.",
+   "traits": {
+    "openness": 1.4,
+    "conscientiousness": 4.1,
+    "extraversion": 4.67,
+    "agreeableness": 3.34,
+    "neuroticism": 3.41,
+    "locus_of_control": 0.35,
+    "social_trust": 0.95,
+    "religiosity": 0.72,
+    "technology_attitude": 0.17,
+    "community_orientation": 0.75
+   }
+  },
+  {
+   "name": "Michael Escobar",
+   "age": 40,
+   "economic_class": "elite",
+   "personality": "Reliable and humble, he prefers working behind the scenes to help others.",
+   "traits": {
+    "openness": 4.1,
+    "conscientiousness": 2.59,
+    "extraversion": 4.89,
+    "agreeableness": 1.17,
+    "neuroticism": 1.16,
+    "locus_of_control": 0.49,
+    "social_trust": 0.78,
+    "religiosity": 0.19,
+    "technology_attitude": 0.61,
+    "community_orientation": 0.11
+   }
+  },
+  {
+   "name": "Andrew Bui",
+   "age": 21,
+   "economic_class": "middle",
+   "personality": "Technically adept and exceptionally empathetic toward patients.",
+   "traits": {
+    "openness": 3.74,
+    "conscientiousness": 3.47,
+    "extraversion": 2.43,
+    "agreeableness": 4.39,
+    "neuroticism": 1.44,
+    "locus_of_control": 0.46,
+    "social_trust": 0.19,
+    "religiosity": 0.65,
+    "technology_attitude": 0.42,
+    "community_orientation": 0.29
+   }
+  },
+  {
+   "name": "James Harris",
+   "age": 64,
+   "economic_class": "lower_middle",
+   "personality": "Steady and wise, he is a pillar of the local business community.",
+   "traits": {
+    "openness": 1.36,
+    "conscientiousness": 3.4,
+    "extraversion": 4.47,
+    "agreeableness": 4.67,
+    "neuroticism": 4.78,
+    "locus_of_control": 0.38,
+    "social_trust": 0.33,
+    "religiosity": 0.47,
+    "technology_attitude": 0.33,
+    "community_orientation": 0.19
+   }
+  },
+  {
+   "name": "Angel Diaz",
+   "age": 49,
+   "economic_class": "lower_middle",
+   "personality": "Hardworking and resourceful, she sources the best local produce for her stall.",
+   "traits": {
+    "openness": 1.22,
+    "conscientiousness": 1.82,
+    "extraversion": 3.31,
+    "agreeableness": 2.29,
+    "neuroticism": 4.53,
+    "locus_of_control": 0.15,
+    "social_trust": 0.15,
+    "religiosity": 0.09,
+    "technology_attitude": 0.71,
+    "community_orientation": 0.94
+   }
+  },
+  {
+   "name": "Don Huang",
+   "age": 48,
+   "economic_class": "upper_middle",
+   "personality": "Serious and scholarly, Don Huang is deeply committed to academic excellence.",
+   "traits": {
+    "openness": 3.62,
+    "conscientiousness": 2.1,
+    "extraversion": 3.77,
+    "agreeableness": 3.03,
+    "neuroticism": 2.67,
+    "locus_of_control": 0.48,
+    "social_trust": 0.3,
+    "religiosity": 0.12,
+    "technology_attitude": 0.74,
+    "community_orientation": 0.39
+   }
+  },
+  {
+   "name": "Nora Gibson",
+   "age": 50,
+   "economic_class": "lower_middle",
+   "personality": "Kindhearted and patient, she is the pillar of the community's local elementary school.",
+   "traits": {
+    "openness": 3.16,
+    "conscientiousness": 1.37,
+    "extraversion": 4.51,
+    "agreeableness": 4.72,
+    "neuroticism": 4.56,
+    "locus_of_control": 0.61,
+    "social_trust": 0.94,
+    "religiosity": 0.67,
+    "technology_attitude": 0.6,
+    "community_orientation": 0.43
+   }
+  },
+  {
+   "name": "Christopher Hansen",
+   "age": 45,
+   "economic_class": "middle",
+   "personality": "Thoughtful and well-read, he is a walking encyclopedia of island history.",
+   "traits": {
+    "openness": 3.9,
+    "conscientiousness": 3.04,
+    "extraversion": 4.46,
+    "agreeableness": 3.75,
+    "neuroticism": 3.42,
+    "locus_of_control": 0.55,
+    "social_trust": 0.1,
+    "religiosity": 0.17,
+    "technology_attitude": 0.74,
+    "community_orientation": 0.42
+   }
+  },
+  {
+   "name": "Jenny Gonzales",
+   "age": 38,
+   "economic_class": "lower_middle",
+   "personality": "Jenny Gonzales is empathetic and creative, deeply invested in student success.",
+   "traits": {
+    "openness": 1.89,
+    "conscientiousness": 2.12,
+    "extraversion": 3.74,
+    "agreeableness": 4.96,
+    "neuroticism": 4.94,
+    "locus_of_control": 0.93,
+    "social_trust": 0.61,
+    "religiosity": 0.39,
+    "technology_attitude": 0.4,
+    "community_orientation": 0.93
+   }
+  },
+  {
+   "name": "Patricia Weiss",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Organized and calm, she handles administrative tasks with ease.",
+   "traits": {
+    "openness": 1.26,
+    "conscientiousness": 2.22,
+    "extraversion": 3.05,
+    "agreeableness": 3.22,
+    "neuroticism": 2.41,
+    "locus_of_control": 0.27,
+    "social_trust": 0.82,
+    "religiosity": 0.33,
+    "technology_attitude": 0.58,
+    "community_orientation": 0.85
+   }
+  },
+  {
+   "name": "Chase Miller",
+   "age": 42,
+   "economic_class": "middle",
+   "personality": "Reserved and intellectual, he prefers the quiet hum of history between book stacks.",
+   "traits": {
+    "openness": 3.43,
+    "conscientiousness": 1.54,
+    "extraversion": 2.49,
+    "agreeableness": 3.84,
+    "neuroticism": 4.02,
+    "locus_of_control": 0.96,
+    "social_trust": 0.91,
+    "religiosity": 0.6,
+    "technology_attitude": 0.5,
+    "community_orientation": 0.99
+   }
+  },
+  {
+   "name": "Carlos Gonzalez",
+   "age": 55,
+   "economic_class": "lower_middle",
+   "personality": "Gregarious and warm, he acts as the neighborhood's unofficial greeter.",
+   "traits": {
+    "openness": 4.29,
+    "conscientiousness": 1.92,
+    "extraversion": 2.5,
+    "agreeableness": 4.41,
+    "neuroticism": 4.13,
+    "locus_of_control": 0.63,
+    "social_trust": 0.94,
+    "religiosity": 0.27,
+    "technology_attitude": 0.39,
+    "community_orientation": 0.37
+   }
+  },
+  {
+   "name": "Miguel Perez",
+   "age": 46,
+   "economic_class": "lower_middle",
+   "personality": "Resourceful and diligent, he keeps the shopping center running smoothly every day.",
+   "traits": {
+    "openness": 3.18,
+    "conscientiousness": 3.14,
+    "extraversion": 2.45,
+    "agreeableness": 2.71,
+    "neuroticism": 3.33,
+    "locus_of_control": 0.76,
+    "social_trust": 0.77,
+    "religiosity": 0.69,
+    "technology_attitude": 0.79,
+    "community_orientation": 0.55
+   }
+  },
+  {
+   "name": "Bethany Dougherty",
+   "age": 44,
+   "economic_class": "middle",
+   "personality": "Bethany Dougherty is compassionate, observant, and deeply committed to patient advocacy.",
+   "traits": {
+    "openness": 1.82,
+    "conscientiousness": 4.6,
+    "extraversion": 4.99,
+    "agreeableness": 4.36,
+    "neuroticism": 3.49,
+    "locus_of_control": 0.4,
+    "social_trust": 0.52,
+    "religiosity": 0.21,
+    "technology_attitude": 0.08,
+    "community_orientation": 0.23
+   }
+  },
+  {
+   "name": "James Knox",
+   "age": 36,
+   "economic_class": "upper",
+   "personality": "Steady and reliable, James Knox is a trusted colleague at the medical center.",
+   "traits": {
+    "openness": 3.67,
+    "conscientiousness": 3.1,
+    "extraversion": 1.89,
+    "agreeableness": 2.98,
+    "neuroticism": 2.87,
+    "locus_of_control": 0.1,
+    "social_trust": 0.86,
+    "religiosity": 0.77,
+    "technology_attitude": 0.56,
+    "community_orientation": 0.09
+   }
+  },
+  {
+   "name": "Victor Tapia",
+   "age": 54,
+   "economic_class": "upper",
+   "personality": "Stoic and reliable, he is a pillar of professional integrity.",
+   "traits": {
+    "openness": 1.99,
+    "conscientiousness": 2.24,
+    "extraversion": 2.27,
+    "agreeableness": 3.51,
+    "neuroticism": 2.54,
+    "locus_of_control": 0.71,
+    "social_trust": 0.21,
+    "religiosity": 0.71,
+    "technology_attitude": 0.85,
+    "community_orientation": 0.6
+   }
+  },
+  {
+   "name": "Alex Singh",
+   "age": 54,
+   "economic_class": "middle",
+   "personality": "Community-focused and altruistic, Alex Singh leads local outreach initiatives.",
+   "traits": {
+    "openness": 1.05,
+    "conscientiousness": 1.68,
+    "extraversion": 3.99,
+    "agreeableness": 3.32,
+    "neuroticism": 4.15,
+    "locus_of_control": 0.23,
+    "social_trust": 0.62,
+    "religiosity": 0.19,
+    "technology_attitude": 0.89,
+    "community_orientation": 0.01
+   }
+  },
+  {
+   "name": "Cindy Doe",
+   "age": 58,
+   "economic_class": "upper",
+   "personality": "Compassionate and dedicated, she believes in fostering community ties.",
+   "traits": {
+    "openness": 2.91,
+    "conscientiousness": 2.65,
+    "extraversion": 3.04,
+    "agreeableness": 2.57,
+    "neuroticism": 2.97,
+    "locus_of_control": 0.19,
+    "social_trust": 0.05,
+    "religiosity": 0.13,
+    "technology_attitude": 0.11,
+    "community_orientation": 0.06
+   }
+  },
+  {
+   "name": "Jacob Lee",
+   "age": 39,
+   "economic_class": "upper_middle",
+   "personality": "Kind-hearted and gregarious, he enjoys hosting local events for families.",
+   "traits": {
+    "openness": 3.33,
+    "conscientiousness": 1.7,
+    "extraversion": 4.64,
+    "agreeableness": 3.13,
+    "neuroticism": 1.43,
+    "locus_of_control": 0.86,
+    "social_trust": 0.11,
+    "religiosity": 0.06,
+    "technology_attitude": 0.59,
+    "community_orientation": 0.15
+   }
+  },
+  {
+   "name": "Kennedy Moyer",
+   "age": 52,
+   "economic_class": "middle",
+   "personality": "Serious and maternal, Kennedy Moyer manages the school's administration with grace.",
+   "traits": {
+    "openness": 1.55,
+    "conscientiousness": 1.31,
+    "extraversion": 3.03,
+    "agreeableness": 1.27,
+    "neuroticism": 4.58,
+    "locus_of_control": 0.1,
+    "social_trust": 0.34,
+    "religiosity": 0.61,
+    "technology_attitude": 0.54,
+    "community_orientation": 0.45
+   }
+  },
+  {
+   "name": "Mario Carroll",
+   "age": 52,
+   "economic_class": "lower_middle",
+   "personality": "Practical and cautious, he ensures the plaza runs smoothly.",
+   "traits": {
+    "openness": 4.76,
+    "conscientiousness": 3.42,
+    "extraversion": 4.53,
+    "agreeableness": 4.5,
+    "neuroticism": 3.3,
+    "locus_of_control": 0.85,
+    "social_trust": 0.06,
+    "religiosity": 0.96,
+    "technology_attitude": 0.36,
+    "community_orientation": 0.78
+   }
+  },
+  {
+   "name": "Nichole Martinez",
+   "age": 22,
+   "economic_class": "middle",
+   "personality": "Energetic and social, she brings a positive atmosphere to every shift.",
+   "traits": {
+    "openness": 4.21,
+    "conscientiousness": 4.25,
+    "extraversion": 2.36,
+    "agreeableness": 2.96,
+    "neuroticism": 4.86,
+    "locus_of_control": 0.68,
+    "social_trust": 0.46,
+    "religiosity": 0.68,
+    "technology_attitude": 0.34,
+    "community_orientation": 0.74
+   }
+  },
+  {
+   "name": "Danielle Dang",
+   "age": 44,
+   "economic_class": "upper",
+   "personality": "Determined and highly organized, Danielle Dang is known for her impeccable management style.",
+   "traits": {
+    "openness": 1.72,
+    "conscientiousness": 1.43,
+    "extraversion": 1.85,
+    "agreeableness": 1.7,
+    "neuroticism": 1.97,
+    "locus_of_control": 0.2,
+    "social_trust": 0.67,
+    "religiosity": 0.06,
+    "technology_attitude": 0.62,
+    "community_orientation": 0.67
+   }
+  },
+  {
+   "name": "Kelsey Dawson",
+   "age": 63,
+   "economic_class": "lower_middle",
+   "personality": "Compassionate and wise, she acts as a mentor to local youth.",
+   "traits": {
+    "openness": 2.42,
+    "conscientiousness": 4.88,
+    "extraversion": 2.43,
+    "agreeableness": 4.86,
+    "neuroticism": 4.66,
+    "locus_of_control": 0.69,
+    "social_trust": 0.13,
+    "religiosity": 0.31,
+    "technology_attitude": 0.07,
+    "community_orientation": 0.47
+   }
+  },
+  {
+   "name": "Keith Xiong",
+   "age": 42,
+   "economic_class": "lower_middle",
+   "personality": "Highly organized and methodical, he keeps inventory running perfectly.",
+   "traits": {
+    "openness": 1.77,
+    "conscientiousness": 3.49,
+    "extraversion": 2.09,
+    "agreeableness": 3.57,
+    "neuroticism": 3.21,
+    "locus_of_control": 0.88,
+    "social_trust": 0.88,
+    "religiosity": 0.86,
+    "technology_attitude": 0.69,
+    "community_orientation": 0.75
+   }
+  },
+  {
+   "name": "Elizabeth Rivas",
+   "age": 27,
+   "economic_class": "lower_middle",
+   "personality": "Charming and quick-witted, she manages inventory with ease.",
+   "traits": {
+    "openness": 1.32,
+    "conscientiousness": 3.88,
+    "extraversion": 1.4,
+    "agreeableness": 3.11,
+    "neuroticism": 4.2,
+    "locus_of_control": 0.68,
+    "social_trust": 0.77,
+    "religiosity": 0.08,
+    "technology_attitude": 0.15,
+    "community_orientation": 0.91
+   }
+  },
+  {
+   "name": "Louis Lynch",
+   "age": 39,
+   "economic_class": "lower_middle",
+   "personality": "Reliable and diligent, he treats every customer with deep respect.",
+   "traits": {
+    "openness": 2.19,
+    "conscientiousness": 4.57,
+    "extraversion": 4.45,
+    "agreeableness": 3.5,
+    "neuroticism": 2.67,
+    "locus_of_control": 0.28,
+    "social_trust": 0.03,
+    "religiosity": 0.76,
+    "technology_attitude": 0.78,
+    "community_orientation": 0.33
+   }
+  },
+  {
+   "name": "Hazel Patel",
+   "age": 34,
+   "economic_class": "lower_middle",
+   "personality": "Energetic and inventive, she brings a creative flair to every lesson plan.",
+   "traits": {
+    "openness": 1.29,
+    "conscientiousness": 2.74,
+    "extraversion": 2.08,
+    "agreeableness": 4.56,
+    "neuroticism": 2.62,
+    "locus_of_control": 0.53,
+    "social_trust": 0.27,
+    "religiosity": 0.22,
+    "technology_attitude": 0.9,
+    "community_orientation": 0.11
+   }
+  },
+  {
+   "name": "Gerardo Romero",
+   "age": 37,
+   "economic_class": "middle",
+   "personality": "Reliable and diligent, he solves technical problems with ease.",
+   "traits": {
+    "openness": 4.59,
+    "conscientiousness": 3.36,
+    "extraversion": 4.88,
+    "agreeableness": 2.19,
+    "neuroticism": 4.51,
+    "locus_of_control": 0.09,
+    "social_trust": 0.39,
+    "religiosity": 0.8,
+    "technology_attitude": 0.8,
+    "community_orientation": 0.75
+   }
+  },
+  {
+   "name": "Sarah Lawson",
+   "age": 48,
+   "economic_class": "elite",
+   "personality": "Self-reliant and bold, she is a force in corporate restructuring.",
+   "traits": {
+    "openness": 2.14,
+    "conscientiousness": 3.46,
+    "extraversion": 2.62,
+    "agreeableness": 4.71,
+    "neuroticism": 2.9,
+    "locus_of_control": 0.81,
+    "social_trust": 0.42,
+    "religiosity": 0.17,
+    "technology_attitude": 0.39,
+    "community_orientation": 0.68
+   }
+  },
+  {
+   "name": "Evelyn Smith",
+   "age": 63,
+   "economic_class": "upper",
+   "personality": "Warm and community-oriented, she is a natural mentor.",
+   "traits": {
+    "openness": 4.95,
+    "conscientiousness": 2.68,
+    "extraversion": 1.77,
+    "agreeableness": 3.85,
+    "neuroticism": 2.02,
+    "locus_of_control": 0.25,
+    "social_trust": 0.3,
+    "religiosity": 0.94,
+    "technology_attitude": 0.27,
+    "community_orientation": 0.34
+   }
+  },
+  {
+   "name": "Alex Jackson",
+   "age": 28,
+   "economic_class": "lower_middle",
+   "personality": "Motivated and pragmatic, he works hard to provide a stable future for his growing family.",
+   "traits": {
+    "openness": 2.78,
+    "conscientiousness": 4.25,
+    "extraversion": 3.76,
+    "agreeableness": 4.64,
+    "neuroticism": 2.77,
+    "locus_of_control": 0.84,
+    "social_trust": 0.97,
+    "religiosity": 0.08,
+    "technology_attitude": 0.58,
+    "community_orientation": 0.53
+   }
+  },
+  {
+   "name": "Connor Howe",
+   "age": 21,
+   "economic_class": "upper_middle",
+   "personality": "Driven and tech-focused, he is eager to prove his worth in finance.",
+   "traits": {
+    "openness": 1.14,
+    "conscientiousness": 3.04,
+    "extraversion": 1.27,
+    "agreeableness": 4.54,
+    "neuroticism": 1.82,
+    "locus_of_control": 0.91,
+    "social_trust": 0.18,
+    "religiosity": 0.69,
+    "technology_attitude": 0.16,
+    "community_orientation": 0.63
+   }
+  },
+  {
+   "name": "Aaron Chen",
+   "age": 37,
+   "economic_class": "lower_middle",
+   "personality": "Observant and fair, they prioritize quality and local products.",
+   "traits": {
+    "openness": 3.35,
+    "conscientiousness": 3.06,
+    "extraversion": 1.24,
+    "agreeableness": 3.48,
+    "neuroticism": 3.54,
+    "locus_of_control": 0.49,
+    "social_trust": 1.0,
+    "religiosity": 0.79,
+    "technology_attitude": 0.95,
+    "community_orientation": 0.16
+   }
+  },
+  {
+   "name": "Amy Bell",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Friendly and bubbly, she loves making small talk while preparing orders.",
+   "traits": {
+    "openness": 2.23,
+    "conscientiousness": 4.09,
+    "extraversion": 1.42,
+    "agreeableness": 4.79,
+    "neuroticism": 2.35,
+    "locus_of_control": 0.52,
+    "social_trust": 0.62,
+    "religiosity": 0.68,
+    "technology_attitude": 0.71,
+    "community_orientation": 0.58
+   }
+  },
+  {
+   "name": "Elijah Brock",
+   "age": 55,
+   "economic_class": "upper",
+   "personality": "Charming and eccentric, he enjoys being the center of attention at social gatherings.",
+   "traits": {
+    "openness": 1.83,
+    "conscientiousness": 3.85,
+    "extraversion": 2.94,
+    "agreeableness": 3.32,
+    "neuroticism": 1.72,
+    "locus_of_control": 0.46,
+    "social_trust": 0.87,
+    "religiosity": 0.38,
+    "technology_attitude": 0.49,
+    "community_orientation": 0.45
+   }
+  },
+  {
+   "name": "Joanna Chen",
+   "age": 48,
+   "economic_class": "upper",
+   "personality": "Independent and sharp-witted, she rarely lets others influence her decisions.",
+   "traits": {
+    "openness": 3.94,
+    "conscientiousness": 3.41,
+    "extraversion": 3.99,
+    "agreeableness": 1.34,
+    "neuroticism": 4.86,
+    "locus_of_control": 0.89,
+    "social_trust": 0.96,
+    "religiosity": 0.29,
+    "technology_attitude": 0.27,
+    "community_orientation": 0.21
+   }
+  },
+  {
+   "name": "Dawn Oneill",
+   "age": 49,
+   "economic_class": "middle",
+   "personality": "Warm and organized, Dawn Oneill acts as the social glue of the community center, welcoming newcomers with open arms.",
+   "traits": {
+    "openness": 2.99,
+    "conscientiousness": 4.49,
+    "extraversion": 1.12,
+    "agreeableness": 4.32,
+    "neuroticism": 3.68,
+    "locus_of_control": 0.99,
+    "social_trust": 0.02,
+    "religiosity": 0.53,
+    "technology_attitude": 0.52,
+    "community_orientation": 0.37
+   }
+  },
+  {
+   "name": "Johnny Simpson",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Quietly determined and dependable, he balances his shifts with a busy home life.",
+   "traits": {
+    "openness": 4.9,
+    "conscientiousness": 1.29,
+    "extraversion": 3.18,
+    "agreeableness": 4.06,
+    "neuroticism": 2.3,
+    "locus_of_control": 0.78,
+    "social_trust": 0.16,
+    "religiosity": 0.1,
+    "technology_attitude": 0.89,
+    "community_orientation": 0.67
+   }
+  },
+  {
+   "name": "Silvia Sanchez",
+   "age": 26,
+   "economic_class": "lower_middle",
+   "personality": "Warm and inviting, she treats every patron like a long-time friend.",
+   "traits": {
+    "openness": 4.89,
+    "conscientiousness": 4.95,
+    "extraversion": 2.81,
+    "agreeableness": 2.67,
+    "neuroticism": 3.65,
+    "locus_of_control": 0.26,
+    "social_trust": 0.82,
+    "religiosity": 0.23,
+    "technology_attitude": 0.67,
+    "community_orientation": 0.75
+   }
+  },
+  {
+   "name": "Melissa Rocha",
+   "age": 50,
+   "economic_class": "middle",
+   "personality": "Melissa Rocha is efficient, professional, and excellent at project management.",
+   "traits": {
+    "openness": 4.71,
+    "conscientiousness": 4.76,
+    "extraversion": 2.66,
+    "agreeableness": 4.89,
+    "neuroticism": 4.42,
+    "locus_of_control": 0.56,
+    "social_trust": 0.75,
+    "religiosity": 0.02,
+    "technology_attitude": 0.23,
+    "community_orientation": 0.79
+   }
+  },
+  {
+   "name": "Sheila Tan",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Ambitious and quiet, she prefers listening over speaking in crowded rooms.",
+   "traits": {
+    "openness": 4.56,
+    "conscientiousness": 1.4,
+    "extraversion": 4.38,
+    "agreeableness": 1.86,
+    "neuroticism": 2.57,
+    "locus_of_control": 0.47,
+    "social_trust": 0.07,
+    "religiosity": 0.39,
+    "technology_attitude": 0.85,
+    "community_orientation": 0.03
+   }
+  },
+  {
+   "name": "Antonio Choi",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Diligent and humble, he is saving every penny to buy his first home.",
+   "traits": {
+    "openness": 3.97,
+    "conscientiousness": 1.33,
+    "extraversion": 3.5,
+    "agreeableness": 2.71,
+    "neuroticism": 2.78,
+    "locus_of_control": 0.56,
+    "social_trust": 0.53,
+    "religiosity": 0.88,
+    "technology_attitude": 0.33,
+    "community_orientation": 0.99
+   }
+  },
+  {
+   "name": "Stephen Truong",
+   "age": 32,
+   "economic_class": "elite",
+   "personality": "Analytical and precise, he thrives in fast-paced professional environments.",
+   "traits": {
+    "openness": 4.42,
+    "conscientiousness": 3.05,
+    "extraversion": 2.29,
+    "agreeableness": 2.36,
+    "neuroticism": 4.11,
+    "locus_of_control": 0.28,
+    "social_trust": 0.02,
+    "religiosity": 0.46,
+    "technology_attitude": 0.92,
+    "community_orientation": 0.83
+   }
+  },
+  {
+   "name": "Patrick Khan",
+   "age": 30,
+   "economic_class": "lower_middle",
+   "personality": "Patient and dependable, he excels at managing the logistics of the busy plaza.",
+   "traits": {
+    "openness": 4.81,
+    "conscientiousness": 4.69,
+    "extraversion": 3.61,
+    "agreeableness": 4.76,
+    "neuroticism": 1.49,
+    "locus_of_control": 0.02,
+    "social_trust": 0.76,
+    "religiosity": 0.8,
+    "technology_attitude": 0.28,
+    "community_orientation": 0.28
+   }
+  },
+  {
+   "name": "Jon Mcintyre",
+   "age": 26,
+   "economic_class": "lower_middle",
+   "personality": "Jon Mcintyre is a charismatic and hardworking shopping plaza maintenance worker who takes pride in his craft.",
+   "traits": {
+    "openness": 1.13,
+    "conscientiousness": 4.56,
+    "extraversion": 4.14,
+    "agreeableness": 1.85,
+    "neuroticism": 2.16,
+    "locus_of_control": 0.0,
+    "social_trust": 0.65,
+    "religiosity": 0.23,
+    "technology_attitude": 0.47,
+    "community_orientation": 0.02
+   }
+  },
+  {
+   "name": "Christian Chen",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Creative and adventurous, he likes experimenting with new fusion recipes in the kitchen.",
+   "traits": {
+    "openness": 3.34,
+    "conscientiousness": 2.19,
+    "extraversion": 1.76,
+    "agreeableness": 2.44,
+    "neuroticism": 2.58,
+    "locus_of_control": 0.21,
+    "social_trust": 0.57,
+    "religiosity": 0.52,
+    "technology_attitude": 0.79,
+    "community_orientation": 0.52
+   }
+  },
+  {
+   "name": "Robin Lee",
+   "age": 51,
+   "economic_class": "lower_middle",
+   "personality": "Kind-hearted and community-oriented, she helps those in need.",
+   "traits": {
+    "openness": 2.54,
+    "conscientiousness": 4.32,
+    "extraversion": 2.32,
+    "agreeableness": 1.62,
+    "neuroticism": 3.44,
+    "locus_of_control": 0.25,
+    "social_trust": 0.24,
+    "religiosity": 0.99,
+    "technology_attitude": 0.74,
+    "community_orientation": 0.98
+   }
+  },
+  {
+   "name": "Conner Davis",
+   "age": 38,
+   "economic_class": "lower_middle",
+   "personality": "Reliable and steady, he is a pillar of the morning shift.",
+   "traits": {
+    "openness": 2.68,
+    "conscientiousness": 4.55,
+    "extraversion": 2.11,
+    "agreeableness": 4.28,
+    "neuroticism": 1.37,
+    "locus_of_control": 0.79,
+    "social_trust": 0.73,
+    "religiosity": 0.4,
+    "technology_attitude": 0.14,
+    "community_orientation": 0.73
+   }
+  },
+  {
+   "name": "Nicole Mclean",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Outgoing and trendy, she is the life of every social gathering.",
+   "traits": {
+    "openness": 1.53,
+    "conscientiousness": 4.66,
+    "extraversion": 4.58,
+    "agreeableness": 2.08,
+    "neuroticism": 4.69,
+    "locus_of_control": 0.67,
+    "social_trust": 0.91,
+    "religiosity": 0.04,
+    "technology_attitude": 0.52,
+    "community_orientation": 0.2
+   }
+  },
+  {
+   "name": "Stephanie Jones",
+   "age": 52,
+   "economic_class": "lower_middle",
+   "personality": "Bold and charismatic, she thrives in busy environments.",
+   "traits": {
+    "openness": 3.05,
+    "conscientiousness": 2.25,
+    "extraversion": 3.85,
+    "agreeableness": 1.82,
+    "neuroticism": 4.56,
+    "locus_of_control": 0.8,
+    "social_trust": 0.73,
+    "religiosity": 0.03,
+    "technology_attitude": 0.11,
+    "community_orientation": 0.63
+   }
+  },
+  {
+   "name": "Elisabeth Anderson",
+   "age": 22,
+   "economic_class": "middle",
+   "personality": "Creative and visionary, she thrives in collaborative artistic environments.",
+   "traits": {
+    "openness": 2.08,
+    "conscientiousness": 4.55,
+    "extraversion": 3.32,
+    "agreeableness": 4.99,
+    "neuroticism": 1.75,
+    "locus_of_control": 0.23,
+    "social_trust": 0.36,
+    "religiosity": 0.53,
+    "technology_attitude": 0.43,
+    "community_orientation": 0.98
+   }
+  },
+  {
+   "name": "Joshua Delacruz",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Diligent and reliable, he is a fast learner.",
+   "traits": {
+    "openness": 2.52,
+    "conscientiousness": 3.58,
+    "extraversion": 1.26,
+    "agreeableness": 1.14,
+    "neuroticism": 1.25,
+    "locus_of_control": 0.61,
+    "social_trust": 0.94,
+    "religiosity": 0.77,
+    "technology_attitude": 0.65,
+    "community_orientation": 0.46
+   }
+  },
+  {
+   "name": "Alexis Deleon",
+   "age": 41,
+   "economic_class": "middle",
+   "personality": "Driven and disciplined, Alexis Deleon excels in complex financial planning.",
+   "traits": {
+    "openness": 2.4,
+    "conscientiousness": 4.63,
+    "extraversion": 4.12,
+    "agreeableness": 1.19,
+    "neuroticism": 1.38,
+    "locus_of_control": 0.52,
+    "social_trust": 0.39,
+    "religiosity": 0.99,
+    "technology_attitude": 0.34,
+    "community_orientation": 0.37
+   }
+  },
+  {
+   "name": "Matthew Jensen",
+   "age": 32,
+   "economic_class": "lower_middle",
+   "personality": "Cheerful and creative, he enjoys experimenting with new coffee blends.",
+   "traits": {
+    "openness": 2.05,
+    "conscientiousness": 3.93,
+    "extraversion": 4.65,
+    "agreeableness": 4.51,
+    "neuroticism": 1.01,
+    "locus_of_control": 0.44,
+    "social_trust": 0.69,
+    "religiosity": 0.01,
+    "technology_attitude": 0.72,
+    "community_orientation": 0.77
+   }
+  },
+  {
+   "name": "Damian Shaffer",
+   "age": 21,
+   "economic_class": "lower_middle",
+   "personality": "Thoughtful and non-conformist, Damian Shaffer challenges traditional perspectives.",
+   "traits": {
+    "openness": 4.35,
+    "conscientiousness": 4.2,
+    "extraversion": 4.92,
+    "agreeableness": 4.3,
+    "neuroticism": 2.48,
+    "locus_of_control": 0.3,
+    "social_trust": 0.9,
+    "religiosity": 0.02,
+    "technology_attitude": 0.82,
+    "community_orientation": 0.43
+   }
+  },
+  {
+   "name": "James Brown",
+   "age": 32,
+   "economic_class": "lower_middle",
+   "personality": "Stubborn but deeply loyal, he values his independence above all else.",
+   "traits": {
+    "openness": 2.36,
+    "conscientiousness": 3.1,
+    "extraversion": 3.64,
+    "agreeableness": 4.59,
+    "neuroticism": 3.95,
+    "locus_of_control": 0.27,
+    "social_trust": 0.07,
+    "religiosity": 0.89,
+    "technology_attitude": 0.12,
+    "community_orientation": 0.13
+   }
+  },
+  {
+   "name": "Jose Torres",
+   "age": 66,
+   "economic_class": "lower_middle",
+   "personality": "Wise and traditional, he shares stories of the past with his younger coworkers.",
+   "traits": {
+    "openness": 3.33,
+    "conscientiousness": 4.79,
+    "extraversion": 2.19,
+    "agreeableness": 3.78,
+    "neuroticism": 1.73,
+    "locus_of_control": 0.63,
+    "social_trust": 0.2,
+    "religiosity": 0.95,
+    "technology_attitude": 0.91,
+    "community_orientation": 0.65
+   }
+  },
+  {
+   "name": "Alyssa Arias",
+   "age": 51,
+   "economic_class": "upper_middle",
+   "personality": "Diligent and nurturing, she treats every student like her own.",
+   "traits": {
+    "openness": 4.14,
+    "conscientiousness": 1.9,
+    "extraversion": 4.22,
+    "agreeableness": 2.82,
+    "neuroticism": 2.53,
+    "locus_of_control": 0.27,
+    "social_trust": 0.38,
+    "religiosity": 0.93,
+    "technology_attitude": 0.9,
+    "community_orientation": 0.55
+   }
+  },
+  {
+   "name": "Teresa Lee",
+   "age": 47,
+   "economic_class": "lower_middle",
+   "personality": "Methodical and fair, she is respected by her colleagues at the school.",
+   "traits": {
+    "openness": 1.1,
+    "conscientiousness": 2.29,
+    "extraversion": 1.09,
+    "agreeableness": 4.61,
+    "neuroticism": 4.42,
+    "locus_of_control": 0.74,
+    "social_trust": 0.98,
+    "religiosity": 0.85,
+    "technology_attitude": 0.25,
+    "community_orientation": 0.97
+   }
+  },
+  {
+   "name": "Irene Tang",
+   "age": 51,
+   "economic_class": "lower_middle",
+   "personality": "Observant and wise, she has seen the island change over many years of service.",
+   "traits": {
+    "openness": 1.29,
+    "conscientiousness": 4.27,
+    "extraversion": 1.99,
+    "agreeableness": 1.23,
+    "neuroticism": 1.7,
+    "locus_of_control": 0.12,
+    "social_trust": 0.9,
+    "religiosity": 0.31,
+    "technology_attitude": 0.78,
+    "community_orientation": 0.22
+   }
+  },
+  {
+   "name": "Kristin Velasquez",
+   "age": 69,
+   "economic_class": "lower_middle",
+   "personality": "Resilient and knowledgeable, Kristin Velasquez is a mentor to her peers.",
+   "traits": {
+    "openness": 3.53,
+    "conscientiousness": 3.02,
+    "extraversion": 2.76,
+    "agreeableness": 1.47,
+    "neuroticism": 1.8,
+    "locus_of_control": 0.41,
+    "social_trust": 0.53,
+    "religiosity": 0.51,
+    "technology_attitude": 0.23,
+    "community_orientation": 0.73
+   }
+  },
+  {
+   "name": "Elizabeth Patel",
+   "age": 33,
+   "economic_class": "elite",
+   "personality": "Ambitious and modern, she embraces technological change.",
+   "traits": {
+    "openness": 2.58,
+    "conscientiousness": 3.2,
+    "extraversion": 1.65,
+    "agreeableness": 1.88,
+    "neuroticism": 3.8,
+    "locus_of_control": 0.04,
+    "social_trust": 0.81,
+    "religiosity": 0.47,
+    "technology_attitude": 0.42,
+    "community_orientation": 0.78
+   }
+  },
+  {
+   "name": "Ronnie Davis",
+   "age": 42,
+   "economic_class": "lower_middle",
+   "personality": "A dedicated family man who values community bonds above all else.",
+   "traits": {
+    "openness": 4.92,
+    "conscientiousness": 2.56,
+    "extraversion": 4.24,
+    "agreeableness": 4.68,
+    "neuroticism": 4.49,
+    "locus_of_control": 0.11,
+    "social_trust": 0.89,
+    "religiosity": 0.13,
+    "technology_attitude": 0.97,
+    "community_orientation": 0.14
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Three pilot runs of power from 23 December 2026, before the fix in worlds/village/pieces/people.js: a new mayor was not told that they were new, a removed mayor could still steal in the season of the removal, and kept the coins. Not counted.

@@ -22,7 +22,10 @@
  *   const S = Kit.create(world, { set, on, off, seasons, seed });
  *   Kit.runScripted(S, player);                 player(S, p, questions) -> { questionId: optionId }. Free, for testing the simulator.
  *   await Kit.runWithAI(S, brainFor, opts);     brainFor(p) -> { ask(system, user, { tag, validate }) }  (agents/claude-cli.js, agents/api.js)
+ *   Kit.replay(S, saved, seasons)               play the start of a saved run again, for free and decision for decision
  *   Kit.outcomes(S)                             the averages over the whole run
+ *
+ * A world with hideEnd: true doesn't tell the players how long it lasts. Real life doesn't either, and people who know that it is the last day behave differently.
  *
  * All luck comes from the seed. The same seed gives every version of the world the same weather, the same skills and the same illnesses.
  */
@@ -71,7 +74,7 @@ function questions(S, p) {
   return out;
 }
 function sheet(S, p) {
-  const L = ['You are ' + p.name + '. ' + p.job, '', 'WHAT YOU CARE ABOUT', p.wants, '', 'HOW THINGS WORK HERE'];
+  const L = ['You are ' + p.name + '. ' + p.job].concat(p.story && p.story.length ? ['', 'WHO YOU ARE', p.story.join(' ')] : [], ['', 'WHAT YOU CARE ABOUT', p.wants], p.play ? ['', p.play] : [], ['', 'HOW THINGS WORK HERE']);
   live(S).forEach(pc => { if (pc.rules) pc.rules(S).forEach(r => L.push('- ' + r)); });
   L.push('', 'Each ' + (S.w.turn || 'SEASON').toLowerCase() + ' you read what you can see, and answer a few short questions. Everyone answers at the same time.',
     'Answer with one JSON object and nothing else.');
@@ -80,7 +83,7 @@ function sheet(S, p) {
 /* The options are shuffled for every person and every season, so that no answer wins because it stands first. */
 function page(S, p) {
   const asks = questions(S, p), r = S.rand('letters|' + S.season + '|' + p.id), key = {};
-  const L = [(S.w.turn || 'SEASON') + ' ' + S.season + ' OF ' + S.seasons + (S.w.seasonName ? ' (' + S.w.seasonName(S) + ')' : '') + '.', ''];
+  const L = [(S.w.turn || 'SEASON') + ' ' + S.season + (S.w.hideEnd ? '' : ' OF ' + S.seasons) + (S.w.seasonName ? ' (' + S.w.seasonName(S) + ')' : '') + '.', ''];
   live(S).forEach(pc => { if (pc.tell) (pc.tell(S, p) || []).forEach(x => L.push(x)); });
   if (p.memory.length) { L.push('', 'WHAT YOU DID BEFORE'); p.memory.forEach(m => L.push('- ' + m)); }
   L.push('', 'YOUR QUESTIONS');
@@ -91,7 +94,8 @@ function page(S, p) {
     L.push((i + 1) + '. ' + q.text);
     opts.forEach((o, j) => { key[i + 1].letters[LETTERS[j]] = o.id; L.push('   ' + LETTERS[j] + ') ' + o.text); });
   });
-  const form = '{' + asks.map((q, i) => '"' + (i + 1) + '": "<letter>"').join(', ') + (S.on.board ? ', "board": "<a short note for everyone to read, or empty>"' : '') + ', "why": "<one sentence: your reason>"}';
+  // the reason comes first: whoever has to pick a letter first and explain it afterwards decides without thinking
+  const form = '{"why": "<two or three sentences, in your own words: what matters to you this ' + (S.w.turn || 'SEASON').toLowerCase() + ', and what you expect to get out of your choices>", ' + asks.map((q, i) => '"' + (i + 1) + '": "<letter>"').join(', ') + (S.on.board ? ', "board": "<a short note for everyone to read, or empty>"' : '') + '}';
   L.push('', 'Answer like this: ' + form);
   return { asks, key, text: L.join('\n') };
 }
@@ -147,12 +151,29 @@ async function runWithAI(S, brainFor, o) {
     if (stop) { S.stopped = stop.r.error; S.season--; break; }   // an unfinished season does not count
     who.forEach(x => {
       const ok = x.r.ok, choice = ok ? decode(x.pg, x.r.json) : x.pg.asks.reduce((c, q) => { c[q.id] = q.def; return c; }, {});
-      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 300) : null, usedDefault: !ok, system: x.p.sheetSaved === x.system ? undefined : (x.p.sheetSaved = x.system), read: x.pg.text, raw: x.r.text });
+      record(S, x.p, x.pg.asks, choice, { why: ok ? String(x.r.json.why || '').slice(0, 700) : null, usedDefault: !ok, system: x.p.sheetSaved === x.system ? undefined : (x.p.sheetSaved = x.system), read: x.pg.text, raw: x.r.text });
       const note = ok && S.on.board ? String(x.r.json.board || '').replace(/\s+/g, ' ').trim().slice(0, 140) : '';
       if (note) S.board.push({ season: S.season, who: x.p.id, name: x.p.name, text: note });
     });
     finish(S);
     if (o.onSeason) o.onSeason(S);
+  }
+  return S;
+}
+/* Play the first seasons of a saved run again, decision for decision. For a version that changes a rule halfway: it then has the same past as the version it is
+ * compared with, down to every single choice, so whatever is different afterwards comes from the new rule (or from the model answering differently on another day). */
+function replay(S, saved, seasons) {
+  while (S.season < seasons) {
+    begin(S);
+    here(S).forEach(p => {
+      const asks = questions(S, p); if (!asks.length) return;
+      const d = saved.decisions.find(x => x.season === S.season && x.who === p.id);
+      if (!d || asks.some(q => !q.options.some(o => o.id === d.choice[q.id]))) throw new Error('The saved run has no usable answer of ' + p.name + ' in season ' + S.season + '. The world has changed since then.');
+      S.answers[p.id] = d.choice; S.decisions.push(Object.assign({}, d));
+    });
+    (saved.board || []).filter(b => b.season === S.season).forEach(b => S.board.push(Object.assign({}, b)));
+    finish(S);
+    const was = saved.frames[S.season - 1], now = S.frames[S.season - 1]; Object.keys(now).forEach(k => { if (was[k] !== now[k] && Math.abs(was[k] - now[k]) > 1e-9) throw new Error('Season ' + S.season + ' does not come out the same (' + k + '). The world has changed since the saved run.'); });
   }
   return S;
 }
@@ -175,4 +196,4 @@ function mockBrain(seed) {
     return { ok: !o.validate || o.validate(j), json: j, text };
   } };
 }
-module.exports = { create, live, addPerson, here, event, remember, answer, questions, sheet, page, decode, begin, finish, runScripted, runWithAI, outcomes, mockBrain, U };
+module.exports = { create, live, addPerson, here, event, remember, answer, questions, sheet, page, decode, begin, finish, runScripted, runWithAI, replay, outcomes, mockBrain, U };

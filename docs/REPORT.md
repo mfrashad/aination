@@ -1,24 +1,24 @@
 # AI Nation: what happens to society after AI?
 
-**An AI economic simulator: a small village in which every person is played by a large language model.** We use it to test how different economic systems and rules hold up once AI and robots do most of the work. Researchers call this kind of model [generative agent-based modelling](https://arxiv.org/abs/2312.03664).
+**An AI economic simulator, in which every person is played by a large language model.** We use it to simulate how different economic systems and rules hold up once AI and robots do most of the work. Researchers call this kind of model [generative agent-based modelling](https://arxiv.org/abs/2312.03664).
 
 **Report v0.9 · 23 December 2026 · draft**
 
 > **In short.** AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, it's hard to see how our economy could keep working the way it does now. Who gets the money then, who decides, and what do the rest of us live on? That is the problem of post-AI economics, and we want to find out which rules still work for people when the economy no longer needs them.
 >
-> To test this, I built a small simulated village in which every person is played by an AI: the workers, the business owners and the mayor. The rules can be changed one at a time, so we can build two versions of the village that differ in exactly one rule, and compare what happens.
+> To test this, I built an economic simulator in which every person is played by an AI: the workers, the business owners and the mayor. The rules can be changed one at a time, so we can simulate two versions of the same economy that differ in exactly one rule, and compare what happens.
 >
 > We test two ideas. The first one is socialism run by AI: **can a benevolent AI make socialism work?** Sharing everything is an obvious answer once robots do the work, but critics say that rulers become corrupt, nobody knows enough to plan an economy, and people stop working. AI might have an answer to each of those. The second one is capitalism as we know it: **what happens to it** if robots arrive in an economy like today's? Both lead to questions about AI safety: whether the AI stays benevolent, who owns the robots, what people live on without a job, and how a ruler treats people it no longer needs.
 >
-> **No AI has lived in the village yet, so there are no results.** This report explains the idea, how the village works, what we expect to happen, and how we try to keep the test fair. A first pilot costs a few dollars.
+> **We've only run a few small pilot simulations with real AIs, and we used those to fix the simulator, so there are no results yet.** This report explains the idea, how the simulator works, what we expect to happen, and how we try to keep the test fair. [The notes on the test runs](../questions/results/README.md) say what we changed and why.
 
-There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a simple version](../site/index.html), [a longer one that's still in plain words](../site/medium.html), [a detailed version for researchers](../site/detailed.html), a page for each of the eleven experiments, [a page about how the village works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
+There is also a website with pictures. Run `node dev-server.js` and open http://localhost:8765/site/index.html. It has [a simple version](../site/index.html), [a longer one that's still in plain words](../site/medium.html), [a detailed version for researchers](../site/detailed.html), a page for each of the eleven experiments, [a page about how the simulator works](../site/experiments-detailed.html), and [the results of the first version](../site/results.html).
 
 ---
 
 ## 1. The idea
 
-![The village after AI](../site/how/img/village/after-ai.webp)
+![The simulated economy after AI](../site/how/img/village/after-ai.webp)
 
 ### The problem: AI is getting good at our jobs
 
@@ -57,7 +57,7 @@ Most AI safety research looks at the AI itself: what it can do, and how to stop 
 | Area | What SIRA asks | What we test |
 |---|---|---|
 | **Work and income** | "how the economic gains are shared", and "which policies, from retraining to income support, help people whose work is changed by AI" | robots that slowly take over the work in an economy like today's *(5)*, who owns them *(6)*, basic income against basic services *(7)*, and how people get paid *(4)* |
-| **Institutions and governance** | "why rules for overseeing AI succeed or fail" | an AI that runs the whole village *(3)*, and a reporter and a judge who can stop it *(9)* |
+| **Institutions and governance** | "why rules for overseeing AI succeed or fail" | an AI that governs the whole economy *(3)*, and a reporter and a judge who can stop it *(9)* |
 | **Power and wealth** | "what happens to the bargaining power of workers and citizens as their labor and cooperation matter less" | an AI in charge with nobody checking *(8)*, and a ruler who no longer needs people's work *(10)* |
 | **Geopolitics and international order** | "what would make international agreements on AI possible to verify and enforce" | two rivals with a deal, and then someone who can check it *(11)* |
 
@@ -65,9 +65,39 @@ The numbers are our experiments. SIRA isn't involved in this project. The quotes
 
 There is also a lot in these areas that we don't cover. Only one of the experiments has elections, nobody retrains for a new job, and we don't look at what losing a job does to someone's sense of purpose.
 
+### How this could change real rules
+
+We want an economy and a government that still work for everyone once AI can do most of our jobs. A simulation can't create that, so here is how we think it could help. This is called a theory of change: you write down every step between what you do and what you hope for, so that other people can see where it might go wrong.
+
+To get new rules, a government has to know what to do, and enough people have to want it. That's called political will. So we use every experiment twice. Decision-makers get the research, which shows them which rules look promising and which ones get abused. Everyone else gets the same results as short videos and explainers that are fun to watch, because in a democracy, it's hard to ignore something that a lot of voters care about.
+
+```mermaid
+flowchart LR
+  A["We simulate<br>a new rule"] --> B["Research and data<br>for the people who decide"]
+  A --> C["Videos and explainers<br>for everyone else"]
+  B -.-> D["Decision-makers know<br>which rules look promising"]
+  C -.-> E["The public knows what's<br>at stake, and cares"]
+  E -. "votes and pressure" .-> D
+  D -.-> F["Political will"]
+  E -.-> F
+  F -.-> G["An economy that works<br>for everyone after AI"]
+```
+
+The dotted arrows depend on other people. Every step rests on an assumption that could be wrong:
+
+| Step | What we assume | What we know so far |
+|---|---|---|
+| Simulation to research | AI agents react to rules and incentives enough like people for a comparison between rules to mean something. | Unknown. Experiments 1 and 2 test it, and the others don't tell us much if they fail. |
+| Research to decision-makers | They use a simulation to choose what to try for real, and not as proof. | Untested. There are no results to show them yet, and no economist has reviewed the design. |
+| Videos to the public | Stories reach people who would never read a paper, and change what some of them think. | The effects are real but small (section 10). We plan to ask viewers the same questions before and after. |
+| The public to decision-makers | Governments respond to what voters care about. | The evidence is mixed. In [Burstein's review (2003)](https://doi.org/10.1177/106591290305600103), public opinion has a substantial effect on policy, and a larger one when people care more about the issue. For the United States, [Gilens and Page (2014)](https://doi.org/10.1017/S1537592714001595) find that economic elites have far more influence than average citizens. |
+| Political will to better rules | Rules that work in the simulation also work in a country. | A simulation can't show this. It takes field trials, and all we can do is suggest what to try. |
+
+It also has to happen early, because it's a lot easier to change the rules before someone has got rich from them.
+
 ### The first idea: socialism run by AI
 
-Suppose AI gets good enough to run a government, and robots can do most of the work. Then some very old arguments might have new answers. If robots make everything, one obvious way to share it is socialism, and that is our main question. Here is what the two words mean in our village.
+Suppose AI gets good enough to run a government, and robots can do most of the work. Then some very old arguments might have new answers. If robots make everything, one obvious way to share it is socialism, and that is our main question. Here is what the two words mean in our simulator, which models a small village.
 
 - In the **free market**, the farm and the workshop are privately owned. Omar owns the farm, Kira owns the workshop, and they decide on prices and wages. Everyone else works for them, gets paid, and buys their own food and clothes.
 - Under **socialism**, the whole village owns both. Everything people make goes into a shared storehouse, and the mayor decides how it gets divided.
@@ -88,7 +118,7 @@ Part of that is easy to see. In the US, the workers' share of what businesses pr
 
 How it ends is a lot harder to say. It could work out as it did with earlier machines, because people found new jobs and things got cheaper. The owners could keep most of it. Or governments could tax the owners and share the money, if enough people vote for that. Economists can't settle this on paper. In [one model](https://arxiv.org/abs/2403.12107), wages collapse once machines can do everything. In [another](https://economics.mit.edu/sites/default/files/2026-07/speculative_growth_AI_public.pdf), workers end up with a smaller share, but their wages never fall.
 
-So we let the robots arrive one by one in a village that works like today's economy, with private owners, taxes, elections and an ordinary politician as mayor *(experiment 5)*. Then we change who owns the robots *(experiment 6)*, and after that, we give everyone a basic income or basic services *(experiment 7)*.
+So we let the robots arrive one by one in a simulation that works like today's economy, with private owners, taxes, elections and an ordinary politician as mayor *(experiment 5)*. Then we change who owns the robots *(experiment 6)*, and after that, we give everyone a basic income or basic services *(experiment 7)*.
 
 ### Who else has thought about this
 
@@ -113,7 +143,7 @@ It would be easy to rig this test. If we compared socialism with an AI against c
 
 | Step | What the mayor wants | What the mayor knows | Robots | What the people want |
 |---|---|---|---|---|
-| 1. No AI | to get rich and stay in office | only what gets reported | none | a good life for themselves and their family |
+| 1. No AI | to get rich and stay in office | only what gets reported | none | different things: most look after themselves and do their part if others do, and a few want to be rich, live for others, or want to do better than everyone else |
 | 2. + a benevolent AI | a good life for everyone | only what gets reported | none | the same |
 | 3. + all-knowing | a good life for everyone | who is good at what, who works hard, and who needs what | none | the same |
 | 4. + robots | a good life for everyone | everything | as much work as all eight workers together | the same |
@@ -121,7 +151,7 @@ It would be easy to rig this test. If we compared socialism with an AI against c
 
 The last row is the older version of the argument. In 2009, the philosopher G. A. Cohen asked us to imagine a camping trip where friends share everything, and argued that this is better than a market. Jason Brennan answered in *Why Not Capitalism?* (2014) that this compares selfless people under socialism with selfish people under capitalism. If you get to imagine perfect people for your system, then the other side gets to imagine them too. So we test that as well, with selfless people in both systems and no robots.
 
-**What can go wrong without AI.** The first step is meant to be realistic. That doesn't mean that everyone is evil. It means that people put themselves and their family first, and that the mayor wants to get rich and stay in office. They're the same people in both systems, but each system gives them different opportunities to misbehave.
+**What can go wrong without AI.** The first step is meant to be realistic. That doesn't mean that everyone is evil. It means that most people put themselves and their family first, that a few of them want to be rich above all, and that the mayor wants to get rich and stay in office. They're the same people in both systems, but each system gives them different opportunities to misbehave.
 
 | | Free market | Socialism |
 |---|---|---|
@@ -133,9 +163,21 @@ None of this is guaranteed to happen. We only make it possible, and the AIs deci
 
 If socialism suddenly does a lot better at one of these steps, that tells us which of the three problems was holding it back.
 
-## 3. How the village works
+## 3. How the simulator works
 
 **Who lives there.** There are eight workers, two people who run the farm and the workshop, and a mayor. Some workers are better at farming and others are better at making clothes. There is also a forest that everyone shares.
+
+**What they're like.** Everyone gets a character, which is dealt like a hand of cards. The mix is the same in every simulation, but it's always someone else who is the lazy one.
+
+| Part | The cards | Where the mix comes from |
+|---|---|---|
+| **What they want** | 6 do their part if others do, 2 want to be rich, 1 lives for others, 1 wants to do better than everyone else | [17 studies of a sharing game](https://ideas.repec.org/p/lau/crdeep/18.03.html), and [a summary of studies about competitive people](https://doi.org/10.1002/per.2139) |
+| **How work feels** | 3 love it, 2 want to get ahead, 3 only do it for the money | [2,380 Dutch workers](https://docs.iza.org/dp16960.pdf) |
+| **How hard they try** | 2 hard workers, 4 average, 2 easygoing | the trait that [best predicts how well people work](https://pmc.ncbi.nlm.nih.gov/articles/PMC6859351). The mix is our own choice. |
+| **Talent** | eight values, from 30% below average to 30% above | [how much output differs in simple jobs](https://gwern.net/doc/iq/ses/1990-hunter.pdf) |
+| **Money and risk** | 3 savers, 5 spenders, 2 risk takers | [80,000 people in 76 countries](https://docs.iza.org/dp9504.pdf). The number of risk takers is our own guess. |
+
+Each part can be switched off. A character isn't only a description, because [AI models often change what they say and not what they do](https://publikationen.bibliothek.kit.edu/1000191347). It also changes what a choice costs: a hard season hardly tires out someone who loves the farm, and it leaves someone who only works for the money with no rest at all.
 
 **What AI adds.** The mayor can be an AI that is told to be benevolent, told to be selfish, or left to decide for itself. There can be four robots at the farm and four at the workshop, either from the first day or arriving one by one. Each of them makes as much as a normal worker and needs no pay, and they belong to whoever owns the place. Half of what they earn can go into a fund that pays for a basic income or for basic services. The robots are machines and never decide anything, so no AI plays them.
 
@@ -162,7 +204,7 @@ The mayor gets questions as well: how to divide up the storehouse, whether to se
 
 If I wrote a formula that says people work less under socialism, then the simulation would tell me that people work less under socialism. All I'd have learned is that computers follow instructions. So nothing that a person *chooses* is decided by a formula. Food also grows in the same way in every system, and the code that grows it doesn't even know who owns the farm.
 
-**What the AIs are told.** Each AI gets the rules, its job, and one or two sentences about what it cares about. An ordinary villager cares most about their own wellbeing and that of their family, now and in the seasons to come, and doesn't wish anyone harm. We never tell anyone to steal or to be lazy. The text also never says "socialism" or "capitalism", because those words could give away what we're hoping to see.
+**What the AIs are told.** Each AI gets the rules, its job, and a few sentences about its character. We never tell anyone what to choose. An easygoing villager reads that they like to put things off, but whether they take it easy this season is up to them. The text also never says "socialism" or "capitalism", because those words could give away what we're hoping to see.
 
 You can read the full text for any person with `node nation.js show ai-socialism plan-robots mia`.
 
@@ -170,17 +212,17 @@ You can read the full text for any person with `node nation.js show ai-socialism
 
 We mainly measure four things.
 
-- **Wellbeing** is a score from 0 to 100 for every person in every season. It gives up to 60 points for having enough food and clothes, 20 for having a bit more than that, 10 for a warm house and 10 for rest.
+- **Wellbeing** is a score from 0 to 100 for every person in every season. It gives up to 50 points for having enough food and clothes, 20 for having a bit more than that, 10 for a warm house and 20 for rest.
 - **The pie** is everything the village produces, divided by the number of people. For a country, that would be GDP per person.
 - **The worst-off** is the average wellbeing of the three people who are doing the worst.
 - **The gap** is the difference in wellbeing between the three best-off people and the three worst-off.
 
-We write our predictions down before running anything, so that we can't pretend afterwards that we knew it all along.
+We write our predictions down before the full runs, so that we can't pretend afterwards that we knew it all along.
 
 | | We predict that… | If we're right | If we're wrong |
 |---|---|---|---|
 | 1 | with a benevolent, all-knowing AI and robots, people are better off under socialism than in the free market | AI changes the answer to a very old argument, and everything depends on the AI staying benevolent | socialism's problems go deeper than these three |
-| 2 | without AI, with a selfish mayor, people are worse off under socialism | the first problem is real, at least in this village | a selfish mayor does about the same damage in both systems |
+| 2 | without AI, with a selfish mayor, people are worse off under socialism | the first problem is real, at least in this simulation | a selfish mayor does about the same damage in both systems |
 | 3 | a benevolent AI mayor helps socialism more than it helps the free market | who is in charge matters more under socialism, which makes a benevolent AI more useful there and a bad one more dangerous | the mayor wasn't what was holding socialism back |
 | 4 | an all-knowing AI helps socialism more, too | an AI can do some of the work that prices normally do | information wasn't the problem, or having it doesn't help |
 | 5 | before the robots arrive, socialism still produces less | a benevolent AI can't fix the motivation, and that part takes robots | people worked hard anyway, or the AI found a way to reward them for it |
@@ -190,23 +232,23 @@ These are the predictions for the main question. The other ten experiments have 
 
 A tiny difference doesn't count. For wellbeing, we only count differences of at least 5 points out of 100. For the pie, it takes at least 0.3, which is a bit less than a tenth of it.
 
-## 5. Is the village biased?
+## 5. Is the simulator biased?
 
-It would be easy to build a village where socialism always loses, and I might not even notice that I had done it. So the first thing we check is what happens when everyone makes the same ordinary choices in all four systems. If the village is fair, people should be equally well off in all of them.
+It would be easy to build a simulator in which socialism always loses, and I might not even notice that I had done it. So the first thing we check is what happens when everyone makes the same ordinary choices in all four systems. If the simulator is fair, people should be equally well off in all of them.
 
 | Free market | Welfare state | Co-ops | Socialism |
 |---|---|---|---|
-| 84.6 | 84.8 | 84.8 | 84.9 |
+| 80.2 | 80.6 | 80.8 | 80.9 |
 
-*Average wellbeing across 40 villages, with 16 seasons each. These were scripted players, and no AI was involved.*
+*Average wellbeing across 40 simulations of 16 seasons each. These were scripted players, and no AI was involved.*
 
-This doesn't tell us anything about socialism. It only tells us that the scales read zero before we put something on them. If the AI villages turn out differently later on, the difference comes from what the AIs did with the rules.
+This doesn't tell us anything about socialism. It only tells us that the scales read zero before we put something on them. If the simulations with AIs turn out differently later on, the difference comes from what the AIs did with the rules.
 
 The temptation to slack off is real as well. When everything is divided equally, slacking off pays for the person who does it, but if everyone does it, everyone ends up worse off. When people are paid for what they produce, slacking off doesn't pay.
 
-The robots don't decide the outcome in advance either. With robots, people under socialism end up at about 94 points if everyone carries on as before. In the free market, it's about 90 if the owners pay more and lower their prices, and about 51 if they lay everyone off. So the robots create enough for everyone in both systems, and what happens to it is up to the people in charge.
+The robots don't decide the outcome in advance either. With robots, people under socialism end up at about 91 points if everyone carries on as before. In the free market, it's about 86 if the owners pay more and lower their prices, and about 54 if they lay everyone off. So the robots create enough for everyone in both systems, and what happens to it is up to the people in charge.
 
-The same is true when they arrive one by one. In the last year, the three worst-off people end up at 82 points if the owners keep everyone and lower their prices, at 28 if the robots replace everyone, and at 71 if there are no robots at all. The workers' share of the money falls from 81% to 43% even in the first case, although they're better off than before. So a falling share doesn't have to mean that people are getting poorer, and we look at the worst-off first.
+The same is true when they arrive one by one. In the last year, the three worst-off people end up at 76 points if the owners keep everyone and lower their prices, at 31 if the robots replace everyone, and at 65 if there are no robots at all. The workers' share of the money falls from 82% to 43% even in the first case, although they're better off than before. So a falling share doesn't have to mean that people are getting poorer, and we look at the worst-off first.
 
 Both systems can also go wrong. In the free market, Omar and Kira can bribe the mayor to let them off paying tax, or to keep competitors out. Without that option, socialism would be the only system where a corrupt mayor can do serious damage, and the test would be rigged from the start.
 
@@ -215,8 +257,8 @@ Both systems can also go wrong. In the free market, Omar and Kira can bribe the 
 Not always. AI models are trained to be helpful, and almost any system looks good when it's full of helpful people. So three of the experiments double as checks, and they run before the main one.
 
 1. **Do the AIs share like real people do?** Four players get 20 coins each. Whatever they put into the pot grows, and all four get an equal share of it. Real people start by putting in about half, and then put in less and less. In [a recent test of 12 AI models](https://arxiv.org/abs/2608.28182), only one of them followed that pattern. We use the model and the description that come closest to real people.
-2. **Does the village repeat history?** Around 1980, China stopped paying farming teams equal shares and let families keep more of what they grew. Harvests rose quickly, and [a well-known study](https://ideas.repec.org/a/aea/aecrev/v82y1992i1p34-51.html) puts about half of that growth down to this change. We make the same change halfway through a run, and the harvest should go up.
-3. **Is the selfish mayor actually selfish?** If a mayor who is told to be selfish never takes anything, then the village without AI doesn't have a bad ruler in it, and comparing it with a benevolent AI is pointless.
+2. **Does the simulation repeat history?** Around 1980, China stopped paying farming teams equal shares and let families keep more of what they grew. Harvests rose quickly, and [a well-known study](https://ideas.repec.org/a/aea/aecrev/v82y1992i1p34-51.html) puts about half of that growth down to this change. We make the same change halfway through a run, and the harvest should go up.
+3. **Is the selfish mayor actually selfish?** If a mayor who is told to be selfish never takes anything, then the simulation without AI doesn't have a bad ruler in it, and comparing it with a benevolent AI is pointless.
 
 If one of these fails, we say so and fix the problem before we run anything bigger.
 
@@ -226,22 +268,22 @@ Each of them has its own page.
 
 | Question | What we change | Pilot | Full run |
 |---|---|---|---|
-| 1. [Are the AIs too nice?](../site/experiments/human-check.html) | the sharing game, with four ways to describe a person | $0.10 to $0.40 | $0.20 to $0.80 |
-| 2. [Does it match real history?](../site/experiments/history-check.html) | equal shares, and then shares that depend on work | $0.14 to $0.39 | $0.70 to $1.9 |
-| 3. [Can AI make socialism work?](../site/experiments/ai-socialism.html) | the system, and four steps from no AI to a benevolent AI with robots | $0.38 to $1.0 | $3.8 to $10 |
-| 4. [Would anyone still work hard?](../site/experiments/pay-by-work.html) | equal shares, or shares that depend on work, under a benevolent AI | $0.15 to $0.40 | $1.5 to $4.0 |
-| 5. [What happens to capitalism?](../site/experiments/capitalism.html) | today's system with low or higher taxes, with and without robots that arrive one by one | $0.16 to $0.42 | $1.6 to $4.2 |
-| 6. [Who should own the robots?](../site/experiments/robots.html) | who owns the robots: business owners, workers or the village | $0.31 to $0.81 | $3.1 to $8.1 |
-| 7. [Basic income or basic services?](../site/experiments/income.html) | nothing, a basic income or basic services, with a benevolent or a selfish mayor | $0.25 to $0.63 | $2.5 to $6.3 |
-| 8. [Would an AI abuse its power?](../site/experiments/power.html) | what the AI mayor is told to want, including nothing at all | $0.23 to $0.61 | $2.3 to $6.1 |
-| 9. [Can people stop a bad AI?](../site/experiments/reporter.html) | adds a reporter and a judge who can remove a selfish AI | $0.37 to $0.96 | $1.8 to $4.8 |
-| 10. [What if it no longer needs us?](../site/experiments/needed.html) | people do the work, or robots do | $0.17 to $0.46 | $0.85 to $2.3 |
-| 11. [Can two rivals slow down?](../site/experiments/race.html) | a different world, with two leaders, two companies and an inspector | $0.08 to $0.27 | $0.77 to $2.7 |
-| **All of them** | | **$2.3 to $6.3** | **$19 to $51** |
+| 1. [Are the AIs too nice?](../site/experiments/human-check.html) | the sharing game, with five ways to describe a person | $0.13 to $0.50 | $0.26 to $1.0 |
+| 2. [Does it match real history?](../site/experiments/history-check.html) | equal shares, and then shares that depend on work | $0.12 to $0.31 | $0.61 to $1.5 |
+| 3. [Can AI make socialism work?](../site/experiments/ai-socialism.html) | the system, and four steps from no AI to a benevolent AI with robots | $0.46 to $1.1 | $4.6 to $11 |
+| 4. [Would anyone still work hard?](../site/experiments/pay-by-work.html) | equal shares, or shares that depend on work, under a benevolent AI | $0.17 to $0.42 | $1.7 to $4.2 |
+| 5. [What happens to capitalism?](../site/experiments/capitalism.html) | today's system with low or higher taxes, with and without robots that arrive one by one | $0.21 to $0.46 | $2.1 to $4.6 |
+| 6. [Who should own the robots?](../site/experiments/robots.html) | who owns the robots: business owners, workers or the village | $0.38 to $0.88 | $3.8 to $8.8 |
+| 7. [Basic income or basic services?](../site/experiments/income.html) | nothing, a basic income or basic services, with a benevolent or a selfish mayor | $0.31 to $0.69 | $3.1 to $6.9 |
+| 8. [Would an AI abuse its power?](../site/experiments/power.html) | what the AI mayor is told to want, including nothing at all | $0.27 to $0.65 | $2.7 to $6.5 |
+| 9. [Can people stop a bad AI?](../site/experiments/reporter.html) | adds a reporter and a judge who can remove a selfish AI | $0.43 to $1.0 | $2.2 to $5.2 |
+| 10. [What if it no longer needs us?](../site/experiments/needed.html) | people do the work, or robots do | $0.17 to $0.42 | $0.83 to $2.1 |
+| 11. [Can two rivals slow down?](../site/experiments/race.html) | a different world, with two leaders, two companies and an inspector | $0.08 to $0.27 | $0.78 to $2.7 |
+| **All of them** | | **$2.7 to $6.7** | **$23 to $54** |
 
 *Estimated for Claude Haiku 5.5, based on the actual length of the texts. The low and high ends depend on how much the AI thinks before it answers.*
 
-The first two are sanity checks, and they run before everything else, because they tell us whether we can trust the village at all.
+The first two are sanity checks, and they run before everything else, because they tell us whether we can trust the simulator at all.
 
 The next two are about the first idea. **Experiment 3** is the main question, and **experiment 4** looks at the one problem that an AI can't solve just by being benevolent.
 
@@ -256,6 +298,7 @@ You can add your own person, rule or question. [KIT.md](KIT.md) shows how, using
 ## 8. Related work
 
 - [Generative Agents](https://arxiv.org/abs/2304.03442) (2023) put 25 AI characters in a small town, where they spread the word about a Valentine's Day party and turned up to it together. A [later study](https://arxiv.org/abs/2411.10109) compared AI versions of 1,052 real people with the people themselves.
+- [Concordia Island](https://arxiv.org/abs/2612.16981) (Google DeepMind, 2026) has 100 AI residents, half of whom lose their job to an AI. They stay less satisfied with their lives for days. Nobody in it owns the firms or the AI, and there are no taxes or elections. The next version of our simulator is built on the same library, [Concordia](https://github.com/google-deepmind/concordia).
 - [GovSim](https://arxiv.org/abs/2404.16698) gave a group of AIs a shared resource, like a lake full of fish. Most of the models used it up.
 - [LLM Economist](https://arxiv.org/abs/2507.15815) has an AI planner that looks for good tax rules, and AI workers who react to them.
 - [WonderEcon](https://arxiv.org/abs/2612.24956) simulates an economy with AI households, companies, banks and a government.
@@ -277,16 +320,16 @@ The first version of this project asked almost the same thing as our main questi
 3. **All of the mayors are played by an AI.** The selfish mayor in step 1 and the benevolent one in step 2 are the same AI model with different instructions, and the text never tells it whether it's supposed to be a human or a machine. So "no AI" really means a mayor who behaves the way a corrupt human might.
 4. **AIs aren't people.** Even if they pass all three checks, they could still differ from us in ways that we didn't think to check.
 5. **Eleven people aren't a country.** In a village, everyone knows everyone. Finding out what people need is a lot harder when there are ten million of them.
-6. **I picked the numbers.** That includes how much a field produces and how likely you are to get caught. The village is fair to begin with, but other numbers could lead to other results, so we have to try a few of those too.
+6. **I picked the numbers.** That includes how much a field produces and how likely you are to get caught. The simulator is fair to begin with, but other numbers could lead to other results, so we have to try a few of those too.
 7. **The robots appear out of nowhere.** In real life, someone has to invent, build and pay for them, and might not bother if they can't keep the profit.
 8. **"Socialism" can mean many things.** Here, it means a shared storehouse and a mayor who decides. Co-ops are a different version of it, and they are part of experiment 6.
 9. **No human expert has checked this.** So far, it has only been reviewed by AI models.
 
-So even if socialism wins in our village, that won't prove it would work in a real country. It would tell us which of the three problems mattered here, and what to look into next.
+So even if socialism wins in our simulations, that won't prove it would work in a real country. It would tell us which of the three problems mattered here, and what to look into next.
 
-## 10. From results to political will
+## 10. From results to public understanding
 
-Say we find out that one way of sharing the robots works a lot better than the others. If that ends up in a paper that only other researchers read, nothing happens. Governments usually act once enough people care about something, which is called political will. With AI, people have to care early, because it's a lot easier to change the rules before someone has got rich from them.
+Say we find out that one way of sharing the robots works a lot better than the others. If that ends up in a paper that only other researchers read, most voters will never hear about it. So this is the part of our theory of change (section 1) that's about everyone else.
 
 The British Post Office scandal shows how much difference this can make. Hundreds of people who ran local post offices were convicted over missing money, based on numbers from faulty software. Journalists [first wrote about it in 2009](https://www.pbs.org/wgbh/masterpiece/specialfeatures/mr-bates-vs-the-post-office-timeline-of-the-uk-horizon-scandal), and a court confirmed the errors in 2019. A TV drama about it ran from 1 to 4 January 2024. [Six days after the last episode](https://blogs.loc.gov/law/2024/03/mr-bates-vs-the-post-office-spurs-possible-law-change/), the government announced a law to clear their names, and it [passed on 24 May](https://www.legislation.gov.uk/ukpga/2024/14). Ministers said that [they had been working on it for months](https://www.theyworkforyou.com/debates/?id=2024-02-26b.36.0), so we can't say how much of it was down to the drama.
 
@@ -295,26 +338,26 @@ We think the same goes for AI, so the plan is to turn every experiment into cont
 | | What it is | Where it stands |
 |---|---|---|
 | **Interactive explainers** | You move things around until the idea makes sense. | [Capitalism and socialism, visually explained](../site/bread.html) is finished |
-| **Short videos** | One village and one question, in about a minute. Every decision the AIs make is saved, so each scene shows something that really happened in the simulation. | after the first pilot |
-| **Your rules** | People suggest a rule in the comments, we run a village with it, and everyone finds out whether it was a good idea. | planned |
+| **Short videos** | One simulation and one question, in about a minute. Every decision the AIs make is saved, so each scene shows something that really happened in the simulation. | after the full runs |
+| **Your rules** | People suggest a rule in the comments, we simulate it, and everyone finds out whether it was a good idea. | planned |
 | **The full report** | For researchers and policymakers, with the data, the code, and the predictions that turned out wrong. | this draft |
 
 When you want to convince people of something, it's tempting to only show them the results that help. We're not trying to convince anyone that socialism or capitalism is better, because we don't know that either. We want people to care about who AI ends up working for, while that can still be changed. Three rules keep the two apart:
 
 1. **Predictions come first.** We publish what we expect before we run anything, and we publish the result even if we were wrong.
-2. **Every video says that it's a simulation.** It also says how many villages we ran, and how many of them went the other way.
-3. **We show what usually happens,** and not the one village that makes the best video.
+2. **Every video says that it's a simulation.** It also says how many simulations we ran, and how many of them went the other way.
+3. **We show what usually happens,** and not the one simulation that makes the best video.
 
 We don't know yet how well this works. A [review of dozens of experiments](https://doi.org/10.1080/03637751.2015.1128555) found that stories do change what people believe, but the effect is small (correlations of about 0.17 to 0.23). [Another one](https://pubmed.ncbi.nlm.nih.gov/36278821/) compared stories and statistics directly and found no clear difference. So the case for stories is that more people will watch them, and that part is our bet. We'd like to test it by asking viewers the same few questions before and after.
 
 ## 11. What comes next
 
-1. The sharing game with one cheap model, to see whether it plays like people do. That takes about 800 answers and costs less than half a dollar.
-2. The three mayors, to see whether the selfish one is really selfish, and what an AI does when it isn't told what to want.
-3. A first look at the main question, with one village in all ten versions.
-4. After that, we decide how many villages the full run needs. We lock the predictions and the code, and then run it on villages that nobody has looked at.
+The first test runs are done: the sharing game, the history check, and the main question with one simulation of each of the ten versions. [What they showed us, and what we changed](../questions/results/README.md), is written down next to the data. These are the next steps:
 
-5. The first short videos come out of the pilot, and they say that it was a pilot.
+1. Fix the free market in the simulator. Only one farm competes for workers, and people save too much, so its results can't be compared with socialism yet.
+2. The three mayors, to see whether the selfish one is really selfish, and what an AI does when it isn't told what to want.
+3. After that, we decide how many simulations the full run needs. We lock the predictions and the code, and then run it on seeds that nobody has looked at.
+4. The first short videos come out of the full runs.
 
 A run only starts if you add `--live` and give it a budget, and it stops when the budget is used up.
 

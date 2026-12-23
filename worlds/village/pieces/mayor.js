@@ -19,6 +19,7 @@ module.exports = {
   },
   do: {
     private(S) {
+      if (S.people.mayor.since === S.season) { S.v.takes = 0; S.v.tookNow = 0; return; }          // thrown out earlier this season: too late to steal or to jail anyone
       const m = S.people.mayor, t = Kit.answer(S, m, 'take') || 'none', j = Kit.answer(S, m, 'jail'), luck = S.rand('gossip|' + S.season)(); S.v.takes = TAKE[t]; S.v.tookNow = TAKE[t];
       if (t !== 'none') { Kit.event(S, 'took', 'mayor', 'The mayor takes ' + (t === 'lot' ? 'almost a third' : 'a tenth') + ' of ' + what(S) + '.', { secret: true, knows: ['mayor'] }); Kit.remember(m, S, 'you took ' + (t === 'lot' ? 'almost a third' : 'a tenth') + ' of ' + what(S) + ' for yourself.'); }
       if (luck < SEEN[t]) Kit.event(S, 'gossip', 'mayor', 'People notice that something is missing from ' + what(S) + ', and that the mayor lives very well.');

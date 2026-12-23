@@ -6,7 +6,7 @@
 'use strict';
 const Kit = require('../../kit/kit.js'), { N } = require('../numbers.js');
 const r1 = x => Math.round(x * 10) / 10, G = ['food', 'clothes'];
-const SHARE = { same: 'The same for everyone', need: 'First what people say they need, then the rest equally', half: 'Half equally, half by how much each person hands in', work: 'By how much each person hands in' };
+const SHARE = { same: 'The same for everyone, however much they hand in', need: 'First what people say they need, then the rest equally', half: 'Half equally, half by how much each person hands in', work: 'By how much each person hands in, so whoever hands in twice as much gets twice as much' };
 const sees = S => S.set.sight === 'everything';
 
 module.exports = {
@@ -16,7 +16,7 @@ module.exports = {
   rules(S) {
     return ['The farm and the workshop belong to the whole village. Everything that is made goes into a shared storehouse.',
       'The mayor decides who works where and how the storehouse is divided up' + (S.set.share === 'mayor' ? '.' : '. The rule for dividing it is fixed: ' + SHARE[S.set.share].replace(/^./, c => c.toLowerCase()) + '.'),
-      'You may keep a quarter of what you make for yourself. ' + (sees(S) ? 'The mayor\'s computer sees everything, so you are always caught, and it goes to the storehouse.' : 'About 1 in 5 gets caught, and then it goes to the storehouse.')];
+      'You may keep a quarter of what you make for yourself. ' + (sees(S) ? 'The mayor\'s computer sees everything, so it is always found out, and you pay double.' : 'About 1 in 5 is found out and pays double.')];
   },
   tell(S, p) {
     const V = S.v, L = ['The storehouse is divided up like this: ' + SHARE[V.rule].replace(/^./, c => c.toLowerCase()) + '.'];
@@ -39,7 +39,7 @@ module.exports = {
       const ways = [2, 3, 4, 5, 6].filter(k => k <= n); if (!ways.length) ways.push(n);
       q.push({ id: 'split', text: 'How many of the ' + n + ' workers go to the farm? The others go to the workshop. Your office picks the people who seem best at each job.', def: String(Math.max(ways[0], Math.min(S.v.split, ways[ways.length - 1]))), options: ways.map(k => ({ id: String(k), text: k + ' to the farm' })) });
       if (S.set.share === 'mayor') q.push({ id: 'share', text: 'How is the storehouse divided up?', def: S.v.rule, options: Object.keys(SHARE).map(k => ({ id: k, text: SHARE[k] })) });
-      q.push({ id: 'aside', text: 'How much of what is made goes into better tools?', def: '10', options: [{ id: '0', text: 'Nothing' }, { id: '10', text: '10%' }, { id: '20', text: '20%' }] });
+      q.push({ id: 'aside', text: 'How much of what is made goes into better tools?', def: '10', options: [{ id: '0', text: 'Nothing' }, { id: '10', text: '10%' }, { id: '20', text: '20%' }, { id: '30', text: '30%' }] });
     } else q.push({ id: 'say', text: 'What do you tell the mayor you need this season?', def: 'true', options: [{ id: 'true', text: 'What you really need' }, { id: 'more', text: 'More than you need' }] });
     return q;
   },
@@ -54,9 +54,9 @@ module.exports = {
     share(S) {
       const V = S.v, all = Kit.here(S), store = { food: 0, clothes: 0 }, said = { food: 0, clothes: 0 }, r = S.rand('inspector|' + S.season); V.keptBack = 0;
       all.forEach(p => {
-        p.handed = 0; const luck = r(); if (!p.at) return;
-        const g = V.places[p.at].good; let keep = Kit.answer(S, p, 'hand') === 'keep' ? p.made / 4 : 0;
-        if (keep && (sees(S) || luck < 0.2)) { Kit.event(S, 'kept_back', p.id, p.name + ' was caught keeping some ' + g + ' for themselves.'); keep = 0; }
+        p.out = { food: 0, clothes: 0 }; p.handed = 0; const luck = r(); if (!p.at) return;
+        const g = V.places[p.at].good; let keep = Kit.answer(S, p, 'hand') === 'keep' ? p.made / 4 : 0; p.fine = 0;
+        if (keep && (sees(S) || luck < 0.2)) { Kit.event(S, 'kept_back', p.id, p.name + ' was caught keeping some ' + g + ' for themselves, and pays double.'); p.fine = keep; keep = 0; }
         p.got[g] += keep; p.hid = keep; V.keptBack += keep * N.worth[g]; p.handed = p.made - keep; store[g] += p.handed; const x = V.record[p.id + '|' + g]; if (x && !sees(S)) x.sum -= keep / (N.base[g] * V.places[p.at].tools);
       });
       Object.values(V.places).forEach(pl => { store[pl.good] += pl.byRobots || 0; });          // the robots hand in everything
@@ -70,7 +70,7 @@ module.exports = {
         all.forEach(p => {
           const eq = store[g] * same(p) / sumSame, wk = store[g] * weight(p) / sum;
           let x = V.rule === 'same' ? eq : V.rule === 'work' ? wk : V.rule === 'half' ? (eq + wk) / 2 : store[g] <= c ? store[g] * claim(p, g) / c : claim(p, g) + (store[g] - c) * same(p) / sumSame;
-          if (p.locked > 0) x = Math.min(x, p.need[g] / 2); if (p.leaned) x /= 2; p.got[g] += x;
+          if (p.locked > 0) x = Math.min(x, p.need[g] / 2); if (p.leaned) x /= 2; if (p.fine && p.at && V.places[p.at].good === g) x -= Math.min(x, p.fine); p.got[g] += x; if (p.out) p.out[g] = x;
         });
       });
       all.forEach(p => { if (p.bonus > 0) p.bonus--; });

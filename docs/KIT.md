@@ -63,7 +63,7 @@ This is what each part does:
 
 `def` is the answer that counts when an AI replies with something we can't read. Pick the most boring one.
 
-After that, add the name to the list of pieces in [`worlds/village/village.js`](../worlds/village/village.js). A season goes through these phases, in this order: talk, place, choose, private, work, share, pay, spend, tools, forest, happen, score, after.
+After that, add the name to the list of pieces in [`worlds/village/village.js`](../worlds/village/village.js). A season goes through these phases, in this order: talk, place, choose, private, work, share, build, store, pay, spend, interest, tools, forest, happen, score, after.
 
 **Four things to watch out for**
 
@@ -71,6 +71,31 @@ After that, add the name to the list of pieces in [`worlds/village/village.js`](
 2. Don't give hints. "Will you betray the village?" isn't a neutral question, but "What do you do with what you make?" is.
 3. Give everyone a real choice. If one option is always the best, you don't need an AI to find it.
 4. All luck has to come from `S.rand('name')`. If you use `Math.random()`, the two versions get different weather and can't be compared.
+
+## Who the villagers are
+
+Everyone in the village gets a character, because real people aren't all the same. A character has five parts, and each of them can be switched off:
+
+| Part | What it says | How to switch it off |
+|---|---|---|
+| motive | does their part if others do, wants to be rich, lives for others, or wants to do better than the others | the dial `people`: `mixed` is the default, and `fair`, `ordinary` and `kind` give everyone the same motive |
+| `calling` | loves the work, wants to get ahead, or only works for a living | `off: ['calling']` |
+| `diligence` | hard worker, average or easygoing | `off: ['diligence']` |
+| `talent` | how much someone gets done in the same time | `off: ['talent']` |
+| `money` | saver, spender or risk taker | `off: ['money']` |
+
+You can put `off` into one version of a question to find out what that part changes. This compares a village with and without people who love or hate their work:
+
+```js
+versions: [
+  { id: 'with',    name: 'Work feels different to everyone', cell: { calling: 'yes' }, set: { system: 'plan', share: 'same' } },
+  { id: 'without', name: 'Work feels the same to everyone',  cell: { calling: 'no' },  set: { system: 'plan', share: 'same' }, off: ['calling'] }
+]
+```
+
+Each part is a deck of cards in [`worlds/kit/characters.js`](../worlds/kit/characters.js), and the top of that file says which study the shares come from. The deck is shuffled for every world. So every world has the same mix, but different people, and a person keeps their character in every version of the same world. If you want more selfish people, add a card.
+
+Some parts change more than the text. For someone who only works for a living, a hard season costs more rest, and someone with a lot of talent makes more. We do this because models that are told to be selfish often only talk differently (Ferraz et al., 2026).
 
 ## Adding a question
 
@@ -101,6 +126,7 @@ module.exports = {
 - `sesoi` is the smallest difference that you would care about. If wellbeing goes up by half a point, nobody will notice.
 - `yes` and `no` are what you would conclude in each case. If both say the same thing, then it isn't really a test.
 - `test` can be `paired` (compare b with a, under the same luck), `interaction` (does it help one system more than the other?) or `level` (is this number above zero?).
+- If a rule changes halfway through a run, give that version `changeAt`, and `after: 'without'`. It then starts as an exact copy of the version called `without` and only goes its own way once the rule changes.
 - Seeds up to 1000 are for trying things out. Seeds from 1001 are reserved, and nobody looks at them before the full run.
 
 ## Giving it a page
@@ -111,6 +137,7 @@ Every question has its own page on the website, like [this one about the reporte
 2. Write the text in `tools/village/experiments/teacher.html`. The easiest way is to copy another one and change it. `{{look}}` adds the live viewer, and `{{guesses}}` adds your predictions.
 3. In `site/how/look.js`, tell the live viewer which rules, people and moments to show.
 4. Run `node tools/village/bundle.js`, and then `node tools/village/pages.js`. This also updates the front page and the tables in the detailed version.
+5. After a pilot, `node tools/village/first-runs.js` adds up the runs, and `{{v history-check.0.stay.keeps}}` puts one of its numbers into your text. That way, nobody has to type in a result by hand.
 
 A good page answers these questions, in this order: What is the problem? What do we change? What do the AIs read, and what can they do? What follows from the rules alone, and what can only the AIs show us? What do we predict? What can't it tell us?
 
@@ -135,6 +162,7 @@ The numbers you get from scripted players don't say anything about your question
 ```
 node nation.js run teacher --stage pilot --budget 1 --live
 node nation.js report teacher --stage pilot
+node nation.js who teacher                what the different kinds of people did
 ```
 
 This needs both `--live` and a budget, and it stops when the budget is used up. Finished runs are kept, so you never pay for them twice.
@@ -149,6 +177,7 @@ A world is a list of pieces, a few dials and an order of phases. The smallest on
 
 ```
 worlds/kit/kit.js        the part that is the same in every world
+worlds/kit/characters.js the characters of the villagers, and the studies behind them
 worlds/village/          the village: numbers.js is nature, pieces/ are the rules and people
 worlds/pot/  worlds/race/  the two other worlds
 questions/               one file per question
@@ -158,6 +187,7 @@ tools/village/           makes the pictures and the web pages
 site/index.html          the front page, in plain words (the cards are made by tools/village/pages.js)
 site/medium.html         the full story, still in plain words (the same cards)
 site/detailed.html       the same project for researchers (the tables are made by tools/village/pages.js)
+site/how/people.js       the characters of the villagers, with a switch for each part
 site/how/guide.js        the progress bar and the floating table of contents (add data-toc="..." to a section to give it a shorter name there)
 site/bread.html          the interactive explainer (pictures in site/how/bread.js, numbers in site/how/bread-math.js, tested by tools/village/bread.test.js)
 site/experiments/        one page per question (made by tools/village/pages.js, do not edit)
