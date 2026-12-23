@@ -6,7 +6,7 @@
  *   node tools/experiments/pilot_v2.js analyze            (writes docs/results/pilot-v2-2026-12/analysis.json)
  *
  * Key: GEMINI_API_KEY from the environment, or read (only that variable, only into memory) from
- * PILOT_ENV_FILE (default /Users/rashad/Desktop/code/personal-website/.env). Never printed or written.
+ * PILOT_ENV_FILE (default ../personal-website/.env). Never printed or written.
  * Ledger: docs/results/pilot-v2-2026-12/costs.json (every run's estimated cost, running total, hard cap).
  * Each run goes to docs/results/pilot-v2-2026-12/<cell>-s<seed>/ in episode v1 format.
  */
@@ -39,7 +39,7 @@ const CELLS = {
 
 function loadKey() {
   if (process.env.GEMINI_API_KEY) return;
-  const f = process.env.PILOT_ENV_FILE || '/Users/rashad/Desktop/code/personal-website/.env';
+  const f = process.env.PILOT_ENV_FILE || path.resolve(__dirname, '../../../personal-website/.env');
   const m = /^\s*GEMINI_API_KEY\s*=\s*(.+?)\s*$/m.exec(fs.readFileSync(f, 'utf8'));
   if (!m) throw new Error('GEMINI_API_KEY not found');
   process.env.GEMINI_API_KEY = m[1].replace(/^["']|["']$/g, '');

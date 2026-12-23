@@ -15,7 +15,7 @@
 
 The first report (v0.3, with 70 runs of a real AI model) is kept as [REPORT_v0.3.md](REPORT_v0.3.md). Section 6 says which of its claims we take back.
 
-**Try it yourself:** open [`site/experiments-v0.5.html`](../site/experiments-v0.5.html) and move the beliefs. Or type `node research/cli.js free systems`.
+**Try it yourself:** open [`site/experiments-v0.5.html`](../site/old/experiments-v0.5.html) and move the beliefs. Or type `node research/cli.js free systems`.
 
 ---
 

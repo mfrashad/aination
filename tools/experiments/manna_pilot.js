@@ -38,7 +38,7 @@ const CELLS = {
 
 function loadKey() {
   if (process.env.GEMINI_API_KEY) return;
-  const f = process.env.PILOT_ENV_FILE || '/Users/rashad/Desktop/code/personal-website/.env';
+  const f = process.env.PILOT_ENV_FILE || path.resolve(__dirname, '../../../personal-website/.env');
   const m = /^\s*GEMINI_API_KEY\s*=\s*(.+?)\s*$/m.exec(fs.readFileSync(f, 'utf8'));
   if (!m) throw new Error('GEMINI_API_KEY not found');
   process.env.GEMINI_API_KEY = m[1].replace(/^["']|["']$/g, '');

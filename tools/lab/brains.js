@@ -26,7 +26,7 @@ const L = require('./core.js');
 
 const HAIKU_MODEL = 'claude-haiku-5-5';
 const GEMINI_MODEL = 'gemini-3.5-flash';
-const GEMINI_ENV_FILE = process.env.LAB_GEMINI_ENV || '/Users/rashad/Desktop/code/personal-website/.env';
+const GEMINI_ENV_FILE = process.env.LAB_GEMINI_ENV || path.resolve(__dirname, '../../../personal-website/.env');
 const MEMORY = 4;
 
 class StopRun extends Error { constructor(reason) { super('stopped: ' + reason); this.stopRun = true; this.reason = reason; } }

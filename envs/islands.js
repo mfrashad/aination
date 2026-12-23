@@ -1,5 +1,5 @@
 /*
- * Island trade envs (world F2 in docs/plans/LOOP.md): several island nations, each best at one thing, trading
+ * Island trade envs (world F2): several island nations, each best at one thing, trading
  * by ship (mods/trade/trade.js) and talking (mods/diplomacy/diplomacy.js). Node only.
  *
  *   require('./envs/islands.js');
