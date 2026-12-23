@@ -8,7 +8,7 @@
 >
 > To test this, I built a small simulated village in which every person is played by an AI: the workers, the business owners and the mayor. The rules can be changed one at a time, so we can build two versions of the village that differ in exactly one rule, and compare what happens.
 >
-> We test two ideas. The first one is to put AI in charge: **can a benevolent AI make socialism work?** Sharing everything is an obvious answer once robots do the work, but critics say that rulers become corrupt, nobody knows enough to plan an economy, and people stop working. AI might have an answer to each of those. The second one is to change nothing: **what happens to capitalism** if robots arrive in an economy like today's? Both lead to questions about AI safety: whether the AI stays benevolent, who owns the robots, what people live on without a job, and how a ruler treats people it no longer needs.
+> We test two ideas. The first one is socialism run by AI: **can a benevolent AI make socialism work?** Sharing everything is an obvious answer once robots do the work, but critics say that rulers become corrupt, nobody knows enough to plan an economy, and people stop working. AI might have an answer to each of those. The second one is capitalism as we know it: **what happens to it** if robots arrive in an economy like today's? Both lead to questions about AI safety: whether the AI stays benevolent, who owns the robots, what people live on without a job, and how a ruler treats people it no longer needs.
 >
 > **No AI has lived in the village yet, so there are no results.** This report explains the idea, how the village works, what we expect to happen, and how we try to keep the test fair. A first pilot costs a few dollars.
 
@@ -65,7 +65,7 @@ The numbers are our experiments. SIRA isn't involved in this project. The quotes
 
 There is also a lot in these areas that we don't cover. Only one of the experiments has elections, nobody retrains for a new job, and we don't look at what losing a job does to someone's sense of purpose.
 
-### The first idea: put AI in charge
+### The first idea: socialism run by AI
 
 Suppose AI gets good enough to run a government, and robots can do most of the work. Then some very old arguments might have new answers. If robots make everything, one obvious way to share it is socialism, and that is our main question. Here is what the two words mean in our village.
 
@@ -80,7 +80,7 @@ On paper, the second one sounds nicer. Critics usually give three reasons why it
 | 2 | **Nobody knows enough.** In a market, a rising price tells producers that people want more of something. Without prices, someone has to work that out for everyone. | An AI can keep track of what everyone makes and needs, like the computers in Marshall Brain's story *Manna*. | It has to watch everyone, and it could use what it knows against them. *(experiment 8)* |
 | 3 | **Why work hard?** If you get the same share no matter what you do, it's tempting to slack off. When everyone does, there is less to share, or in other words a smaller pie. | Robots do most of the work, so it matters less whether people do. | Why would a ruler listen to people it doesn't need? *(experiment 10)* |
 
-### The second idea: change nothing
+### The second idea: capitalism as we know it
 
 We could also keep what we have. In most countries, that's some form of capitalism: private companies own the machines, people live off their wages, and the government taxes some of it to help those who need it. It's also where we're already heading.
 

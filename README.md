@@ -20,7 +20,7 @@ In 2023, the best AI could do software tasks that take a person about four minut
 
 That's great if you own the AI. Most of us don't, and we get our share of the economy by having a job. If AI and robots can do those jobs, nothing guarantees that any of what they make reaches us. So someone has to work out who owns the AI, what the rest of us live on, and who gets to decide. That's also a part of AI safety that's easy to forget.
 
-There are lots of possible answers, and we start with two that couldn't be more different. We could put a benevolent AI in charge and share what the robots make, which only works as long as it stays benevolent. Or we could change nothing, and see what happens to capitalism.
+There are lots of possible answers, and we start with two that couldn't be more different. The first is socialism run by AI: we own the robots together, and a benevolent AI decides who gets what, which only works as long as it stays benevolent. The second is capitalism as we know it, and what happens to it when the robots arrive.
 
 No country has tried either of them with AI that can do most of the work, so we try them in a village. It has to be a whole village because it's hard to be corrupt on your own. Someone has to offer the money, and other people have to live with the result.
 
