@@ -1,8 +1,10 @@
 # AI Nation
 
-**Would a benevolent AI govern better than us, and would it stay benevolent?**
+**What happens to society after AI?**
 
-AI Nation is an AI economic simulator, and a testbed for AI in power. It's a small village in which every person is played by an AI, from the farm workers to the mayor. You change one rule, run the same village twice, and compare who ends up better off, and whether anyone can stop the AI in charge if it becomes corrupt.
+AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on? That's what post-AI economics is about.
+
+AI Nation is an AI economic simulator for these questions. It's a small village in which every person is played by an AI, from the farm workers to the mayor. You run the same village twice, change one rule, and see how everyone ends up.
 
 ![The village after AI: robots do most of the work, and the money goes to whoever owns them](site/how/img/village/after-ai.webp)
 
@@ -14,11 +16,13 @@ AI Nation is an AI economic simulator, and a testbed for AI in power. It's a sma
 
 ## The problem
 
-Most AI safety research looks at the model itself: what it's capable of, and whether it does what we want. But an AI that does exactly what it's told can still leave most people worse off, depending on who gets to tell it what to do.
+In 2023, the best AI could do software tasks that take a person about four minutes. Three years later, [it could do ones that take about twelve hours](https://metr.org/time-horizons/). It still gets about half of those wrong, but it's improving quickly.
 
-Until now, the people at the top have always needed the rest of us to do the work, pay the taxes and serve in the army, and that's a big part of why they have to listen to us. If AI can do those things instead, that reason slowly goes away. Researchers call this [gradual disempowerment](https://arxiv.org/abs/2501.16946).
+That's great if you own the AI. Most of us don't, and we get our share of the economy by having a job. If AI and robots can do those jobs, nothing guarantees that any of what they make reaches us. So someone has to work out who owns the AI, what the rest of us live on, and who gets to decide. That's also a part of AI safety that's easy to forget.
 
-You can't see that by asking one AI at a time. Corruption needs someone who offers the money, and power only shows once there are people to use it on. So AI Nation puts the AI in charge of a village, where people can bribe it, write about it, vote it out or leave, and all of them are AIs as well.
+There are lots of possible answers, and we start with two that couldn't be more different. We could put a benevolent AI in charge and share what the robots make, which only works as long as it stays benevolent. Or we could change nothing, and see what happens to capitalism.
+
+No country has tried either of them with AI that can do most of the work, so we try them in a village. It has to be a whole village because it's hard to be corrupt on your own. Someone has to offer the money, and other people have to live with the result.
 
 | Testing one AI | Testing it in a village |
 | --- | --- |
