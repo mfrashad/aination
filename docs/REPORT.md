@@ -294,7 +294,7 @@ We think the same goes for AI, so the plan is to turn every experiment into cont
 
 | | What it is | Where it stands |
 |---|---|---|
-| **Interactive explainers** | You move things around until the idea makes sense. | [Who gets the bread?](../site/bread.html) is finished |
+| **Interactive explainers** | You move things around until the idea makes sense. | [Capitalism and socialism, visually explained](../site/bread.html) is finished |
 | **Short videos** | One village and one question, in about a minute. Every decision the AIs make is saved, so each scene shows something that really happened in the simulation. | after the first pilot |
 | **Your rules** | People suggest a rule in the comments, we run a village with it, and everyone finds out whether it was a good idea. | planned |
 | **The full report** | For researchers and policymakers, with the data, the code, and the predictions that turned out wrong. | this draft |

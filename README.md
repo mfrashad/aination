@@ -10,7 +10,7 @@ AI Nation is an AI economic simulator for these questions. It's a small village 
 
 **Read about it:** [the simple version](https://www.mfrashad.com/aination/site/index.html) (8 minutes) · [the full story](https://www.mfrashad.com/aination/site/medium.html) · [for researchers](https://www.mfrashad.com/aination/site/detailed.html) · [the case study](https://www.mfrashad.com/projects/aination)
 
-**Play with it:** [build your own village](https://www.mfrashad.com/aination/site/index.html#try) · [who gets the bread?](https://www.mfrashad.com/aination/site/bread.html), which explains four economic systems with one farm and a pile of bread
+**Play with it:** [build your own village](https://www.mfrashad.com/aination/site/index.html#try) · [capitalism and socialism, visually explained](https://www.mfrashad.com/aination/site/bread.html), which goes through four economic systems with one farm and a pile of bread
 
 > **Where it stands (December 2026):** the simulator and all eleven experiments are built, and tested with scripted players. No AI has lived in the village yet, so it has no results. The first test run is next.
 

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The still pictures of the four systems: the card's fallback (#four, 832 x 464) and the link preview (#og, 1200 x 630). Open it from the repo root server and capture both boxes, #og at twice the size. -->
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>bread thumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+  body { margin: 0; background: #444; font-family: 'Bricolage Grotesque', sans-serif; }
+  .four { display: grid; grid-template-columns: repeat(2, var(--w)); gap: 4px; width: max-content; background: #2b2b2b; --w: 414px; --h: 230px; --up: 0px; }
+  .p { position: relative; width: var(--w); height: var(--h); overflow: hidden; } .p canvas { position: absolute; left: 0; top: var(--up); width: 100%; display: block; image-rendering: pixelated; } .p .over { display: none; } .p[style] { aspect-ratio: auto !important; }
+  .p b { position: absolute; left: 9px; top: 9px; padding: 2px 12px 5px; border-radius: 8px; background: #fffbf0; color: #1f2618; font-weight: 800; font-size: 24px; line-height: 1.2; z-index: 2; }
+  #og { width: 1200px; height: 630px; margin-top: 20px; background: #f8ead0; display: flex; flex-direction: column; align-items: center; } #og h1 { margin: 0; height: 112px; display: grid; place-items: center; font-size: 50px; font-weight: 800; letter-spacing: -.015em; color: #1f2618; }
+  #og .four { --w: 520px; --h: 238px; --up: -24px; outline: 4px solid #2b2b2b; border-radius: 2px; } #og .p b { font-size: 27px; }
+</style></head><body>
+<div id="four" class="four"></div>
+<div id="og"><h1>Capitalism and socialism, visually explained</h1><div class="four"></div></div>
+<script src="../../site/how/bread-loop.js"></script>
+<script>
+  BreadLoop.loadAll().then(() => {
+    document.querySelectorAll('.four').forEach((g) => BreadLoop.systems().forEach((y) => { const p = document.createElement('div'); p.className = 'p'; g.append(p); const st = BreadLoop.scene(p); BreadLoop.settle(st, y); st.draw(); const b = document.createElement('b'); b.textContent = y.name; p.append(b); }));
+    document.fonts.ready.then(() => document.body.classList.add('ready'));
+  });
+</script></body></html>

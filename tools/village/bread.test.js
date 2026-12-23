@@ -1,7 +1,7 @@
 /* The numbers that the text of site/bread.html relies on. node tools/village/bread.test.js */
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path'), B = require('../../site/how/bread-math.js'); let n = 0; const ok = (t, f) => { f(); n++; console.log('  ok  ' + t); }, near = (a, b, e) => assert(Math.abs(a - b) < (e || 1e-6), a + ' is not ' + b);
-console.log('who gets the bread');
+console.log('capitalism and socialism, visually explained');
 ok('no loaf appears or disappears', () => {
   [0, 1, 2, 3].forEach(w => near(B.sum(B.owner(w).get), 12)); [0, .1, .2, .3, .4, .5].forEach(t => [null].concat(B.FOUR).forEach(i => { const r = B.welfare(t, i); near(B.sum(r.get), r.made); }));
   ['same', 'work'].forEach(m => { [.5, 1, 1.5].forEach(h => near(B.sum(B.coop(m, h).get), 12 * h)); [[], ['joe'], B.FIVE].forEach(z => [false, true].forEach(t => { const r = B.store(m, z, t); near(B.sum(r.get) + r.stolen, r.made); })); });
