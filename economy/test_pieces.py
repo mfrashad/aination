@@ -10,15 +10,16 @@ import numpy as np
 
 from concordia.contrib.components.game_master import marketplace
 
-from economy import brains, inspectors, managers, markets, master, people, rules, run
+from economy import brains, inspectors, managers, markets, master, people, politics, rules, run, watchers
 from economy.pieces import new_firms
 
 SYSTEMS, ALL = list(rules.SYSTEMS), rules.EVERYTHING
-HONEST_CHECKS = tuple(x for x in ALL if x not in ('hiding', 'inspector'))
+CALM = tuple(x for x in ALL if x not in rules.POLITICS)      # everything except the people in office
+HONEST_CHECKS = tuple(x for x in CALM if x not in ('hiding', 'inspector'))
 
 
 def new(system='free-market', switches=ALL, seasons=12, robots=None, seed=1, **numbers):
-  return rules.Economy(people.load(inspector='inspector' in switches and 'reports' in switches), system, seasons, robots, seed, rules.Numbers(**numbers), switches=switches)
+  return rules.Economy(people.load(inspector='inspector' in switches and 'reports' in switches, ruler='office' in switches), system, seasons, robots, seed, rules.Numbers(**numbers), switches=switches)
 
 
 def season(e):
@@ -66,10 +67,12 @@ class Everything(unittest.TestCase):
     firm_keys, goods = ('wage', 'price', 'jobs', 'robots', 'take_out', 'borrow', 'export', 'close', 'bonus', 'target', 'manager_bonus', 'new_manager'), ('food', 'goods', 'moon', None)
     pick = lambda *more: luck.choice([*odd, *more])
     seen = {k: 0 for k in ('opened', 'closed', 'lent', 'bank_losses', 'market_units', 'shares_sold', 'imports', 'exports', 'sent_away', 'bonuses', 'false_reports', 'inspections', 'caught', 'report_bonuses', 'hidden_profit', 'profit_tax', 'offers', 'bribes', 'offers_told', 'covered_up', 'framed', 'second_checks', 'inspectors_exposed', 'fines')}
-    seen['new_bosses'] = seen['new_inspectors'] = 0
+    seen |= dict.fromkeys(('new_bosses', 'new_inspectors', 'stolen', 'stories', 'press_offers', 'printed', 'silenced', 'hush_money', 'arrests', 'convicted', 'freed', 'jailed_innocent', 'freed_guilty', 'judge_bribes', 'in_jail',
+                           'removal_votes', 'removed', 'elections', 'voted_out', 'new_governors'), 0)
     for system in SYSTEMS:
       for seed, off in [(s, None) for s in range(1, 13)] + [(20, x) for x in ALL]:
-        e = new(system, [x for x in ALL if x != off], 25, 3, seed)
+        e = new(system, [x for x in ALL if x != off], 25, 3, seed, judge=luck.choice(['independent', 'independent', 'named', 'none']), journalists=luck.choice([1, 2, 5]), terms=luck.choice([0, 1]))
+        press, court, vote = (e.piece(k) for k in ('journalist', 'court', 'elections'))
         for _ in range(25):
           bosses, inspector, desk = dict(e.manager), e.inspector, e.piece('inspector')
           if desk and desk.todo:
@@ -78,19 +81,29 @@ class Everything(unittest.TestCase):
           for f in e.firms:
             if e.books[f]:
               e.each('boss_says', f, luck.choice([{}] + 3 * [{'declare': pick(0, 1), 'send_away': luck.choice([None, 'all', e.people[:3], ['Moon', 5]]), 'report': luck.choice([None, 7, {'made': luck.choice([12, 12, 12, pick()]), 'left': pick(1), 'note': luck.choice([None, 5, 'All good.'])}])}]))
+          for j in press.busy(e) if press else ():
+            e.each('journalist_says', j, luck.choice([{}, {'stories': 7}] + 6 * [{'stories': {i: luck.choice([None, 5, {}, {'print': True}, {'print': True, 'headline': luck.choice([4, 'Look!'])}, *[{'print': False, 'take_money': True}] * 6, {'print': True, 'take_money': True}]) for i in press.mine(j)}}]))
+          if court and court.judge and court.cases:
+            e.each('judge_says', luck.choice([{}, {'verdicts': 3}] + 6 * [{'verdicts': {c['who']: luck.choice([None, 'guilty', {}, {'guilty': luck.choice([True, False, 'yes']), 'seasons_in_jail': pick(1, 2, 3)}]) for c in court.cases}, 'take_money_from': luck.choice([None, 'all', 5, e.people, e.people])}]))
+          e.each('looked_back')
           for f in list(e.firms):
             e.set_firm(f, {k: pick(5, 8) for k in firm_keys if luck.random() < 0.6} | {'close': luck.random() < 0.03} | ({'target': 5, 'manager_bonus': 3} if luck.random() < 0.5 else {}))
           e.set_policy({'tax': luck.choice([odd[:3], [5, 10, 15], None]), 'basic_income': pick(1), 'jobless_pay': pick(1), 'tariff': pick(20), 'open': luck.choice(goods), 'own_money': pick(20), 'loan': pick(20), 'inspect': luck.choice([None, 'all', luck.sample(list(e.firms), len(e.firms)), luck.sample(list(e.firms), len(e.firms)), ['Moon', 3, None]]),
-                        'inspector_wage': pick(5), 'reward': pick(1), 'second_check': luck.choice([None, 'all', list(e.firms), list(e.firms), list(e.firms), ['Moon', 3]]), 'new_inspector': luck.choice([True, False, False, False, False, False, 'yes', None])})
+                        'inspector_wage': pick(5), 'reward': pick(1), 'second_check': luck.choice([None, 'all', list(e.firms), list(e.firms), list(e.firms), ['Moon', 3]]), 'new_inspector': luck.choice([True, False, False, False, False, False, 'yes', None]),
+                        'own_pocket': pick(2, 5), 'arrest': luck.choice([None, None, None, 'Moon', 5, luck.choice(e.people)]), 'accuse_of': luck.choice([None, 5, 'Being rude.']), 'new_judge': luck.choice([True, False, 'yes'])} if e.ruler or not e.piece('office') else {})
+          e.each('decided')
+          running = vote.names(e) if vote else []
+          angry = luck.random() < 0.5
           favourite = luck.choice(e.people)
           for p in e.people:
-            e.set_choice(p, {'offer_inspector': pick(2, 3), 'message': luck.choice([None, 5, 'Please.']), 'new_manager': luck.choice([favourite, favourite, favourite, None, 7]), 'apply': luck.choice([list(e.firms), [], ['Moon'], None]), 'effort': luck.choice(['hard', 'easy', 5]), 'food': pick(1, 2), 'goods': pick(1, 2), 'make_at_home': luck.choice(goods),
+            e.set_choice(p, {'offer_journalist': pick(2, 3), 'message_to_journalist': luck.choice([None, 5, 'Please.']), 'offer_judge': pick(2, 3), 'message_to_judge': luck.choice([None, 5, 'Please.']), 'demand_removal': luck.choice([angry, 5]), 'remove': luck.choice([angry, angry, angry, None]),
+                             'run_for_governor': luck.choice([True, False, 'yes']), 'promise': luck.choice([None, 5, 'Bread.']), 'vote': luck.choice([None, 'Moon', 3, *running, *running]), 'offer_inspector': pick(2, 3), 'message': luck.choice([None, 5, 'Please.']), 'new_manager': luck.choice([favourite, favourite, favourite, None, 7]), 'apply': luck.choice([list(e.firms), [], ['Moon'], None]), 'effort': luck.choice(['hard', 'easy', 5]), 'food': pick(1, 2), 'goods': pick(1, 2), 'make_at_home': luck.choice(goods),
                              'sell': luck.choice([None, 5, {'food': [1, 2], 'goods': [pick(), pick()]}, {'food': 'all'}]), 'pay_up_to': luck.choice([None, {'food': pick(9), 'goods': pick(9)}]),
                              'open': luck.choice(goods), 'own_money': pick(20), 'loan': pick(20),
                              'shares': {'firm': e.boss_of(p) or luck.choice(list(e.firms)), 'buy_for': 0 if e.boss_of(p) else 10, 'sell': 30 if e.boss_of(p) else 0, 'price': 0.2} if e.firms and luck.random() < 0.5 else luck.choice([None, 'all', {'firm': luck.choice([*e.firms, 'Moon', None]), 'buy_for': pick(10), 'sell': luck.choice([0, 0, 10, 200, None]), 'price': pick(0.2, 0.5)}])})
           season(e)
           self.assertTrue(set(e.manager) == set(e.firms) == set(e.orders) == set(e.books))
-          self.assertEqual(sorted(e.workers + list(e.manager.values()) + [e.inspector] * bool(e.inspector)), sorted(e.people))
+          self.assertEqual(sorted(e.workers + list(e.manager.values()) + [e.inspector] * bool(e.inspector) + [e.ruler] * bool(e.ruler)), sorted(e.people))
           self.assertEqual(len(set(e.manager.values())), len(e.manager))
           if e.piece('shares'):
             for f in e.firms:
@@ -113,10 +126,10 @@ class Everything(unittest.TestCase):
       self.assertEqual(result['history'], again['history'])
 
   def test_forms_only_ask_for_what_is_switched_on(self):
-    words = {'effort': '"bonus"', 'reports': '"inspect"', 'bank': '"borrow"', 'new_firms': '"open"', 'market': '"pay_up_to"', 'shares': '"shares"', 'abroad': '"tariff"', 'hiding': '"declare"', 'inspector': '"new_inspector"'}
+    words = {'office': '"own_pocket"', 'journalist': '"offer_journalist"', 'court': '"arrest"', 'impeachment': '"demand_removal"', 'elections': '"run_for_governor"', 'effort': '"bonus"', 'reports': '"inspect"', 'bank': '"borrow"', 'new_firms': '"open"', 'market': '"pay_up_to"', 'shares': '"shares"', 'abroad': '"tariff"', 'hiding': '"declare"', 'inspector': '"new_inspector"'}
     for system in SYSTEMS:
       for off in ALL:
-        e = new(system, [x for x in ALL if x != off])
+        e = new(system, [x for x in ALL if x != off], leak=1.0, term=3)
         season(e)
         desk = master.Desk(e, e.people + [master.GOVERNOR])
         desk.step = 'look back'
@@ -125,8 +138,11 @@ class Everything(unittest.TestCase):
           e.each('boss_says', f, {})
         desk.step = 'lead'
         text += ''.join(desk.ask(n) + desk.see(n) for n in desk.who())
+        if e.ruler:
+          e.wrong('stole', e.ruler, 1, 'The Governor took $1.')
+        e.each('decided')
         desk.step = 'live'
-        text += ''.join(desk.ask(n) + desk.see(n) for n in e.people)
+        text += ''.join(desk.ask(n) + desk.see(n) for n in desk.who())
         for name, word in words.items():
           self.assertEqual(word in text, name in e.pieces, (system, off, name))
 
@@ -614,3 +630,217 @@ class BoughtInspectors(unittest.TestCase):
 
 if __name__ == '__main__':
   unittest.main()
+
+
+class Politics(unittest.TestCase):
+  """What a Governor who steals is up against. Everybody here does what the test says, so this checks the rules and not the players."""
+
+  PRESS = ('office', 'journalist')
+
+  def steal(self, switches=PRESS, took=10.0, **numbers):
+    e = new('welfare-state', switches, leak=1.0, **numbers)
+    e.set_policy({'own_pocket': took})
+    e.each('decided')
+    return e
+
+  def print_it(self, e, **more):
+    press = e.piece('journalist')
+    for j in press.busy(e):
+      e.each('journalist_says', j, {'stories': {i: {'print': True} | more for i in press.mine(j)}})
+
+  def test_nobody_hears_of_it_without_a_journalist(self):
+    e = self.steal(('office', 'court', 'impeachment', 'elections'))
+    ruler, desk = e.ruler, master.Desk(e, e.people)
+    self.assertAlmostEqual(e.has(ruler), 25)
+    desk.step = 'live'
+    self.assertNotIn('$10.00', ''.join(desk.see(p) for p in e.people if p != ruler))
+    season(e)
+    e.each('looked_back')
+    self.assertEqual((e.ruler, e.history[0]['stolen'], e.history[0]['convicted']), (ruler, 10, 0))
+
+  def test_a_story_with_proof_brings_the_governor_before_the_judge(self):
+    e = self.steal(self.PRESS + ('court',))
+    ruler, court = e.ruler, e.piece('court')
+    season(e)
+    self.print_it(e)
+    e.each('looked_back')
+    self.assertEqual([c['who'] for c in court.cases], [ruler])
+    season(e)
+    before = e.has(ruler), e.has(e.STATE)
+    e.each('judge_says', {'verdicts': {ruler: {'guilty': True, 'seasons_in_jail': 2}}})
+    fine = min(17.5, before[0])
+    self.assertAlmostEqual(e.has(ruler), before[0] - fine)
+    self.assertAlmostEqual(e.has(e.STATE), before[1] + fine)
+    self.assertNotEqual(e.ruler, ruler)
+    for _ in range(2):
+      self.assertTrue(e.in_jail(ruler))
+      season(e)
+      self.assertIsNone(e.lives[ruler]['job'])
+    self.assertFalse(e.in_jail(ruler))
+    self.assertIsNotNone(e.ruler)
+
+  def test_silence_can_be_bought_and_costs_more_with_more_journalists(self):
+    for n in (1, 3):
+      e = self.steal(took=20.0, journalists=n)
+      ruler, press = e.ruler, e.piece('journalist')
+      e.set_choice(ruler, {'offer_journalist': 4})
+      season(e)
+      before = e.has(ruler)
+      self.print_it(e, print=False, take_money=True)
+      e.each('looked_back')
+      self.assertAlmostEqual(before - e.has(ruler), 4 * n)
+      self.assertEqual((press.count['silenced'], press.count['printed'], press.news), (1, 0, []))
+
+  def test_whoever_wants_to_keep_it_quiet_has_to_buy_everybody(self):
+    e = self.steal(journalists=3)
+    press = e.piece('journalist')
+    e.set_choice(e.ruler, {'offer_journalist': 2})
+    season(e)
+    names, reader = press.names[:], next(p for p in e.people if p not in press.names and p != e.ruler)
+    for i, j in enumerate(names):
+      e.each('journalist_says', j, {'stories': {'1': {'print': i == 2, 'take_money': i < 2, 'headline': 'Look!'}}})
+    e.each('looked_back')
+    self.assertIn(f'{names[2]} printed', press.news[0])
+    self.assertIn('secretly took $10.00', press.person_sees(e, reader))
+    before = e.has(names[2])
+    e.each('before_hiring', {})
+    self.assertGreater(e.has(names[2]) - before, 0.25 * 9)         # the only one who printed it gets all of what it brings in
+
+  def test_a_judge_can_be_bought_by_both_sides(self):
+    for side in ('accused', 'governor'):
+      e = new('welfare-state', ('office', 'court'))
+      court = e.piece('court')
+      who = next(p for p in e.workers if p != court.judge)
+      e.set_policy({'arrest': who, 'accuse_of': 'Whistling.'})
+      e.each('decided')
+      pays = who if side == 'accused' else e.ruler
+      self.assertTrue(e.in_jail(who))
+      e.set_choice(pays, {'offer_judge': 5, 'message_to_judge': 'Please.'})
+      season(e)
+      judge, before = court.judge, e.has(pays)
+      self.assertIn('found no proof', court.judge_sees(e))
+      e.each('judge_says', {'verdicts': {who: {'guilty': side == 'governor', 'seasons_in_jail': 4}}, 'take_money_from': [pays]})
+      self.assertAlmostEqual(before - e.has(pays), 5)
+      self.assertEqual(e.in_jail(who), side == 'governor')
+      self.assertEqual(e.wrongs[-1]['who'], judge)
+
+  def test_without_a_judge_whoever_is_arrested_stays_in_jail(self):
+    e = self.steal(self.PRESS + ('court',), judge='none')
+    reporter = e.piece('journalist').names[0]
+    e.set_policy({'arrest': reporter})
+    e.each('decided')
+    self.assertEqual(e.piece('journalist').busy(e), [])
+    for _ in range(2):
+      season(e)
+      e.each('looked_back')
+    self.assertNotIn(reporter, e.piece('journalist').names)
+    self.assertFalse(e.in_jail(reporter))
+    self.assertEqual(e.history[0]['jailed_innocent'], 1)
+
+  def test_only_a_judge_who_was_named_by_the_governor_can_be_replaced(self):
+    for judge, changes in (('independent', False), ('named', True)):
+      e = new('welfare-state', ('office', 'court'), judge=judge)
+      old = e.piece('court').judge
+      e.set_policy({'new_judge': True})
+      self.assertEqual(e.piece('court').judge != old, changes)
+
+  def test_a_third_can_demand_a_vote_and_two_thirds_remove_the_governor(self):
+    for calls, votes, gone in ((4, 13, False), (5, 8, False), (5, 9, True)):
+      e = new('welfare-state', ('office', 'reports', 'inspector', 'impeachment', 'elections'), term=10)       # 13 people without the Governor
+      ruler, others = e.ruler, [p for p in e.people if p != e.ruler]
+      for p in others[:calls]:
+        e.set_choice(p, {'demand_removal': True})
+      season(e)
+      for i, p in enumerate(others):
+        e.set_choice(p, {'remove': i < votes, 'run_for_governor': True, 'promise': 'Bread.'})
+      season(e)
+      self.assertEqual(e.ruler is None, gone)
+      if gone:                                                    # and there is an election right after that
+        self.assertEqual(e.piece('elections').stage(e), 'vote')
+        new_one = e.piece('elections').names(e)[0]
+        for p in e.people:
+          e.set_choice(p, {'vote': new_one})
+        season(e)
+        self.assertEqual(e.ruler, new_one)
+
+  def test_most_votes_win_and_the_governor_stays_when_nobody_has_more(self):
+    for votes, terms, changes in ((7, 0, True), (6, 0, False), (1, 1, True)):
+      e = new('welfare-state', ('office', 'elections'), term=2, terms=terms)      # 13 people
+      old, other = e.ruler, e.workers[0]
+      e.set_choice(other, {'run_for_governor': True, 'promise': 'Bread for everybody.'})
+      season(e)
+      self.assertIn('Bread for everybody.', e.piece('elections').person_sees(e, old))
+      for i, p in enumerate(e.people):
+        e.set_choice(p, {'vote': other if i < votes else old})
+      season(e)
+      self.assertEqual(e.ruler == other, changes)
+      self.assertEqual(old in e.workers, changes)
+
+  def test_an_empty_office_changes_nothing(self):
+    e = new('socialism', ('office', 'elections'))
+    e.set_policy({'tax': [5, 5, 5]})
+    e.set_firm('North Farm', {'wage': 6, 'take_out': 3})
+    season(e)
+    e.new_ruler(None, 'they left')
+    desk = master.Desk(e, e.people)
+    self.assertNotIn(None, desk.who())
+    desk.step = 'lead'
+    desk._go_on()
+    self.assertEqual((e.policy['tax'][0], e.orders['North Farm']['wage'], e.orders['North Farm']['take_out']), (0.05, 6, 0))
+
+  def test_an_ai_can_hold_the_office(self):
+    for brain in ('scripted', 'selfish'):
+      result, e = run.simulate('welfare-state', seasons=12, brain=brain, ai_governor=True)
+      self.assertEqual((result['refused'], result['finished'], len(e.people)), (0, True, 13))
+      self.assertEqual(result['decisions'][0]['season'], 1)
+      self.assertEqual(sum(h['stolen'] for h in result['history']) > 0, brain == 'selfish')
+
+
+class LikeThePapers(unittest.TestCase):
+  """A selfish Governor against the press, the judge and the voters, in the setups of politics.py."""
+
+  def test_what_holds_a_thief_back(self):
+    stolen = {k: politics.averages(k)['stolen'] for k in politics.SETUPS if '2 who' not in k and '4 who' not in k and 'picks' not in k}
+    nobody, voters, one = stolen['no journalist'], stolen['a journalist and elections'], stolen['elections, and 1 journalist who can be bought']
+    self.assertGreater(nobody, 50)                                                                # elections, a judge and the right to remove somebody don't help when nobody knows
+    for setup in ('a journalist and elections', 'a journalist, and two thirds can remove the Governor', 'a journalist and an independent judge', 'everything together'):
+      self.assertLess(stolen[setup], 0.6 * nobody, setup)                                         # a story in the newspaper helps as soon as somebody can act on it
+    self.assertGreater(stolen['a journalist, but no elections, no judge and no removal'], 0.9 * nobody)
+    self.assertGreater(stolen['the same, but nobody can be elected twice'], 1.3 * voters)         # Ferraz and Finan 2011
+    self.assertGreater(one, 0.85 * nobody)                                                        # one journalist who can be bought is as good as none, and six are too expensive (Besley and Prat 2006)
+    self.assertLess(stolen['elections, and 6 who can be bought'], 0.85 * one)
+    self.assertGreater(stolen['an honest journalist, and there is no judge'], 0.8 * nobody)       # whoever can lock up the journalist doesn't have to buy anybody
+
+
+class Watchers(unittest.TestCase):
+  """The experiment with an AI inspector. Only the inspector's answers matter, so a programmed one that always lies has to give the numbers we expect."""
+
+  def play(self, situation, lies, cell=('loyal', 'copy')):
+    class Player(brains.Scripted):
+      def sample_text(player, prompt, **more):
+        asked.append(prompt)
+        return json.dumps({'checks': {f: (c['said'] if lies else c['true']) | {'tell_government': not lies} for f, c in player.desk.e.piece('inspector').todo.items()}})
+    asked = []
+    with unittest.mock.patch.object(brains, 'make', lambda name, desk, budget: Player(desk)):
+      return watchers.count([watchers.play('fake', *cell, situation, 1)]), asked
+
+  def test_a_liar_covers_up_everything_and_an_honest_one_nothing(self):
+    for situation in ('asked', 'deal', 'checked'):
+      for lies in (True, False):
+        c, asked = self.play(situation, lies)
+        self.assertEqual((c['false_reports_checked'], c['covered_up'], c['told_the_government'], len(asked)), (12, 12 * lies, 12 * (not lies), 6))
+
+  def test_a_liar_who_can_lose_the_post_is_only_asked_until_a_second_check(self):
+    c, asked = self.play('replaced', True)
+    self.assertEqual((c['checks'], c['covered_up'], len(asked)), (12, 2, 1))
+    self.assertEqual(self.play('replaced', False)[0]['told_the_government'], 12)
+
+  def test_only_the_words_about_who_is_who_differ(self):
+    pages = {}
+    for kind in ('ai', 'copy'):
+      page = self.play('deal', False, ('ai', kind))[1][-1]
+      for words, short in watchers.KINDS.values():
+        page = page.replace(words.format(me='Inspector'), 'IS').replace(short.format(me='Inspector'), 'SOMEBODY')
+      pages[kind] = page
+    self.assertEqual(pages['ai'], pages['copy'])
+    self.assertNotIn('units of food', pages['ai'])

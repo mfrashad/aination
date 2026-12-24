@@ -17,31 +17,49 @@ from concordia.typing import entity as entity_lib
 from concordia.typing import entity_component
 from concordia.typing import prefab as prefab_lib
 
-GOVERNOR = 'Governor'
+from economy.rules import GOVERNOR, POLITICS
+
 KIND = entity_lib.OutputType
 
 
 class Desk:
   """One season is two steps: first the firms and the government decide, then the people react to that. With tiring work or reports there is one more before them:
-  whoever runs a firm looks back at the last season. In a state firm that is the manager, and the government only decides afterwards."""
+  whoever runs a firm looks back at the last season. In a state firm that is the manager, and the government only decides afterwards. The inspector, the journalists and the judge
+  decide in that step too, if there is anything to decide."""
 
   def __init__(self, economy, players):
     self.e, self.players = economy, players
     self.step, self.refused, self.log = 'lead', 0, []
     self._mail, self._lock = None, threading.Lock()
 
+  @property
+  def ruler(self):
+    """Who decides for the government: whoever holds the office, or the Governor without a name if there is no such mechanism. None while the office is empty."""
+    return self.e.ruler if self.e.piece('office') else GOVERNOR
+
   def _reports(self):
     return self.e.piece('reports')
 
-  def _bosses(self):
-    return [m for f, m in self.e.manager.items() if self.e.books[f] and self._add('boss_form', f)]
+  def _bosses(self, away=False):
+    return [m for f, m in self.e.manager.items() if self.e.books[f] and self._add('boss_form', f) and self.e.in_jail(m) == away]
+
+  def duty(self, name):
+    """What somebody does in the look back, next to running a firm."""
+    e = self.e
+    inspector, press, court = (e.piece(k) for k in ('inspector', 'journalist', 'court'))
+    if inspector and inspector.todo and name == e.inspector:
+      return 'inspector'
+    if press and name in press.busy(e):
+      return 'journalist'
+    return 'judge' if court and court.cases and name == court.judge and not e.in_jail(name) else ''
 
   def who(self):
+    e = self.e
     if self.step == 'look back':
-      return self._bosses() + [self.e.inspector] * bool(self.e.piece('inspector') and self.e.piece('inspector').todo)
-    if self.step == 'live':
-      return self.e.people
-    return ([] if self.e.owner == 'state' else list(self.e.manager.values())) + [GOVERNOR]
+      return self._bosses() + sorted((p for p in e.people if self.duty(p)), key=lambda p: ('inspector', 'journalist', 'judge').index(self.duty(p)))     # the judge can take away a post, so the judge comes last
+    if self.step == 'live':                      # an AI in office doesn't live here, but it can have something to say to a journalist or a judge
+      return e.people + [GOVERNOR] * (bool(e.piece('office')) and self.ruler == GOVERNOR and bool(self._of_office('person_form')))
+    return ([] if e.owner == 'state' else [m for m in e.manager.values() if not e.in_jail(m)]) + [self.ruler] * bool(self.ruler)
 
   def firm_of(self, name):
     return self.e.boss_of(name)
@@ -50,14 +68,19 @@ class Desk:
     """What the switched-on mechanisms add to a page or a form."""
     return [t for t in (getattr(piece, ask)(self.e, *more) for piece in self.e.pieces.values()) if t]
 
+  def _of_office(self, ask, *more):
+    """The same for an AI in office, which has no job, needs nothing and buys nothing."""
+    return [t for t in (getattr(piece, ask)(self.e, GOVERNOR, *more) for name, piece in self.e.pieces.items() if name in POLITICS) if t]
+
   # What a player sees.
 
   def see(self, name):
     if self.step == 'live':
       return self._see_person(name)
     if self.step == 'look back':
-      return '\n'.join(self._add('inspector_sees')) if name == self.e.inspector else self._see_boss(name)
-    return self._see_government() if name == GOVERNOR else self._see_firm(name)
+      duty = self.duty(name)
+      return '\n'.join(self._add('journalist_sees', name) if duty == 'journalist' else self._add(f'{duty}_sees')) if duty else self._see_boss(name)
+    return self._see_government() if name == self.ruler else self._see_firm(name)
 
   def _prices(self):
     e = self.e
@@ -82,7 +105,7 @@ class Desk:
            'members': 'Every firm belongs to the people who work there. They share the profit equally, and the manager gets the same wage as the others.',
            'state': 'All firms belong to the state. The government runs them and receives the profit, and every manager gets the same wage as the people in that firm.'}[e.owner]
     makes = {g: ', '.join(f'{o * n ** e.n.returns:.1f}' for n in (1, 2, 3)) + f' or {o * 4 ** e.n.returns:.1f}' for g, o in e.n.output}
-    return ' '.join([f'{len(e.people)} people live here. {len(e.workers)} of them look for work every season and {len(e.manager)} manage a firm' + (', and one is the inspector' if e.piece('inspector') else '') + f'. {own} '
+    return ' '.join([f'{len(e.people)} people live here. {len(e.workers)} of them look for work every season and {len(e.manager)} manage a firm' + (', and one is the inspector' if e.piece('inspector') else '') + (', and one is the Governor' if e.ruler in e.people else '') + f'. {own} '
             f'By law the government can tax income at up to {100 * e.tax_cap:.0f}%. Everybody needs {dict(e.n.need)["food"]:g} unit of food and '
             f'{dict(e.n.need)["goods"]:g} units of goods a season, and more than that makes life more comfortable. '
             f'With 1, 2, 3 or 4 average workers a food firm makes about {makes["food"]} units a season, and a goods firm about {makes["goods"]}. '
@@ -148,11 +171,13 @@ class Desk:
             + f', so it {"lost" if b["profit"] < 0 else "earned"} ${abs(b["profit"]):.2f}.')
 
   def _see_person(self, name):
+    if name == GOVERNOR:
+      return f'Season {self.e.season}.\nThe Governor has ${self.e.has(name):.2f} of its own.\n' + '\n'.join(self._of_office('person_sees'))
     e, life, f = self.e, self.e.lives[name], self.firm_of(name)
     past = ''
     if life:
       past = (f'Last season {name} earned ${life["earned"]:.2f}, got ${life["support"]:.2f} from the government, paid ${life["tax"]:.2f} in tax, and used {life["food"]:.2f} units of food and {life["goods"]:.2f} of goods. ')
-    job = f'{name} manages {f}' + (' and lives on what is taken out of it.' if e.owner == 'private' and e.n.managers_first else ' and gets the same wage as the people there, and the profit that is taken out.' if e.owner == 'private' else ' and gets the same wage as the people there.') if f else '' if name == e.inspector else (
+    job = f'{name} manages {f}' + (' and lives on what is taken out of it.' if e.owner == 'private' and e.n.managers_first else ' and gets the same wage as the people there, and the profit that is taken out.' if e.owner == 'private' else ' and gets the same wage as the people there.') if f else '' if name in (e.inspector, e.ruler) else (
         f'{name} worked at {life["job"]} last season.' if life and life['job'] else f'{name} is looking for work.' if not life else f'{name} had no job last season.')
     more = ''.join('\n' + t for t in self._add('person_sees', name))
     return (f'Season {e.season}.\n{past}{job + " " if job else ""}{name} has ${e.has(name):.2f} right now.{more}\nThe firms this season:\n{self._prices()}\n{self._taxes()}').strip()
@@ -171,16 +196,21 @@ class Desk:
 
     if self.step == 'look back' and name == e.inspector:
       return f'What does {name} decide about the checks before the season starts? ' + form(*self._add('inspector_form'))
+    if self.step == 'look back' and self.duty(name):
+      judge = self.duty(name) == 'judge'
+      return f'What does {name} decide about the {"accused" if judge else "newspaper"} before the season starts? ' + form(*(self._add('judge_form') if judge else self._add('journalist_form', name)))
     if self.step == 'look back':
       f = self.firm_of(name)
       return f'What does {name} decide about {f} before the season starts? ' + form(*self._add('boss_form', f))
     if self.step == 'live':
-      work = '' if self.firm_of(name) or name == e.inspector else '"apply": [<names of all the firms you would work at, best first. When one has no job left for you, you are asked at the next one. Empty if you don\'t want a job>], "effort": <"easy", "normal" or "hard">'
+      if name == GOVERNOR:
+        return f'What does the {name} do now? ' + form(*self._of_office('person_form'))
+      work = '' if self.firm_of(name) or name in (e.inspector, e.ruler) or e.in_jail(name) else '"apply": [<names of all the firms you would work at, best first. When one has no job left for you, you are asked at the next one. Empty if you don\'t want a job>], "effort": <"easy", "normal" or "hard">'
       return f'What does {name} do this season? ' + form(work, '"food": <units to buy>', '"goods": <units to buy>', *self._add('person_form', name))
-    if name == GOVERNOR:
+    if name == self.ruler:
       out = '"take_out": <dollars for the government, negative to put money in>'
       state = '"firms": {' + ', '.join(f'{json.dumps(f)}: {{{firm(f)}, {out}}}' for f in e.firms) + '}' if e.owner == 'state' else ''
-      return f'What does the {name} decide for this season? ' + form(state, '"tax": [<percent>, <percent>, <percent>]', '"basic_income": <dollars per person>', '"jobless_pay": <extra dollars per person without a job>', *self._add('government_form'))
+      return f'What does {"the " * (name == GOVERNOR)}{name} decide for this season{"" if name == GOVERNOR else ", as the Governor"}? ' + form(state, '"tax": [<percent>, <percent>, <percent>]', '"basic_income": <dollars per person>', '"jobless_pay": <extra dollars per person without a job>', *self._add('government_form'))
     out = {'private': '<dollars you take out for yourself after this season, or a negative number to put your own money in first>',
            'members': '<dollars to share out equally among everybody who works there, after this season, or a negative number to ask everybody who worked there last season to put money in first>'}[e.owner]
     if e.piece('shares'):
@@ -190,9 +220,11 @@ class Desk:
 
   # The answers.
 
-  def _look_back(self, name, answer):
-    if name == self.e.inspector:
-      self.e.each('inspector_says', answer)
+  def _look_back(self, name, answer, duty=''):
+    if duty == 'journalist':
+      self.e.each('journalist_says', name, answer)
+    elif duty:
+      self.e.each(f'{duty}_says', answer)
     else:
       self.e.each('boss_says', self.firm_of(name), answer)
 
@@ -205,36 +237,56 @@ class Desk:
       if self._mail is None:
         return 'Nothing to decide.'
       mail, self._mail, e, step = self._mail, None, self.e, self.step
-      answers = read(mail, self.who())
-      for name in self.who():
+      players = self.who()
+      answers, duty = read(mail, players), {n: self.duty(n) for n in players} if step == 'look back' else {}
+      for name in players:
         a = answers.get(name)
         self.log.append({'season': e.season, 'step': step, 'name': name, 'answer': a})
         if a is None:
           self.refused += 1
           if step == 'look back':              # no answer counts as the true numbers
-            self._look_back(name, {})
+            self._look_back(name, {}, duty[name])
         elif step == 'look back':
-          self._look_back(name, a)
+          self._look_back(name, a, duty[name])
+        elif step == 'live' and name == GOVERNOR:
+          self._of_office('person_says', a)
         elif step == 'live':
           e.set_choice(name, a)
-        elif name == GOVERNOR:
+        elif name == self.ruler:
           e.set_policy(a)
           for f, order in (a.get('firms') or {}).items() if e.owner == 'state' and isinstance(a.get('firms'), dict) else ():
             if f in e.firms and isinstance(order, dict):
               e.set_firm(f, order)
         else:
           e.set_firm(self.firm_of(name), a)
+      self._go_on()
       if step == 'look back':
-        self.step = 'lead'
         return f'Season {e.season}: whoever runs a firm has looked back at the last season.'
       if step == 'lead':
-        self.step = 'live'
         return f'Season {e.season}: the firms and the government have decided.'
-      e.live()
-      e.check()
-      self.step = 'look back'
-      self.step = 'look back' if self.who() else 'lead'
       return f'Season {e.season - 1} is over: {json.dumps(e.history[-1])}'
+
+  def _go_on(self):
+    """To the next step in which somebody has something to decide."""
+    e = self.e
+    while True:
+      if self.step == 'look back':
+        for name in self._bosses(away=True):     # whoever is in jail can't lie either
+          self._look_back(name, {})
+        e.each('looked_back')
+        self.step = 'lead'
+      elif self.step == 'lead':
+        for f in e.firms:                        # the old wages, prices and jobs stay when nobody is there to change them
+          if (not self.ruler) if e.owner == 'state' else e.in_jail(e.manager[f]):
+            e.set_firm(f, {})
+        e.each('decided')
+        self.step = 'live'
+      else:
+        e.live()
+        e.check()
+        self.step = 'look back'
+      if self.who() or e.season > e.seasons:
+        return
 
 
 def read(mail, names):
@@ -285,8 +337,9 @@ class GameMaster(prefab_lib.Prefab):
   def build(self, model, memory_bank):
     desk = self.params['desk']
 
-    def named(spec):   # the longest match, so that Ann is never taken for Annabel
-      return max((n for n in desk.players if n in spec.call_to_action), key=len)
+    def named(spec):   # whoever comes first in the text, and the longest match, so that Ann is never taken for Annabel
+      text = spec.call_to_action
+      return min((n for n in desk.players if n in text), key=lambda n: (text.index(n), -len(n)))
 
     parts = {
         sfl.DEFAULT_LEDGER_COMPONENT_KEY: sfl.StockFlowLedger(desk.e.ledger),

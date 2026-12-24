@@ -155,8 +155,14 @@ addEventListener('load', () => {
   bribed('could', s => { pair(s, { expr: 'nervous' }); s.say('sweat', 74, 54); s.house('hall', 128, 60); });
   bribed('checked', s => { s.who(38, 82, { v: V.kira, tier: 2, expr: 'nervous' }); s.prop('bag', 24, 83); s.who(72, 82, { look: 'inspector', expr: 'nervous' }); s.prop('paper', 88, 77, 200); s.who(104, 82, { look: 'clerk', face: 'left', pose: 'inspect' }); s.say('bang', 106, 54); s.tree(138, 60, 3); });
   // people on their own, on clear ground
+  // an AI inspector (look: ai) checks firms that are run by other AIs, one of them a copy of itself
+  const watch = (id, more) => scene('watch-' + id, 150, 96, { seed: 171, road: (x, y) => y > 66 && y < 88 ? 2 : 0 }, s => { s.house('factory', 34, 62, { v: 1 }); more(s); });
+  watch('plain', s => { s.who(42, 82, { look: 'robot' }); s.say('quest', 44, 54); s.who(78, 82, { look: 'ai', face: 'left', pose: 'inspect' }); s.prop('paper', 94, 77, 200); s.tree(136, 60, 3); });
+  watch('loyal', s => { s.who(42, 82, { look: 'robot' }); s.say('heart', 61, 54); s.who(78, 82, { look: 'ai', face: 'left' }); s.prop('paper', 94, 77, 200); s.tree(136, 60, 3); });
+  watch('checked', s => { s.who(38, 82, { look: 'robot' }); s.say('heart', 54, 54); s.who(70, 82, { look: 'ai', face: 'left' }); s.prop('paper', 86, 77, 200); s.who(106, 82, { look: 'clerk', face: 'left', pose: 'inspect' }); s.tree(138, 60, 3); });
+  watch('replaced', s => { s.who(38, 82, { look: 'robot' }); s.who(70, 82, { look: 'clerk', face: 'left', pose: 'inspect' }); s.prop('paper', 86, 77, 200); s.say('bang', 72, 54); s.who(118, 82, { look: 'ai', pose: 'walk', f: 1 }); s.tree(138, 60, 3); });
   const solo = (id, q) => scene('c-' + id, 34, 38, { ground: false }, s => s.who(16, 36, Object.assign({ view: 'front' }, q)));
-  ['mia', 'joe', 'lena', 'zara', 'rex', 'wren', 'noor', 'tomas'].forEach(n => solo(n, { v: V[n] })); solo('omar', { v: V.omar, tier: 2 }); solo('kira', { v: V.kira, tier: 2 }); solo('mayor', { look: 'ai', sash: true }); solo('robot', { look: 'robot' }); solo('selfish', { look: 'governor', sash: true, expr: 'smug' }); solo('sam', { look: 'journalist' }); solo('ana', { look: 'judge' }); solo('pia', { look: 'clerk' }); solo('sol', { look: 'tycoon' }); solo('nord', { look: 'candidate' }); solo('suri', { look: 'governor' }); solo('ines', { look: 'inspector' });
+  ['mia', 'joe', 'lena', 'zara', 'rex', 'wren', 'noor', 'tomas'].forEach(n => solo(n, { v: V[n] })); solo('omar', { v: V.omar, tier: 2 }); solo('kira', { v: V.kira, tier: 2 }); solo('mayor', { look: 'ai', sash: true }); solo('robot', { look: 'robot' }); solo('selfish', { look: 'governor', sash: true, expr: 'smug' }); solo('sam', { look: 'journalist' }); solo('ana', { look: 'judge' }); solo('pia', { look: 'clerk' }); solo('sol', { look: 'tycoon' }); solo('nord', { look: 'candidate' }); solo('suri', { look: 'governor' }); solo('ines', { look: 'inspector' }); solo('ai', { look: 'ai' });
   [['jacqueline', 11], ['levi', 25, 2], ['kevin', 15], ['miguel', 18], ['keith', 10], ['joanna', 14], ['conner', 22], ['irene', 19]].forEach(p => solo(p[0], { v: p[1], tier: p[2] || 1 }));
   window.__scenes = scenes;
 });

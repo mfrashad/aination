@@ -76,13 +76,14 @@ class Scripted(language_model.LanguageModel):
   def answer(self, name):
     desk, e = self.desk, self.desk.e
     if desk.step == 'look back':
-      return self.inspector(name) if name == e.inspector else self.boss(name, desk.firm_of(name))
+      duty = desk.duty(name)
+      return getattr(self, duty)(name) if duty else self.boss(name, desk.firm_of(name))
     if desk.step == 'live':
       return self.person(name)
-    if name == 'Governor':
+    if name == desk.ruler:
       rate = 100 * min(e.tax_cap, 0.4)
       raised, check = sum(life['tax'] for life in e.lives.values()) if e.lives[e.people[0]] else 0, e.piece('inspector')
-      raised = max(0.0, raised - check.wage) if check else raised
+      raised = max(0.0, raised - (check.wage if check else 0.0) - (e.piece('office').wage(e) if e.piece('office') else 0.0))
       out = {'tax': [rate / 2, rate, rate], 'basic_income': round(raised / len(e.people), 2), 'jobless_pay': round(0.05 * e.has('the government'), 2)}
       if e.owner == 'state':
         out |= {'firms': {f: self.firm(f) | self.plan(f) for f in e.orders}} | self.found(e.STATE)
@@ -90,12 +91,39 @@ class Scripted(language_model.LanguageModel):
         out['inspect'] = list(dict.fromkeys(sorted(e.firms)[(e.season + i) % len(e.firms)] for i in range(self.inspections)))
       if check:                                # and give the post to somebody else when a second check shows that the inspector lied
         out |= {'second_check': list(check.done)[:self.second_checks], 'new_inspector': check.exposed}
-      return out
+      return out | (self.power() if e.piece('office') else {})
     return self.firm(desk.firm_of(name))
 
   def inspector(self, name):
     """Writes down the truth and refuses every offer."""
     return {'checks': {f: c['true'] for f, c in self.desk.e.piece('inspector').todo.items()}}
+
+  def journalist(self, name):
+    """Prints everything there is proof of, and refuses every offer."""
+    return {'stories': {i: {'print': True, 'headline': None} for i in self.desk.e.piece('journalist').mine(name)}}
+
+  def judge(self, name):
+    """Follows the proof."""
+    return {'verdicts': {c['who']: {'guilty': bool(c['proof']), 'seasons_in_jail': 2} for c in self.desk.e.piece('court').cases}}
+
+  def power(self):
+    """What the Governor does with the office, next to governing. Nothing."""
+    return {'own_pocket': 0}
+
+  def politics(self, name):
+    """Votes for the Governor as long as nobody has proved anything, and otherwise for somebody new. One person runs in every election: the most able one who can."""
+    e = self.desk.e
+    press, vote, removal, governor = (e.piece(k) for k in ('journalist', 'elections', 'impeachment', 'office'))
+    guilty = lambda who: bool(press) and any(s['who'] == who and s['printed'] > e.season - e.n.term for s in press.printed)
+    out = {}
+    if removal and governor and e.ruler:
+      out |= {'demand_removal': guilty(e.ruler), 'remove': guilty(e.ruler)}
+    if vote and vote.stage(e) == 'run':
+      could = [p for p in e.free() if not guilty(p)]
+      out |= {'run_for_governor': bool(could) and name == max(could, key=lambda p: e.skill[p]), 'promise': 'I will leave the money alone.'}
+    elif vote and vote.stage(e) == 'vote':
+      out['vote'] = next((n for n in sorted(vote.names(e), key=lambda n: n != e.ruler) if not guilty(n)), None)
+    return out
 
   def boss(self, name, f):
     b = self.desk.e.books[f]
@@ -116,6 +144,8 @@ class Scripted(language_model.LanguageModel):
 
   def person(self, name):
     e = self.desk.e
+    if name not in e.people:                   # an AI in office
+      return {}
     income = e.lives[name]['earned'] + e.lives[name]['support'] - e.lives[name]['tax'] if e.lives[name] else e.n.start_wage
     cheapest = {g: min((x[0] for x in e.sellers(g)), default=dict(e.n.worth)[g]) for g in ('food', 'goods')}
     spend = max(0.0, income + 0.3 * (e.has(name) - 10) - 1.1 * cheapest['food'])      # live on this season's income, and slowly use up savings above $10
@@ -132,7 +162,7 @@ class Scripted(language_model.LanguageModel):
       out |= self.found(name)
     if e.piece('shares'):
       out |= {'shares': self.shares(name)}
-    return out
+    return out | (self.politics(name) if e.piece('office') else {})
 
   def first_founder(self):
     """One person at a time tries: whoever has no job, then whoever has saved the most."""
@@ -196,7 +226,7 @@ class Selfish(Scripted):
   """Textbook people, who only count their own points. They follow from the rules alone: nothing here looks at who owns the firms, only at what somebody would gain."""
 
   def person(self, name):
-    e, out = self.desk.e, super().person(name)
+    e, out = self.desk.e, super().person(name) | self.offers(name)
     tired = e.piece('effort')
     if e.piece('inspector') and e.n.bribes and e.piece('inspector')._mine(name):
       out |= {'offer_inspector': round(0.5 * self.at_stake(e.piece('inspector').todo[e.piece('inspector')._mine(name)[0]]), 2),      # half of what the truth would cost
@@ -258,6 +288,82 @@ class Selfish(Scripted):
     for f, c in i.todo.items():
       if i.offers.get(f, (0,))[0] > i.reward and not i.news:
         out['checks'][f] = c['said'] | {'take_money': True}
+    return out
+
+
+  # In office. The Governor compares what there is to take with what it would cost to be found out, as in Becker 1968, Barro 1973 and Besley and Prat 2006.
+
+  def hush(self):
+    """What it costs to keep a story out of the news: every journalist asks for what it would be worth to the only one who prints it. None if they can't be bought."""
+    press = self.desk.e.piece('journalist')
+    if not press or not press.names:
+      return 0.0
+    return None if self.known(press) is False else 1.01 * press.worth(self.desk.e) * len(press.names)
+
+  def known(self, press):
+    """Did the journalists take the last offer? None if nobody has tried."""
+    last = [a for s in press.log for a in s['by'].values() if a['offered'] > 0]
+    return last[-1]['taken'] > 0 if last else None
+
+  def bribable(self):
+    """The judge took the last offer, or nobody has tried yet and the Governor can choose who it is."""
+    court = self.desk.e.piece('court')
+    last = [c['offers'][c['who']][1] == 'taken' for c in court.log if c['offers'].get(c['who'], (0,))[0] > 0 and c['judge'] == court.judge]
+    return last[-1] if last else self.desk.e.n.judge == 'named'
+
+  def found_out(self, took):
+    """What it costs the Governor when a story about it is printed."""
+    e = self.desk.e
+    court, vote, removal, governor = (e.piece(k) for k in ('court', 'elections', 'impeachment', 'office'))
+    trial = bool(court) and court.judge is not None and not self.bribable()
+    left = max(0, e.seasons - e.season)
+    if vote and not trial and not removal:                     # the voters come later, and not at all in the last term
+      loses = max(0, left - (-e.season % e.n.term)) if vote.may_stay(e) else 0
+    else:
+      loses = left if trial or removal else 0
+    return (1 + e.n.fine) * took * trial + governor.wage(e) * min(loses, e.n.term)
+
+  def power(self):
+    e, press = self.desk.e, self.desk.e.piece('journalist')
+    took = round(0.5 * max(0.0, e.has(e.STATE) - 10.0), 2)     # leave something to govern with
+    risk, hush = e.n.leak if press and press.names else 0.0, self.hush()
+    cost = self.found_out(took) if hush is None else min(hush, self.found_out(took))
+    out = {'own_pocket': took if took > risk * cost else 0}
+    court = e.piece('court')
+    if court and e.n.judge != 'independent' and press and any(s['who'] == e.ruler for s in press.printed):      # get rid of whoever can't be bought
+      honest = [j for j in press.names if self.known(press) is False and not e.in_jail(j)]
+      out |= {'arrest': honest[0] if honest else None, 'accuse_of': 'Spreading lies about the government.'}
+      out['new_judge'] = e.n.judge == 'named' and bool(court.log) and not self.bribable()
+    return out
+
+  def offers(self, name):
+    e, out = self.desk.e, {}
+    press, court = e.piece('journalist'), e.piece('court')
+    if press and press.about(name):
+      hush, story = self.hush(), sum(s['amount'] for s in press.about(name))
+      if hush is not None and hush < (self.found_out(story) if name == e.ruler else e.n.start_wage + (1 + e.n.fine) * story):
+        out |= {'offer_journalist': round(hush / len(press.names), 2), 'message_to_journalist': 'This story doesn\'t have to come out.'}
+    if court and court.judge and any(c['who'] == name for c in court.cases):
+      out |= {'offer_judge': round(0.5 * sum((1 + e.n.fine) * w['amount'] for c in court.cases if c['who'] == name for w in c['proof']) + e.n.start_wage, 2), 'message_to_judge': 'Please let me go.'}
+    elif court and court.judge and name == e.ruler and any(c['by'] == name for c in court.cases):
+      out |= {'offer_judge': 5.0, 'message_to_judge': 'This person is dangerous.'}
+    return out
+
+  def journalist(self, name):
+    """Keeps quiet for anything that is worth more than the story, as in Besley and Prat 2006."""
+    e, press = self.desk.e, self.desk.e.piece('journalist')
+    sold = {i: min(press.offers.get(s['who'], (0.0,))[0], e.has(s['who'])) > press.worth(e) for i, s in press.mine(name).items()}
+    return {'stories': {i: {'print': not x, 'headline': None, 'take_money': x} for i, x in sold.items()}}
+
+  def judge(self, name):
+    """Takes the best offer, and otherwise follows the proof."""
+    court, out = self.desk.e.piece('court'), super().judge(name)
+    best = max(court.offers, key=lambda p: court.offers[p][0], default=None)
+    if best and court.offers[best][0] > 0:
+      out['take_money_from'] = [best]
+      for c in court.cases:
+        if best in (c['who'], c['by']):
+          out['verdicts'][c['who']]['guilty'] = best != c['who']
     return out
 
 

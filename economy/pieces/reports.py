@@ -58,7 +58,7 @@ class Reports(Piece):
   def after_work(self, e, book):
     """Inspectors compare the last report with the truth. The money goes to whoever does the work: somebody without a job, if there is anybody."""
     self.checked, self.found = 0, {}
-    free = [p for p in e.workers if not e.job[p]] or e.workers or e.people
+    free = [p for p in e.free() if not e.job[p]] or e.free() or e.people
     for i, f in enumerate(self.wish):
       if f not in self.said or e.has(e.STATE) < e.n.inspection:
         continue
@@ -79,7 +79,7 @@ class Reports(Piece):
         here = [p for p in e.people if e.job[p] == f] + [e.manager[f]]
         named = [self.votes.get(p) for p in here]
         best = max(named, key=lambda n: (named.count(n), str(n)))
-        if best in e.workers and named.count(best) > len(here) / 2:
+        if best in e.free() and named.count(best) > len(here) / 2:
           e.put_in_charge(f, best)
     self.votes = {}
 
@@ -112,8 +112,8 @@ class Reports(Piece):
   def firm_says(self, e, f, order):
     if e.owner == 'state':
       self.goal[f] = (number(order.get('target'), high=1000), number(order.get('manager_bonus'), high=1000))
-      if order.get('new_manager') is True and e.workers:
-        e.put_in_charge(f, max(e.workers, key=lambda p: (not e.job[p], e.skill[p])))
+      if order.get('new_manager') is True and e.free():
+        e.put_in_charge(f, max(e.free(), key=lambda p: (not e.job[p], e.skill[p])))
 
   def person_form(self, e, p):
     return '"new_manager": <name of somebody who should run the firm where you worked last season, null for no change>' if e.owner == 'members' and e.job[p] else ''

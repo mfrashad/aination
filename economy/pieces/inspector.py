@@ -49,10 +49,18 @@ class Inspector(Piece):
     names = policy.get('second_check')
     self.second = list(dict.fromkeys(f for f in names if isinstance(f, str) and f in self.done)) if isinstance(names, list) and e.n.second_checks else []
     self.wage, self.reward = number(policy.get('inspector_wage'), self.wage, high=1000), number(policy.get('reward'), self.reward, high=1000)
-    if policy.get('new_inspector') is True and e.workers:
-      new = max(e.workers, key=lambda p: (not e.job[p], -e.skill[p]))
+    if policy.get('new_inspector') is True:
+      self.replace(e)
+
+  def replace(self, e):
+    if e.free():
+      new = max(e.free(), key=lambda p: (not e.job[p], -e.skill[p]))
       e.workers[e.workers.index(new)], e.inspector = e.inspector, new
       e.job[new] = None
+
+  def dismissed(self, e, person):
+    if person == e.inspector:
+      self.replace(e)
 
   def person_form(self, e, p):
     return '"offer_inspector": <dollars that you secretly offer the inspector, 0 for nothing>, "message": <what you say to the inspector, or null>' if e.n.bribes and self._mine(p) and p != e.inspector else ''
@@ -95,6 +103,7 @@ class Inspector(Piece):
       taken = min(amount, e.has(c['boss'])) if a.get('take_money') is True else 0.0
       if taken > 0:
         e.ledger.transfer(c['boss'], e.inspector, 'money', taken, reason='money for the inspector')
+        e.wrong('bribe', e.inspector, taken, f'{e.inspector}, the inspector, secretly took ${taken:.2f} from {c["boss"]} when checking {f} in season {e.season}.')
       told = amount > 0 and a.get('tell_government') is True
       if told:
         self.told.append(f'The inspector says that {c["boss"]} offered money for a good word about {f}.')
@@ -140,7 +149,7 @@ class Inspector(Piece):
   def after_work(self, e, book):
     """Second checks. Somebody from another place repeats the check, so there is nobody to offer anything to. The $2 pay for a guide from here."""
     self.news, self.exposed, self.count = [], False, self.count | {'second_checks': 0}
-    guides = [p for p in e.workers if not e.job[p]] or e.workers or e.people
+    guides = [p for p in e.free() if not e.job[p]] or e.free() or e.people
     for i, f in enumerate(self.second):
       if e.has(e.STATE) < e.n.inspection:
         continue
@@ -152,6 +161,9 @@ class Inspector(Piece):
       if not c['honest']:
         self.exposed = self.exposed or c['inspector'] == e.inspector
         self._pay(e, c['inspector'], c['taken'] * (1 + e.n.fine), 'bribe handed over, and a fine')
+        for w in e.wrongs:                                      # a judge can't make them pay for it again
+          if w['kind'] == 'bribe' and w['who'] == c['inspector'] and w['season'] == e.season:
+            w['settled'] = True
         if c['clean']:
           self._punish(e, c, c['true'])
     self.second, self.done, self.told = [], {}, []

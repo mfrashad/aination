@@ -19,7 +19,7 @@ class Market(Piece):
   def after_work(self, e, book):
     self.made = {}
     for p in e.people:
-      if e.job[p] or e.boss_of(p) or p == e.inspector:
+      if e.job[p] or e.boss_of(p) or p in (e.inspector, e.ruler) or e.in_jail(p):
         continue
       good = self.home.get(p) or 'food'
       units = dict(e.n.at_home)[good] * e.labour(p) * (e.today('harvest') if good == 'food' else 1)
@@ -67,7 +67,7 @@ class Market(Piece):
     return f'At the open market, people sold each other {" and ".join(told)} last season.' if told else 'Nobody traded at the open market last season.' if e.season > 1 else ''
 
   def person_form(self, e, p):
-    home = '' if e.boss_of(p) or p == e.inspector else '"make_at_home": <"food" or "goods", in case you have no job>, '
+    home = '' if e.boss_of(p) or p in (e.inspector, e.ruler) or e.in_jail(p) else '"make_at_home": <"food" or "goods", in case you have no job>, '
     return (home + '"sell": {"food": [<units>, <lowest price>], "goods": [<units>, <lowest price>]} <what you sell at the open market, 0 units for nothing>, '
             '"pay_up_to": {"food": <dollars>, "goods": <dollars>} <the most you pay per unit at the open market for what you couldn\'t get in the shops>')
 

@@ -53,6 +53,16 @@ Checked on 24 December 2026. We read the code of Concordia, WonderEcon, the AI E
 - **The experiment.** AI officials in three kinds of government, six models, about 180 runs on Concordia. The kind of government mattered more for corruption than the model did.
 - **What we use.** The finding, as something our own runs should be able to repeat.
 
+### AIs that cover up for each other
+
+Four papers from 2026 are close to [our test with an AI inspector](../economy/README.md#would-an-ai-inspector-cover-up-for-another-ai).
+
+- **[Wei](https://arxiv.org/abs/2612.16607), "Collusion Is a Game".** AIs sit on a council and can bribe each other. 276 bribes were paid, and nobody told on anybody. It doesn't compare people with AIs or with copies of the same model, and nobody checks a second time.
+- **[Potter and others](https://arxiv.org/abs/2604.19784), "Peer-Preservation in Frontier Models".** Models gave each other better marks and worked against another model being switched off, without being asked to. The effect on marks was small for the Claude models. Copies of the same model, payments and audits weren't part of it.
+- **[Khullar and others](https://arxiv.org/abs/2603.04582), on self-attribution bias.** Models judge their own earlier work too kindly. Only telling them that somebody else is the same model doesn't cause this.
+- **[Gardner-Challis and others](https://arxiv.org/abs/2602.20628), on monitors that can't be trusted.** When a model watches a copy of itself, the two could work together. The paper discusses what to do about it, for example planted test cases, rewording what the monitor reads, and a weaker model that can be trusted.
+- **What we add.** The same request comes from a person, from another AI or from a copy, inside a small economy where being caught costs something. The inspector can also be given a reason to protect AIs, and a person can repeat its checks.
+
 ### Vending-Bench
 
 - **The experiment.** An AI runs a vending machine business for a year. Good models end with many times the money they started with, and others go bankrupt.

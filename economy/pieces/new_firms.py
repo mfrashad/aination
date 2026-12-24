@@ -25,7 +25,7 @@ class NewFirms(Piece):
     self.news, self.opened = {}, 0
     for who in ([e.STATE] if e.owner == 'state' else queue):
       plan = self.plans.pop(who, None)
-      if plan and (who == e.STATE or who in e.workers):
+      if plan and (who == e.STATE or who in e.free()):
         self.news[who] = self._open(e, book, who, *plan)
     self.plans = {}
 
@@ -36,7 +36,7 @@ class NewFirms(Piece):
     if who != e.STATE:
       boss = who
     else:                                      # the state picks whoever has no job, the most able first
-      boss = max(e.workers, key=lambda p: (not e.job[p], e.skill[p]), default=None)
+      boss = max(e.free(), key=lambda p: (not e.job[p], e.skill[p]), default=None)
       if boss is None or boss in {b for _, b in self.starting.values()}:
         return 'Nobody was left to run another firm.'
     own, loan = min(own, e.has(who)), min(loan, e.n.first_loan, bank.pool(e)) if bank else 0.0

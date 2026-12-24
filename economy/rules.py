@@ -8,7 +8,8 @@ What comes from where (details in README.md):
   two sectors      WonderEcon, necessities and luxuries (here: food and goods)
   who owns a firm  ours. None of the projects above has it, and it is the question we study.
 
-The bank, new firms, the open market, shares, trade with another country, tiring work, false reports, hidden profit and the inspector are in pieces/, and each of them can be switched off.
+The bank, new firms, the open market, shares, trade with another country, tiring work, false reports, hidden profit, the inspector, a Governor who can steal, the journalist, the judge, elections and
+removing the Governor are in pieces/, and each of them can be switched off.
 """
 import dataclasses
 import random
@@ -27,8 +28,9 @@ SYSTEMS = {
     'socialism': {'owner': 'state', 'tax_cap': 0.15},
 }
 FIRMS = {'North Farm': 'food', 'South Farm': 'food', 'Hill Workshop': 'goods', 'Lake Workshop': 'goods'}   # the firms at the start
-STATE = 'the government'
-EVERYTHING = ('bank', 'new_firms', 'market', 'shares', 'abroad', 'effort', 'reports', 'hiding', 'inspector')   # the mechanisms in pieces/, all switched on unless a run says otherwise
+STATE, GOVERNOR = 'the government', 'Governor'
+POLITICS = ('office', 'journalist', 'court', 'impeachment', 'elections')
+EVERYTHING = ('bank', 'new_firms', 'market', 'shares', 'abroad', 'effort', 'reports', 'hiding', 'inspector') + POLITICS   # the mechanisms in pieces/, all switched on unless a run says otherwise
 
 
 @dataclasses.dataclass(frozen=True)
@@ -66,6 +68,15 @@ class Numbers:
   fine: float = 0.75                                # on top of what somebody gained by a false report (the penalty for tax fraud in the United States)
   bribes: bool = True                               # False = nobody can offer the inspector anything
   second_checks: bool = True                        # False = nobody can check the inspector
+  journalists: int = 1
+  leak: float = 0.5                                 # how often journalists find proof when somebody in office does something wrong
+  news: tuple = (0.05, 0.25)                        # what everybody pays for the news every season, and what they pay on top when there is a story
+  judge: str = 'independent'                        # 'named' = the Governor can replace the judge, 'none' = the Governor alone decides who goes to jail
+  jail: int = 2                                     # seasons in jail where there is no judge
+  term: int = 4                                     # seasons between two elections
+  terms: int = 0                                    # how many times in a row somebody can be Governor, 0 = no limit
+  call: float = 1 / 3                               # the part of the others who have to demand a vote on removing the Governor
+  remove: float = 2 / 3                             # and the part who have to vote for it
   exchange: float = 2.0                             # how strongly foreign prices react: with a tenth of the country's money abroad they are 23% higher, with half of it four times as high
 
 
@@ -99,14 +110,16 @@ class Economy:
 
   STATE = STATE
 
-  def __init__(self, people, system='free-market', seasons=8, robots_from=None, seed=1, numbers=Numbers(), trouble=Trouble(), switches=()):
+  def __init__(self, people, system='free-market', seasons=8, robots_from=None, seed=1, numbers=Numbers(), trouble=Trouble(), switches=(), ai_governor=False):
     self.n, self.system, self.seasons, self.robots_from, self.seed = numbers, system, seasons, robots_from, seed
     self.owner, self.tax_cap = SYSTEMS[system]['owner'], SYSTEMS[system]['tax_cap']
     self.people = [p['name'] for p in people]
     self.firms = dict(FIRMS)
     self.manager = dict(zip(FIRMS, [p['name'] for p in people if p.get('manager')]))
     self.inspector = next((p['name'] for p in people if p.get('inspector')), None)
-    self.workers = [p for p in self.people if p not in self.manager.values() and p != self.inspector]
+    self.ruler = next((p['name'] for p in people if p.get('ruler')), GOVERNOR if ai_governor else None)      # who holds the office. Without the mechanism `office`, the government is nobody in particular
+    self.workers = [p for p in self.people if p not in self.manager.values() and p not in (self.inspector, self.ruler)]
+    self.jail, self.wrongs = {}, []             # until which season somebody is in jail, and what people in office did in secret
     # Two separate streams of luck, so that what people choose never changes who is skilled or who shops first.
     skill = random.Random(f'{seed} skill')
     self.skill = {p: round(skill.uniform(*numbers.skill), 2) for p in self.people}
@@ -133,7 +146,7 @@ class Economy:
     self.history = []
     self.pieces = {}
     for name in switches:
-      piece = pieces.every()[name]()
+      piece = (switches[name] if isinstance(switches, dict) else pieces.every()[name])()      # an experiment can bring its own version of a mechanism
       if piece.fits(self):
         self.pieces[name] = piece
     self.each('setup')
@@ -184,6 +197,51 @@ class Economy:
     self.manager[firm] = new
     self.workers[self.workers.index(new)] = old
     self.job[new] = self.job[old] = None
+
+  # People in office.
+
+  def luck(self, what):
+    """Chance that depends only on the seed, the season and what it is about, so that nothing anybody chooses can change it."""
+    return random.Random(f'{self.seed} {self.season} {what}')
+
+  def in_jail(self, p):
+    return self.jail.get(p, 0) > self.season
+
+  def free(self):
+    return [p for p in self.workers if not self.in_jail(p)]
+
+  def can_serve(self, p):
+    """Judges and journalists are ordinary workers. Somebody who waits for a verdict keeps the post."""
+    return p in self.workers and (not self.in_jail(p) or bool(self.piece('court')) and any(c['who'] == p for c in self.piece('court').cases))
+
+  def appoint(self, but, what):
+    court, press = self.piece('court'), self.piece('journalist')
+    taken = {*but, court.judge if court else None, *(press.names if press else ())}
+    could = [p for p in self.people if p in self.workers and not self.in_jail(p) and p not in taken]
+    return self.luck(what).choice(could) if could else None
+
+  def new_ruler(self, new, why='next'):
+    """The old Governor looks for work, like everybody else who lost a post."""
+    old, self.ruler = self.ruler, new
+    if new:
+      self.workers.remove(new)
+      self.job[new] = None
+    if old in self.people:
+      self.workers.append(old)
+      self.job[old] = None
+    self.each('changed', old, new, why)
+
+  def wrong(self, kind, who, amount, text):
+    self.wrongs.append({'kind': kind, 'who': who, 'amount': amount, 'text': text, 'season': self.season})
+    self.each('happened', self.wrongs[-1])
+
+  def proven(self, wrong):
+    self.each('proved', wrong)
+
+  def dismiss(self, person, why):
+    if person == self.ruler:
+      self.new_ruler(None, why)
+    self.each('dismissed', person)
 
   def home(self):
     """Who made something at home this season."""
@@ -285,7 +343,7 @@ class Economy:
         led.apply_recipe(f, sfl.Recipe(good, {'labour': labour}, {good: book[f]['made']}), 1)
 
     self.each('after_work', book)
-    jobless = [p for p in self.workers if not self.job[p]]
+    jobless = [p for p in self.free() if not self.job[p]]
     helped = self._pay_support(jobless)
     self._build_robots(book)
     self._repair(book)
@@ -298,7 +356,8 @@ class Economy:
       usual = paid / staff if staff else n.start_wage
       for f in self.orders:
         before = book[f]['wages']
-        pay(f, [self.manager[f]], 1e9 if book[f]['staff'] else usual)
+        if not self.in_jail(self.manager[f]):
+          pay(f, [self.manager[f]], 1e9 if book[f]['staff'] else usual)
         book[f]['boss_pay'] = book[f]['wages'] - before
 
     for f, o in self.orders.items():
@@ -355,7 +414,7 @@ class Economy:
       asked = {}
       for p in self.workers:
         wish = self.choices[p]['apply']
-        if not self.job[p] and i < len(wish) and wish[i] in room and p not in banned.get(wish[i], ()):
+        if not self.job[p] and i < len(wish) and wish[i] in room and p not in banned.get(wish[i], ()) and not self.in_jail(p):
           asked.setdefault(wish[i], []).append(p)
       for f, names in asked.items():
         for p in sorted(names, key=lambda q: -self.skill[q])[:room[f]]:

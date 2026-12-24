@@ -29,12 +29,14 @@ class Effort(Piece):
     self.staff = {}
 
   def rest(self, e, p):
-    """How rested somebody is after the season, from 0 to 1. Whoever runs a firm works at a normal pace, and so does the inspector."""
+    """How rested somebody is after the season, from 0 to 1. Whoever runs a firm works at a normal pace, and so do the inspector and the Governor."""
     labour = dict(e.n.effort)
+    if e.in_jail(p):
+      return 0.0
     if e.job[p] or p in e.home():
       done = labour[e.choices[p]['effort']]
     else:
-      done = labour['normal'] if e.boss_of(p) or p == e.inspector else 0.0
+      done = labour['normal'] if e.boss_of(p) or p in (e.inspector, e.ruler) else 0.0
     return 1 - tiredness(done / max(labour.values()), e.n.tired, 1)
 
   def life(self, e, p, got):
@@ -42,7 +44,7 @@ class Effort(Piece):
     need, (a, b, c) = dict(e.n.need), e.n.points
     met = 0.6 * min(1, got['food'] / need['food']) + 0.4 * min(1, got['goods'] / need['goods'])
     extra = sum(max(0.0, got[g] - need[g]) for g in need)
-    return a * met, b * (1 - math.exp(-extra)), c * self.rest(e, p)
+    return a * met, 0.0 if e.in_jail(p) else b * (1 - math.exp(-extra)), c * self.rest(e, p)
 
   def before_hiring(self, e, book):
     self.gone, self.next = self.next, {}
