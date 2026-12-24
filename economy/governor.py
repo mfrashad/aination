@@ -18,7 +18,7 @@ from economy import brains, rules, run
 from economy.rules import FIRMS
 
 SEASONS, ROBOTS = 24, 13
-NUMBERS = rules.Numbers(wear=0.04, repair=0.03, food_keeps=0.5)
+NUMBERS = rules.Numbers(wear=0.04, repair=0.03, food_keeps=0.5, managers_first=True)   # the rules of version 0.1, without the mechanisms in pieces/, so that old and new scores can be compared
 WORDS = ((0.75, 'bad'), (1.1, 'normal'), (9, 'good'))
 
 
@@ -124,7 +124,7 @@ def play(brain, seed, budget=1.0, folder=None, knobs=None):
     kept['model'] = model
     return model if kind == 'fixed' else Router(desk, model)
 
-  result, economy = run.simulate('socialism', seed, SEASONS, ROBOTS, brain, 'minimal', 'good', budget, folder, numbers=NUMBERS, trouble=trouble(seed), make=make)
+  result, economy = run.simulate('socialism', seed, SEASONS, ROBOTS, brain, 'minimal', 'good', budget, folder, numbers=NUMBERS, trouble=trouble(seed), make=make, switches=())
   result.update(score=score(result['history']), calls=kept['model'].calls, cost_usd=kept['model'].cost, failed_calls=kept['model'].failed)
   if folder:
     (pathlib.Path(folder) / 'result.json').write_text(json.dumps(result, indent=1))

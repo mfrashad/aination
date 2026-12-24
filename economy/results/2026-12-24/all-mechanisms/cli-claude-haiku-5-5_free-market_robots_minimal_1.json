@@ -1,0 +1,3389 @@
+{
+ "system": "free-market",
+ "mechanisms": [
+  "bank",
+  "new_firms",
+  "market",
+  "shares",
+  "abroad"
+ ],
+ "seed": 1,
+ "seasons": 6,
+ "robots_from": 4,
+ "brain": "cli:claude-haiku-5-5",
+ "agent": "minimal",
+ "goal": "good",
+ "finished": true,
+ "calls": 102,
+ "cost_usd": 0.22037923000000004,
+ "failed_calls": 0,
+ "refused": 0,
+ "minutes": 3.7,
+ "managers": {
+  "North Farm": "Shirley Williams",
+  "South Farm": "Tara Lee",
+  "Hill Workshop": "Allison Lee",
+  "Lake Workshop": "Arturo Hernandez"
+ },
+ "skill": {
+  "Olivia Welch": 1.0,
+  "Jon Huang": 1.05,
+  "Shirley Williams": 1.11,
+  "Tara Lee": 1.13,
+  "Allison Lee": 1.17,
+  "Jesus Diaz": 1.0,
+  "Arturo Hernandez": 1.11,
+  "Monica Hess": 1.2,
+  "Gary Mcdonald": 0.86,
+  "Jose Gonzalez": 1.02,
+  "Christopher Cameron": 0.84,
+  "Rachel Harper": 0.84
+ },
+ "history": [
+  {
+   "season": 1,
+   "needs_met": 96.66666666666667,
+   "worst_off": 86.66666666666667,
+   "output": 6.88288589804588,
+   "equality": 0.8815426997245254,
+   "output_x_equality": 6.06755781645923,
+   "jobless": 12.5,
+   "machines": 1.0,
+   "wage_share": 76.28121302696307,
+   "robots": 0.0,
+   "food_price": 3.0,
+   "goods_price": 4.0,
+   "wealth_equality": 0.6428528722777589,
+   "treasury": 30.0,
+   "loans": 0,
+   "lent": 0.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0.588,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "units_imported": 0.0,
+   "units_exported": 0.0,
+   "tariff": 0.0,
+   "money_from_abroad": 0.0,
+   "exchange_rate": 1.0,
+   "world_food_price": 3.087104730599955,
+   "world_goods_price": 3.8053398787335415
+  },
+  {
+   "season": 2,
+   "needs_met": 100.0,
+   "worst_off": 100.0,
+   "output": 6.962382286081371,
+   "equality": 0.914438502673802,
+   "output_x_equality": 6.366670432726852,
+   "jobless": 12.5,
+   "machines": 1.0,
+   "wage_share": 76.76840163865637,
+   "robots": 0.0,
+   "food_price": 3.0,
+   "goods_price": 3.8,
+   "wealth_equality": 0.6538951518795095,
+   "treasury": 17.0,
+   "loans": 0,
+   "lent": 0.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0.588,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "units_imported": 0.0,
+   "units_exported": 0.0,
+   "tariff": 0.0,
+   "money_from_abroad": 0.0,
+   "exchange_rate": 1.0,
+   "world_food_price": 3.2670974316177297,
+   "world_goods_price": 3.5349843475639826
+  },
+  {
+   "season": 3,
+   "needs_met": 100.0,
+   "worst_off": 100.0,
+   "output": 7.921614341195705,
+   "equality": 0.9256198347107485,
+   "output_x_equality": 7.332403357139864,
+   "jobless": 0.0,
+   "machines": 1.0,
+   "wage_share": 88.22890228834294,
+   "robots": 0.0,
+   "food_price": 3.0,
+   "goods_price": 3.55,
+   "wealth_equality": 0.6938020382923074,
+   "treasury": 5.0,
+   "loans": 12.6,
+   "lent": 14.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 1.5444851238382484,
+   "units_imported": 0.0,
+   "units_exported": 0.5999999999999996,
+   "tariff": 0.0,
+   "money_from_abroad": 1.5444851238382484,
+   "exchange_rate": 1.0,
+   "world_food_price": 3.0284022036044087,
+   "world_goods_price": 3.456867460403828
+  },
+  {
+   "season": 4,
+   "needs_met": 100.0,
+   "worst_off": 100.0,
+   "output": 6.841019909408449,
+   "equality": 0.9431818181818219,
+   "output_x_equality": 6.452325596373903,
+   "jobless": 12.5,
+   "machines": 1.0,
+   "wage_share": 86.42913575560557,
+   "robots": 0.0,
+   "food_price": 2.8499999999999996,
+   "goods_price": 3.7,
+   "wealth_equality": 0.7286143586825198,
+   "treasury": 0.25,
+   "loans": 11.34,
+   "lent": 0.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0.42,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "units_imported": 0.0,
+   "units_exported": 0.0,
+   "tariff": 10.0,
+   "money_from_abroad": 1.5444851238382484,
+   "exchange_rate": 0.9,
+   "world_food_price": 3.1041974790944464,
+   "world_goods_price": 3.5479800348009785
+  },
+  {
+   "season": 5,
+   "needs_met": 100.0,
+   "worst_off": 100.0,
+   "output": 7.416202714442348,
+   "equality": 0.9677419354838731,
+   "output_x_equality": 7.176970368815192,
+   "jobless": 12.5,
+   "machines": 1.0,
+   "wage_share": 93.36253597223565,
+   "robots": 1.0,
+   "food_price": 2.75,
+   "goods_price": 3.3,
+   "wealth_equality": 0.7585302393533226,
+   "treasury": 0.25,
+   "loans": 16.506,
+   "lent": 7.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0.34400000000000003,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "units_imported": 0.0,
+   "units_exported": 0.0,
+   "tariff": 15.0,
+   "money_from_abroad": 1.5444851238382484,
+   "exchange_rate": 0.9,
+   "world_food_price": 2.97077096784147,
+   "world_goods_price": 3.34149841355766
+  },
+  {
+   "season": 6,
+   "needs_met": 100.0,
+   "worst_off": 100.0,
+   "output": 8.565790959833194,
+   "equality": 0.8758002560819536,
+   "output_x_equality": 7.501921916166394,
+   "jobless": 12.5,
+   "machines": 1.0,
+   "wage_share": 82.26169291206392,
+   "robots": 1.0,
+   "food_price": 2.7,
+   "goods_price": 3.2,
+   "wealth_equality": 0.7808195204104404,
+   "treasury": 0.25,
+   "loans": 22.9554,
+   "lent": 9.0,
+   "bank_losses": 0.0,
+   "firms": 4,
+   "opened": 0,
+   "closed": 0,
+   "market_units": 0,
+   "market_food_price": null,
+   "market_goods_price": null,
+   "made_at_home": 0.42,
+   "outside_shares": 0.0,
+   "shares_sold": 0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "units_imported": 0.0,
+   "units_exported": 0.0,
+   "tariff": 0.0,
+   "money_from_abroad": 1.5444851238382484,
+   "exchange_rate": 0.9,
+   "world_food_price": 2.954506340047195,
+   "world_goods_price": 3.3844635826039497
+  }
+ ],
+ "decisions": [
+  {
+   "season": 1,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7,
+    "price": 3.0,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Matching the going wage and price keeps the farm competitive, and I would rather build a cash cushion than borrow or pay out profits this early."
+   }
+  },
+  {
+   "season": 1,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7,
+    "price": 3.0,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Matching the other food farm's price and wage keeps us competitive, and I'd rather build cash reserves than borrow while I'm still learning how demand works here."
+   }
+  },
+  {
+   "season": 1,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7,
+    "price": 4.0,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Allison pays the going wage so both workers are treated fairly, keeps the firm debt-free because she distrusts borrowing, and sells everything at home since the ship's price abroad is lower."
+   }
+  },
+  {
+   "season": 1,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7,
+    "price": 4,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 15,
+    "why": "Two workers at the going wage are affordable from the $40 we have, the local price beats the $4.38 import price, and selling here pays better than the $3.23 export price."
+   }
+  },
+  {
+   "season": 1,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     0,
+     0
+    ],
+    "basic_income": 0,
+    "jobless_pay": 0,
+    "tariff": 0,
+    "why": "Every worker already earns $7, enough to cover the food and goods they need, and the government holds $30 in reserve, so no tax, transfer, or tariff is needed this season."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "easy",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "A steady $7 wage at a food farm covers the basics, and Olivia would rather not risk worrying about hunger or a firm that might close."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.55,
+     "goods": 4.38
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jon wants steady, familiar work at a farm with a reliable wage, so he takes a farm job and buys enough food and goods to feel secure while keeping some cash in reserve."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Shirley buys only her needed food and goods from the cheapest shops and keeps the rest of her savings safe."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0.0
+     ],
+     "goods": [
+      0,
+      0.0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Tara wants a safe, familiar season, so she buys the food and goods she needs from the cheapest shops and keeps her small savings and shares untouched."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "She buys the one unit of food she needs from the cheapest farm, keeps her savings and shares, and leaves the workshop's own output to cover goods."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "Lake Workshop",
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "goods",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jesus Diaz takes a workshop job because goods firms pay the most per worker, buys only the food and goods he needs, and keeps the rest of his cash as savings while he waits to see how the season goes."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "He covers this season's food and goods needs at the cheapest shops and keeps his savings, since share payouts have been zero so far."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Monica takes the steady $7 wage, buys the basic food and goods she needs at the cheapest prices, and keeps the rest of her savings for later."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Gary takes the first farm job with a steady wage, buys this season's food and goods, and keeps the rest of his savings in hand."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.0
+    },
+    "why": "He wants steady pay and food for himself, so he takes the cheapest food job and keeps most of his savings in reserve."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "He needs work first, so he applies to the food farms for the food he and his household need, then the workshops, and buys one unit of each to cover his basic needs."
+   }
+  },
+  {
+   "season": 1,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Rachel wants steady work at the cheapest food firm first, and she is wary of borrowing or risky investments, so she keeps her $15 and buys only what she needs to live on."
+   }
+  },
+  {
+   "season": 2,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.2,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Last season the farm sold out at $3.00 with eight applicants for two jobs, so a small price rise should hold, and I'll keep the cash as a reserve instead of taking profit."
+   }
+  },
+  {
+   "season": 2,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7,
+    "price": 2.8,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 3,
+    "take_out": 0,
+    "why": "Tara keeps the fair wage of $7 to stay fair to the eight applicants, lowers the price a little so more of the surplus food sells before it spoils, and leaves the firm's money untouched as a cushion because Tara worries about running short."
+   }
+  },
+  {
+   "season": 2,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7,
+    "price": 3.6,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 1.0,
+    "take_out": 0,
+    "why": "Last season only 3.5 of 5.8 units sold at $4, so a slightly lower price should move the stock, and the firm can cover two $7 wages from its $33 without borrowing."
+   }
+  },
+  {
+   "season": 2,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7.0,
+    "price": 4.0,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 10.0,
+    "why": "Goods sell at a better price here than abroad, so I keep both jobs at the going wage and take a modest profit while keeping cash for payroll."
+   }
+  },
+  {
+   "season": 2,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     0,
+     0
+    ],
+    "basic_income": 1,
+    "jobless_pay": 1,
+    "tariff": 0,
+    "why": "Most people already get by, and a small payment to everyone and to those without work helps the worst-off without draining the government's $30, while zero tax and tariff keep prices low and leave South Farm and the workshops room to sell their unsold stock."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop",
+     "North Farm"
+    ],
+    "effort": "easy",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Olivia wants steady pay and Lake Workshop had only one worker last season, so the odds there look better, and buying just enough food and goods keeps the cash safe."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "North Farm gave me work last season, so I'll go back there, and I'll stock up on food and goods at the cheapest shops so I don't have to worry."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Shirley buys just her needed food and goods from the cheapest shops, keeps her cash as a buffer, and avoids trading shares she doesn't trust."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Tara Lee buys the season's food from the cheapest shop and one unit of goods from the cheaper workshop, keeps the South Farm shares she trusts, and holds back from risky trades."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "She buys the food and goods she needs from the cheapest shops, keeps her savings and shares, and leaves the rest to luck."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop",
+     "North Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.8,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 8,
+     "sell": 0,
+     "price": 0.45
+    },
+    "why": "Lake Workshop sold out last season and paid a dividend, so I'll try for a job there and put a little spare cash into its shares while buying my food and goods at the cheapest prices."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "none",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Buy the one food and half a unit of goods I need from the cheapest shops, and keep my savings and shares since the firm is paying its way."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "Lake Workshop",
+     "South Farm",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 2.0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll apply to the firms with the most output and the best odds, buy my food and goods at the cheapest prices, and put a little into a workshop that paid out last season."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.2,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Lake Workshop had only one worker last season for five applicants, so a job there is the likeliest, with Hill Workshop as a known fallback, and he buys the cheapest food and goods he needs while keeping his savings."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop",
+     "South Farm"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.2,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 2,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Lake Workshop had only five applicants for one open job last season, and a small share stake there paid out well, so I'll keep most of my $17 in reserve while buying my food and goods at the cheapest prices."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop",
+     "North Farm"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 2,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Christopher Cameron wants the Lake Workshop job he knows sold out last season, and keeps a small, careful stake in it while holding back most of his savings."
+   }
+  },
+  {
+   "season": 2,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "Lake Workshop",
+     "Hill Workshop",
+     "North Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Rachel wants steady wages and cheap food from South Farm, which had spare output last season, and she keeps her savings untouched while she is careful with new ventures."
+   }
+  },
+  {
+   "season": 3,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.2,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0.6,
+    "take_out": 10,
+    "why": "Shirley keeps the price and the two jobs that sold well last season, exports the small leftover rather than let it spoil, and takes a modest payout while holding cash back as a cautious reserve."
+   }
+  },
+  {
+   "season": 3,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.8,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Keeping the wage and price steady and the firm's savings untouched lets South Farm feed people and steadily attract workers without risking a shortfall."
+   }
+  },
+  {
+   "season": 3,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.6,
+    "jobs": 2,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Last season all 8 goods sold at this price, so I'll keep the price and wage steady, hire the same 2 workers, and hold the cash as a cushion since luck can turn quickly."
+   }
+  },
+  {
+   "season": 3,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.5,
+    "jobs": 2,
+    "borrow": 14,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "The firm has no cash for wages and 6.1 unsold units, so I'll borrow for the payroll and undercut Hill Workshop slightly to move the stock."
+   }
+  },
+  {
+   "season": 3,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     0,
+     0
+    ],
+    "basic_income": 1,
+    "jobless_pay": 1,
+    "tariff": 0,
+    "why": "Food and goods are being produced and bought without shortage, the government's $17 reserve is limited, and cheap imports help people's living costs, so the Governor keeps current support and adds no tax or tariff."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Hill Workshop"
+    ],
+    "effort": "easy",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "South Farm drew the fewest applicants last season, so I have the best chance of a steady wage, and I'd rather not gamble my savings on luck."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jon sticks with North Farm, where he worked last season and which has been selling reliably, and keeps South Farm as a backup while buying only what he needs to get by."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll buy my food and goods from the cheapest shops, which covers what my household needs, and keep my North Farm shares since I trust my own firm more than anything new."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Tara buys one unit of food from her own firm at the lowest price and one unit of goods from Lake Workshop, keeps the South Farm shares, and avoids new risk."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "I'll buy just enough food and goods to get by, keep my savings and my shares as they are, and leave the rest to luck."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "North Farm",
+     "South Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "goods",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.2,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Hill Workshop sold most of its goods last season and has reliable demand, so Jesus applies there first and keeps cash for food and goods at the cheapest prices."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll buy my food from the cheapest farm and my goods from Lake Workshop, keep my savings in the bank, and hold my shares."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Lake Workshop",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Monica wants steady wages from the firm with the most food on hand, and she'll buy her needs from the cheapest shops rather than risk the open market."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "Lake Workshop",
+     "North Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "goods",
+    "sell": {
+     "food": [
+      0,
+      3.2
+     ],
+     "goods": [
+      0,
+      3.6
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.8,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Hill Workshop paid steady wages before and sold out last season, so Gary applies there first while keeping savings and buying food from the cheapest seller."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "Hill Workshop",
+     "Lake Workshop",
+     "South Farm"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.2,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Jose wants steady work at a firm that sells most of what it makes, so he applies to North Farm first, and he buys the cheapest food and goods he needs while keeping most of his savings."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "Hill Workshop",
+     "North Farm",
+     "Lake Workshop"
+    ],
+    "effort": "hard",
+    "food": 1.0,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Christopher needs food and goods to live, so he applies for the cheapest firms with the best sales record and works hard to keep his job while saving his cash."
+   }
+  },
+  {
+   "season": 3,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.8,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "She knows South Farm from last season, where fewer people applied, and she keeps her money safe while buying only the food and goods she needs."
+   }
+  },
+  {
+   "season": 4,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.9,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 5.0,
+    "why": "Shirley cuts the price to sell the 2.4 unsold units before they spoil, keeps the proven wage and jobs, and skips robots she does not trust yet."
+   }
+  },
+  {
+   "season": 4,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.8,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Last season all 6.8 units sold at $2.80 and the firm has enough cash, so I'll keep the same wage, price and jobs and not take anything out, since I worry about running short."
+   }
+  },
+  {
+   "season": 4,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.4,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Hill's goods have sat unsold, so I'll undercut Lake's $3.50 slightly to move the 5.8 units, keep the fair $7 wage and two jobs, and avoid untested robots or debt while the firm's cash covers wages."
+   }
+  },
+  {
+   "season": 4,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7.0,
+    "price": 4.0,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Lake Workshop has drawn few sales lately, so I'll hold the price and wage steady, keep the two jobs open, and leave the firm's cash in place to cover its debt rather than paying myself out."
+   }
+  },
+  {
+   "season": 4,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     5,
+     10
+    ],
+    "basic_income": 0.5,
+    "jobless_pay": 0,
+    "tariff": 10,
+    "why": "With the treasury down to $5 and goods piling up unsold at Hill Workshop, the Governor raises revenue from higher incomes and a small tariff while trimming the handout to what the treasury can sustain."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Hill Workshop"
+    ],
+    "effort": "easy",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.6
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Olivia wants steady pay from a firm she already knows, keeps spending small and safe, and leaves the rest to luck."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jon wants to keep the familiar North Farm job he had last season, buys food from the cheapest seller and only the goods he needs, and avoids risky new ventures or shares while he worries about money."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Shirley buys this season's food and goods from the cheapest shops, keeps her North Farm shares, and stays clear of the robots she distrusts."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "She buys her household's food from her own farm at the lowest price and a spare unit of goods from Hill Workshop, keeps her shares, and holds her savings back because she worries about what a bad season would do to the firm and the people who work there."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "She buys her food from the cheapest shop and her goods from her own firm's stock, keeps her shares since the firm needs time, and skips the new robots she doesn't trust."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "Hill Workshop",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 2.0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Lake Workshop sold all its output last season and is the most reliable employer, with Hill Workshop and South Farm as backups, while buying the basic food and goods needs and putting a little money into North Farm shares for a payout."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 10,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll buy my food and goods from the cheapest shops, and put some spare cash into North Farm shares because it paid a good dividend last season."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 4.0
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 2.0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll keep a steady job at the farm that filled and sold well, cover my own food and goods needs, and start a small, careful stake in a firm that has paid out before."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "South Farm",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.8,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Lake Workshop sold nearly everything it made last season, so its job is the safest, and Gary keeps his savings in the bank rather than taking on new risk."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "Lake Workshop",
+     "South Farm",
+     "North Farm",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Jose has no job now, so he applies first to Lake Workshop, which kept selling its output last season, and keeps a cautious reserve for food and goods."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Hill Workshop"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.9,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Christopher Cameron wants steady work at the cheapest food firm he already knows, and keeps his savings safe until he sees how the firms do."
+   }
+  },
+  {
+   "season": 4,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.9,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "South Farm has the cheapest food and sold everything it made last season, so Rachel tries for work there first, with careful spending and no risky share or loan moves."
+   }
+  },
+  {
+   "season": 5,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.7,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Stock is piling up at $2.90, and South Farm cleared its food at $2.80, so a small price cut should move the unsold units without taking on debt or cash I can't spare for wages."
+   }
+  },
+  {
+   "season": 5,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.8,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "South Farm sold all its food last season and has a cash cushion, so I'll keep the familiar wage, price and job count and avoid debt."
+   }
+  },
+  {
+   "season": 5,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.4,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Allison keeps the same wage and price that sold last season, hires the two workers who applied, and avoids the new robots she doesn't trust."
+   }
+  },
+  {
+   "season": 5,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.2,
+    "jobs": 1,
+    "robots": 1,
+    "borrow": 7.0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Our goods are unsold at $4.00 while Hill Workshop sells at $3.40, so I'm cutting the price to clear the 11.5 units in stock, borrowing enough to cover one wage, and using 5 units of stock to build a robot."
+   }
+  },
+  {
+   "season": 5,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     5,
+     15
+    ],
+    "basic_income": 0,
+    "jobless_pay": 0,
+    "tariff": 15,
+    "why": "The government has only $0.25, so it cannot fund payments yet; the higher top bracket and tariff build revenue, and the tariff helps the unsold Lake Workshop goods compete with imports while everyone's needs are still met."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "North Farm",
+     "Lake Workshop",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'd rather keep my savings safe and take the steadiest job I can get, hoping luck is on my side this season."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jon Huang returns to the familiar work at North Farm, keeps his savings untouched, and buys only what he needs to live."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "I'll buy my usual food and goods from the cheapest shops, keep my North Farm shares, and avoid the new robots until I understand them better."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Tara buys the single unit of food and goods she needs from the cheapest shops, keeps her South Farm shares since it is her familiar firm, and holds back a small reserve price in case the shops run short."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 0,
+     "goods": 0
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Buying my season's food and goods from the cheapest shops keeps my costs low, and I'll hold my Hill Workshop shares and savings rather than trade in a market that's been quiet."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "Lake Workshop",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Jesus has no job and can't afford to start a firm, so he applies to the goods workshops and South Farm first, buys the season's food and goods from the cheapest sellers, and keeps his savings."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 5,
+     "sell": 0,
+     "price": 0.45
+    },
+    "why": "Buy the one food unit from the cheapest farm and half a unit of goods from Lake Workshop, which has a large unsold stock, and put a little spare cash into North Farm shares that paid out last season."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "South Farm",
+     "North Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Hill Workshop sold well last season and has two open jobs, so I'll apply there first and buy the cheapest food and goods to cover my needs while keeping my savings in the bank."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "North Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "goods",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Hill Workshop had the fewest applicants per job last season, so Gary applies there first, with food and goods as backups, and keeps his cash rather than taking risks with new ventures or shares."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "South Farm",
+     "Lake Workshop",
+     "North Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "He wants steady pay and stays careful with his savings, so he applies first to the workshop that sold most of its goods last season and buys only what he needs at the cheapest prices."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "South Farm",
+     "Hill Workshop",
+     "North Farm"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.8,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I want steady work at a firm that sold out last season, and I'll keep my savings safe while I stock up on what my household needs."
+   }
+  },
+  {
+   "season": 5,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Rachel wants steady wages and reliable food, so she applies to the cheapest farm first, and she buys only what she needs while keeping most of her savings safe."
+   }
+  },
+  {
+   "season": 6,
+   "step": "lead",
+   "name": "Shirley Williams",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.7,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Last season every unit sold at this price and the wage bill is covered by the firm's cash, so I'll keep things steady and avoid new machines I don't trust yet."
+   }
+  },
+  {
+   "season": 6,
+   "step": "lead",
+   "name": "Tara Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 2.7,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 3.0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "Two jobs keep neighbours in work, and a small loan covers the wage gap until sales come in, while I price slightly under North Farm to move the surplus food."
+   }
+  },
+  {
+   "season": 6,
+   "step": "lead",
+   "name": "Allison Lee",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.2,
+    "jobs": 2,
+    "robots": 0,
+    "borrow": 6.0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "I want to move the 8.5 units sitting unsold at a price buyers will accept, keep the two jobs filled at the usual wage, and avoid new technology or large debt."
+   }
+  },
+  {
+   "season": 6,
+   "step": "lead",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "wage": 7.0,
+    "price": 3.2,
+    "jobs": 1,
+    "robots": 0,
+    "borrow": 0,
+    "close": false,
+    "export": 0,
+    "take_out": 0,
+    "why": "I can't build a robot from the 3.9 units left over, the firm's cash is thin against its debt, and the leftover goods should sell at home for more than the export price."
+   }
+  },
+  {
+   "season": 6,
+   "step": "lead",
+   "name": "Governor",
+   "answer": {
+    "tax": [
+     0,
+     5,
+     15
+    ],
+    "basic_income": 0,
+    "jobless_pay": 0,
+    "tariff": 0,
+    "why": "The treasury is nearly empty and the workshops are already unsold, so the Governor keeps the tariff at zero to make imports cheaper for the people and raises top-bracket tax to rebuild the treasury."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Olivia Welch",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Olivia would rather keep the savings safe in the bank and hope one of the cheaper firms has a job left, since luck decides most things anyway."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Jon Huang",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.5
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Jon keeps the familiar North Farm job he has held before, adds South Farm as a fallback, and buys a little extra food and goods to ease his worry about running short."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Shirley Williams",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Shirley buys her season's food and goods from the cheapest shops, keeps her North Farm shares, and avoids trading with people she doesn't trust."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Tara Lee",
+   "answer": {
+    "food": 1,
+    "goods": 1,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "South Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "She buys her one unit of food and one of goods from the cheapest shops, as she did last season, and keeps her savings safe."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Allison Lee",
+   "answer": {
+    "food": 1,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "Hill Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "I'll buy only what my household needs and keep the firm's cash for wages, since I don't trust the market to sell our goods soon."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Jesus Diaz",
+   "answer": {
+    "apply": [
+     "Hill Workshop",
+     "Lake Workshop",
+     "North Farm"
+    ],
+    "effort": "normal",
+    "food": 2,
+    "goods": 1,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.4
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Hill Workshop has two jobs and unsold goods, so the price should stay low there, and Jesus can buy cheap food and goods while keeping his cash."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Arturo Hernandez",
+   "answer": {
+    "food": 1.0,
+    "goods": 0.5,
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 3.0,
+     "goods": 3.0
+    },
+    "shares": {
+     "firm": "Lake Workshop",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "I'll buy my basic food and goods from the cheapest shops, keep my shares, and leave the rest to luck."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Monica Hess",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Lake Workshop",
+     "Hill Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 2.0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Monica wants steady pay and stable food and goods at the lowest prices, and she'll test a small share stake in North Farm to learn how payouts work without risking much of her savings."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Gary Mcdonald",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "goods",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "Gary needs a steady wage after last season without work, so he applies to every firm and buys only the food and goods he needs at the cheapest prices, keeping the rest of his savings in reserve."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Jose Gonzalez",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Lake Workshop"
+    ],
+    "effort": "normal",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0
+    },
+    "why": "I'll keep my savings safe, feed myself at the cheapest farm, and look for steady work at the firms that sold their output last season."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Christopher Cameron",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm",
+     "Hill Workshop",
+     "Lake Workshop"
+    ],
+    "effort": "hard",
+    "food": 1,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 4.0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Cameron wants steady work at the farm that sold out last season, will work hard to keep it, and buys the food and goods he needs while holding back most of his savings."
+   }
+  },
+  {
+   "season": 6,
+   "step": "live",
+   "name": "Rachel Harper",
+   "answer": {
+    "apply": [
+     "North Farm",
+     "South Farm"
+    ],
+    "effort": "normal",
+    "food": 1.0,
+    "goods": 0.5,
+    "open": null,
+    "own_money": 0,
+    "loan": 0,
+    "make_at_home": "food",
+    "sell": {
+     "food": [
+      0,
+      0
+     ],
+     "goods": [
+      0,
+      0
+     ]
+    },
+    "pay_up_to": {
+     "food": 2.7,
+     "goods": 3.2
+    },
+    "shares": {
+     "firm": "North Farm",
+     "buy_for": 0,
+     "sell": 0,
+     "price": 0.4
+    },
+    "why": "Rachel wants the steady $7 wage from North Farm, where she worked last season and every unit sold, so she keeps her savings and buys only what she needs."
+   }
+  }
+ ]
+}

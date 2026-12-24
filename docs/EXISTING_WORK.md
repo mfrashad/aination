@@ -23,19 +23,19 @@ Checked on 24 December 2026. We read the code of Concordia, WonderEcon, the AI E
 
 - **The experiment.** 100 residents live through about 12 days. Half of them lose their job on day 6, because an AI replaced them, or have their phone stolen in a second experiment. The paper crosses five language models with three ways of deciding. Losing a job lowers life satisfaction for the rest of the run in the most detailed kind of agent. The simplest kind drops too, but is soon back to normal, as if it forgot.
 - **What the authors say is missing.** They name a basic income as a question for later. The code already contains one ($500 a month), but the paper reports no result for it. The town has jobs, and the code can add wages, rent and a small market. We found no firms that produce anything, no taxes, no elections, and nobody who owns the AI that takes the jobs.
-- **What we use.** The engine, the agents, the ledger, the pattern of the marketplace game master, and the 100 residents with their ten personality traits.
+- **What we use.** The engine, the agents, the ledger, the pattern of the marketplace game master, the rule by which its market matches buyers and sellers, and the 100 residents with their ten personality traits.
 - **What it means for us.** The simplest agents behave least like people. Our cheap trials use those, so the real runs have to use the more detailed ones.
 
 ### WonderEcon
 
 - **The experiment.** Thirteen months of the Chinese economy in 2010 and 2011, when interest rates went up several times. It checks whether the simulated economy reacts as textbooks say: less borrowing, more saving, fewer jobs, slower growth.
 - **What the code does.** Five markets (loans, jobs, goods, shares, deposits) run in a fixed order every month. Tax rates are fixed. The government chooses only how much money it gives out, between 102% and 108% of what it collects.
-- **What we use.** Its hiring rounds and its split into necessities and luxuries. Its validity check is the model for ours: before we trust the simulator, it has to react to a tax or a robot as economists expect.
+- **What we use.** Its hiring rounds, its split into necessities and luxuries, the pool of savings from which its banks lend, and its auction for shares. In our version a share also pays out a part of the profit. Its validity check is the model for ours: before we trust the simulator, it has to react to a tax or a robot as economists expect.
 
 ### The AI Economist and the LLM Economist
 
 - **The experiments.** A planner sets the tax rates of an economy. The AI Economist judges it by equality times productivity, and the LLM Economist by how well off its workers feel. The LLM Economist takes the skills, jobs and ages of its workers from American statistics, and in one version the workers elect the planner.
-- **What we use.** The tax formula and the equality measure of the AI Economist, checked against their own code on 40 random cases each. The LLM Economist's planner is the closest thing to our AI governor.
+- **What we use.** The tax formula, the equality measure and the cost of hard work of the AI Economist, checked against their own code on 40 random cases each. The LLM Economist's planner is the closest thing to our AI governor.
 - **What is missing for us.** The planner can only change tax rates. Nobody can lose a job, no firm can close, and no robot arrives. That's also why it doesn't separate strong models from weak ones: they all get close to the best possible result.
 
 ### GovSim

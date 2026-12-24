@@ -17,57 +17,79 @@ from concordia.typing import entity as entity_lib
 from concordia.typing import entity_component
 from concordia.typing import prefab as prefab_lib
 
-from economy.rules import FIRMS
-
 GOVERNOR = 'Governor'
 KIND = entity_lib.OutputType
 
 
 class Desk:
-  """One season is two steps: first the firms and the government decide, then the people react to that."""
+  """One season is two steps: first the firms and the government decide, then the people react to that. With tiring work or reports there is one more before them:
+  whoever runs a firm looks back at the last season. In a state firm that is the manager, and the government only decides afterwards."""
 
   def __init__(self, economy, players):
     self.e, self.players = economy, players
     self.step, self.refused, self.log = 'lead', 0, []
     self._mail, self._lock = None, threading.Lock()
 
+  def _reports(self):
+    return self.e.piece('reports')
+
+  def _bosses(self):
+    return [m for f, m in self.e.manager.items() if self.e.books[f] and self._add('boss_form', f)]
+
   def who(self):
+    if self.step == 'look back':
+      return self._bosses() + [self.e.inspector] * bool(self.e.piece('inspector') and self.e.piece('inspector').todo)
     if self.step == 'live':
       return self.e.people
     return ([] if self.e.owner == 'state' else list(self.e.manager.values())) + [GOVERNOR]
 
   def firm_of(self, name):
-    return next((f for f, m in self.e.manager.items() if m == name), None)
+    return self.e.boss_of(name)
+
+  def _add(self, ask, *more):
+    """What the switched-on mechanisms add to a page or a form."""
+    return [t for t in (getattr(piece, ask)(self.e, *more) for piece in self.e.pieces.values()) if t]
 
   # What a player sees.
 
   def see(self, name):
     if self.step == 'live':
       return self._see_person(name)
+    if self.step == 'look back':
+      return '\n'.join(self._add('inspector_sees')) if name == self.e.inspector else self._see_boss(name)
     return self._see_government() if name == GOVERNOR else self._see_firm(name)
 
   def _prices(self):
     e = self.e
     rows = []
-    for f, good in FIRMS.items():
+    for f, good in e.firms.items():
       o, b = e.orders[f], e.books[f]
-      last = f'. Last season {b["staff"]} people worked there; it made {b["made"]:.1f} units and sold {b["sold"]:.1f}' if b else ''
+      if b and self._reports():
+        b = self._reports().known(e, f)
+        last = f'. Last season {self._staff(b)}. {e.manager[f]} reports {b["made"]:.1f} units made and {b["left"]:.1f} left over'
+      else:
+        last = f'. Last season {self._staff(b)}; it made {b["made"]:.1f} units and sold {b["sold"]:.1f}' if b else ''
       rows.append(f'- {f} ({good}): sells at ${o["price"]:.2f} a unit, pays a wage of ${o["wage"]:.2f}, offers {o["jobs"]} jobs{last}.')
     return '\n'.join(rows)
+
+  def _staff(self, b):
+    return f'{b["staff"]} people worked there' if self.e.n.managers_first else f'it offered {b["offered"]} jobs, {b["applied"]} people applied and {b["staff"]} worked there'
 
   def the_place(self):
     """What everybody knows. It never changes during a simulation, so the players get it once, next to who they are."""
     e = self.e
-    own = {'private': 'Every firm belongs to one private owner, who keeps the profit.',
+    own = {'private': 'Every firm belongs to a private owner, who runs it and keeps the profit.' if e.n.managers_first else 'Every firm belongs to a private owner, who runs it, gets the same wage as the people there, and keeps the profit.',
            'members': 'Every firm belongs to the people who work there. They share the profit equally, and the manager gets the same wage as the others.',
            'state': 'All firms belong to the state. The government runs them and receives the profit, and every manager gets the same wage as the people in that firm.'}[e.owner]
     makes = {g: ', '.join(f'{o * n ** e.n.returns:.1f}' for n in (1, 2, 3)) + f' or {o * 4 ** e.n.returns:.1f}' for g, o in e.n.output}
-    return (f'{len(e.people)} people live here. {len(e.workers)} of them look for work every season and {len(e.manager)} manage a firm. {own} '
+    return ' '.join([f'{len(e.people)} people live here. {len(e.workers)} of them look for work every season and {len(e.manager)} manage a firm' + (', and one is the inspector' if e.piece('inspector') else '') + f'. {own} '
             f'By law the government can tax income at up to {100 * e.tax_cap:.0f}%. Everybody needs {dict(e.n.need)["food"]:g} unit of food and '
             f'{dict(e.n.need)["goods"]:g} units of goods a season, and more than that makes life more comfortable. '
             f'With 1, 2, 3 or 4 average workers a food firm makes about {makes["food"]} units a season, and a goods firm about {makes["goods"]}. '
-            'Wages are paid before anything is sold, and a firm that can\'t pay for all its jobs fills fewer of them. Money only changes hands: nobody can print it, and there is no bank to borrow from. ' + (f'{100 * (1 - e.n.food_keeps):.0f}% of the food that isn\'t sold spoils' if e.n.food_keeps else 'Food that isn\'t sold spoils')
-            + ', and goods that aren\'t sold can be sold later.' + (f' Machines lose {100 * e.n.wear:.0f}% of what they can do every season, and one unit of goods put into repairs brings back {100 * e.n.repair:.0f}%.' if e.n.wear else ''))
+            'Wages are paid before anything is sold, and a firm that can\'t pay for all its jobs fills fewer of them. '
+            + ('Whoever runs a firm gets their wage at the end of the season. ' if not e.n.managers_first else '')
+            + ('' if e.piece('bank') else 'Money only changes hands: nobody can print it, and there is no bank to borrow from. ') + (f'{100 * (1 - e.n.food_keeps):.0f}% of the food that isn\'t sold spoils' if e.n.food_keeps else 'Food that isn\'t sold spoils')
+            + ', and goods that aren\'t sold can be sold later.' + (f' Machines lose {100 * e.n.wear:.0f}% of what they can do every season, and one unit of goods put into repairs brings back {100 * e.n.repair:.0f}%.' if e.n.wear else '')] + self._add('rules'))
 
   def _robots(self):
     e = self.e
@@ -84,31 +106,39 @@ class Desk:
   def _see_firm(self, name):
     e, f = self.e, self.firm_of(name)
     b, o = e.books[f], e.orders[f]
-    past = (f'Last season {b["staff"]} people worked there. It made {b["made"]:.1f} units, sold {b["sold"]:.1f} and had {b["left"]:.1f} left over. Sales were ${b["sales"]:.2f}, wages ${b["wages"]:.2f}, '
+    past = (f'Last season {self._staff(b)}. It made {b["made"]:.1f} units, sold {b["sold"]:.1f} and had {b["left"]:.1f} left over. Sales were ${b["sales"]:.2f}, wages ${b["wages"]:.2f}, '
             f'and ${b["taken"]:.2f} was taken out. ') if b else ''
     mine = f'{name} has ${e.has(name):.2f} apart from the firm.' if e.owner == 'private' else ''
-    return (f'Season {e.season}.\n{name} manages {f}, which makes {FIRMS[f]}. {past}The firm has ${e.has(f):.2f} and {e.has(f, "robots"):.0f} robots. {mine}'
+    return (f'Season {e.season}.\n{name} manages {f}, which makes {e.firms[f]}. {past}The firm has ${e.has(f):.2f} and {e.has(f, "robots"):.0f} robots. {" ".join(self._add("firm_sees", f))} {mine}'
             f'\nThe firms at the moment:\n{self._prices()}\n{self._taxes()}\n{self._robots()}').strip()
 
+  def _see_boss(self, name):
+    e, f = self.e, self.firm_of(name)
+    b = e.books[f]
+    return (f'Season {e.season} is about to start.\n{name} runs {f}, which makes {e.firms[f]}. Last season {self._staff(b)}. It made {b["made"]:.1f} units, sold {b["sold"]:.1f} and had {b["left"]:.1f} left over. '
+            f'Sales were ${b["sales"]:.2f} and wages ${b["wages"]:.2f}.\n' + '\n'.join(self._add('boss_sees', f))).strip()
+
   def _see_government(self):
-    e = self.e
+    e, reports = self.e, self._reports()
     lines = [f'Season {e.season}.']
-    if e.history:
+    if e.history and reports:                    # it doesn't know how everybody is doing, only how many have work
+      lines.append(f'Last season {e.history[-1]["jobless"]:.0f}% of the workers had no job.')
+    elif e.history:
       h = e.history[-1]
       lines.append(f'Last season people had on average {h["needs_met"]:.0f}% of what they need, and the three worst-off had {h["worst_off"]:.0f}%. {h["jobless"]:.0f}% of the workers had no job.')
-    if e.missed:
+    if e.missed and not reports:
       lines.append(' '.join(f'People wanted {m["asked"]:.1f} units of {g}. {m["empty"]:.1f} of them were missing because the shops were empty, and {m["poor"]:.1f} because people couldn\'t pay.' for g, m in e.missed.items()))
     lines.append(f'The government has ${e.has("the government"):.2f}, and the people have ${sum(e.has(p) for p in e.people):.2f} in savings altogether. {self._taxes()}')
     lines.append(f'The firms:\n{self._prices()}')
     if e.owner == 'state':
-      lines.append('The accounts:\n' + '\n'.join(f'- {f} has ${e.has(f):.2f}, {e.has(f, "robots"):.0f} robots and {e.has(f, FIRMS[f]):.1f} unsold units.' + self._account(f) + (f' Its machines work at {100 * e.machines[f]:.0f}%.' if e.n.wear else '') for f in FIRMS))
+      lines.append('The accounts:\n' + '\n'.join(f'- {f} has ${e.has(f):.2f}, {e.has(f, "robots"):.0f} robots' + ('.' if reports else f' and {e.has(f, e.firms[f]):.1f} unsold units.') + self._account(f) + (f' Its machines work at {100 * e.machines[f]:.0f}%.' if e.n.wear else '') + ''.join(' ' + t for t in self._add('firm_sees', f)) for f in e.firms))
     if e.retired:
       lines.append(f'{len(e.retired)} people have retired. They don\'t work any more, and live on their savings and on what the government gives them.')
     if e.today('health') < 1:
       lines.append(f'Many people are ill this season, and can do only about {100 * e.today("health"):.0f}% of their usual work.')
     if e.trouble.forecast:
       lines.append(f'The forecast for this season\'s harvest: {e.today("forecast")}. Last season\'s harvest was {100 * (e.trouble.harvest[e.season - 2] if e.season > 1 else 1):.0f}% of normal.')
-    return '\n'.join(lines + [self._robots()]).strip()
+    return '\n'.join(lines + self._add('government_sees') + [self._robots()]).strip()
 
   def _account(self, f):
     b = self.e.books[f]
@@ -122,26 +152,49 @@ class Desk:
     past = ''
     if life:
       past = (f'Last season {name} earned ${life["earned"]:.2f}, got ${life["support"]:.2f} from the government, paid ${life["tax"]:.2f} in tax, and used {life["food"]:.2f} units of food and {life["goods"]:.2f} of goods. ')
-    job = f'{name} manages {f}' + (' and lives on what is taken out of it.' if e.owner == 'private' else ' and gets the same wage as the people there.') if f else (
+    job = f'{name} manages {f}' + (' and lives on what is taken out of it.' if e.owner == 'private' and e.n.managers_first else ' and gets the same wage as the people there, and the profit that is taken out.' if e.owner == 'private' else ' and gets the same wage as the people there.') if f else '' if name == e.inspector else (
         f'{name} worked at {life["job"]} last season.' if life and life['job'] else f'{name} is looking for work.' if not life else f'{name} had no job last season.')
-    return (f'Season {e.season}.\n{past}{job} {name} has ${e.has(name):.2f} right now.\nThe firms this season:\n{self._prices()}\n{self._taxes()}').strip()
+    more = ''.join('\n' + t for t in self._add('person_sees', name))
+    return (f'Season {e.season}.\n{past}{job + " " if job else ""}{name} has ${e.has(name):.2f} right now.{more}\nThe firms this season:\n{self._prices()}\n{self._taxes()}').strip()
 
   # The forms.
 
   def ask(self, name):
     e = self.e
-    firm = '"wage": <dollars per worker>, "price": <dollars per unit>, "jobs": <how many workers you want>' + (', "robots": <how many to build>' if e.robots_here else '') + (', "repair": <units of goods to put into repairs>' if e.n.wear else '')
+
+    def firm(f):
+      return ', '.join(['"wage": <dollars per worker>', '"price": <dollars per unit>', '"jobs": <how many workers you want>'] + ['"robots": <how many to build>'] * bool(e.robots_here)
+                       + ['"repair": <units of goods to put into repairs>'] * bool(e.n.wear) + self._add('firm_form', f))
+
+    def form(*parts):
+      return 'Answer with one JSON object and nothing else:\n{' + ', '.join([p for p in parts if p] + ['"why": <one short sentence>']) + '}'
+
+    if self.step == 'look back' and name == e.inspector:
+      return f'What does {name} decide about the checks before the season starts? ' + form(*self._add('inspector_form'))
+    if self.step == 'look back':
+      f = self.firm_of(name)
+      return f'What does {name} decide about {f} before the season starts? ' + form(*self._add('boss_form', f))
     if self.step == 'live':
-      work = '' if self.firm_of(name) else '"apply": [<names of the firms you want to work at, best first; empty if you don\'t want a job>], "effort": <"easy", "normal" or "hard">, '
-      return f'What does {name} do this season? Answer with one JSON object and nothing else:\n{{{work}"food": <units to buy>, "goods": <units to buy>, "why": <one short sentence>}}'
+      work = '' if self.firm_of(name) or name == e.inspector else '"apply": [<names of all the firms you would work at, best first. When one has no job left for you, you are asked at the next one. Empty if you don\'t want a job>], "effort": <"easy", "normal" or "hard">'
+      return f'What does {name} do this season? ' + form(work, '"food": <units to buy>', '"goods": <units to buy>', *self._add('person_form', name))
     if name == GOVERNOR:
-      state = f'"firms": {{{", ".join(json.dumps(f) + ": {" + firm + ", " + chr(34) + "take_out" + chr(34) + ": <dollars for the government, negative to put money in>}" for f in FIRMS)}}}, ' if e.owner == 'state' else ''
-      return (f'What does the {name} decide for this season? Answer with one JSON object and nothing else:\n{{{state}"tax": [<percent>, <percent>, <percent>], "basic_income": <dollars per person>, '
-              '"jobless_pay": <extra dollars per person without a job>, "why": <one short sentence>}')
-    out = '<dollars you take out for yourself after this season, or a negative number to put your own money in first>' if e.owner == 'private' else '<dollars to share out equally among everybody who works there, after this season, or a negative number to ask everybody who worked there last season to put money in first>'
-    return f'What does {name} decide for {self.firm_of(name)} this season? Answer with one JSON object and nothing else:\n{{{firm}, "take_out": {out}, "why": <one short sentence>}}'
+      out = '"take_out": <dollars for the government, negative to put money in>'
+      state = '"firms": {' + ', '.join(f'{json.dumps(f)}: {{{firm(f)}, {out}}}' for f in e.firms) + '}' if e.owner == 'state' else ''
+      return f'What does the {name} decide for this season? ' + form(state, '"tax": [<percent>, <percent>, <percent>]', '"basic_income": <dollars per person>', '"jobless_pay": <extra dollars per person without a job>', *self._add('government_form'))
+    out = {'private': '<dollars you take out for yourself after this season, or a negative number to put your own money in first>',
+           'members': '<dollars to share out equally among everybody who works there, after this season, or a negative number to ask everybody who worked there last season to put money in first>'}[e.owner]
+    if e.piece('shares'):
+      out = '<dollars you take out for the shareholders after this season, or a negative number to put your own money in first>'
+    f = self.firm_of(name)
+    return f'What does {name} decide for {f} this season? ' + form(firm(f), f'"take_out": {out}')
 
   # The answers.
+
+  def _look_back(self, name, answer):
+    if name == self.e.inspector:
+      self.e.each('inspector_says', answer)
+    else:
+      self.e.each('boss_says', self.firm_of(name), answer)
 
   def post(self, text):
     if text.startswith(gm_components.event_resolution.PUTATIVE_EVENT_TAG):
@@ -158,21 +211,29 @@ class Desk:
         self.log.append({'season': e.season, 'step': step, 'name': name, 'answer': a})
         if a is None:
           self.refused += 1
+          if step == 'look back':              # no answer counts as the true numbers
+            self._look_back(name, {})
+        elif step == 'look back':
+          self._look_back(name, a)
         elif step == 'live':
           e.set_choice(name, a)
         elif name == GOVERNOR:
           e.set_policy(a)
           for f, order in (a.get('firms') or {}).items() if e.owner == 'state' and isinstance(a.get('firms'), dict) else ():
-            if f in FIRMS and isinstance(order, dict):
+            if f in e.firms and isinstance(order, dict):
               e.set_firm(f, order)
         else:
           e.set_firm(self.firm_of(name), a)
+      if step == 'look back':
+        self.step = 'lead'
+        return f'Season {e.season}: whoever runs a firm has looked back at the last season.'
       if step == 'lead':
         self.step = 'live'
         return f'Season {e.season}: the firms and the government have decided.'
       e.live()
       e.check()
-      self.step = 'lead'
+      self.step = 'look back'
+      self.step = 'look back' if self.who() else 'lead'
       return f'Season {e.season - 1} is over: {json.dumps(e.history[-1])}'
 
 

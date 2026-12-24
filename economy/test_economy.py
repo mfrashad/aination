@@ -5,6 +5,7 @@ import random
 import unittest
 
 from economy import governor, master, people, rules, run
+from economy.pieces import effort
 
 SYSTEMS = list(rules.SYSTEMS)
 
@@ -17,6 +18,8 @@ class Economy(unittest.TestCase):
       self.assertAlmostEqual(rules.taxes_due(income, rates, cutoffs), answer)
     for values, answer in theirs['equality']:
       self.assertAlmostEqual(rules.equality(values), answer)
+    for labour, power, points, answer in theirs['tiredness']:
+      self.assertAlmostEqual(effort.tiredness(labour, power, points), answer)
 
   def test_books_balance_whatever_the_players_do(self):
     luck = random.Random(3)
@@ -35,12 +38,15 @@ class Economy(unittest.TestCase):
           self.assertTrue(all(r <= e.tax_cap + 1e-9 for r in e.policy['tax']))
 
   def test_every_system_starts_from_the_same_world(self):
-    first = [run.simulate(system, seasons=1)[0] for system in SYSTEMS]
-    self.assertEqual(len({json.dumps([r['skill'], r['managers'], r['history'][0]['output'], r['history'][0]['needs_met']]) for r in first}), 1)
+    for switches in ((), rules.EVERYTHING):
+      first = [run.simulate(system, seasons=1, switches=switches)[0] for system in SYSTEMS]
+      self.assertEqual(len({json.dumps([r['skill'], r['managers']] + [r['history'][0][k] for k in ('output', 'needs_met', 'equality', 'wage_share')]) for r in first}), 1)
 
   def test_only_ownership_and_the_tax_limit_differ(self):
-    text = (pathlib.Path(__file__).parent / 'rules.py').read_text()
-    self.assertEqual(text.count('self.system'), 1)   # the name of the system is only kept as a label, the rules never look at it
+    here = pathlib.Path(__file__).parent
+    self.assertEqual((here / 'rules.py').read_text().count('self.system'), 1)   # the name of the system is only kept as a label, the rules never look at it
+    for piece in (here / 'pieces').glob('*.py'):
+      self.assertNotRegex(piece.read_text(), r'e\.system|tax_cap', piece.name)
     self.assertEqual({k for s in rules.SYSTEMS.values() for k in s}, {'owner', 'tax_cap'})
 
   def test_profit_goes_to_the_owner(self):
@@ -78,11 +84,11 @@ class Economy(unittest.TestCase):
 
   def test_a_full_run_through_concordia(self):
     for system in SYSTEMS:
-      result, _ = run.simulate(system, seasons=4, robots_from=2)
+      result, _ = run.simulate(system, seasons=4, robots_from=2, switches=())
       self.assertTrue(result['finished'])
       self.assertEqual(result['refused'], 0)
       self.assertEqual(result['calls'], 4 * (13 if system == 'socialism' else 17))
-      again, _ = run.simulate(system, seasons=4, robots_from=2)
+      again, _ = run.simulate(system, seasons=4, robots_from=2, switches=())
       self.assertEqual(result['history'], again['history'])
 
   def test_every_governor_faces_the_same_trouble(self):

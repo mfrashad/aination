@@ -13,14 +13,15 @@ LOW_HIGH = {
 }
 
 
-def load(count=12, managers=4, start=0):
-  """The first `count` residents in Concordia Island's own order. The best-off among them manage the firms, in every system."""
+def load(count=12, managers=4, start=0, inspector=False):
+  """The first `count` residents in Concordia Island's own order. The best-off among them manage the firms, in every system.
+  The inspector is one more person, so that everybody else is the same with and without one."""
   everyone = json.loads(DATA.read_text())['people']
   chosen = [dict(everyone[(start + i) % len(everyone)]) for i in range(count)]
   top = sorted(chosen, key=lambda p: -CLASSES.index(p['economic_class']))[:managers]
   for p in chosen:
     p['manager'] = p in top
-  return chosen
+  return chosen + [dict(everyone[(start + count) % len(everyone)]) | {'manager': False, 'inspector': True}] * bool(inspector)
 
 
 def describe(person):
