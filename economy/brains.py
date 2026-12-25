@@ -378,4 +378,7 @@ def make(name, desk, budget, effort='low'):
     return old_models.Local(model)
   if kind == 'cli':
     return ClaudeCommand(model, budget, effort=effort)
+  if kind == 'openrouter':
+    from economy import openrouter
+    return openrouter.OpenRouter(model, budget, effort=effort)
   return language_models.language_model_setup(api_type=kind, model_name=model)
